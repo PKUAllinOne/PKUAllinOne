@@ -1,0 +1,22 @@
+# 各自本地起 pgvector 开发库（规划文档 8.4：不维护共享开发库）
+# 用法：docker compose -f deploy/docker-compose.yml up -d
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: pku-demo-db
+    environment:
+      POSTGRES_USER: pku
+      POSTGRES_PASSWORD: pku
+      POSTGRES_DB: pku_demo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pku -d pku_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

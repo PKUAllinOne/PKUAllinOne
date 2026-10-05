@@ -1,0 +1,14 @@
+# CI：lint（test 项待评测集与测试就位后补——规划文档 8.4：CI 只做 lint + test）
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .

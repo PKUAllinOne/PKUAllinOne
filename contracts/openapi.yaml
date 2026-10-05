@@ -1,0 +1,101 @@
+# 契约④：问答服务 API（后端服务 ⇄ 前端）
+# 人话版与设计理由见 docs/roles/04。改动规矩：加字段/端点随时欢迎、通知即可；删字段/改语义须过会。
+openapi: 3.1.0
+info:
+  title: PKUAllinOne API
+  version: 0.1.0
+  description: |
+    前后端之间唯一的对接面。核心端点 /api/chat 为 SSE 流式，
+    事件序列：token（逐段文本）→ sources（结构化来源）→ done；任何失败以 error 事件收尾。
+
+paths:
+  /api/chat:
+    post:
+      summary: 问答主入口（SSE 流式）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: |
+            SSE 事件流，事件类型（见 docs/roles/04 §一）：
+            - token：data 为 {"text": "..."}，逐段文本（打字机效果）
+            - sources：data 为 {"items": [Source]}，回答完毕前的结构化来源
+            - done：data 为 {"message_id": "..."}
+            - error：data 为 {"message": "人类可读错误信息"}
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          description: 前端传参错误
+        "429":
+          description: 请求过于频繁
+        "5xx":
+          description: 后端内部错误（模型超时、检索挂了）
+
+  # ---- 以下端点后置（做哪些、何时做，分工时圈定；docs/roles/04 §二）----
+
+  /api/sessions:
+    post:
+      summary: 新建会话【后置】
+      responses:
+        "201":
+          description: 会话已创建
+
+  /api/sessions/{id}/messages:
+    get:
+      summary: 拉取历史消息（多轮对话）【后置】
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 历史消息列表
+
+  /api/feedback:
+    post:
+      summary: 用户反馈 bad case，喂给评测（契约⑤）【可选】
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_id: { type: string }
+                reason: { type: string }
+      responses:
+        "201":
+          description: 反馈已记录
+
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required: [message]
+      properties:
+        session_id:
+          type: string
+          description: 会话 id（多轮会话后置，暂不使用）
+        message:
+          type: string
+          description: 用户的消息
+    Source:
+      type: object
+      required: [title, url, snippet]
+      properties:
+        title:
+          type: string
+          description: 来源文档标题
+        url:
+          type: string
+          description: 来源地址，可点击跳转
+        snippet:
+          type: string
+          description: 命中的原文片段（几十字），不点过去也能核对

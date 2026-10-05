@@ -1,0 +1,11 @@
+.env
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+web/node_modules/
+web/dist/

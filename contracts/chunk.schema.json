@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/chunk.schema.json",
+  "title": "Chunk（契约②：切片产物）",
+  "description": "人话版与设计理由见 docs/roles/02。source_url 等元数据存在 document 源头，chunk 只存 doc_id 外键。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "text",
+    "heading",
+    "section_path",
+    "order_in_doc",
+    "extra"
+  ],
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "description": "全局唯一"
+    },
+    "doc_id": {
+      "type": "string",
+      "description": "所属文档；从 chunk 永远能回到 document 拿完整元数据"
+    },
+    "text": {
+      "type": "string",
+      "description": "这一块的文本；检索和生成的直接原料"
+    },
+    "heading": {
+      "type": "string",
+      "description": "本块所属最近一级标题（如'补退选操作流程'）；生成时拼进上下文"
+    },
+    "section_path": {
+      "type": "string",
+      "description": "完整章节路径（如'教务部 > 本科生教育 > 选课管理'）；语义上的户口所在地"
+    },
+    "order_in_doc": {
+      "type": "integer",
+      "description": "在原文档中的序号；排查'为什么没检到'时按原文顺序看"
+    },
+    "extra": {
+      "type": "object",
+      "description": "扩展留活口（同 document.extra）"
+    }
+  }
+}
