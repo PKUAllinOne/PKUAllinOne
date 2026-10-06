@@ -11,15 +11,15 @@
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.environ["MOCK_LLM"] = "0"  # 录制必须用真实现（开关在调用时读 env，先改再干活）
 os.environ["MOCK_SEARCH"] = "0"
 
-from core.config import ROOT  # noqa: E402
-from core.llm import chat_stream  # noqa: E402
-from server.agent.prompts import render_context  # noqa: E402
-from server.retrieval.search import search  # noqa: E402
+from core.config import ROOT
+from core.llm import chat_stream
+from server.agent.prompts import render_context
+from server.retrieval.search import search
 
 SEARCH_FIXTURES = ROOT / "server" / "retrieval" / "fixtures" / "search"
 LLM_FIXTURES = ROOT / "core" / "llm" / "fixtures"
@@ -36,7 +36,7 @@ QUESTIONS = [
 def main() -> None:
     SEARCH_FIXTURES.mkdir(parents=True, exist_ok=True)
     LLM_FIXTURES.mkdir(parents=True, exist_ok=True)
-    recorded = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    recorded = datetime.now(UTC).isoformat(timespec="seconds")
 
     for i, q in enumerate(QUESTIONS, start=1):
         chunks = search(q, top_k=3)
@@ -62,13 +62,11 @@ def main() -> None:
             {"role": "system", "content": "占位（record 不经 graph，直接用 render_context）"},
             {"role": "user", "content": q},
         ]
-        tokens = []
         context = render_context(chunks)
-        from server.agent.prompts import PROMPT_TEMPLATE  # noqa: E402
+        from server.agent.prompts import PROMPT_TEMPLATE
 
         messages[0]["content"] = PROMPT_TEMPLATE.format(chunks=context)
-        for token in chat_stream(messages):
-            tokens.append(token)
+        tokens = list(chat_stream(messages))
 
         lines = [
             json.dumps(

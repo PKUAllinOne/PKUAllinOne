@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """生成《阶段一课堂报告.pptx》——与同名 HTML 幻灯片内容 1:1，每页含讲稿备注。
 
 用法：uv run python docs/presentation/gen_pptx.py
@@ -81,10 +80,7 @@ def text(slide, x, y, w, h, content, size=12, bold=False, color=INK,
 def box(slide, x, y, w, h, fill=SURFACE, line=None, radius=0.10):
     sp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
                                 Inches(x), Inches(y), Inches(w), Inches(h))
-    try:
-        sp.adjustments[0] = radius
-    except Exception:
-        pass
+    sp.adjustments[0] = radius  # ROUNDED_RECTANGLE 恒有 1 个圆角调节值
     sp.fill.solid()
     sp.fill.fore_color.rgb = fill
     if line is None:

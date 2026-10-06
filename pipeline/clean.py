@@ -15,8 +15,7 @@ TODO(你)：
 
 import json
 import re
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 
 from jsonschema import Draft202012Validator
 
@@ -178,7 +177,7 @@ def main() -> None:
         raise SystemExit("请先在 pipeline/clean.py 的 SOURCES 里登记你收集的文件（见文件头说明）。")
 
     CLEAN_DIR.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(UTC).isoformat(timespec="seconds")
     fetched_lookup = _load_crawl_log()
     documents, chunks = [], []
 
