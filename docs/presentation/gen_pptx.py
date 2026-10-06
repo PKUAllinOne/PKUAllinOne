@@ -30,7 +30,7 @@ LINE = RGBColor(0xD8, 0xD5, 0xD0)
 
 FONT = "Microsoft YaHei"
 
-TOTAL = 12
+TOTAL = 11
 NO_GRID_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"  # No Style, No Grid
 
 prs = Presentation()
@@ -220,12 +220,11 @@ NOTES = [
 "【约50秒】方案分两层讲。底座是 RAG，检索增强生成：回答前先从知识库找资料，模型只照资料作答，没资料就明说「没有」——这保证答案有出处。但朴素 RAG 有个天生短板：一次检索定生死，捞回来的资料不相关，模型也只能硬答，幻觉就是这么被逼出来的。所以我们在底座上加一层 Agent 大脑：问题先拆解、按需选通道——语义检索管意思、关键词管编号、表格查询管电话时间地点这类精确信息；每轮检索先自检，资料不够就换个问法再查一轮，而不是硬答。这套「拆解—检索—自检—重试」的循环就是 Agentic RAG，业界正在成为主流的架构，也是我们的技术路线。（若被问「现在就是智能体了吗」：当前 Demo 跑通的是它的固定流水线起点，智能体循环按计划在后期升级——两页后的 LangGraph 图会看到这条回边怎么长出来。）",
 "【约40秒】目标很简单也很大：北大的同学遇到任何可能的问题——教务信息、办事流程、课程评价、培养方案、开课信息、教授信息——都应该能在这里问到答案。四条硬需求支撑它：大白话提问；答案带来源；库里没有必拒答；还有第四条，信息自动更新——校园信息会变，源站页面一变系统自动感知、增量重爬，保证答案不过期。每一条都可评测，尤其拒答这条，待会儿演示大家会亲眼看到。（若被问「现在覆盖了多少」：诚实答——演示数据用教务部通知做了样板，其余域按计划接入，自动更新是数据域负责人的正式任务。）",
 "【约40秒】系统是一条流水线：原始数据进来，经过获取清洗、向量化入库、检索重排，由智能体组装回答，最后经后端送到前端。六个模块就是六个岗位。模块之间四个交接点的数据格式，开工前先写成「契约」——谁交什么、什么算合格，白纸黑字。这是八个人并行开发而不乱套的根本，也是工业项目的标准做法。",
-"【约40秒】技术选型一句话：课程项目，工业标准。大模型用 DeepSeek；向量化 BGE-M3，中文开源里效果最好的；数据库 PostgreSQL 加 pgvector，向量和精确表格一库同存；前后端 FastAPI 加 React；编排 LangGraph——下一页专门讲；部署 Docker Compose，一条命令拉起全部服务。每一项都是生产环境的主流路线、社区活跃、学习资料最多——将来这套东西可以直接搬上服务器。",
-"【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。）",
+"【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。技术选型的完整清单正在调研，过会后更新。）",
 "【约50秒】我们最有特色的部分：八个人加 AI 怎么协作。2026 年大家都在用 AI 写代码，但八个人各自指挥 AI，写出来的一定是八种风格。所以开工先立五件基础设施：一，契约先行，接口只许加不许擅改；二，AGENTS.md 给 AI 立组规，人人产出同一风格；三，分支加 PR，同伴审查才进主干；四，接口级 mock，环境变量切换真假，演示永远稳定；五，评测驱动，先建考卷再改学生。这套把工业纪律带进 AI 时代协作的方法，就是我们的创意加分点。",
 "【约2分钟·含现场】现在看真的。（切到浏览器 http://127.0.0.1:8000）第一步：地址栏访问 /test/hello——课程验收点，显示 hello world。第二步：点「补退选怎么操作？」——注意流式打字机输出，末尾来源卡片可以点开看原文。第三步：点「北大哪家食堂最好吃？」——注意，它拒答了：知识库里没有相关资料。它宁可不会答，也不瞎编，这是和通用聊天机器人最本质的区别，也是我们评测集里的拒答题。第四步：换个说法问「大一下学期想退掉一门课怎么办」——命中同一条来源，说明它懂的是语义不是关键词。演示用的是放映模式全回放，是接口级 mock 的实际应用；组内验收时切冒险模式，就是全真 API。（若现场翻车：笑着说「这就是我们评测集的第一个 bad case」，切回 PPT 继续。）",
 "【约30秒】团队八个人、六块领地，分工已经全部认领：三位数据域负责人——周雨露、董钰、张璐怡，各管一个数据域的全链路；RAG 架构金馨煜；Agent 与后端机动李文静；后端服务潘宇辉；前端胡睿凡；项目管理郭林科。分工按数据域纵向切，每人对自己的数据从头管到尾，质量问题直接追到人；相邻岗位互审、互为 backup。仓库在 GitHub：PKUAllinOne 组织下的 PKUAllinOne，全员 collaborators。",
-"【约30秒】计划四步走：第一阶段定调加 Demo——选型、契约、可行性验证，已完成，就是今天这些。第二阶段 MVP，一个数据域端到端跑通，人人电脑可演示。第三阶段横向铺开：更多数据域、评测驱动调优、混合检索与重排，服务上云——朝着全校可用的方向。第四阶段打磨交付：前端体验、智能体升级、答辩。详细甘特图在 10 月 15 日提交的开发计划文档里。",
+"【约45秒】计划四步走，不排死日期，按能力里程碑推进。第一阶段已完成：技术路线验证加一个能跑的 Demo。第二阶段 MVP：一个数据域端到端跑通，人人电脑可演示。第三阶段是全域扩张加调优：办事流程、课程评价、培养方案、开课信息、教授信息逐个接入；同时建评测集，RAG 效果用分数说话、持续调优。第四阶段是我们最想要的形态：自动更新加数据飞轮——源站一变系统自动感知、增量重爬；用户问出来的 bad case 自动回流、补全知识库。问的人越多，知识库越全，答得越准——系统自进化，这是我们给这个项目画的最终形态。",
 "【约20秒】收尾三句话：我们要做的，是有问必答、答必有据的校园信息基础设施；我们沉淀的，是工业级的人加 AI 的协作方法；我们的路线，是从固定流水线到 Agentic RAG。不只是课程作业——目标是做一个自己天天会挂在浏览器里用的东西。谢谢，欢迎提问。（Q&A 备用：数据合规——只采公开通知、限速抓取、不碰需要登录的数据源，全组红线。为什么不用小北——通用合规问答无法定制校内信息检索这个具体场景。）",
 ]
 
@@ -388,39 +387,8 @@ strip(s, 0.62, 4.65, 12.09, "契约⑤ · 评测集",
       "标准问答对，横跨整条链路——全项目唯一的裁判：先建考卷，再改学生，调优用分数说话。")
 notes(s, 4, NOTES)
 
-# ---------- S6 技术选型 ----------
+# ---------- S6 开源项目 LangGraph ----------
 s = new_slide(5)
-kicker(s, "技术 ·", "选型")
-title(s, "课程项目，工业标准")
-lead(s, "全部对标生产环境的主流路线：有社区背书、可扩展、学习资料最多——将来可直接搬上服务器。", y=1.42)
-stack = [
-    ("大模型", "DeepSeek API", "前沿中文模型，推理与生成按量计费"),
-    ("向量化 / 重排", "BGE-M3 / BGE-reranker", "中文向量模型开源最优，检索质量天花板高"),
-    ("爬虫", "Playwright + httpx", "浏览器级抓取，动态渲染、登录页都吃得下"),
-    ("PDF 解析", "MinerU", "中文复杂版面（尤其表格）解析效果好"),
-    ("数据库", "PostgreSQL + pgvector", "生产级数据库，向量与精确表格一库同存"),
-    ("后端 / 前端", "FastAPI · React + Vite + Tailwind", "工业主流栈，AI 辅助编程支持最好"),
-    ("编排", "LangGraph", "生产级智能体编排框架（下页专门讲）"),
-    ("部署", "Docker Compose", "一条命令拉起全部服务，部署从玄学变复制粘贴"),
-]
-tbl = s.shapes.add_table(9, 3, Inches(0.62), Inches(2.0), Inches(12.09), Inches(4.6)).table
-plain_table(tbl)
-for w, col in zip((Inches(2.0), Inches(3.7), Inches(6.39)), range(3)):
-    tbl.columns[col].width = w
-tbl.rows[0].height = Inches(0.5)
-for r_ in range(1, 9):
-    tbl.rows[r_].height = Inches(0.51)
-for j, h in enumerate(["用途", "选型", "为什么"]):
-    cell(tbl.cell(0, j), h, 10.5, True, WHITE, INK)
-for i, (a, b, c_) in enumerate(stack):
-    fill = WHITE if i % 2 == 0 else SURFACE
-    cell(tbl.cell(i + 1, 0), a, 11, True, INK, fill)
-    cell(tbl.cell(i + 1, 1), b, 11, False, INK, fill)
-    cell(tbl.cell(i + 1, 2), c_, 11, False, MUTED, fill)
-notes(s, 5, NOTES)
-
-# ---------- S7 开源项目 LangGraph ----------
-s = new_slide(6)
 kicker(s, "开源 ·", "LangGraph")
 title(s, "LangGraph：把流程画成一张图")
 lead(s, "我们正在用的智能体编排框架——把问答流程写成一张可控的状态图。", y=1.42)
@@ -464,10 +432,10 @@ for k, (t, d) in enumerate(lgpts):
     text(s, x + 0.25, 4.62, 3.4, 0.8, d, size=10.5, color=MUTED, line_spacing=1.35)
 strip(s, 0.62, 5.8, 12.09, "为什么不用 RAGFlow 这类成品引擎",
       "自建 = 切块策略与智能体升级路径完全自主；成品引擎是参照系，验证了这条路线可行。", fill=TINT)
-notes(s, 6, NOTES)
+notes(s, 5, NOTES)
 
-# ---------- S8 AI 工作流 ----------
-s = new_slide(7)
+# ---------- S7 AI 工作流 ----------
+s = new_slide(6)
 kicker(s, "协作 ·", "AI 开发工作流")
 title(s, "八个人 + AI：先立规矩，再开工")
 lead(s, "八个人各自指挥 AI 写代码，写出来的是八种风格——我们用五件基础设施把协作管起来。", y=1.42)
@@ -486,10 +454,10 @@ for k, (n, t, d) in enumerate(wfs):
     text(s, x + 0.22, 3.42, 1.9, 1.2, d, size=9.5, color=MUTED, line_spacing=1.35)
 strip(s, 0.62, 5.2, 12.09, "创意加分点",
       "把工业界的工程纪律带进 AI 时代的团队协作——契约、组规、mock、评测，本身就是我们的创新。", fill=TINT)
-notes(s, 7, NOTES)
+notes(s, 6, NOTES)
 
-# ---------- S9 Demo ----------
-s = new_slide(8)
+# ---------- S8 Demo ----------
+s = new_slide(7)
 kicker(s, "演示 ·", "看真的", y=0.5)
 title(s, "现场 Demo", y=0.82, size=30)
 picture_cover(s, IMG / "02-answer.png", 0.62, 1.6, 5.95, 3.25)
@@ -506,15 +474,15 @@ for k, (a, b) in enumerate(metas):
     y = 5.75 + k * 0.42
     text(s, 8.4, y, 4.31, 0.35, [(a + "  ", {"color": FAINT}), (b, {"color": INK})],
          size=10.5, align=PP_ALIGN.RIGHT)
-notes(s, 8, NOTES)
+notes(s, 7, NOTES)
 
-# ---------- S10 团队与分工 ----------
-s = new_slide(9)
+# ---------- S9 团队与分工 ----------
+s = new_slide(8)
 kicker(s, "团队 ·", "分工")
 title(s, "领地有主，代码无界")
 lead(s, "分工按数据域纵向切，每人对自己的数据从头管到尾；相邻岗位互审。仓库：github.com/PKUAllinOne/PKUAllinOne", y=1.42)
 team = [
-    ("01", "数据域负责人 ×3", "DOMAIN OWNERS", "每人负责一个域全链路：获取→清洗→评测→调优（域划分已敲定）。", "周雨露 · 董钰 · 张璐怡"),
+    ("01", "数据域负责人 ×3", "DOMAIN OWNERS", "每人负责一个域全链路：获取→清洗→评测→调优。", "周雨露 · 董钰 · 张璐怡"),
     ("02", "RAG 架构", "RETRIEVAL", "检索工具链：向量化入库、混合检索、重排、表格精确查询。", "金馨煜"),
     ("03", "Agent 与后端机动", "AGENT & PROMPT", "系统的大脑：智能体循环设计、prompt 构建与调优。", "李文静"),
     ("04", "后端服务", "BACKEND", "API 设计、会话管理、Docker 部署运维。", "潘宇辉"),
@@ -530,41 +498,37 @@ for k, (n, t, en, d, owner) in enumerate(team):
     text(s, x + 0.16, 4.0, 1.66, 1.7, d, size=9.5, color=MUTED, line_spacing=1.4)
     hline(s, x + 0.16, 5.95, 1.63)
     text(s, x + 0.16, 6.06, 1.66, 0.28, owner, size=9, bold=True, color=ACCENT, wrap=False)
-notes(s, 9, NOTES)
+notes(s, 8, NOTES)
 
-# ---------- S11 计划 ----------
-s = new_slide(10)
+# ---------- S10 计划 ----------
+s = new_slide(9)
 kicker(s, "计划 ·", "里程碑")
-title(s, "四个阶段，先窄后宽")
-lead(s, "先纵向打通最窄的完整链路，再横向铺开——每一步都朝着「全校可用」走。", y=1.42)
+title(s, "四个阶段：从可行，到自进化")
+lead(s, "先纵向打通最窄的完整链路，再横向铺开——终局是让「问的人越多，答得越好」成为正循环。", y=1.42)
 phases = [
-    ("PHASE 1 · 第 1–2 周", "定调与 Demo", "✓ 已完成", "技术选型、协作契约、可行性 Demo——就是今天看到的。", True),
-    ("PHASE 2 · 第 3–5 周", "MVP", "一个域端到端", "挑一个数据域跑通全链路，目标是每个人电脑上都能演示。", False),
-    ("PHASE 3 · 第 6–9 周", "扩展与调优", "面向全校", "多数据域接入、评测驱动调优、混合检索与重排；服务上云。", False),
-    ("PHASE 4 · 第 10 周起", "打磨与交付", "智能体升级", "前端体验打磨、Agentic RAG 升级、答辩材料。", False),
+    ("PHASE 1 · 定调", "Demo", "✓ 已完成", "技术路线验证、协作契约、可运行的可行性 Demo——就是今天看到的。", True),
+    ("PHASE 2 · 立住", "MVP", "单域端到端", "一个数据域全链路跑通：爬取→清洗→入库→检索→回答，人人电脑可演示。", False),
+    ("PHASE 3 · 扩张", "全信息域 + 调优", "全域接入", "办事流程、课程评价、培养方案、开课信息、教授信息逐域接入；评测驱动，RAG 效果持续调优。", False),
+    ("PHASE 4 · 进化", "自动更新 + 数据飞轮", "自进化形态", "源站变化自动感知、增量重爬；bad case 自动回流补全知识库——系统越用越聪明。", False),
 ]
 for k, (tp, tt, tw, td, done) in enumerate(phases):
     x = 0.62 + k * 3.06
     box(s, x, 2.1, 2.9, 3.15, fill=(TINT if done else SURFACE), radius=0.08)
     text(s, x + 0.24, 2.32, 2.5, 0.28, tp, size=9.5, bold=True,
          color=(ACCENT if done else FAINT))
-    text(s, x + 0.24, 2.68, 2.5, 0.4, tt, size=16, bold=True)
-    text(s, x + 0.24, 3.12, 2.5, 0.3, tw, size=10, color=(ACCENT if done else MUTED), bold=done)
-    text(s, x + 0.24, 3.55, 2.5, 1.5, td, size=10.5, color=MUTED, line_spacing=1.4)
+    text(s, x + 0.24, 2.68, 2.5, 0.4, tt, size=15.5, bold=True, line_spacing=1.1)
+    text(s, x + 0.24, 3.18, 2.5, 0.3, tw, size=10, color=(ACCENT if done else MUTED), bold=done)
+    text(s, x + 0.24, 3.55, 2.5, 1.55, td, size=10.5, color=MUTED, line_spacing=1.4)
 ms = box(s, 0.62, 5.75, 12.09, 0.7, fill=SURFACE, radius=0.12)
 p = ms.text_frame.paragraphs[0]
 p.alignment = PP_ALIGN.CENTER
-run(p, "里程碑：", 11.5, True, INK)
-run(p, "10/08 ", 11.5, True, ACCENT)
-run(p, "课堂报告 · ", 11.5, False, MUTED)
-run(p, "10/15 ", 11.5, True, ACCENT)
-run(p, "阶段一文档（开发计划 / 甘特图 / 需求说明书 / UI 设计稿 / AI 辅助开发计划） · ", 11.5, False, MUTED)
-run(p, "学期末 ", 11.5, True, ACCENT)
-run(p, "答辩演示", 11.5, False, MUTED)
-notes(s, 10, NOTES)
+run(p, "数据飞轮  ", 11.5, True, ACCENT)
+run(p, "更多用户提问 → bad case 回流 → 知识库补全 → 检索更准 → 体验更好 → ", 11.5, False, MUTED)
+run(p, "更多用户提问", 11.5, True, ACCENT)
+notes(s, 9, NOTES)
 
-# ---------- S12 结尾 ----------
-s = new_slide(11, show_footer=False)
+# ---------- S11 结尾 ----------
+s = new_slide(10, show_footer=False)
 sp = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(6.67), Inches(7.5))
 sp.fill.solid(); sp.fill.fore_color.rgb = ACCENT; sp.line.fill.background(); sp.shadow.inherit = False
 text(s, 0.72, 1.7, 5.4, 0.3, "PKUAllinOne · 北大百事通", size=11, color=RGBColor(0xF2, 0xC9, 0xC9))
@@ -586,7 +550,7 @@ for k, (n, t, d) in enumerate(takes):
         hline(s, 7.35, y + 1.16, 5.35)
 text(s, 7.35, 6.15, 5.4, 0.35, "→ github.com/PKUAllinOne/PKUAllinOne · 欢迎提问",
      size=12, bold=True, color=ACCENT)
-notes(s, 11, NOTES)
+notes(s, 10, NOTES)
 
 # ---------- 保存 ----------
 out = HERE / "阶段一课堂报告.pptx"

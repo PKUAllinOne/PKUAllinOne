@@ -208,7 +208,7 @@ em{font-style:normal;color:var(--accent)}
 <body>
 <div id="canvas">
   <div class="chrome-top"><span>PKUAllinOne · 北大百事通</span><span>2026 软件工程课程实践 · 第一阶段</span></div>
-  <div class="chrome-bottom"><span>课堂报告 · 2026.10</span><span class="folio" id="folioBtn"><b id="cur">01</b>&thinsp;/ 12 · 讲稿按 N</span></div>
+  <div class="chrome-bottom"><span>课堂报告 · 2026.10</span><span class="folio" id="folioBtn"><b id="cur">01</b>&thinsp;/ 11 · 讲稿按 N</span></div>
   <nav id="nav"></nav>
   <div id="notes"><div class="nh"><span id="notes-title">讲稿</span><span id="notes-close">关闭（N / Esc）</span></div><div class="nb" id="notes-body"></div></div>
 
@@ -328,29 +328,7 @@ em{font-style:normal;color:var(--accent)}
     </div>
   </section>
 
-  <!-- 6 技术选型 -->
-  <section class="slide s-dense-table">
-    <div class="dense-head stagger">
-      <div>
-        <span class="kicker">技术 · <b>选型</b></span>
-        <h1 class="h-1">课程项目，工业标准</h1>
-      </div>
-      <p class="lead">全部对标生产环境的主流路线：有社区背书、可扩展、学习资料最多——将来可直接搬上服务器。</p>
-    </div>
-    <div class="dense-table stagger">
-      <div class="dt-row dt-header"><span>用途</span><span>选型</span><span>为什么</span></div>
-      <div class="dt-row"><span class="dt-label">大模型</span><span>DeepSeek API</span><span class="dt-why">前沿中文模型，推理与生成按量计费</span></div>
-      <div class="dt-row"><span class="dt-label">向量化 / 重排</span><span>BGE-M3 / BGE-reranker</span><span class="dt-why">中文向量模型开源最优，检索质量天花板高</span></div>
-      <div class="dt-row"><span class="dt-label">爬虫</span><span>Playwright + httpx</span><span class="dt-why">浏览器级抓取，动态渲染、登录页都吃得下</span></div>
-      <div class="dt-row"><span class="dt-label">PDF 解析</span><span>MinerU</span><span class="dt-why">中文复杂版面（尤其表格）解析效果好</span></div>
-      <div class="dt-row"><span class="dt-label">数据库</span><span>PostgreSQL + pgvector</span><span class="dt-why">生产级数据库，向量与精确表格一库同存</span></div>
-      <div class="dt-row"><span class="dt-label">后端 / 前端</span><span>FastAPI · React + Vite + Tailwind</span><span class="dt-why">工业主流栈，AI 辅助编程支持最好</span></div>
-      <div class="dt-row"><span class="dt-label">编排</span><span>LangGraph</span><span class="dt-why">生产级智能体编排框架（下页专门讲）</span></div>
-      <div class="dt-row"><span class="dt-label">部署</span><span>Docker Compose</span><span class="dt-why">一条命令拉起全部服务，部署从玄学变复制粘贴</span></div>
-    </div>
-  </section>
-
-  <!-- 7 开源项目 LangGraph -->
+  <!-- 6 开源项目 LangGraph -->
   <section class="slide s-free-single">
     <div class="free-head stagger">
       <div>
@@ -450,7 +428,7 @@ em{font-style:normal;color:var(--accent)}
       <p class="lead">分工按数据域纵向切，每人对自己的数据从头管到尾；相邻岗位互审。仓库：github.com/PKUAllinOne/PKUAllinOne</p>
     </div>
     <div class="lines-grid stagger">
-      <div class="line-cell"><span class="num">01</span><div class="name">数据域负责人 ×3</div><div class="en">DOMAIN OWNERS</div><div class="desc">每人负责一个域全链路：获取→清洗→评测→调优（域划分已敲定）。</div><div class="accent">周雨露 · 董钰 · 张璐怡</div></div>
+      <div class="line-cell"><span class="num">01</span><div class="name">数据域负责人 ×3</div><div class="en">DOMAIN OWNERS</div><div class="desc">每人负责一个域全链路：获取→清洗→评测→调优。</div><div class="accent">周雨露 · 董钰 · 张璐怡</div></div>
       <div class="line-cell"><span class="num">02</span><div class="name">RAG 架构</div><div class="en">RETRIEVAL</div><div class="desc">检索工具链：向量化入库、混合检索、重排、表格精确查询。</div><div class="accent">金馨煜</div></div>
       <div class="line-cell"><span class="num">03</span><div class="name">Agent 与后端机动</div><div class="en">AGENT &amp; PROMPT</div><div class="desc">系统的大脑：智能体循环设计、prompt 构建与调优。</div><div class="accent">李文静</div></div>
       <div class="line-cell"><span class="num">04</span><div class="name">后端服务</div><div class="en">BACKEND</div><div class="desc">API 设计、会话管理、Docker 部署运维。</div><div class="accent">潘宇辉</div></div>
@@ -459,27 +437,30 @@ em{font-style:normal;color:var(--accent)}
     </div>
   </section>
 
-  <!-- 11 计划 -->
+  <!-- 10 计划 -->
   <section class="slide s-free-single">
     <div class="free-head stagger">
       <div>
         <span class="kicker">计划 · <b>里程碑</b></span>
-        <h1 class="h-1">四个阶段，先窄后宽</h1>
+        <h1 class="h-1">四个阶段：从可行，到自进化</h1>
       </div>
-      <p class="lead">先纵向打通最窄的完整链路，再横向铺开——每一步都朝着「全校可用」走。</p>
+      <p class="lead">先纵向打通最窄的完整链路，再横向铺开——终局是让「问的人越多，答得越好」成为正循环。</p>
     </div>
     <div class="free-body stagger">
       <div class="tl-row">
-        <div class="tl-card done"><div class="tp">PHASE 1 · 第 1–2 周</div><div class="tt">定调与 Demo</div><div class="tw">✓ 已完成</div><div class="td">技术选型、协作契约、可行性 Demo——就是今天看到的。</div></div>
-        <div class="tl-card"><div class="tp">PHASE 2 · 第 3–5 周</div><div class="tt">MVP</div><div class="tw">一个域端到端</div><div class="td">挑一个数据域跑通全链路，目标是每个人电脑上都能演示。</div></div>
-        <div class="tl-card"><div class="tp">PHASE 3 · 第 6–9 周</div><div class="tt">扩展与调优</div><div class="tw">面向全校</div><div class="td">多数据域接入、评测驱动调优、混合检索与重排；服务上云。</div></div>
-        <div class="tl-card"><div class="tp">PHASE 4 · 第 10 周起</div><div class="tt">打磨与交付</div><div class="tw">智能体升级</div><div class="td">前端体验打磨、Agentic RAG 升级、答辩材料。</div></div>
+        <div class="tl-card done"><div class="tp">PHASE 1 · 定调</div><div class="tt">Demo</div><div class="tw">✓ 已完成</div><div class="td">技术路线验证、协作契约、可运行的可行性 Demo——就是今天看到的。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 2 · 立住</div><div class="tt">MVP</div><div class="tw">单域端到端</div><div class="td">一个数据域全链路跑通：爬取→清洗→入库→检索→回答，人人电脑可演示。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 3 · 扩张</div><div class="tt">全信息域 + 调优</div><div class="tw">全域接入</div><div class="td">办事流程、课程评价、培养方案、开课信息、教授信息逐域接入；评测驱动，RAG 效果持续调优。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 4 · 进化</div><div class="tt">自动更新 + 数据飞轮</div><div class="tw">自进化形态</div><div class="td">源站变化自动感知、增量重爬；bad case 自动回流补全知识库——系统越用越聪明。</div></div>
       </div>
-      <div class="tl-strip"><span>里程碑：<b>10/08</b> 课堂报告</span><span><b>10/15</b> 阶段一文档（开发计划 / 甘特图 / 需求说明书 / UI 设计稿 / AI 辅助开发计划）</span><span><b>学期末</b> 答辩演示</span></div>
+      <div class="tl-strip">
+        <span><b>数据飞轮</b></span>
+        <span>更多用户提问 → bad case 回流 → 知识库补全 → 检索更准 → 体验更好 → <b>更多用户提问</b></span>
+      </div>
     </div>
   </section>
 
-  <!-- 12 结尾 -->
+  <!-- 11 结尾 -->
   <section class="slide s-close">
     <div class="close-left">
       <div class="meta">PKUAllinOne · 北大百事通</div>
@@ -511,12 +492,11 @@ const NOTES=[
 "【约50秒】方案分两层讲。底座是 RAG，检索增强生成：回答前先从知识库找资料，模型只照资料作答，没资料就明说「没有」——这保证答案有出处。但朴素 RAG 有个天生短板：一次检索定生死，捞回来的资料不相关，模型也只能硬答，幻觉就是这么被逼出来的。所以我们在底座上加一层 Agent 大脑：问题先拆解、按需选通道——语义检索管意思、关键词管编号、表格查询管电话时间地点这类精确信息；每轮检索先自检，资料不够就换个问法再查一轮，而不是硬答。这套「拆解—检索—自检—重试」的循环就是 Agentic RAG，业界正在成为主流的架构，也是我们的技术路线。（若被问「现在就是智能体了吗」：当前 Demo 跑通的是它的固定流水线起点，智能体循环按计划在后期升级——两页后的 LangGraph 图会看到这条回边怎么长出来。）",
 "【约40秒】目标很简单也很大：北大的同学遇到任何可能的问题——教务信息、办事流程、课程评价、培养方案、开课信息、教授信息——都应该能在这里问到答案。四条硬需求支撑它：大白话提问；答案带来源；库里没有必拒答；还有第四条，信息自动更新——校园信息会变，源站页面一变系统自动感知、增量重爬，保证答案不过期。每一条都可评测，尤其拒答这条，待会儿演示大家会亲眼看到。（若被问「现在覆盖了多少」：诚实答——演示数据用教务部通知做了样板，其余域按计划接入，自动更新是数据域负责人的正式任务。）",
 "【约40秒】系统是一条流水线：原始数据进来，经过获取清洗、向量化入库、检索重排，由智能体组装回答，最后经后端送到前端。六个模块就是六个岗位。模块之间四个交接点的数据格式，开工前先写成「契约」——谁交什么、什么算合格，白纸黑字。这是八个人并行开发而不乱套的根本，也是工业项目的标准做法。",
-"【约40秒】技术选型一句话：课程项目，工业标准。大模型用 DeepSeek；向量化 BGE-M3，中文开源里效果最好的；数据库 PostgreSQL 加 pgvector，向量和精确表格一库同存；前后端 FastAPI 加 React；编排 LangGraph——下一页专门讲；部署 Docker Compose，一条命令拉起全部服务。每一项都是生产环境的主流路线、社区活跃、学习资料最多——将来这套东西可以直接搬上服务器。",
-"【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。）",
+"【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。技术选型的完整清单正在调研，过会后更新。）",
 "【约50秒】我们最有特色的部分：八个人加 AI 怎么协作。2026 年大家都在用 AI 写代码，但八个人各自指挥 AI，写出来的一定是八种风格。所以开工先立五件基础设施：一，契约先行，接口只许加不许擅改；二，AGENTS.md 给 AI 立组规，人人产出同一风格；三，分支加 PR，同伴审查才进主干；四，接口级 mock，环境变量切换真假，演示永远稳定；五，评测驱动，先建考卷再改学生。这套把工业纪律带进 AI 时代协作的方法，就是我们的创意加分点。",
 "【约2分钟·含现场】现在看真的。（切到浏览器 http://127.0.0.1:8000）第一步：地址栏访问 /test/hello——课程验收点，显示 hello world。第二步：点「补退选怎么操作？」——注意流式打字机输出，末尾来源卡片可以点开看原文。第三步：点「北大哪家食堂最好吃？」——注意，它拒答了：知识库里没有相关资料。它宁可不会答，也不瞎编，这是和通用聊天机器人最本质的区别，也是我们评测集里的拒答题。第四步：换个说法问「大一下学期想退掉一门课怎么办」——命中同一条来源，说明它懂的是语义不是关键词。演示用的是放映模式全回放，是接口级 mock 的实际应用；组内验收时切冒险模式，就是全真 API。（若现场翻车：笑着说「这就是我们评测集的第一个 bad case」，切回 PPT 继续。）",
 "【约30秒】团队八个人、六块领地，分工已经全部认领：三位数据域负责人——周雨露、董钰、张璐怡，各管一个数据域的全链路；RAG 架构金馨煜；Agent 与后端机动李文静；后端服务潘宇辉；前端胡睿凡；项目管理郭林科。分工按数据域纵向切，每人对自己的数据从头管到尾，质量问题直接追到人；相邻岗位互审、互为 backup。仓库在 GitHub：PKUAllinOne 组织下的 PKUAllinOne，全员 collaborators。",
-"【约30秒】计划四步走：第一阶段定调加 Demo——选型、契约、可行性验证，已完成，就是今天这些。第二阶段 MVP，一个数据域端到端跑通，人人电脑可演示。第三阶段横向铺开：更多数据域、评测驱动调优、混合检索与重排，服务上云——朝着全校可用的方向。第四阶段打磨交付：前端体验、智能体升级、答辩。详细甘特图在 10 月 15 日提交的开发计划文档里。",
+"【约45秒】计划四步走，不排死日期，按能力里程碑推进。第一阶段已完成：技术路线验证加一个能跑的 Demo。第二阶段 MVP：一个数据域端到端跑通，人人电脑可演示。第三阶段是全域扩张加调优：办事流程、课程评价、培养方案、开课信息、教授信息逐个接入；同时建评测集，RAG 效果用分数说话、持续调优。第四阶段是我们最想要的形态：自动更新加数据飞轮——源站一变系统自动感知、增量重爬；用户问出来的 bad case 自动回流、补全知识库。问的人越多，知识库越全，答得越准——系统自进化，这是我们给这个项目画的最终形态。",
 "【约20秒】收尾三句话：我们要做的，是有问必答、答必有据的校园信息基础设施；我们沉淀的，是工业级的人加 AI 的协作方法；我们的路线，是从固定流水线到 Agentic RAG。不只是课程作业——目标是做一个自己天天会挂在浏览器里用的东西。谢谢，欢迎提问。（Q&A 备用：数据合规——只采公开通知、限速抓取、不碰需要登录的数据源，全组红线。为什么不用小北——通用合规问答无法定制校内信息检索这个具体场景。）"
 ];
 function pad(n){return String(n).padStart(2,'0')}
