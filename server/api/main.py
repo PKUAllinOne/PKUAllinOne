@@ -82,7 +82,7 @@ def index():
     # dist 不存在时给一条人话提示，而不是 404
     if not WEB_DIST.is_dir():
         return HTMLResponse(_NO_BUILD_HINT)
-    return HTMLResponse((WEB_DIST / "index.html").read_text())
+    return HTMLResponse((WEB_DIST / "index.html").read_text(encoding="utf-8"))
 
 
 # 静态资源挂载必须放在 API 路由之后，避免吞掉 /api/*
