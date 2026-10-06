@@ -1,7 +1,7 @@
 # AGENTS.md —— 给 AI 编程助手的组规
 
 > 你（AI 助手）在本仓库干活前必须先读本文档。完整背景见 [docs/项目介绍与规划.md](docs/项目介绍与规划.md) 和 [docs/roles/00-总览.md](docs/roles/00-总览.md)。
-> （本文档是示范 Demo 期的最小版，项目管理岗负责持续完善。）
+> （项目管理岗负责持续完善。）
 
 ## 红线
 
@@ -14,3 +14,27 @@
 ## 领地
 
 目录即领地（见 docs/roles/00 §三的角色卡）：`crawler/<域>/`、`pipeline/<域>/` 属数据域负责人；`server/retrieval/` 属 RAG 架构岗；`server/agent/` 属 Agent 岗；`server/api/` + `deploy/` 属后端服务岗；`web/` 属前端；`core/` 是大家共同维护的基础设施，改动需通知所有人。跨领地改动走 PR 并 @ 领地主人。
+
+## 环境与 key（规划文档 8.4）
+
+- 配置只走 `.env`（模板在 `deploy/.env.example`）：key、连接串不进代码、不进 git、不进聊天记录和文档；
+- 数据库各自本地起：`docker compose -f deploy/docker-compose.yml up -d`，不维护共享开发库；
+- API key（DeepSeek / 硅基流动）各自申请、各自保管，放各自本地 `.env`；不搞统一分发。
+
+## 依赖
+
+- **不随手引入新依赖**：加依赖必须在 PR 里写明理由（干什么用、现有依赖为什么不够），review 通过才合入；
+- Python 依赖统一走 `uv`（改 `pyproject.toml` 后 `uv sync`）；前端依赖只进 `web/package.json`。
+
+## 分支与提交（规划文档 8.2）
+
+- main 永远可用：改动一律走分支 + PR，至少一人 review 通过才能合并（目前仓库为私有，GitHub 免费版不支持强制分支保护，此条暂靠自觉；转公开后由项目管理岗在仓库设置里启用）；
+- 分支命名：`feat/<做什么>` / `fix/<修什么>` / `docs/<主题>`，小写、中划线分隔；
+- commit message：`feat|fix|docs|chore: 一句话说清改了什么`（中文即可）；
+- 单个 PR ≤ 400 行改动，太大了拆小；发 PR 按 `.github/PULL_REQUEST_TEMPLATE.md` 填。
+
+## 测试
+
+- 跑法：`uv run pytest`（CI 同款，见 `.github/workflows/ci.yml`）；
+- 进 main 的代码带基本测试：新函数至少覆盖一条正常路径；动契约的 PR 必须连测试一起改；
+- 测试不依赖外部服务：不连真数据库、不调真 API（回放 fixtures 的做法见 docs/roles/06 §二）。
