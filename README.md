@@ -17,6 +17,7 @@ cd web && npm install && npm run build && cd ..
 
 uv run uvicorn server.api.main:app --port 8000
 # 打开 http://127.0.0.1:8000，点三个示例问题
+# 课程验收点：http://127.0.0.1:8000/test/hello 显示 hello world
 ```
 
 前端开发热更新：`cd web && npm run dev`（5173 端口，`/api` 自动代理到本机 8000 的 uvicorn）。

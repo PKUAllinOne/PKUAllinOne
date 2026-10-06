@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阶段一课堂报告 · PKUAllinOne 北大百事通</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8; --bg-2:#f4f3f0; --surface:#edecea;
+  --line:rgba(0,0,0,.06); --line-strong:rgba(0,0,0,.14);
+  --text:#1a1816; --text-2:#5c5650; --text-3:#9a928a;
+  --accent:#94070a; --accent-soft:rgba(148,7,10,.06); --accent-tint:#f6eceb;
+  --serif:'Cormorant Garamond','Noto Serif SC','Songti SC','SimSun',Georgia,serif;
+  --sans:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --pad-x:72px; --pad-y:56px; --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#f0efec;height:100%;overflow:hidden}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#canvas{position:fixed;top:50%;left:50%;width:1280px;height:720px;background:var(--bg);
+  box-shadow:0 10px 60px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08);color:var(--text);overflow:hidden}
+/* ---------- 基础 ---------- */
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--text-3)}
+.kicker b{color:var(--accent);font-weight:500}
+.h-1{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1.08;color:var(--text)}
+.lead{font-size:15px;line-height:1.75;color:var(--text-2)}
+.slide{position:absolute;inset:0;padding:56px 72px;opacity:0;visibility:hidden;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s,transform .6s cubic-bezier(.4,0,.2,1);
+  transform:translateY(8px);display:grid}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0)}
+.slide.active .stagger>*{animation:fadeUp .85s cubic-bezier(.25,.8,.25,1) both;animation-delay:calc(var(--i,0)*.1s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+em{font-style:normal;color:var(--accent)}
+/* ---------- Chrome ---------- */
+.chrome-top,.chrome-bottom{position:absolute;left:72px;right:72px;display:flex;align-items:center;
+  justify-content:space-between;font-size:11px;letter-spacing:.06em;color:var(--text-3);z-index:20;pointer-events:none}
+.chrome-top{top:0;padding-top:20px}
+.chrome-bottom{bottom:0;padding-bottom:18px;pointer-events:auto}
+.chrome-bottom .folio b{color:var(--accent);font-weight:500}
+.chrome-bottom .folio{cursor:pointer}
+#nav{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20}
+#nav i{width:16px;height:2px;background:var(--line-strong);border-radius:1px;cursor:pointer;transition:all .3s}
+#nav i.active{background:var(--accent);width:24px}
+/* 讲稿面板 */
+#notes{position:absolute;left:56px;right:56px;bottom:52px;max-height:330px;background:#1a1816;color:#f4f3f0;
+  border-radius:14px;padding:18px 24px;z-index:60;display:none;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#notes.show{display:block}
+#notes .nh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;color:#9a928a;margin-bottom:8px}
+#notes .nh span:last-child{cursor:pointer}
+#notes .nb{font-size:13px;line-height:1.8;max-height:250px;overflow:auto}
+#notes .nb::-webkit-scrollbar{width:4px}#notes .nb::-webkit-scrollbar-thumb{background:#5c5650;border-radius:2px}
+/* ---------- T01-B 封面分屏 ---------- */
+.s-cover-split{grid-template-columns:1fr 1fr;padding:0}
+.cover-split-text{padding:40px 56px 40px 72px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.cover-split-text .h-display{font-family:var(--serif);font-weight:300;font-size:66px;line-height:.96;margin-top:22px;color:var(--text)}
+.cover-split-text .h-display .cn{font-size:52px;font-weight:400}
+.cover-split-text .lead{margin-top:24px;max-width:40ch}
+.cover-split-tags{margin-top:28px;display:flex;gap:14px}
+.cover-split-tags span{font-size:11px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text-2)}
+.cover-split-img{overflow:hidden;position:relative}
+.cover-split-img img{width:100%;height:100%;object-fit:cover}
+/* ---------- T06 列表（痛点） ---------- */
+.s-refine{grid-template-columns:34% 1fr;gap:64px;align-items:center}
+.s-refine .h-1{margin-top:18px}
+.s-refine .lead{margin-top:22px}
+.refine-list{align-content:center;max-height:582px;overflow:hidden;display:flex;flex-direction:column}
+.refine-item{display:grid;grid-template-columns:96px 1fr;gap:28px;padding:16px 0;align-items:start;border-bottom:1px solid var(--line)}
+.refine-item:last-child{border-bottom:none}
+.refine-item .idx{font-size:12px;padding-top:6px;color:var(--accent)}
+.refine-item .idx b{font-weight:600}
+.refine-item .h{font-size:20px;font-weight:600}
+.refine-item .d{font-size:13px;line-height:1.6;margin-top:5px;color:var(--text-2);max-width:64ch}
+/* ---------- 自由版式 ---------- */
+.s-free-single{grid-template-rows:auto auto;gap:22px;height:100%;align-content:center}
+.free-head{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:32px}
+.free-head .h-1{font-size:40px;margin-top:12px}
+.free-head .lead{max-width:50ch;font-size:14px;align-self:end}
+.free-body{display:flex;flex-direction:column;gap:16px;overflow:hidden}
+/* 流程节点 */
+.flow-row{display:flex;align-items:stretch;gap:10px}
+.flow-node{flex:1;background:var(--bg-2);border-radius:14px;padding:16px 18px;min-width:0}
+.flow-node .fn-k{font-size:10.5px;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.flow-node .fn-t{font-size:16px;font-weight:600;margin-top:6px}
+.flow-node .fn-d{font-size:12px;line-height:1.55;color:var(--text-2);margin-top:5px}
+.flow-node.io{background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:0 0 120px;
+  font-size:13px;font-weight:500;color:var(--accent);text-align:center;line-height:1.5}
+.flow-gap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 40px}
+.flow-gap .arr{color:var(--text-3);font-size:17px;line-height:1}
+.flow-gap .bdg{font-size:10px;color:var(--accent);white-space:nowrap;background:var(--accent-tint);
+  padding:3px 8px;border-radius:6px;font-weight:600}
+/* 流水线 */
+.pipe-row{display:flex;align-items:stretch}
+.pipe-node{flex:1;background:#ffffff;border:1px solid var(--line-strong);border-radius:12px;padding:13px 14px;min-width:0;text-align:center}
+.pipe-node .pn-t{font-size:14.5px;font-weight:600}
+.pipe-node .pn-d{font-size:11px;color:var(--text-3);margin-top:3px;line-height:1.5}
+.pipe-node .pn-r{font-size:10.5px;color:var(--accent);margin-top:5px;font-weight:600}
+.pipe-node.src{background:var(--bg-2);border-style:dashed}
+.pipe-strip{margin-top:14px;background:var(--bg-2);border-radius:10px;padding:11px 18px;font-size:12.5px;
+  color:var(--text-2);display:flex;gap:10px;align-items:baseline}
+.pipe-strip b{color:var(--accent);white-space:nowrap}
+/* 双卡 */
+.duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo-card{background:var(--bg-2);border-radius:14px;padding:18px 22px}
+.duo-card .dc-t{font-size:15px;font-weight:600}
+.duo-card .dc-t b{color:var(--accent)}
+.duo-card .dc-d{font-size:12.5px;line-height:1.65;color:var(--text-2);margin-top:6px}
+/* 需求卡片（复用 team-card 视觉） */
+.team-cards{grid-template-columns:1fr 1fr;gap:18px;align-content:center;display:grid}
+.team-card{background:var(--bg-2);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.team-card .idx{font-size:11px;color:var(--accent);letter-spacing:.1em}
+.team-card .title{font-size:18px;font-weight:600}
+.team-card .desc{font-size:12.5px;line-height:1.6;color:var(--text-2);margin-top:auto}
+/* 知识域扩张路线 */
+.domain-row{display:flex;align-items:center;gap:8px}
+.dom-pill{font-size:13px;padding:9px 15px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text-2);white-space:nowrap}
+.dom-pill.now{background:var(--accent-tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+.dom-arr{color:var(--text-3);font-size:14px}
+/* ---------- T18 表格 ---------- */
+.s-dense-table{grid-template-rows:auto auto;align-content:center;gap:20px}
+.s-dense-table .dense-head .h-1{font-size:38px}
+.dense-head{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:32px}
+.dense-head .lead{max-width:48ch;font-size:14px;align-self:end}
+.dense-table{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dt-row{display:grid;grid-template-columns:170px 320px 1fr;padding:10px 18px;border-bottom:1px solid var(--line);align-items:center;font-size:13px}
+.dt-row:last-child{border-bottom:none}
+.dt-header{font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--bg-2);color:var(--text-3)}
+.dt-label{font-weight:600}
+.dt-row:nth-child(even){background:rgba(0,0,0,.02)}
+.dt-why{color:var(--text-2);font-size:12.5px}
+/* 工作流五步 */
+.wf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.wf-card{background:var(--bg-2);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;gap:8px}
+.wf-card .wn{font-family:var(--serif);font-size:30px;font-weight:300;color:var(--accent);line-height:1}
+.wf-card .wt{font-size:15.5px;font-weight:600}
+.wf-card .wd{font-size:11.8px;line-height:1.6;color:var(--text-2)}
+/* LangGraph 图注 */
+.lg-points{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.lg-point{background:var(--bg-2);border-radius:12px;padding:15px 18px}
+.lg-point .lp-t{font-size:13.5px;font-weight:600}
+.lg-point .lp-t b{color:var(--accent)}
+.lg-point .lp-d{font-size:11.8px;line-height:1.6;color:var(--text-2);margin-top:4px}
+/* T04 六列 */
+.s-lines{display:flex !important;flex-direction:column;justify-content:center;gap:32px}
+.lines-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
+.lines-head .h-1{font-size:40px}
+.lines-head .lead{font-size:13.5px;max-width:46ch;text-align:right}
+.lines-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);overflow:hidden;flex-shrink:0}
+.line-cell{padding:20px 16px;display:flex;flex-direction:column;gap:8px;background:var(--bg);min-width:0}
+.line-cell .num{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--accent)}
+.line-cell .name{font-size:15px;font-weight:600;line-height:1.3}
+.line-cell .en{font-size:10px;color:var(--text-3);letter-spacing:.06em}
+.line-cell .desc{font-size:11.5px;line-height:1.55;color:var(--text-2);margin-top:6px}
+.line-cell .accent{font-size:10.5px;color:var(--text-3);margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+/* T13 hero（双图版） */
+.s-hero{grid-template-rows:1fr auto;gap:0;padding:56px 72px}
+.hero-duo{display:flex;gap:16px;align-self:center;min-height:0;overflow:hidden}
+.hero-shot{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.hero-shot img{width:100%;height:330px;object-fit:cover;border-radius:14px}
+.shot-cap{font-size:12.5px;color:var(--text-2);text-align:center}
+.shot-cap b{color:var(--accent)}
+.hero-bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:20px 4px 0}
+.hero-bottom .h-1{font-size:40px;margin-top:6px}
+.hero-bottom .lead{margin-top:8px;font-size:14px}
+.hero-meta{display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--text-3)}
+.hero-meta strong{color:var(--text);font-weight:500;margin-left:8px}
+/* 时间线 */
+.tl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tl-card{background:var(--bg-2);border-radius:14px;padding:20px 20px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--line-strong)}
+.tl-card.done{border-top-color:var(--accent);background:var(--accent-tint)}
+.tl-card .tp{font-size:10.5px;letter-spacing:.14em;color:var(--text-3);font-weight:600}
+.tl-card.done .tp{color:var(--accent)}
+.tl-card .tt{font-size:16.5px;font-weight:600}
+.tl-card .tw{font-size:11px;color:var(--text-3)}
+.tl-card .td{font-size:12px;line-height:1.6;color:var(--text-2)}
+.tl-strip{display:flex;gap:26px;justify-content:center;background:var(--bg-2);border-radius:10px;padding:12px}
+.tl-strip span{font-size:12px;color:var(--text-2)}
+.tl-strip b{color:var(--accent);font-weight:600}
+/* T08 结尾 */
+.s-close{grid-template-columns:1fr 1fr;padding:0}
+.close-left{background:var(--accent);color:#fff;padding:28px 46px 28px 77px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.close-left .meta{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.close-left h2{font-family:var(--serif);font-size:56px;font-weight:300;line-height:1.12;margin-top:16px;color:#fff}
+.close-left .sub{font-size:13px;color:rgba(255,255,255,.8);margin-top:12px}
+.close-left .sig{position:absolute;bottom:28px;left:77px;font-size:11px;color:rgba(255,255,255,.6)}
+.close-right{background:#fff;padding:28px 77px 28px 46px;display:flex;flex-direction:column;justify-content:center}
+.close-right .ck{font-size:11px;letter-spacing:.14em;color:var(--text-3);margin-bottom:6px}
+.take-item{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
+.take-item:last-child{border-bottom:none}
+.take-item .num{font-family:var(--serif);font-size:40px;font-weight:300;color:var(--accent);line-height:1}
+.take-item h3{font-size:16.5px;font-weight:600;color:var(--text)}
+.take-item p{font-size:12.5px;color:var(--text-2);margin-top:4px;line-height:1.6}
+.close-right .foot{margin-top:18px;font-size:12.5px;color:var(--accent);font-weight:600}
+#canvas:has(.s-close.active) .chrome-top,#canvas:has(.s-close.active) .chrome-bottom{opacity:0;visibility:hidden}
+</style>
+</head>
+<body>
+<div id="canvas">
+  <div class="chrome-top"><span>PKUAllinOne · 北大百事通</span><span>2026 软件工程课程实践 · 第一阶段</span></div>
+  <div class="chrome-bottom"><span>课堂报告 · 2026.10</span><span class="folio" id="folioBtn"><b id="cur">01</b>&thinsp;/ 12 · 讲稿按 N</span></div>
+  <nav id="nav"></nav>
+  <div id="notes"><div class="nh"><span id="notes-title">讲稿</span><span id="notes-close">关闭（N / Esc）</span></div><div class="nb" id="notes-body"></div></div>
+
+  <!-- 1 封面 -->
+  <section class="slide s-cover-split active">
+    <div class="cover-split-text stagger">
+      <span class="kicker">2026 软件工程课程实践 · <b>第一阶段课堂报告</b></span>
+      <h1 class="h-display">PKUAllinOne<br><span class="cn">北大百事通</span></h1>
+      <p class="lead">把整个北大，装进一个对话框——有问必答，答必有据。</p>
+      <div class="cover-split-tags"><span>工业级 RAG</span><span>Agentic 路线</span><span>答案带来源</span><span>敢拒答</span></div>
+    </div>
+    <div class="cover-split-img">
+      <img src="images/01-home.png" alt="Demo 聊天界面首页截图">
+    </div>
+  </section>
+
+  <!-- 2 痛点 -->
+  <section class="slide s-refine">
+    <div class="stagger">
+      <span class="kicker">选题 · <b>为什么做</b></span>
+      <h2 class="h-1">每个北大人，都有一堆不知道去哪问的问题</h2>
+      <p class="lead">这不是某个人的烦恼——是全校几万学生的日常。</p>
+    </div>
+    <div class="refine-list stagger">
+      <div class="refine-item"><span class="idx"><b>01</b> · 找流程</span><div><div class="h">签个章，跑七八个网站</div><div class="d">办手续要在教务部、学工部等网站间来回翻，找到的还可能是过期信息。</div></div></div>
+      <div class="refine-item"><span class="idx"><b>02</b> · 找联系</span><div><div class="h">联系方式靠树洞口口相传</div><div class="d">想找某位老师、某个部门的电话，只能翻官网、问同学。</div></div></div>
+      <div class="refine-item"><span class="idx"><b>03</b> · 找课程</span><div><div class="h">一门课的信息四处散落</div><div class="d">课程网、群相册、师兄师姐的记忆里各有一角。</div></div></div>
+      <div class="refine-item"><span class="idx"><b>04</b> · 查方案</span><div><div class="h">培养方案是几十页 PDF</div><div class="d">「离毕业还差什么学分」只能自己一页页对。</div></div></div>
+    </div>
+  </section>
+
+  <!-- 3 方案与原理 -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">方案 · <b>原理一页看懂</b></span>
+        <h1 class="h-1">让 AI 开卷考试</h1>
+      </div>
+      <p class="lead">RAG（检索增强生成）：先从知识库检索资料，再让模型只照资料作答；没资料，就明说没有。</p>
+    </div>
+    <div class="free-body stagger">
+      <div class="flow-row">
+        <div class="flow-node io">用户提问<br>（大白话也行）</div>
+        <div class="flow-gap"><span class="arr">→</span></div>
+        <div class="flow-node"><div class="fn-k">STEP 1 · 检索</div><div class="fn-t">从知识库找最相关的几段资料</div><div class="fn-d">按「意思相近」匹配，语义检索 + 关键词两条路一起找</div></div>
+        <div class="flow-gap"><span class="arr">→</span></div>
+        <div class="flow-node"><div class="fn-k">STEP 2 · 生成</div><div class="fn-t">模型只根据资料作答</div><div class="fn-d">引用处标注 [1][2]，答案与原文一一对应</div></div>
+        <div class="flow-gap"><span class="arr">→</span></div>
+        <div class="flow-node io">回答 + 来源链接<br>（流式打字机）</div>
+      </div>
+      <div class="duo-cards">
+        <div class="duo-card"><div class="dc-t"><b>幻觉压制</b> · 不会就说不会</div><div class="dc-d">裸模型会「自信地编造」；我们没资料就拒答——答案的每句话都有出处。</div></div>
+        <div class="duo-card"><div class="dc-t"><b>语义检索</b> · 懂意思，不是死板匹配</div><div class="dc-d">「退课」和「把课退了」意思相同就能命中——按语义坐标找资料，不是 Ctrl+F。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 目标与需求 -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">目标 · <b>需求</b></span>
+        <h1 class="h-1">有问必答，答必有据</h1>
+      </div>
+      <p class="lead">从已跑通的教务部一个域起步，向北大生活的全部高频问题扩张——知识库的边界持续生长。</p>
+    </div>
+    <div class="free-body stagger">
+      <div class="domain-row">
+        <span class="dom-pill now">教务部通知 ✓ 已跑通</span>
+        <span class="dom-arr">→</span>
+        <span class="dom-pill">办事流程</span>
+        <span class="dom-arr">→</span>
+        <span class="dom-pill">课程信息</span>
+        <span class="dom-arr">→</span>
+        <span class="dom-pill">培养方案</span>
+        <span class="dom-arr">→</span>
+        <span class="dom-pill">联系方式</span>
+        <span class="dom-arr">→</span>
+        <span class="dom-pill">校园生活 …</span>
+      </div>
+      <div class="team-cards">
+        <div class="team-card"><span class="idx">— 01</span><div class="title">大白话提问</div><div class="desc">「想退掉一门课怎么办」也能命中，不要求术语准确。</div></div>
+        <div class="team-card"><span class="idx">— 02</span><div class="title">答案带来源</div><div class="desc">每个回答附可点击的原文链接，答案可验证、可追溯。</div></div>
+        <div class="team-card"><span class="idx">— 03</span><div class="title">库外必拒答</div><div class="desc">知识库里没有就明说「没有相关资料」，绝不编造。验收重点。</div></div>
+        <div class="team-card"><span class="idx">— 04</span><div class="title">多数据域</div><div class="desc">办事流程、课程、培养方案、联系方式——按域逐步接入，持续扩张。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 架构 -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">架构 · <b>模块与契约</b></span>
+        <h1 class="h-1">一条流水线，五个交接点</h1>
+      </div>
+      <p class="lead">六个模块即六个岗位；交接点的数据格式开工前先写成「契约」——八个人并行开发而不互相挡路的前提。</p>
+    </div>
+    <div class="free-body stagger">
+      <div class="pipe-row">
+        <div class="pipe-node src"><div class="pn-t">原始数据</div><div class="pn-d">各网站页面<br>PDF / 表格</div></div>
+        <div class="flow-gap"><span class="bdg">契约①</span><span class="arr">→</span></div>
+        <div class="pipe-node"><div class="pn-t">获取与清洗</div><div class="pn-d">爬取·登记<br>格式统一·切块</div><div class="pn-r">数据域负责人</div></div>
+        <div class="flow-gap"><span class="bdg">契约②</span><span class="arr">→</span></div>
+        <div class="pipe-node"><div class="pn-t">检索与存储</div><div class="pn-d">向量化入库<br>混合检索·重排</div><div class="pn-r">RAG 架构</div></div>
+        <div class="flow-gap"><span class="bdg">契约③</span><span class="arr">→</span></div>
+        <div class="pipe-node"><div class="pn-t">问答与智能体</div><div class="pn-d">调用模型<br>组装回答</div><div class="pn-r">Agent 岗</div></div>
+        <div class="flow-gap"><span class="arr">→</span></div>
+        <div class="pipe-node"><div class="pn-t">后端服务</div><div class="pn-d">API · 会话<br>部署</div><div class="pn-r">后端岗</div></div>
+        <div class="flow-gap"><span class="bdg">契约④</span><span class="arr">→</span></div>
+        <div class="pipe-node"><div class="pn-t">前端界面</div><div class="pn-d">聊天 · 来源<br>交互展示</div><div class="pn-r">前端岗</div></div>
+      </div>
+      <div class="pipe-strip"><b>契约⑤ · 评测集</b><span>标准问答对，横跨整条链路——全项目唯一的裁判：先建考卷，再改学生，调优用分数说话。</span></div>
+    </div>
+  </section>
+
+  <!-- 6 技术选型 -->
+  <section class="slide s-dense-table">
+    <div class="dense-head stagger">
+      <div>
+        <span class="kicker">技术 · <b>选型</b></span>
+        <h1 class="h-1">课程项目，工业标准</h1>
+      </div>
+      <p class="lead">全部对标生产环境的主流路线：有社区背书、可扩展、学习资料最多——将来可直接搬上服务器。</p>
+    </div>
+    <div class="dense-table stagger">
+      <div class="dt-row dt-header"><span>用途</span><span>选型</span><span>为什么</span></div>
+      <div class="dt-row"><span class="dt-label">大模型</span><span>DeepSeek API</span><span class="dt-why">前沿中文模型，推理与生成按量计费</span></div>
+      <div class="dt-row"><span class="dt-label">向量化 / 重排</span><span>BGE-M3 / BGE-reranker</span><span class="dt-why">中文向量模型开源最优，检索质量天花板高</span></div>
+      <div class="dt-row"><span class="dt-label">爬虫</span><span>Playwright + httpx</span><span class="dt-why">浏览器级抓取，动态渲染、登录页都吃得下</span></div>
+      <div class="dt-row"><span class="dt-label">PDF 解析</span><span>MinerU</span><span class="dt-why">中文复杂版面（尤其表格）解析效果好</span></div>
+      <div class="dt-row"><span class="dt-label">数据库</span><span>PostgreSQL + pgvector</span><span class="dt-why">生产级数据库，向量与精确表格一库同存</span></div>
+      <div class="dt-row"><span class="dt-label">后端 / 前端</span><span>FastAPI · React + Vite + Tailwind</span><span class="dt-why">工业主流栈，AI 辅助编程支持最好</span></div>
+      <div class="dt-row"><span class="dt-label">编排</span><span>LangGraph</span><span class="dt-why">生产级智能体编排框架（下页专门讲）</span></div>
+      <div class="dt-row"><span class="dt-label">部署</span><span>Docker Compose</span><span class="dt-why">一条命令拉起全部服务，部署从玄学变复制粘贴</span></div>
+    </div>
+  </section>
+
+  <!-- 7 开源项目 LangGraph -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">开源 · <b>LangGraph</b></span>
+        <h1 class="h-1">LangGraph：把流程画成一张图</h1>
+      </div>
+      <p class="lead">我们正在用的智能体编排框架——把问答流程写成一张可控的状态图。</p>
+    </div>
+    <div class="free-body stagger">
+      <svg viewBox="0 0 1020 190" style="width:100%;max-height:200px" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9a928a"/></marker>
+        <marker id="ahr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94070a"/></marker></defs>
+        <circle cx="46" cy="118" r="20" fill="#94070a"/>
+        <text x="46" y="123" text-anchor="middle" font-size="11" fill="#fff" font-family="Inter,sans-serif">START</text>
+        <line x1="70" y1="118" x2="118" y2="118" stroke="#9a928a" stroke-width="1.5" marker-end="url(#ah)"/>
+        <rect x="122" y="88" width="180" height="60" rx="10" fill="#f4f3f0"/>
+        <text x="212" y="114" text-anchor="middle" font-size="15" fill="#1a1816" font-weight="600" font-family="Inter,'Noto Sans SC',sans-serif">retrieve 检索</text>
+        <text x="212" y="133" text-anchor="middle" font-size="11" fill="#5c5650" font-family="Inter,'Noto Sans SC',sans-serif">从知识库找相关资料</text>
+        <line x1="306" y1="118" x2="354" y2="118" stroke="#9a928a" stroke-width="1.5" marker-end="url(#ah)"/>
+        <rect x="358" y="88" width="180" height="60" rx="10" fill="#f4f3f0"/>
+        <text x="448" y="114" text-anchor="middle" font-size="15" fill="#1a1816" font-weight="600" font-family="Inter,'Noto Sans SC',sans-serif">generate 生成</text>
+        <text x="448" y="133" text-anchor="middle" font-size="11" fill="#5c5650" font-family="Inter,'Noto Sans SC',sans-serif">照着资料作答</text>
+        <line x1="542" y1="118" x2="590" y2="118" stroke="#9a928a" stroke-width="1.5" marker-end="url(#ah)"/>
+        <rect x="594" y="88" width="180" height="60" rx="10" fill="#f4f3f0"/>
+        <text x="684" y="114" text-anchor="middle" font-size="15" fill="#1a1816" font-weight="600" font-family="Inter,'Noto Sans SC',sans-serif">format 整理</text>
+        <text x="684" y="133" text-anchor="middle" font-size="11" fill="#5c5650" font-family="Inter,'Noto Sans SC',sans-serif">去重、附上来源</text>
+        <line x1="778" y1="118" x2="826" y2="118" stroke="#9a928a" stroke-width="1.5" marker-end="url(#ah)"/>
+        <circle cx="858" cy="118" r="18" fill="#94070a"/>
+        <text x="858" y="122" text-anchor="middle" font-size="10" fill="#fff" font-family="Inter,sans-serif">END</text>
+        <path d="M 448 86 C 448 40, 212 40, 212 84" fill="none" stroke="#94070a" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ahr)"/>
+        <text x="330" y="34" text-anchor="middle" font-size="12" fill="#94070a" font-family="Inter,'Noto Sans SC',sans-serif">将来：资料不够？换问法再查（智能体循环）</text>
+        <text x="660" y="176" text-anchor="middle" font-size="11" fill="#9a928a" font-family="Inter,'Noto Sans SC',sans-serif">今天 Demo 跑的就是这张图：三节点固定流水线</text>
+      </svg>
+      <div class="lg-points">
+        <div class="lg-point"><div class="lp-t"><b>现在</b> · 固定流水线</div><div class="lp-d">三节点线性图，检索一次、生成一次——今天演示的形态。</div></div>
+        <div class="lg-point"><div class="lp-t"><b>将来</b> · Agentic RAG</div><div class="lp-d">加一条「检索自检」回边即升级智能体循环——业界正成为主流的架构，图不变、框架不换。</div></div>
+        <div class="lg-point"><div class="lp-t"><b>打样</b> · 已完成</div><div class="lp-d">Demo 已按 LangGraph 实现，相当于选型 spike 已跑完。</div></div>
+      </div>
+      <div class="pipe-strip"><b>为什么不用 RAGFlow 这类成品引擎</b><span>自建 = 切块策略与智能体升级路径完全自主；成品引擎是参照系，验证了这条路线可行。</span></div>
+    </div>
+  </section>
+
+  <!-- 8 AI 工作流 -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">协作 · <b>AI 开发工作流</b></span>
+        <h1 class="h-1">八个人 + AI：先立规矩，再开工</h1>
+      </div>
+      <p class="lead">八个人各自指挥 AI 写代码，写出来的是八种风格——我们用五件基础设施把协作管起来。</p>
+    </div>
+    <div class="free-body stagger">
+      <div class="wf-row">
+        <div class="wf-card"><div class="wn">1</div><div class="wt">契约先行</div><div class="wd">模块间接口先写成规范（contracts/），只许加不许擅改——改契约要过会。</div></div>
+        <div class="wf-card"><div class="wn">2</div><div class="wt">AI 组规</div><div class="wd">仓库里的 AGENTS.md：AI 干活前先读它，人人产出的代码同一风格。</div></div>
+        <div class="wf-card"><div class="wn">3</div><div class="wt">分支 + PR</div><div class="wd">草稿在分支上改，同伴 24 小时内响应审查，合格才进主干。</div></div>
+        <div class="wf-card"><div class="wn">4</div><div class="wt">接口级 mock</div><div class="wd">假实现长在接口上，环境变量切换真假——演示效果永远稳定。</div></div>
+        <div class="wf-card"><div class="wn">5</div><div class="wt">评测驱动</div><div class="wd">先建考卷再改学生：调优不靠感觉，靠评测分数说话。</div></div>
+      </div>
+      <div class="pipe-strip"><b>创意加分点</b><span>把工业界的工程纪律带进 AI 时代的团队协作——契约、组规、mock、评测，本身就是我们的创新。</span></div>
+    </div>
+  </section>
+
+  <!-- 9 Demo -->
+  <section class="slide s-hero">
+    <div class="hero-duo stagger">
+      <div class="hero-shot">
+        <img src="images/02-answer.png" alt="Demo 回答页截图：带来源引用的回答">
+        <div class="shot-cap"><b>①</b> 回答带来源——引用可点开原文</div>
+      </div>
+      <div class="hero-shot">
+        <img src="images/03-refusal.png" alt="Demo 拒答页截图：知识库里没有相关资料">
+        <div class="shot-cap"><b>②</b> 库里没有——它敢拒答，不瞎编</div>
+      </div>
+    </div>
+    <div class="hero-bottom stagger">
+      <div>
+        <span class="kicker">演示 · <b>看真的</b></span>
+        <h1 class="h-1">现场 Demo</h1>
+        <p class="lead">切到浏览器，三个问题见分晓。</p>
+      </div>
+      <div class="hero-meta">
+        <span>模式<strong>放映模式 · 全回放，稳定压倒一切</strong></span>
+        <span>依赖<strong>零网络 · 断网也能演</strong></span>
+        <span>操作<strong>按示例问题按钮点选</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 团队与分工 -->
+  <section class="slide s-lines">
+    <div class="lines-head stagger">
+      <div>
+        <span class="kicker">团队 · <b>分工</b></span>
+        <h2 class="h-1">领地有主，代码无界</h2>
+      </div>
+      <p class="lead">分工按数据域纵向切，每人对自己的数据从头管到尾；相邻岗位互审。仓库：github.com/PKUAllinOne/PKUAllinOne</p>
+    </div>
+    <div class="lines-grid stagger">
+      <div class="line-cell"><span class="num">01</span><div class="name">数据域负责人 ×3</div><div class="en">DOMAIN OWNERS</div><div class="desc">每人负责一个域全链路：获取→清洗→评测→调优（域划分开工会上敲定）。</div><div class="accent">认领人 · 待填</div></div>
+      <div class="line-cell"><span class="num">02</span><div class="name">RAG 架构</div><div class="en">RETRIEVAL</div><div class="desc">检索工具链：向量化入库、混合检索、重排、表格精确查询。</div><div class="accent">认领人 · 待填</div></div>
+      <div class="line-cell"><span class="num">03</span><div class="name">Agent 与提示词</div><div class="en">AGENT &amp; PROMPT</div><div class="desc">系统的大脑：智能体循环设计、prompt 构建与调优。</div><div class="accent">认领人 · 待填</div></div>
+      <div class="line-cell"><span class="num">04</span><div class="name">后端服务</div><div class="en">BACKEND</div><div class="desc">API 设计、会话管理、Docker 部署运维。</div><div class="accent">认领人 · 待填</div></div>
+      <div class="line-cell"><span class="num">05</span><div class="name">前端 + 展示</div><div class="en">FRONTEND</div><div class="desc">聊天界面、来源引用交互、体验打磨。</div><div class="accent">认领人 · 待填</div></div>
+      <div class="line-cell"><span class="num">06</span><div class="name">项目管理 + 机动</div><div class="en">PM &amp; SWING</div><div class="desc">进度、文档、协调、规范，哪里卡了补哪里。</div><div class="accent">认领人 · 待填</div></div>
+    </div>
+  </section>
+
+  <!-- 11 计划 -->
+  <section class="slide s-free-single">
+    <div class="free-head stagger">
+      <div>
+        <span class="kicker">计划 · <b>里程碑</b></span>
+        <h1 class="h-1">四个阶段，先窄后宽</h1>
+      </div>
+      <p class="lead">先纵向打通最窄的完整链路，再横向铺开——每一步都朝着「全校可用」走。</p>
+    </div>
+    <div class="free-body stagger">
+      <div class="tl-row">
+        <div class="tl-card done"><div class="tp">PHASE 1 · 第 1–2 周</div><div class="tt">定调与 Demo</div><div class="tw">✓ 已完成</div><div class="td">技术选型、协作契约、可行性 Demo——就是今天看到的。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 2 · 第 3–5 周</div><div class="tt">MVP</div><div class="tw">一个域端到端</div><div class="td">挑一个数据域跑通全链路，目标是每个人电脑上都能演示。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 3 · 第 6–9 周</div><div class="tt">扩展与调优</div><div class="tw">面向全校</div><div class="td">多数据域接入、评测驱动调优、混合检索与重排；服务上云。</div></div>
+        <div class="tl-card"><div class="tp">PHASE 4 · 第 10 周起</div><div class="tt">打磨与交付</div><div class="tw">智能体升级</div><div class="td">前端体验打磨、Agentic RAG 升级、答辩材料。</div></div>
+      </div>
+      <div class="tl-strip"><span>里程碑：<b>10/08</b> 课堂报告</span><span><b>10/15</b> 阶段一文档（开发计划 / 甘特图 / 需求说明书 / UI 设计稿 / AI 辅助开发计划）</span><span><b>学期末</b> 答辩演示</span></div>
+    </div>
+  </section>
+
+  <!-- 12 结尾 -->
+  <section class="slide s-close">
+    <div class="close-left">
+      <div class="meta">PKUAllinOne · 北大百事通</div>
+      <h2 class="stagger">把整个北大<br>装进一个对话框</h2>
+      <div class="sub">2026 软件工程课程实践 · 第一阶段报告</div>
+      <div class="sig"><span>PKUAllinOne</span> · <span>2026.10</span></div>
+    </div>
+    <div class="close-right">
+      <div class="ck">TAKEAWAYS · 三句话</div>
+      <div class="takeaways stagger">
+        <div class="take-item"><div class="num">01</div><div><h3>有问必答，答必有据</h3><p>全校知识库 + 拒答纪律——目标是校园信息基础设施。</p></div></div>
+        <div class="take-item"><div class="num">02</div><div><h3>工业级的人 + AI 协作</h3><p>契约、AI 组规、接口 mock、评测驱动——传统协作规范向 AI 时代的扩展。</p></div></div>
+        <div class="take-item"><div class="num">03</div><div><h3>演进路线清晰</h3><p>固定流水线起步，Agentic RAG 收尾——前沿架构，框架不用换。</p></div></div>
+      </div>
+      <div class="foot">→ github.com/PKUAllinOne/PKUAllinOne · 欢迎提问</div>
+    </div>
+  </section>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')],total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+slides.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);nav.appendChild(d)});
+const dots=[...nav.children];
+const NOTES=[
+"【约20秒】各位老师、同学好，我们是 PKUAllinOne 项目组——北大百事通。接下来八分钟讲清楚一件事：我们要做一个让北大师生「有问必答、答必有据」的问答系统，以及我们怎么按工业标准去做它。最后有两分钟现场演示。",
+"【约35秒】先说为什么做。在座各位应该都经历过：办个手续要在七八个网站间来回翻，还怕信息过期；找联系方式靠树洞口口相传；选课信息散落在课程网、群相册和师兄师姐的记忆里；查「离毕业还差什么学分」要对着几十页 PDF 一页页对。这不是某个人的烦恼，是全校几万学生的日常。我们的判断：这些信息总量其实不大，难的是散落、混乱、没人同步。",
+"【约45秒】方案一句话：让 AI 开卷考试。通用大模型没读过北大的内部网站，你问它补退选流程，它可能一本正经地编一个——这叫「幻觉」。我们用 RAG：回答前先从知识库检索相关资料，再让模型只照着资料作答；资料不足，直接说「知识库里没有」。请注意两个设计：第一，没资料必拒答，答案每句可溯源；第二，检索按语义匹配——大白话提问也能命中，不要求术语准确。",
+"【约40秒】目标说大一点：北大学生会问的高频问题，都应该得到一个带出处的答案。路线是从已跑通的教务部通知起步，逐步接入办事流程、课程信息、培养方案、联系方式，乃至校园生活——知识库的边界持续生长。支撑目标的是四条硬需求：大白话提问、答案带来源、库外必拒答、多数据域。每一条都可评测，尤其第三条，待会儿演示大家会亲眼看到。",
+"【约40秒】系统是一条流水线：原始数据进来，经过获取清洗、向量化入库、检索重排，由智能体组装回答，最后经后端送到前端。六个模块就是六个岗位。模块之间四个交接点的数据格式，开工前先写成「契约」——谁交什么、什么算合格，白纸黑字。这是八个人并行开发而不乱套的根本，也是工业项目的标准做法。",
+"【约40秒】技术选型一句话：课程项目，工业标准。大模型用 DeepSeek；向量化 BGE-M3，中文开源里效果最好的；数据库 PostgreSQL 加 pgvector，向量和精确表格一库同存；前后端 FastAPI 加 React；编排 LangGraph——下一页专门讲；部署 Docker Compose，一条命令拉起全部服务。每一项都是生产环境的主流路线、社区活跃、学习资料最多——将来这套东西可以直接搬上服务器。",
+"【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。）",
+"【约50秒】我们最有特色的部分：八个人加 AI 怎么协作。2026 年大家都在用 AI 写代码，但八个人各自指挥 AI，写出来的一定是八种风格。所以开工先立五件基础设施：一，契约先行，接口只许加不许擅改；二，AGENTS.md 给 AI 立组规，人人产出同一风格；三，分支加 PR，同伴审查才进主干；四，接口级 mock，环境变量切换真假，演示永远稳定；五，评测驱动，先建考卷再改学生。这套把工业纪律带进 AI 时代协作的方法，就是我们的创意加分点。",
+"【约2分钟·含现场】现在看真的。（切到浏览器 http://127.0.0.1:8000）第一步：地址栏访问 /test/hello——课程验收点，显示 hello world。第二步：点「补退选怎么操作？」——注意流式打字机输出，末尾来源卡片可以点开看原文。第三步：点「北大哪家食堂最好吃？」——注意，它拒答了：知识库里没有相关资料。它宁可不会答，也不瞎编，这是和通用聊天机器人最本质的区别，也是我们评测集里的拒答题。第四步：换个说法问「大一下学期想退掉一门课怎么办」——命中同一条来源，说明它懂的是语义不是关键词。演示用的是放映模式全回放，是接口级 mock 的实际应用；组内验收时切冒险模式，就是全真 API。（若现场翻车：笑着说「这就是我们评测集的第一个 bad case」，切回 PPT 继续。）",
+"【约30秒】团队八个人、六块领地：三个数据域负责人各管一个域的全链路，RAG 架构、Agent 与提示词、后端、前端各一岗，项目管理岗机动补位。分工按数据域纵向切，每人对自己的数据从头管到尾，质量问题直接追到人；相邻岗位互审、互为 backup。仓库在 GitHub：PKUAllinOne 组织下的 PKUAllinOne，全员 collaborators。（展示前请把「待填」换成实际认领人。）",
+"【约30秒】计划四步走：第一阶段定调加 Demo——选型、契约、可行性验证，已完成，就是今天这些。第二阶段 MVP，一个数据域端到端跑通，人人电脑可演示。第三阶段横向铺开：更多数据域、评测驱动调优、混合检索与重排，服务上云——朝着全校可用的方向。第四阶段打磨交付：前端体验、智能体升级、答辩。详细甘特图在 10 月 15 日提交的开发计划文档里。",
+"【约20秒】收尾三句话：我们要做的，是有问必答、答必有据的校园信息基础设施；我们沉淀的，是工业级的人加 AI 的协作方法；我们的路线，是从固定流水线到 Agentic RAG。不只是课程作业——目标是做一个自己天天会挂在浏览器里用的东西。谢谢，欢迎提问。（Q&A 备用：数据合规——只采公开通知、限速抓取、不碰需要登录的数据源，全组红线。为什么不用小北——通用合规问答无法定制校内信息检索这个具体场景。）"
+];
+function pad(n){return String(n).padStart(2,'0')}
+function go(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+  dots.forEach((d,j)=>d.classList.toggle('active',j===cur));
+  document.getElementById('cur').textContent=pad(cur+1);
+  document.getElementById('notes-body').textContent=NOTES[cur];
+  document.getElementById('notes-title').textContent='讲稿 · 第 '+(cur+1)+' / '+total+' 页';
+}
+function fit(){
+  const s=Math.min(innerWidth/1280,innerHeight/720);
+  document.getElementById('canvas').style.transform='translate(-50%,-50%) scale('+s+')';
+}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(total-1)}
+  else if(e.key.toLowerCase()==='n'||e.key==='n'){document.getElementById('notes').classList.toggle('show')}
+  else if(e.key==='Escape'){document.getElementById('notes').classList.remove('show')}
+});
+let wt;addEventListener('wheel',e=>{clearTimeout(wt);wt=setTimeout(()=>{go(cur+(e.deltaY>0?1:-1))},350)},{passive:true});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+document.getElementById('folioBtn').onclick=()=>document.getElementById('notes').classList.toggle('show');
+document.getElementById('notes-close').onclick=()=>document.getElementById('notes').classList.remove('show');
+slides.forEach(s=>s.querySelectorAll('.stagger').forEach(st=>[...st.children].forEach((c,i)=>c.style.setProperty('--i',i))));
+fit();go(0);
+</script>
+</body>
+</html>

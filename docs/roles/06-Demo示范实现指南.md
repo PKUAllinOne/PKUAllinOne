@@ -26,7 +26,7 @@
 
 Demo 的每个环节要么真做、要么 mock。mock 不是"糊弄"，而是一套方法论，目标是**演示效果 100% 稳定**——不赌现场网络，不赌模型自觉（生成模型被低相关检索结果带偏硬答，是 Demo 现场最常见的翻车方式）。
 
-**原则一：录制回放（record & replay）**。先真跑一遍，把 DeepSeek 的流式响应、检索结果录成 fixtures 文件（如 `demo/fixtures/llm/q1.stream.jsonl`，token 逐条），之后 `MOCK_LLM=1` 一开，客户端读文件按原样回放。唯一例外是第 2 问的拒答回放——**逐字手工打磨**，确保"知识库里没有相关资料"这一幕绝不翻车。
+**原则一：录制回放（record & replay）**。先真跑一遍，把 DeepSeek 的流式响应、检索结果录成 fixtures 文件（`core/llm/fixtures/q1.stream.jsonl` 与 `server/retrieval/fixtures/search/q1.json`，token 逐条），之后 `MOCK_LLM=1` 一开，客户端读文件按原样回放。唯一例外是第 2 问的拒答回放——**逐字手工打磨**，确保"知识库里没有相关资料"这一幕绝不翻车。
 
 **原则二：mock 长在契约接口上，不许长成 if 分支**。每个 mock 是同一契约接口的假实现：检索 mock 是同签名的 `search()`，读"问题 → chunks"映射文件；生成 mock 是同接口的客户端回放 fixtures。用环境变量切换真假，业务代码一行不改。**前端永远不 mock**——它只认契约④的 SSE 事件流，不关心后头是真是假。
 
@@ -99,7 +99,7 @@ pku-all-in-one/            # = 仓库根（规划文档 8.1 的正式结构）
 │   ├── retrieval/            # RAG 架构领地——ingest.py / search.py + fixtures/
 │   ├── agent/                # Agent 领地——graph.py / prompts.py
 │   └── api/                  # 后端服务领地——main.py（SSE）
-├── web/                   # 前端领地——index.html
+├── web/                   # 前端领地——React + Vite + Tailwind（src/ 源码，dist/ 构建产物）
 ├── eval/                  # 评测集——questions.jsonl（演示三问 = 种子评测题）
 ├── deploy/                # docker-compose.yml / .env.example
 ├── docs/                  # 规划 + 本系列文档
@@ -144,7 +144,7 @@ uv run python record.py
 | `server/retrieval/`（ingest / search） | 契约③ | RAG 架构 | 仅向量检索雏形 → 混合检索 + 重排 + 表格查询 |
 | `server/agent/`（graph / prompts） | 契约③④之间 | Agent 与提示词 | LangGraph 线性图 + 三要素 prompt → 智能体循环 |
 | `server/api/main.py` | 契约④ | 后端服务 | 单端点 SSE → 会话管理、部署 |
-| `web/index.html` | 契约④ | 前端 | 极简聊天页 → 正式界面 |
+| `web/`（React + Vite + Tailwind） | 契约④ | 前端 | 正式栈聊天界面（流式气泡 + 来源角标）→ 体验打磨（分类浏览、多轮对话等） |
 | `contracts/` | ①–④ | 全员（改动过会） | Demo 已真实使用（校验在 clean.py 里生效），不是装饰 |
 | `eval/questions.jsonl` | 契约⑤ | 数据域出题 | 演示三问 = 种子评测题 → 各域评测集 |
 
