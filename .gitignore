@@ -9,3 +9,5 @@ __pycache__/
 .ruff_cache/
 web/node_modules/
 web/dist/
+# Office 打开文档时生成的锁文件
+~$*
