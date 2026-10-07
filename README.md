@@ -7,7 +7,7 @@
 ## 新人三步走
 
 1. **知道我们在做什么** → 读 [docs/项目介绍与规划.md](docs/项目介绍与规划.md)。不用有背景知识，它从"为什么做"讲到 RAG 原理，顺着读就行。
-2. **看到它真的能用** → 按下面"快速开始"跑放映模式，五分钟内在浏览器里看到三问演示（正常作答带来源 / 干净拒答 / 双来源）。
+2. **看到它真的能用** → 按下面"快速开始"跑放映模式，五分钟内在浏览器里看到三问演示（正常作答带来源 / 干净拒答 / 双来源）。想看懂每一站发生了什么，读 [docs/demo/Demo走读.md](docs/demo/Demo走读.md)（不要求背景知识）。
 3. **开工** → 读 [docs/roles/00-总览.md](docs/roles/00-总览.md) §一的角色阅读路线表，按你的岗位读对应契约文档，到你的目录（领地）里干活。
 
 给 AI 编程助手看的组规（红线、领地划分）在 [AGENTS.md](AGENTS.md)。
@@ -51,6 +51,6 @@ uv run uvicorn server.api.main:app --port 8000
 | `core/` | 共享基础设施：配置、数据库、embedding、LLM 客户端与回放 fixtures | 全员共护 |
 | `eval/` | 评测集（契约⑤，人工标注资产，进 git） | 数据域负责人出题、全员共用 |
 | `deploy/` | `.env` 模板、docker-compose（pgvector） | 后端服务 |
-| `docs/` | 项目介绍与规划、角色契约系列（00–06）、课堂报告 | 项目管理岗 |
+| `docs/` | 项目介绍与规划、角色契约系列（roles/00–05）、Demo 文档（demo/）、课堂报告 | 项目管理岗 |
 
 依赖方向只准单向：`server/api → server/agent → server/retrieval → core`，`pipeline → core`。其余红线见 [AGENTS.md](AGENTS.md)。

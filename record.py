@@ -1,10 +1,10 @@
-"""录制回放（docs/roles/06 §二 原则一）：真跑演示三问，把检索结果与生成流录成 fixtures。
+"""录制回放（docs/demo/Demo示范实现指南 §二 原则一）：真跑演示三问，把检索结果与生成流录成 fixtures。
 
 前置：.env 两个 key 已填、pgvector 已起、已跑过 ingest（即冒险模式全链路可用）。
 用法：uv run python record.py
 之后 .env 里 MOCK_LLM=1 MOCK_SEARCH=1 即是放映模式（可重复稳定演示）。
 
-注意（docs/roles/06 §二 mock 纪律）：q2 是拒答演示——录完建议手工打磨：
+注意（docs/demo/Demo示范实现指南 §二 mock 纪律）：q2 是拒答演示——录完建议手工打磨：
   - server/retrieval/fixtures/search/q2.json 的 chunks 置空（保持拒答画面干净）；
   - core/llm/fixtures/q2.stream.jsonl 的拒答措辞逐字校对。
 """
@@ -24,7 +24,7 @@ from server.retrieval.search import search
 SEARCH_FIXTURES = ROOT / "server" / "retrieval" / "fixtures" / "search"
 LLM_FIXTURES = ROOT / "core" / "llm" / "fixtures"
 
-# 演示脚本三问（docs/roles/06 §一）——问题文本同时是 fixtures 的匹配键，
+# 演示脚本三问（docs/demo/Demo示范实现指南 §一）——问题文本同时是 fixtures 的匹配键，
 # 现场演示请从网页上的问题按钮点选，保证与 fixtures 精确匹配。
 QUESTIONS = [
     "补退选怎么操作？",

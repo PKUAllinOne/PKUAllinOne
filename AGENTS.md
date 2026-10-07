@@ -9,7 +9,7 @@
 2. **配置全部外置**：key、连接串只走 `.env`（模板在 `deploy/.env.example`）；代码里硬编码 = PR 拒绝（规划文档 8.4）；
 3. **依赖只准单向**：`server/api → server/agent → server/retrieval → core`，`pipeline → core`；禁止回头引用；
 4. **`data/` 不进 git**；唯一例外是 `eval/` 的评测集（人工标注资产，必须进版本管理）；
-5. **mock 只能长在契约接口上**：同签名的假实现 + fixtures 回放，用环境变量切换；不许散落成 if 分支（docs/roles/06 §二）。
+5. **mock 只能长在契约接口上**：同签名的假实现 + fixtures 回放，用环境变量切换；不许散落成 if 分支（docs/demo/Demo示范实现指南 §二）。
 
 ## 领地
 
@@ -37,4 +37,4 @@
 
 - 跑法：`uv run pytest`（CI 同款，见 `.github/workflows/ci.yml`）；
 - 进 main 的代码带基本测试：新函数至少覆盖一条正常路径；动契约的 PR 必须连测试一起改；
-- 测试不依赖外部服务：不连真数据库、不调真 API（回放 fixtures 的做法见 docs/roles/06 §二）。
+- 测试不依赖外部服务：不连真数据库、不调真 API（回放 fixtures 的做法见 docs/demo/Demo示范实现指南 §二）。

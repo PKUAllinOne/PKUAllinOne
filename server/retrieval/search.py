@@ -27,7 +27,7 @@ def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[dict
 
 
 # ---------- mock：同签名的假实现，读"问题 → chunks"映射文件 ----------
-# mock 纪律（docs/roles/06 §二）：接口签名零私货；fixtures 录制自真实运行后覆盖。
+# mock 纪律（docs/demo/Demo示范实现指南 §二）：接口签名零私货；fixtures 录制自真实运行后覆盖。
 
 
 def _normalize(q: str) -> str:

@@ -1,6 +1,6 @@
-"""三要素 prompt（docs/roles/06 §五）+ 检索结果拼装。
+"""三要素 prompt（docs/demo/Demo示范实现指南 §五）+ 检索结果拼装。
 
-Agent 与提示词岗开工后从这里接管、持续迭代（docs/roles/06 §六对照表）。
+Agent 与提示词岗开工后从这里接管、持续迭代（docs/demo/Demo示范实现指南 §六对照表）。
 """
 
 PROMPT_TEMPLATE = """你是"北大百事通"，回答关于北大办事流程、联系方式、课程信息的问题。

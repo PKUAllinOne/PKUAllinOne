@@ -1,6 +1,6 @@
 """DeepSeek 流式客户端：真实现调 API / mock 回放 fixtures（同接口，环境变量 MOCK_LLM 切换）。
 
-mock 纪律（docs/roles/06 §二）：fixtures 录制自真实运行（record.py），
+mock 纪律（docs/demo/Demo示范实现指南 §二）：fixtures 录制自真实运行（record.py），
 接口签名零私货；q2 拒答回放逐字手工打磨。
 """
 
