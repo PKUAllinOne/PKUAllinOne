@@ -8,7 +8,7 @@
 1. **`contracts/` 是契约**（schema / openapi），只能加不能随便改删；任何改动必须过会——不许擅自修改；
 2. **配置全部外置**：key、连接串只走 `.env`（模板在 `deploy/.env.example`）；代码里硬编码 = PR 拒绝（规划文档 8.4）；
 3. **依赖只准单向**：`server/api → server/agent → server/retrieval → core`，`pipeline → core`；禁止回头引用；
-4. **`data/` 不进 git**；唯一例外是 `eval/` 的评测集（人工标注资产，必须进版本管理）；
+4. **Demo 期的 `data/` 进 git**：`data/raw/`（手工收集的原始页面）和 `data/clean/`（清洗产物）都提交，保证 clone 下来就能复现整条链路；日后数据量变大（批量爬取、大附件）再开会定忽略策略。`eval/` 评测集是人工标注资产，同样必须进版本管理；
 5. **mock 只能长在契约接口上**：同签名的假实现 + fixtures 回放，用环境变量切换；不许散落成 if 分支（docs/demo/Demo示范实现指南 §二）。
 
 ## 领地

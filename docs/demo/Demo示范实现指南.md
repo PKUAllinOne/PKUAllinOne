@@ -103,7 +103,7 @@ pku-all-in-one/            # = 仓库根（规划文档 8.1 的正式结构）
 ├── eval/                  # 评测集——questions.jsonl（演示三问 = 种子评测题）
 ├── deploy/                # docker-compose.yml / .env.example
 ├── docs/                  # 规划 + 契约系列（roles/）+ Demo 文档（demo/，即本文件所在）
-└── data/                  # git 忽略：raw/（原始抓取）、clean/（清洗产物）
+└── data/                  # Demo 数据进 git：raw/（原始抓取）、clean/（清洗产物），clone 即可复现
 ```
 
 **运行方式**（详见 README）：

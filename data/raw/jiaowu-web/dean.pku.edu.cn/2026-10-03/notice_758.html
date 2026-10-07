@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学关于推荐2027届优秀本科毕业生免试攻读研究生的办法 （校本部） - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D758">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">北京大学关于推荐2027届优秀本科毕业生免试攻读研究生的办法 （校本部）</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学关于推荐2027届优秀本科毕业生免试攻读研究生的办法 （校本部）</h1>
+                    <span>2026-09-01</span>
+                    <p>根据教育部关于推荐优秀应届本科毕业生免试攻读研究生工作（以下简称推免）的相关政策和北京大学的相关规定，各学院（系、所、中心）开展我校推荐2027年免试研究生工作时，要坚持科学、规范、公平、公开的原则，坚持德智体美劳全面衡量，以德为先，把思想政治素质和品德考核结果作为遴选推荐的首要依据，注重对学生政治态度、遵纪守法、思想表现、科学精神、诚实守信、学术道德等方面的考查，科学规范选拔，保证质量，宁缺毋滥。</p>
+
+<p><strong>一、组织管理</strong></p>
+
+<p>1、推免生遴选工作领导小组在学校层面对本项工作进行统筹和推进，领导小组由学校领导、医学部分管领导、教务部、研究生院、教务长办公室、医学部教育处、医学部研究生院、学工部、团委等部门负责人组成。</p>
+
+<p>2、教务部制定推荐阶段的操作流程和工作要求，经学校推免生遴选工作领导小组批准后，协调各院系，统筹安排相关工作。</p>
+
+<p>3、各院系成立遴选推荐工作小组，负责本院系的相关工作。根据教育部和学校的规定和要求，负责制定本单位具体的推荐办法，并组织实施。</p>
+
+<p><strong>二、具体要求</strong><strong>和流程</strong></p>
+
+<p>1、申请推免的学生，须具备以下条件：</p>
+
+<p>（1）纳入国家普通本科招生计划录取的应届毕业生（不含专升本、第二学士学位学生）；</p>
+
+<p>（2）拥护中国共产党的领导，遵守中华人民共和国宪法和法律，诚实守信，学风端正，品行优良，无任何违法违纪受处分记录；</p>
+
+<p>（3）身心健康，德智体美劳全面发展，预计能正常毕业并获得学士学位证书，成绩优良；系统掌握本学科专业领域的基础理论、专业知识和基本技能；具有从事科学研究、专业实践的能力和基础，以及较强的创新意识和潜质；</p>
+
+<p>（4）不计划本科毕业后赴境外留学。</p>
+
+<p><strong>凡参加推免的学生须按时提交推免资格申请（</strong>登录校内门户https://portal.pku.edu.cn/，选择&ldquo;信息服务&rdquo;--&gt;&ldquo;全部&rdquo;--&gt;&ldquo;个人服务&rdquo;--&gt;&ldquo;教务部业务&rdquo;--&gt;&ldquo;推免资格申请&rdquo;<strong>）</strong><strong>，逾期不再受理。</strong></p>
+
+<p>2、为保护广大应届毕业生的利益，特别强调：</p>
+
+<p>（1）已计划毕业后出国（境）留学的学生，不能申请推免资格。</p>
+
+<p>（2）已获得推免资格但未落实接收单位的，推免资格失效；推免接收工作结束后，方可办理英文成绩单。</p>
+
+<p>（3）已落实接收单位的推免生，不得再申请出国（境）留学、参加就业派遣等，否则违约责任自负。教务部将不为这类学生的出国（境）申请出具成绩单及学历证明。</p>
+
+<p>3、各院系根据本院系、本学科的特点，完善遴选推荐综合评价办法，建立健全综合评价体系，规范组织遴选推荐工作。把学生本科应届毕业学年前各学年的学业综合成绩作为遴选推荐综合评价体系的基础指标。可将学生本科阶段参军入伍服兵役，参加院系认可的、有组织的志愿服务，到国际组织实习以及获得高水平科研创新成果、竞赛奖项等，纳入遴选推荐综合评价体系，按教育部要求严格审核认定并对相关材料进行存档，但不得单列名额、单独排序。</p>
+
+<p>学校推免名额分配方案按照遴选推荐名额分配办法执行。学生成绩数据以教务系统统计为准。各院系的综合排名标准由院系自行制定和解释。元培学院学生的资格审核和推荐工作由元培学院组织进行。</p>
+
+<p>遴选推荐的学生应在学业成绩、品行等方面表现优良。原则上必修课有不及格或学业成绩处于下游的不予推荐为免试研究生。</p>
+
+<p>4、为落实教育部政策，促进学术交叉，各院系要积极推荐我校优秀毕业生到其他院校、科研机构攻读研究生，不囿于本校、本院系、本专业，鼓励学生积极联系外单位。</p>
+
+<p>5、建立健全回避制度，各单位中层及以上领导干部和推免相关工作人员，如有直系亲属或其他利益相关者报名参加本单位推免，应主动向本单位报备并全程回避；如有非直系亲属等报名参加本单位推免，应主动向本单位报备。相关学生申请推免资格时也应主动向所在院系报备。</p>
+
+<p>6、各院系应畅通学生咨询及申诉渠道，对学生提出的对推免相关的意见或申诉应及时调查处理并予以反馈。</p>
+
+<p>7、对于在推免过程中弄虚作假，存在考试违纪作弊、提供虚假材料、以及剽窃、抄袭、侵占他人学术成果等学术不端行为的，或有其他严重影响推免过程和结果公平公正行为的学生，一经查实，将取消其推免资格，报所在地省级教育招生考试机构按规定将相关事实记入《国家教育考试考生诚信档案》，并按学生管理规定严肃处理。</p>
+
+<p>8、推荐学生的质量关系到我校学术声誉，院系要重视对学生推荐后的管理，提醒和督促学生珍惜机会。若出现未能按期毕业或未能取得学士学位或受到纪律处分等问题，不再符合推免生条件的，接收单位按规定取消其录取资格。</p>
+
+<p>9、推免资格申请和审核流程：</p>
+
+<p>（1）2026年9月1日至7日，开通2027届本科毕业生推免资格申请系统（注：区别于北京大学研究生招生网和教育部推免服务系统）。符合推免条件的学生用本人学号和密码登录校内门户（https://portal.pku.edu.cn/），选择&ldquo;信息服务&rdquo;--&gt;&ldquo;全部&rdquo;--&gt;&ldquo;个人服务&rdquo;--&gt;&ldquo;教务部业务&rdquo;--&gt;&ldquo;推免资格申请&rdquo;，在系统开放时间内，可进行提交、修改以及取消申请操作。在系统开放时间之外，学生不能进行任何操作。</p>
+
+<p>（2）2026年9月8日至10日，各院系对学生提交的推免资格申请进行初审，在系统完成推免资格的审核确认。</p>
+
+<p>（3）2026年9月11日上午，各院系将经主管领导签字并加盖院系公章的推免资格名单等书面材料报送至教务部。</p>
+
+<p>（4）2026年9月18日前，学校审核各院系提交的推免资格名单并公示。</p>
+
+<p>（5）2026年9月19日起，学生可登录校内门户进行推免资格查询，选择&ldquo;信息服务&rdquo;--&gt;&ldquo;全部&rdquo;--&gt;&ldquo;个人服务&rdquo;--&gt;&ldquo;教务部业务&rdquo;--&gt;&ldquo;推免资格结果查询&rdquo;。</p>
+
+<p>10、获得推免资格的学生如申请本校，请按北京大学研究生院的相关接收办法进行申请；申请外单位的，请按对方单位要求自行联系。</p>
+
+<p>11、如上级部门出台新的推免政策或工作要求，本办法将做相应调整并另行通知。</p>
+
+<p>&nbsp;</p>
+
+<p>关于推免工作中的三个系统，特别提醒：</p>
+
+<p><strong>所有参加推免的同学，务必在规定期限内通过校内门户</strong>（<a href="https://portal.pku.edu.cn/"><u>https://portal.pku.edu.cn/</u></a>）<strong>提交推免资格申请，逾期不再受理</strong>；申请推免到本校的，还须按照研究生院的要求登录&ldquo;北京大学研究生招生网&rdquo;进行相应操作；所有已获得推免资格的推免生还须按照教育部的要求注册并登录&ldquo;教育部推免服务系统&rdquo;进行相应操作。</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;北京大学教务部</strong></p>
+
+<p style="text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>2026年9月1日</strong></p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=759">关于2027届本科毕业生推免资格申请的通知和推免期间办理英文成绩单办法调整的说明</a></p>
+                            <a class="cur" href="notice_details.php?id=759">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=757">关于2025年立项北京大学“本科生科研训练”项目及2025年立项“短期本科生科研训练”项目结题工作及优秀项目评选的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=757">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

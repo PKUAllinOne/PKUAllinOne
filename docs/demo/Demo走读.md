@@ -462,7 +462,7 @@ pku-all-in-one/            # = 仓库根
 ├── deploy/                # docker-compose（pgvector）+ .env 模板
 ├── tests/                 # 契约守门测试（CI 跑：schema 和 openapi 与文档声明保持一致）
 ├── docs/                  # 文档：项目规划、roles 契约系列（00–05）、demo 系列（本文件所在）
-├── data/                  # git 忽略：raw/（原始页面）、clean/（清洗产物）
+├── data/                  # Demo 数据进 git：raw/（原始页面）、clean/（清洗产物），clone 即可复现
 ├── record.py              # fixtures 录制工具（第四节讲过）
 └── pyproject.toml         # uv 管理的 Python 环境与依赖
 ```
