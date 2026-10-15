@@ -7,3 +7,5 @@ web/node_modules/
 web/dist/
 # Office 打开文档时生成的锁文件
 ~$*
+# macOS 系统文件
+.DS_Store
