@@ -3,7 +3,8 @@
     "mock": true,
     "real": "pgvector 向量检索（server/retrieval/search.py）",
     "owner": "开工后 RAG 架构岗接管替换",
-    "recorded_at": "2026-10-05T02:45:50+00:00"
+    "recorded_at": "2026-10-05T02:45:50+00:00",
+    "metadata_note": "补齐已知教务 Demo 的来源元数据；原命中、分数及 recorded_at 保留，非重新录制。"
   },
   "question": "补退选怎么操作？",
   "chunks": [
@@ -15,7 +16,14 @@
       "section_path": "教务部 > 2026-2027学年第一学期本科生选课通知",
       "title": "2026-2027学年第一学期本科生选课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=751",
-      "score": 0.6332
+      "score": 0.6332,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "课程",
+      "fetched_at": "2026-10-03T14:42:19+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     },
     {
       "chunk_id": "demo-001-c008",
@@ -25,7 +33,14 @@
       "section_path": "教务部 > 2026-2027学年第一学期本科生选课通知",
       "title": "2026-2027学年第一学期本科生选课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=751",
-      "score": 0.5957
+      "score": 0.5957,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "课程",
+      "fetched_at": "2026-10-03T14:42:19+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     },
     {
       "chunk_id": "demo-001-c006",
@@ -35,7 +50,14 @@
       "section_path": "教务部 > 2026-2027学年第一学期本科生选课通知",
       "title": "2026-2027学年第一学期本科生选课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=751",
-      "score": 0.5795
+      "score": 0.5795,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "课程",
+      "fetched_at": "2026-10-03T14:42:19+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     }
   ]
 }

@@ -1,82 +1,109 @@
-"""契约③ search 工具雏形：真实现查 pgvector / mock 读 fixtures（同签名，MOCK_SEARCH 切换）。
+"""契约③第一阶段：过滤后的精确向量检索 + 同签名 fixtures 回放。"""
 
-契约纪律（docs/roles/03）：
-- 结果必须带齐 text / chunk_id / doc_id / title / source_url / section_path / score；
-- 失败要响亮地失败——不许静默返回空结果；
-- Demo 只有向量检索；混合检索（语义+关键词）、重排、filters 是正式版 TODO（签名先按契约占位）。
-"""
-
+import hashlib
 import json
+import logging
+import math
 from pathlib import Path
+from time import perf_counter
 
 from core.config import mock_search
-from core.db import connect, vec_str
-from core.embeddings import embed_texts
+from core.db import connect, psycopg, vec_str
+from core.embeddings import EmbeddingError, embed_texts
+from server.retrieval.types import RetrievalError, SearchHit
+from server.retrieval.validation import matches_filters, validate_search
 
+logger = logging.getLogger(__name__)
 FIXTURES_DIR = Path(__file__).parent / "fixtures" / "search"
 
 
-def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[dict]:
-    """契约③：混合检索 + 重排一步到位（Demo 雏形 = 仅向量检索）。
+def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[SearchHit]:
+    """默认 official；社区资料须显式指定 source_type=community。
 
-    filters（domain/department/category 过滤）是正式版 TODO，签名先按契约占位。
+    仅检索共享且无需额外权限的资料；空结果不表示生成模型必须作答/拒答。
     """
-    if mock_search():
-        return _search_mock(query)
-    return _search_pgvector(query, top_k)
+    values = validate_search(query, top_k, filters)
+    start = perf_counter()
+    try:
+        hits = (_search_mock(query, top_k, values) if mock_search()
+                else _search_pgvector(query, top_k, values))
+    except RetrievalError as exc:
+        logger.warning("retrieval_failed code=%s duration_ms=%.1f", exc.code,
+                       (perf_counter() - start) * 1000)
+        raise
+    logger.info("retrieval query_hash=%s filter_keys=%s hit_ids=%s duration_ms=%.1f",
+                hashlib.sha256(query.encode()).hexdigest()[:16], sorted(values),
+                [hit["chunk_id"] for hit in hits], (perf_counter() - start) * 1000)
+    return hits
 
 
-# ---------- mock：同签名的假实现，读"问题 → chunks"映射文件 ----------
-# mock 纪律（docs/demo/Demo示范实现指南 §二）：接口签名零私货；fixtures 录制自真实运行后覆盖。
+def _normalize(query: str) -> str:
+    return query.strip().rstrip("？！?!。.")
 
 
-def _normalize(q: str) -> str:
-    return q.strip().rstrip("？！?!。.")
+def _search_mock(query: str, top_k: int, filters: dict) -> list[SearchHit]:
+    try:
+        paths = sorted(FIXTURES_DIR.glob("*.json"))
+        if not paths:
+            raise RetrievalError("unavailable", "检索 fixtures 不存在")
+        for path in paths:
+            fixture = json.loads(path.read_text(encoding="utf-8"))
+            if _normalize(fixture["question"]) != _normalize(query):
+                continue
+            hits = fixture["chunks"]
+            for hit in hits:
+                if SearchHit.__required_keys__ - hit.keys() or not math.isfinite(hit["score"]):
+                    raise ValueError("invalid fixture")
+            return sorted((h for h in hits if matches_filters(h, filters)),
+                          key=lambda h: (-h["score"], h["chunk_id"]))[:top_k]
+        return []  # 只有没有对应录制的合法问题才返回空。
+    except RetrievalError:
+        raise
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise RetrievalError("unavailable", "检索 fixtures 损坏或无法读取") from exc
 
 
-def _search_mock(query: str) -> list[dict]:
-    target = _normalize(query)
-    for path in sorted(FIXTURES_DIR.glob("*.json")):
-        fixture = json.loads(path.read_text(encoding="utf-8"))
-        if "_meta" in fixture and _normalize(fixture.get("question", "")) == target:
-            return fixture["chunks"]
-    # 未知问题：放映模式没有对应录制——返回空，让 prompt 规则 2 走拒答链路
-    print(f"[mock search] 无匹配 fixture（问题：{query!r}）→ 返回空 → 拒答链路")
-    return []
-
-
-# ---------- 真实现：BGE-M3 向量化 + pgvector ----------
-
-
-def _search_pgvector(query: str, top_k: int) -> list[dict]:
+def _search_pgvector(query: str, top_k: int, filters: dict) -> list[SearchHit]:
+    # 所有动态列名来自 validate_search 的白名单；值始终使用 SQL 参数。
+    conditions = [
+        "c.embedding IS NOT NULL",
+        "COALESCE(d.extra->>'deleted', 'false') = 'false'",
+        "COALESCE(d.extra->>'restricted', 'false') = 'false'",
+        ("COALESCE(d.extra->>'access_required', CASE WHEN d.source_type = 'community' "
+         "THEN 'true' ELSE 'false' END) = 'false'"),
+    ]
+    for name in filters:
+        if name == "published_after":
+            conditions.append("d.published_at >= %(published_after)s::timestamptz")
+        elif name == "published_before":
+            conditions.append("d.published_at <= %(published_before)s::timestamptz")
+        else:
+            conditions.append(f"d.{name} = %({name})s")
     sql = """
         SELECT c.chunk_id, c.doc_id, c.text, c.heading, c.section_path,
-               d.title, d.source_url,
+               d.title, d.source_url, d.domain, d.department, d.category,
+               d.source_type, d.published_at, d.fetched_at, false AS access_required,
                1 - (c.embedding <=> %(q)s::vector) AS score
-        FROM chunks c
-        JOIN documents d USING (doc_id)
-        ORDER BY c.embedding <=> %(q)s::vector
+        FROM chunks c JOIN documents d USING (doc_id)
+        WHERE """ + " AND ".join(conditions) + """
+        ORDER BY c.embedding <=> %(q)s::vector, c.chunk_id
         LIMIT %(k)s
     """
     try:
-        vec = embed_texts([query])[0]
-        with connect() as conn, conn.cursor() as cur:
-            cur.execute(sql, {"q": vec_str(vec), "k": top_k})
+        vector = embed_texts([query])[0]
+        with connect() as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+            cur.execute(sql, {**filters, "q": vec_str(vector), "k": top_k})
             rows = cur.fetchall()
-    except Exception as e:
-        # 契约③纪律：响亮失败，不许静默返回空——Agent 拿到空会以为"知识库里没有"
-        raise RuntimeError(f"检索失败：{e}") from e
-
-    return [
-        {
-            "chunk_id": r[0],
-            "doc_id": r[1],
-            "text": r[2],
-            "heading": r[3],
-            "section_path": r[4],
-            "title": r[5],
-            "source_url": r[6],
-            "score": round(float(r[7]), 4),
-        }
-        for r in rows
-    ]
+    except EmbeddingError as exc:
+        raise RetrievalError(exc.code, exc.message, exc.retryable) from exc
+    except (TimeoutError, psycopg.errors.QueryCanceled, psycopg.errors.ConnectionTimeout) as exc:
+        raise RetrievalError("timeout", "检索超时", True) from exc
+    except psycopg.Error as exc:
+        raise RetrievalError("unavailable", "检索数据库暂不可用", True) from exc
+    except ValueError as exc:
+        raise RetrievalError("invalid_config", "数据库连接配置无效") from exc
+    for row in rows:
+        if row["published_at"] is not None:
+            row["published_at"] = row["published_at"].isoformat()
+        row["score"] = round(float(row["score"]), 6)
+    return rows
