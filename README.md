@@ -12,14 +12,29 @@
 
 给 AI 编程助手看的组规（红线、领地划分）在 [AGENTS.md](AGENTS.md)。
 
-## 快速开始：放映模式（零 key、零数据库）
+## 环境配置（clone 后先做一次）
+
+先安装 [uv](https://docs.astral.sh/uv/) 和 Node.js 18+；只有冒险模式需要 Docker。
 
 ```bash
-cp deploy/.env.example .env   # 默认 MOCK_LLM=1 MOCK_SEARCH=1，回放已录好的 fixtures
+cp deploy/.env.example .env
+```
+
+这条命令会把环境模板复制到**仓库根目录的 `.env`**。模板已进 git，真实 `.env` 已被 `.gitignore` 忽略：
+
+- 放映模式：保持默认 `MOCK_LLM=1`、`MOCK_SEARCH=1`，两个 API key 都可以留空，也不需要启动数据库；
+- 冒险模式：在 `.env` 填入自己的 `DEEPSEEK_API_KEY`、`SILICONFLOW_API_KEY`，再把两个 mock 开关改为 `0`；
+- 不要把真实 `.env`、API key 或 Cookie 提交到仓库。
+
+## 快速开始：放映模式（零 key、零数据库）
+
+完成上面的 `.env` 复制后，在仓库根目录执行：
+
+```bash
 uv sync
 
 # 前端（React + Vite + Tailwind；需 Node 18+）
-cd web && npm install && npm run build && cd ..
+cd web && npm ci && npm run build && cd ..
 
 uv run uvicorn server.api.main:app --port 8000
 # 打开 http://127.0.0.1:8000，点三个示例问题
@@ -30,12 +45,12 @@ uv run uvicorn server.api.main:app --port 8000
 
 ## 冒险模式（全真 API）
 
-1. `.env` 填 `DEEPSEEK_API_KEY` / `SILICONFLOW_API_KEY`，清空 `MOCK_*`
+1. 在仓库根目录 `.env` 填 `DEEPSEEK_API_KEY` / `SILICONFLOW_API_KEY`，设置 `MOCK_LLM=0`、`MOCK_SEARCH=0`
 2. `docker compose -f deploy/docker-compose.yml up -d`（本地 pgvector）
 3. 手工收集页面放 `data/raw/` → 在 `pipeline/clean.py` 的 SOURCES 登记 → `uv run python -m pipeline.clean`
 4. `uv run python -m server.retrieval.ingest`（向量化入库）
 5. `uv run python record.py`（真跑三问，把检索结果与生成流录成 fixtures）
-6. `.env` 改回 `MOCK_*=1` → 回到放映模式稳定复现
+6. `.env` 改回 `MOCK_LLM=1`、`MOCK_SEARCH=1` → 回到放映模式稳定复现
 
 ## 目录导览
 
