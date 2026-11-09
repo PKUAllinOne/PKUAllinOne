@@ -5,14 +5,20 @@ schema 被改坏、产物字段丢失的 PR，在这里被拦下（规范见 AGE
 不连数据库、不调 API，随便一台机器 `uv run pytest` 就能跑。
 """
 
+import json
 from datetime import UTC, datetime
 
 import pytest
-from jsonschema import ValidationError
+from jsonschema import Draft202012Validator, ValidationError
 
+from core.config import CONTRACTS_DIR, ROOT
 from pipeline.clean import CHUNK_VALIDATOR, DOC_VALIDATOR, chunk_markdown, clean_html
 
 NOW = datetime.now(UTC).isoformat(timespec="seconds")
+COURSE_VALIDATOR = Draft202012Validator(
+    json.loads((CONTRACTS_DIR / "course.schema.json").read_text(encoding="utf-8")),
+    format_checker=Draft202012Validator.FORMAT_CHECKER,
+)
 
 SAMPLE_DOCUMENT = {
     "doc_id": "test-001",
@@ -81,3 +87,60 @@ def test_clean_and_chunk_pipeline_produces_valid_chunks() -> None:
                 "extra": {},
             }
         )
+
+
+def test_document_source_metadata_passes_schema() -> None:
+    document = {
+        **SAMPLE_DOCUMENT,
+        "source_type": "official",
+        "published_at": NOW,
+        "content_hash": "sha256:test",
+    }
+    DOC_VALIDATOR.validate(document)
+
+    with pytest.raises(ValidationError):
+        DOC_VALIDATOR.validate({**document, "source_type": "unknown"})
+
+
+def test_course_record_schema() -> None:
+    course = {
+        "course_id": "04830001",
+        "semester": "2026-autumn",
+        "name": "计算概论",
+        "department": "信息科学技术学院",
+        "teachers": ["测试教师"],
+        "credits": 3,
+        "course_type": "必修",
+        "prerequisites": None,
+        "schedule": [
+            {
+                "day_of_week": 2,
+                "start_section": 3,
+                "end_section": 4,
+                "weeks": "1-16",
+                "location": "理教 101",
+            }
+        ],
+        "description_url": "https://portal.pku.edu.cn/",
+        "source_url": "https://portal.pku.edu.cn/",
+        "updated_at": NOW,
+        "extra": {},
+    }
+    COURSE_VALIDATOR.validate(course)
+
+    missing_semester = {k: v for k, v in course.items() if k != "semester"}
+    with pytest.raises(ValidationError):
+        COURSE_VALIDATOR.validate(missing_semester)
+
+
+def test_eval_questions_follow_agentic_rag_contract() -> None:
+    lines = (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines()
+    questions = [json.loads(line) for line in lines if line.strip()]
+    assert questions
+
+    for question in questions:
+        assert question["expected_behavior"] in {"answer", "refusal", "clarify"}
+        assert isinstance(question["source_urls"], list)
+        assert question["answer_points"]
+        if question["expected_behavior"] == "refusal":
+            assert question["source_urls"] == []

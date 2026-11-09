@@ -1,83 +1,129 @@
-# 契约④：问答服务 API（后端服务 ⇄ 前端）
+# 契约④：Agent 内部接口与问答 API
 
-> **这份契约管什么**：前后端之间唯一的对接面。规矩与全项目一致——**接口先于实现**：双方先把这份契约敲定，之后前端按契约开发，不问后端内部长什么样；后端按契约交付，不用等前端催。
->
-> 机器可校验版本是 `contracts/openapi.yaml`，**由后端服务岗主导起草、前端岗第一评审**（FastAPI 的代码和 OpenAPI 天然同步，后端岗是这份契约的第一作者）。本文是人话版。
+> 本契约由 AI 生成，供开发参考；开发过程中可修改，但须与上下游同学协商，并及时知会相关使用方。
 
----
+> 目的：固定两段边界——后端怎样调用 Agent，前端怎样调用后端。机器可校验版本见 `contracts/openapi.yaml`。
 
-## 一、核心端点：`POST /api/chat`
+## 1. 后端调用 Agent
 
-**这是整个系统对外的唯一主入口**。前端发来用户的一句话，后端流式返回回答。
+后端完成鉴权、会话归属检查、历史读取和用户消息保存后，调用：
 
-**请求**：
+```python
+stream_reply(
+    message: str,
+    history: list[ChatMessage],
+    request_id: str,
+    user_context: dict | None = None,
+) -> Iterator[AgentEvent]
+```
+
+- `history` 是后端查好的历史消息；Agent 决定哪些进入提示词；
+- `request_id` 贯穿后端、Agent、RAG 和模型日志；
+- `user_context` 只放回答所需信息，不放密码、登录 token 或密钥；
+- Agent 产生 `status`、`token`、`sources` 内部事件，异常使用带 `code` 和 `retryable` 的 `AgentError`；
+- `message_id`、数据库写入和 SSE 由后端负责。
+
+## 2. 流式问答 `POST /api/chat`
+
+请求：
 
 ```json
-{ "session_id": "abc123", "message": "补退选怎么操作？" }
+{
+  "session_id": "abc123",
+  "message": "补退选怎么操作？",
+  "client_request_id": "浏览器生成的去重ID"
+}
 ```
 
-**响应：SSE 事件流**（不是一次性返回，见下方"为什么是流式"）。完整走一遍的最小验收方式就是 curl：
+`session_id` 为空时，后端创建新会话。`client_request_id` 可选，用于避免重复提交。
 
-```bash
-curl -N -X POST http://localhost:8000/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"session_id": "demo-001", "message": "补退选怎么操作？"}'
-```
+成功响应是 SSE：
 
 ```text
-event: token
-data: {"text": "补退选分两个阶段："}
+event: status
+data: {"step":"retrieving","message":"正在查找相关资料"}
 
 event: token
-data: {"text": "第 1—2 教学周可在网上自助退课；第 3 周起退课需经院系教务老师审批。[1]"}
+data: {"text":"补退选分两个阶段："}
 
 event: sources
-data: {"items": [{"title": "关于2026年春季学期本科生补退选工作的通知", "url": "https://dean.pku.edu.cn/notice/2026/btx.html", "snippet": "补退选分两个阶段：第一阶段（第1—2教学周）学生可在网上自助退课……"}]}
+data: {"items":[{"citation_id":"1","title":"补退选通知","url":"https://…","snippet":"原文片段","doc_id":"jww-btx-2026-001","chunk_id":"jww-btx-2026-001-c002"}]}
 
 event: done
-data: {"message_id": "m-8f3a2c"}
+data: {"message_id":"m-8f3a2c","session_id":"abc123","request_id":"r-123"}
 ```
 
-（实际演示中 token 事件会有几十个，一个词一段，这里省略。）注意回答里的 `[1]` 角标与 sources 里第一条对应——前端据此渲染可点击的引用。
+规则：
 
-**为什么是流式（SSE）？** 生成一个完整回答要好几秒，一次性返回的话，用户盯着空白页面干等。流式让用户在 1–2 秒内看到第一个字，体感"它在打字"——这是所有对话产品的标配体验，也是前端渲染逻辑必须一开始就按流式设计的原因（后补很痛苦）。
+- `status` 可出现多次，只描述“检索中、生成中”等高层状态，**不输出模型隐式思考过程**；
+- `token` 按生成顺序追加；
+- 成功结束时必须发一次 `sources`，没有来源就发空数组；
+- `done` 最后发送，并返回消息、会话和请求 ID；
+- 客户端断开时，后端停止后续模型/工具调用并记录消息状态。
 
-**为什么 sources 是独立事件而不是混在 token 里？** 两个原因：来源需要结构化渲染（引用角标、悬浮卡片），不适合混进文本流；而且"先出文字、后附出处"正好匹配生成的时序。
+## 3. 来源与引用
 
-### 来源（sources）结构
+`Source` 字段：
 
-| 字段 | 说明 |
-| --- | --- |
-| `title` | 来源文档标题 |
-| `url` | 来源地址，可点击跳转 |
-| `snippet` | 命中的原文片段（几十字即可），让用户不点过去也能核对 |
-
-来源数据一路来自契约③的检索结果——再次说明"元数据带齐"为什么写进了上一份契约。
-
-## 二、辅助端点【建议 v0.1 版本集】
-
-`/api/chat` 是主入口，其余端点按需启用——做哪些、何时做，分工时从下表挑选：
-
-| 端点 | 用途 | 优先级 |
+| 字段 | 必填 | 含义 |
 | --- | --- | --- |
-| `GET /api/sessions/{id}/messages` | 多轮对话：进入页面时拉取历史 | 后置 |
-| `POST /api/sessions` | 新建会话 | 后置 |
-| `POST /api/feedback`【待定】 | 用户点"这个回答不对"——bad case 的收集入口，喂给评测（契约⑤） | 可选 |
+| `citation_id` | 是 | 当前消息内唯一；正文 `[1]` 对应 `"1"`，不能仅靠数组位置猜 |
+| `title` | 是 | 来源标题 |
+| `url` | 是 | 来自 document 的 `source_url` |
+| `snippet` | 是 | 支持回答的原文片段 |
+| `doc_id`、`chunk_id` | 否 | 追溯知识库记录 |
+| `section_path` | 否 | 原文位置 |
+| `source_type`、`published_at` | 否 | 来源性质和原文时间 |
+| `access_required` | 否 | 打开原文是否需要校园认证或其他权限，默认 `false` |
 
-## 三、错误约定
+Agent 只返回实际用于回答的来源并去重。正文引用 ID 必须在 sources 中存在，未使用的检索结果不列为答案依据。
 
-- **HTTP 状态码表达"哪层的错"**：400 前端传参错、429 请求太频、5xx 后端内部错（模型超时、检索挂了）；
-- **流式过程中的错误**：`event: error` + 人类可读信息，前端要有兜底文案（"回答生成失败，请重试"），**绝不允许界面卡死或白屏**；
-- 错误信息给用户看的部分要讲人话，技术细节进后端日志。
+当 `source_type=community` 时，前端必须展示“个人经验/社区讨论”标识和固定鉴别提示，不能只显示普通链接。`access_required=true` 时显示“原帖需登录或权限”，无权限用户不能获得对应 snippet。
 
-## 四、验收标准
+## 4. 登录、会话和健康检查
 
-- 前端仅凭本文档 + `openapi.yaml`（不看 `server/` 代码）完成全部对接；
-- 用 curl 或任意 API 调试工具能完整走通"发消息 → 收 token 流 → 收 sources → done"；
-- 断网/超时/后端崩溃三种情形，前端均有兜底展示（联调时人为制造这三种故障来验收）。
+对外 API 使用 `Authorization: Bearer <token>`。注册和登录不需要 token，其余产品接口需要。
 
-## 五、变更规矩
+| 接口 | 用途 |
+| --- | --- |
+| `POST /api/auth/register` | 创建用户 |
+| `POST /api/auth/login` | 登录并获取 token |
+| `GET /api/me` | 获取当前用户 |
+| `GET /api/sessions` | 当前用户的会话列表 |
+| `POST /api/sessions` | 新建会话 |
+| `GET /api/sessions/{id}/messages` | 当前用户指定会话的历史消息 |
+| `POST /api/chat` | 流式问答 |
+| `POST /api/feedback` | 保存用户反馈 |
+| `GET /api/health` | 服务健康检查 |
 
-- **加字段、加端点**：随时欢迎，通知即可；
-- **删字段、改语义**：过会，且双方一起改——这份契约的甲方（前端）乙方（后端）就是彼此的互审人；
-- openapi.yaml 与本文档同步更新（后端岗改 yaml，项目管理岗监督人话版跟上）。
+后端保存用户、会话、消息及 sources。所有会话和消息查询都按当前用户过滤，不能仅凭 `session_id` 取数。
+
+个人课表只属于对应用户，不能进入共享检索结果。树洞等受限内容在检索、历史消息读取和 sources 展示时都要校验权限；登录后可见内容不能因被模型引用就变成公开内容。
+
+## 5. 错误
+
+- 开始 SSE 前：使用 400、401、403、404、429、5xx；
+- SSE 开始后：以 `event: error` 结束；
+
+```text
+event: error
+data: {"code":"retrieval_unavailable","message":"资料查询暂时不可用，请稍后重试","retryable":true,"request_id":"r-123"}
+```
+
+`code` 给程序处理，`message` 给用户看，`retryable` 表示是否值得重试。技术堆栈只进服务端日志，并关联 `request_id`。
+
+## 6. 验收
+
+- Agent 可脱离 FastAPI 和用户数据库独立测试；
+- 前端只凭 OpenAPI 就能完成登录、历史恢复和流式问答；
+- 引用 ID、来源列表和原文片段可以一一核对；
+- 用户不能读取或写入其他用户的会话；
+- 重复请求、断连、检索故障和模型故障都有明确结果；
+- 一次请求可以通过 `request_id` 串起服务、Agent 和工具日志。
+
+## 7. 使用与变更
+
+- **使用方**：后端按内部接口调用 Agent；前端按 OpenAPI 使用登录、会话和问答服务；Agent 按 Source 约定整理引用。
+- **变更通知**：内部 Agent 接口变化必须通知后端和 Agent；HTTP 字段、SSE 事件、错误码或权限语义变化必须通知后端和前端；来源结构变化同时通知 RAG 和 Agent。
+- **同步修改**：人话版、`contracts/openapi.yaml`、服务端实现、前端类型、SSE fixtures 和联调测试放在同一个 PR。
+- 新增事件或可选字段要说明旧客户端如何处理；删除字段、改变事件顺序或改变字段含义必须过会，并明确双方的迁移时间。

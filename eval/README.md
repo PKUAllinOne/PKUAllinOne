@@ -1,8 +1,11 @@
-# eval/ —— 评测集（契约⑤）
+# eval/ —— Agentic RAG 评测集
 
-`questions.jsonl` 是种子评测集：示范 Demo 的演示三问，每行一道题，格式见 docs/roles/05（qid / domain / question / answer_points / source_url / difficulty / tags）。
+`questions.jsonl` 每行一道题，格式见 `docs/roles/05-契约-评测集.md`。
 
-- `demo-0002` 是**拒答题**（`tags: ["refusal"]`，`source_url` 为 null）：考"知识库外的问题必须拒答"，这是幻觉压制的主验收点；
-- `demo-0003` 与 `demo-0001` 同源不同问法：考语义检索（大白话也能命中同一来源）。
+- `demo-0001`：正常检索与回答；
+- `demo-0002`：知识库外问题，应拒答，`source_urls` 为空；
+- `demo-0003`：换一种问法仍应命中正确来源。
 
-开工后：每个数据域负责人为自己的域出题（先 20 题起步，全域约 80 题），bad case 确认后回流补录——评测集只进不删。评分脚本是正式版 TODO（先人工三档，见 docs/roles/05 §二）。
+每道题包含答案要点、来源列表和 `expected_behavior`。后续补充多轮、多来源、表格查询、工具故障等题目，并通过 `history`、`required_tools`、`tags` 表达。
+
+评测时分别记录检索命中、Agent 行为、答案要点、引用正确性、延迟和错误，不只看最终回答。确认后的 bad case 补成新题，改动前后用同一批题对照。

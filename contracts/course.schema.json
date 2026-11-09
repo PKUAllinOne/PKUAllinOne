@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2022-12/schema",
+  "$id": "contracts/course.schema.json",
+  "title": "CourseRecord（课程结构化记录）",
+  "description": "公共课程目录和课表记录；个人课表不进入共享知识库。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["course_id", "semester", "name", "source_url", "updated_at", "extra"],
+  "properties": {
+    "course_id": { "type": "string", "minLength": 1 },
+    "semester": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "department": { "type": ["string", "null"] },
+    "teachers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "credits": { "type": ["number", "null"], "minimum": 0 },
+    "course_type": { "type": ["string", "null"] },
+    "prerequisites": { "type": ["string", "null"] },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["day_of_week", "start_section", "end_section"],
+        "properties": {
+          "day_of_week": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "start_section": { "type": "integer", "minimum": 1 },
+          "end_section": { "type": "integer", "minimum": 1 },
+          "weeks": { "type": ["string", "null"] },
+          "location": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "description_url": { "type": ["string", "null"], "format": "uri" },
+    "source_url": { "type": "string", "format": "uri" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "extra": { "type": "object" }
+  }
+}
