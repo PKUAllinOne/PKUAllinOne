@@ -12,7 +12,7 @@
 2. 提供幂等的 `ingest`，处理向量化、索引、更新和失败报告。
 3. 提供 `search`：语义/关键词召回、过滤、重排，返回带来源的 SearchHit。
 4. 对联系方式、课程时间等精确信息提供 `query_table`，课程记录按学期过滤。
-5. 为树洞提供独立的 `search_experience`，保留讨论背景、社区来源和访问权限。
+5. 本期三个数据域共用 embedding 和 `search`，用 `source_type` 区分来源；后续再提供独立的 `search_experience`。
 6. 明确空结果和故障：无资料返回 `[]`，系统故障抛出带错误码的异常。
 7. 提供同签名 fixtures，记录检索命中、耗时和 bad case。
 
@@ -20,9 +20,9 @@
 
 | 你拿到什么 | 你交出什么 |
 | --- | --- |
-| 数据域的 document 和特殊结构说明 | chunk、切片配置、入库报告 |
+| 数据域的 document/chunk 和特殊结构说明 | 切片基线、schema 校验、入库报告 |
 | 课程 CourseRecord 和介绍 document | 课程关系表、课程介绍索引 |
-| 树洞讨论串 document | 与官方资料隔离的社区索引 |
+| 树洞讨论串 document | 本期统一向量库和社区来源标识，后续可拆独立索引 |
 | Agent 的 query、top_k、filters | 排序后的 SearchHit 列表 |
 | 精确查询条件 | 结构化行数据和来源 |
 | 评测题与检索 bad case | Hit@k、耗时、错误率及调优结果 |

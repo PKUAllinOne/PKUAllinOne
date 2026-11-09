@@ -4,9 +4,21 @@
 
 > 目的：固定两段边界——后端怎样调用 Agent，前端怎样调用后端。机器可校验版本见 `contracts/openapi.yaml`。
 
+## 本期最小交付
+
+本期网站不做登录和对话持久化，每次打开都是新会话，只要求：
+
+- `POST /api/chat`：接收 `message`，流式返回 `token / sources / done`，失败返回 `error`；
+- 静态前端：后端统一挂载 `web/dist` 并提供可访问网站；
+- `GET /test/hello` 或 `/api/health`：用于检查服务是否在线；
+- Source 至少包含 `citation_id`、`title`、`url`、`snippet`、`source_type`，前端据此展示引用、来源性质和跳转；
+- Agent 可先给后端固定事件流，前端可使用现有放映模式，三方不必串行等待。
+
+后续登录、会话历史和权限接口保留在契约中，但不是本期实现前置条件。OpenAPI 中 bearerAuth 当前为可选，启用用户体系后再按环境收紧。
+
 ## 1. 后端调用 Agent
 
-后端完成鉴权、会话归属检查、历史读取和用户消息保存后，调用：
+后续完整服务在鉴权、会话归属检查、历史读取和用户消息保存后调用 Agent；本期不做这些前置步骤，直接传 `message`、`history=[]` 和 `request_id`：
 
 ```python
 stream_reply(
@@ -80,9 +92,9 @@ Agent 只返回实际用于回答的来源并去重。正文引用 ID 必须在 
 
 当 `source_type=community` 时，前端必须展示“个人经验/社区讨论”标识和固定鉴别提示，不能只显示普通链接。`access_required=true` 时显示“原帖需登录或权限”，无权限用户不能获得对应 snippet。
 
-## 4. 登录、会话和健康检查
+## 4. 后续登录与会话、本期健康检查
 
-对外 API 使用 `Authorization: Bearer <token>`。注册和登录不需要 token，其余产品接口需要。
+本期允许匿名调用问答接口。启用用户体系后，对外产品 API 使用 `Authorization: Bearer <token>`；注册和登录不需要 token，其余受保护接口需要。
 
 | 接口 | 用途 |
 | --- | --- |

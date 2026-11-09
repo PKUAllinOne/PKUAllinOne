@@ -133,6 +133,31 @@ def test_course_record_schema() -> None:
         COURSE_VALIDATOR.validate(missing_semester)
 
 
+def test_demo_jsonl_artifacts_validate_and_link() -> None:
+    clean_dir = ROOT / "data" / "clean"
+    documents = [
+        json.loads(line)
+        for line in (clean_dir / "documents.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    chunks = [
+        json.loads(line)
+        for line in (clean_dir / "chunks.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert documents and chunks
+
+    for document in documents:
+        DOC_VALIDATOR.validate(document)
+    for chunk in chunks:
+        CHUNK_VALIDATOR.validate(chunk)
+
+    doc_ids = {document["doc_id"] for document in documents}
+    chunk_ids = [chunk["chunk_id"] for chunk in chunks]
+    assert len(chunk_ids) == len(set(chunk_ids))
+    assert all(chunk["doc_id"] in doc_ids for chunk in chunks)
+
+
 def test_eval_questions_follow_agentic_rag_contract() -> None:
     lines = (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines()
     questions = [json.loads(line) for line in lines if line.strip()]

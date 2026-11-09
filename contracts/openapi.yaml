@@ -8,6 +8,7 @@ info:
     本地 fixtures 与真实服务使用同一接口。
 security:
   - bearerAuth: []
+  - {}
 
 paths:
   /api/auth/register:

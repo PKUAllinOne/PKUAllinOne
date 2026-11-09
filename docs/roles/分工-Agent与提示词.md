@@ -35,8 +35,8 @@ stream_reply(message, history, request_id, user_context=None)
 ## 三个数据域怎么用
 
 - 教务政策、截止日期、学分和申请条件：优先使用官方 `search` 结果。
-- 课程精确筛选：调用 `query_table(kind="course")`；课程内容匹配：调用 `search(domain="course")`；综合问题组合两者。
-- 课程体验、办事经验等主观问题：确认权限后调用 `search_experience`。
+- 课程内容匹配：本期统一调用 `search(domain="course")`；后续精确筛选再接 `query_table(kind="course")`，综合问题组合两者。
+- 课程体验、办事经验等主观问题：本期统一调用 `search`，用 `source_type=community` 过滤并标识经验来源；后续再视需要拆 `search_experience`。
 - 树洞内容使用“有同学提到”等经验表述，不推断普遍结论；与官方规定冲突时以官方为准并说明差异。
 - 树洞 sources 保留 `source_type=community`、`published_at`、`access_required`，供前端提示用户鉴别。
 
