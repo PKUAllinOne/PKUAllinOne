@@ -138,7 +138,22 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
-## 5. 并发冒烟（后端自测）
+## 5. 与当前前端（`web/`）兼容性
+
+现有 [`web/src/api/chat.ts`](../../web/src/api/chat.ts) 行为：
+
+| 点 | 前端现状 | 后端适配 |
+| --- | --- | --- |
+| 请求体 | `{ session_id: "demo", message }` | 已兼容；固定 `demo` 会原样出现在 `done.session_id` |
+| SSE | 处理 `token` / `sources` / `done` / `error` | 额外的 `status` 事件会被前端忽略（正向兼容） |
+| Source 类型 | 仅 `title/url/snippet` | 多传的 `citation_id`/`source_type` 不影响；**建议前端后续补类型** |
+| HTTP 4xx | `throw Error(HTTP status)`，未解析 ApiError JSON | 后端仍返回标准 ApiError；**建议前端解析 `message`** |
+
+后端 **不改** `web/`（前端领地）；以上为联调注意项。
+
+---
+
+## 6. 并发冒烟（后端自测）
 
 ```bash
 MOCK_LLM=1 MOCK_SEARCH=1 PYTHONPATH=. python scripts/smoke_concurrent_chat.py
@@ -149,7 +164,7 @@ MOCK_LLM=1 MOCK_SEARCH=1 PYTHONPATH=. python scripts/smoke_concurrent_chat.py
 
 ---
 
-## 6. 联调检查清单（前端）
+## 7. 联调检查清单（前端）
 
 - [ ] health / hello 可通
 - [ ] chat SSE 顺序与 `done` 三字段
@@ -160,6 +175,6 @@ MOCK_LLM=1 MOCK_SEARCH=1 PYTHONPATH=. python scripts/smoke_concurrent_chat.py
 
 ---
 
-## 7. 变更流程
+## 8. 变更流程
 
 对外可见的字段、事件顺序、错误码变更：同 PR 更新 `contracts/openapi.yaml`、本文、联调指南与测试，并通知前端 / Agent。

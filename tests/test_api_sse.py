@@ -110,3 +110,72 @@ def test_chat_rate_limited_returns_429(monkeypatch: pytest.MonkeyPatch) -> None:
     assert body["code"] == "rate_limited"
     assert body["retryable"] is True
     assert body.get("request_id")
+
+
+def test_chat_whitespace_message_returns_400() -> None:
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "   "})
+    assert res.status_code == 400
+    assert res.json()["code"] == "invalid_request"
+
+
+def test_chat_frontend_demo_session_compatible() -> None:
+    """对齐现有 web/src/api/chat.ts：固定 session_id=demo、无 client_request_id。"""
+    with TestClient(app) as client:
+        res = client.post(
+            "/api/chat",
+            json={"session_id": "demo", "message": "补退选怎么操作？"},
+        )
+    assert res.status_code == 200
+    events = _parse_sse(res.text)
+    kinds = [name for name, _ in events]
+    assert "token" in kinds
+    assert "sources" in kinds
+    assert "done" in kinds
+    # 前端当前忽略 status；后端仍可发送，但不能缺核心三件
+    assert kinds.index("sources") < kinds.index("done")
+    _, done = next(item for item in events if item[0] == "done")
+    assert done["session_id"] == "demo"
+
+
+def test_chat_agent_error_becomes_sse_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def _boom(*_args, **_kwargs):
+        yield {
+            "type": "error",
+            "code": "model_unavailable",
+            "message": "回答生成失败，请重试",
+            "retryable": True,
+        }
+
+    monkeypatch.setattr("server.api.agent_events.stream_reply", _boom)
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "任意问题"})
+    assert res.status_code == 200
+    events = _parse_sse(res.text)
+    assert any(name == "error" for name, _ in events)
+    assert not any(name == "done" for name, _ in events)
+    _, err = next(item for item in events if item[0] == "error")
+    assert err["code"] == "model_unavailable"
+    assert err.get("request_id")
+
+
+def test_chat_empty_sources_still_emits_sources_event(monkeypatch: pytest.MonkeyPatch) -> None:
+    def _empty_sources(*_args, **_kwargs):
+        yield {"type": "status", "step": "retrieving", "message": "正在查找相关资料"}
+        yield {"type": "token", "text": "知识库里没有相关资料。"}
+        yield {"type": "sources", "items": []}
+
+    monkeypatch.setattr("server.api.agent_events.stream_reply", _empty_sources)
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "北大哪家食堂最好吃？"})
+    events = _parse_sse(res.text)
+    sources_events = [p for n, p in events if n == "sources"]
+    assert len(sources_events) == 1
+    assert sources_events[0]["items"] == []
+    assert any(n == "done" for n, _ in events)
+
+
+def test_unimplemented_sessions_returns_404() -> None:
+    with TestClient(app) as client:
+        res = client.get("/api/sessions")
+    assert res.status_code == 404

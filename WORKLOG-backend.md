@@ -105,5 +105,14 @@
 - `e1dcf5f` test: 扩 API 契约用例
 - `79da2eb` chore: 并发冒烟脚本 + 对外文档
 
+### push
+- `origin/feat/backend-phase1-api` 已推送（PR 入口见 GitHub new PR 链接）
+
+### 他人分支观察（需否适配）
+- `main` 相对我们无新提交（仍停在 `0e0037d`）
+- `feat/rag-baseline`：检索升级（SearchHit、RetrievalError、filters）；**合入后** Agent `graph`/`stream_reply` 需映射 `retrieval_unavailable`，并确认 chunk 字段名与 fixtures
+- 现有 `web/`：固定 `session_id=demo`，忽略 `status`；类型缺 `citation_id`——后端已兼容，建议前端后续补类型/解析 ApiError
+- 其他分支：`docs/stage1-submission`、`chore/data-into-git`、`hli`（偏文档/历史）
+
 ### 待办派工
-- P1 小修分 commit（日志已动手）；CRITIC 续盯；需要时再 push/PR
+- corner case 测试 + 空白 message 校验；文档记前端/RAG 适配注意
