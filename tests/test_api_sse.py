@@ -179,3 +179,29 @@ def test_unimplemented_sessions_returns_404() -> None:
     with TestClient(app) as client:
         res = client.get("/api/sessions")
     assert res.status_code == 404
+
+
+def test_chat_status_sse_wire_format() -> None:
+    """OpenAPI/联调：status data 为 {step,message}，不含内部 type 字段。"""
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+    events = _parse_sse(res.text)
+    status_events = [p for n, p in events if n == "status"]
+    assert status_events
+    for payload in status_events:
+        assert "type" not in payload
+        assert payload.get("step") in {"retrieving", "generating"}
+        assert isinstance(payload.get("message"), str)
+
+
+def test_chat_sources_include_trace_fields() -> None:
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+    _, sources_payload = next(item for item in _parse_sse(res.text) if item[0] == "sources")
+    assert sources_payload["items"]
+    first = sources_payload["items"][0]
+    assert first.get("citation_id")
+    assert first.get("source_type")
+    # fixtures 含 doc_id/chunk_id/section_path，应透传到 SSE
+    assert first.get("doc_id")
+    assert first.get("chunk_id")

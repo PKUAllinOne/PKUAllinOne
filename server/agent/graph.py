@@ -40,7 +40,7 @@ def generate(state: State) -> dict:
 
 
 def format_node(state: State) -> dict:
-    # sources 结构来自契约④：title / url / snippet；同一文档多块命中时按 url 去重
+    # sources：契约④必填 + 可选追溯字段；同一文档多块命中时按 url 去重
     seen: set[str] = set()
     sources = []
     for c in state["chunks"]:
@@ -48,15 +48,18 @@ def format_node(state: State) -> dict:
             continue
         seen.add(c["source_url"])
         citation_id = str(len(sources) + 1)
-        sources.append(
-            {
-                "citation_id": citation_id,
-                "title": c["title"],
-                "url": c["source_url"],
-                "snippet": c["text"][:80],
-                "source_type": "official",
-            }
-        )
+        item = {
+            "citation_id": citation_id,
+            "title": c["title"],
+            "url": c["source_url"],
+            "snippet": c["text"][:80],
+            # 检索层尚未统一给 source_type 时默认 official；有则透传（对接 feat/rag-baseline）
+            "source_type": c.get("source_type") or "official",
+        }
+        for key in ("doc_id", "chunk_id", "section_path"):
+            if c.get(key):
+                item[key] = c[key]
+        sources.append(item)
     return {"sources": sources}
 
 

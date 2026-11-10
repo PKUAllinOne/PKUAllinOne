@@ -81,7 +81,8 @@ status*  →  token*  →  sources（恰好一次）  →  done（最后）
 | `title` | 是 | |
 | `url` | 是 | 后端不改写 |
 | `snippet` | 是 | |
-| `source_type` | 建议 | `official` \| `community` \| `personal` |
+| `source_type` | 建议 | `official` \| `community` \| `personal`（检索未给时后端默认 `official`） |
+| `doc_id` / `chunk_id` / `section_path` | 否 | 有则透传，便于追溯 |
 
 **错误（SSE 开始前）**
 
