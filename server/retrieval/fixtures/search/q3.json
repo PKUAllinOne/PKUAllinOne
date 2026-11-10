@@ -3,7 +3,8 @@
     "mock": true,
     "real": "pgvector 向量检索（server/retrieval/search.py）",
     "owner": "开工后 RAG 架构岗接管替换",
-    "recorded_at": "2026-10-05T02:45:50+00:00"
+    "recorded_at": "2026-10-05T02:45:50+00:00",
+    "metadata_note": "补齐已知教务 Demo 的来源元数据；原命中、分数及 recorded_at 保留，非重新录制。"
   },
   "question": "大一下学期想退掉一门课，怎么办？",
   "chunks": [
@@ -15,7 +16,14 @@
       "section_path": "教务部 > 2025-2026学年秋季学期本科生中期退课通知",
       "title": "2025-2026学年秋季学期本科生中期退课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=703",
-      "score": 0.6928
+      "score": 0.6928,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "办事流程",
+      "fetched_at": "2026-10-03T14:42:09+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     },
     {
       "chunk_id": "demo-002-c001",
@@ -25,7 +33,14 @@
       "section_path": "教务部 > 2025-2026学年秋季学期本科生中期退课通知",
       "title": "2025-2026学年秋季学期本科生中期退课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=703",
-      "score": 0.6699
+      "score": 0.6699,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "办事流程",
+      "fetched_at": "2026-10-03T14:42:09+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     },
     {
       "chunk_id": "demo-001-c005",
@@ -35,7 +50,14 @@
       "section_path": "教务部 > 2026-2027学年第一学期本科生选课通知",
       "title": "2026-2027学年第一学期本科生选课通知",
       "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=751",
-      "score": 0.622
+      "score": 0.622,
+      "domain": "jiaowu-web",
+      "department": "教务部",
+      "category": "课程",
+      "fetched_at": "2026-10-03T14:42:19+00:00",
+      "source_type": "official",
+      "published_at": null,
+      "access_required": false
     }
   ]
 }
