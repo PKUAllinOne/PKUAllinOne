@@ -1,0 +1,98 @@
+"""POST /api/chat SSE 编排。"""
+
+from __future__ import annotations
+
+import asyncio
+import uuid
+from collections.abc import AsyncIterator, Iterator
+from typing import Any
+
+from fastapi import Request
+
+from server.api.agent_events import extract_sources_items, iter_agent_events
+from server.api.sse import format_sse
+
+
+def ensure_citation_ids(sources: list) -> list:
+    items: list = []
+    for i, raw in enumerate(sources, start=1):
+        src = dict(raw) if isinstance(raw, dict) else {}
+        if not src.get("citation_id"):
+            src["citation_id"] = str(i)
+        items.append(src)
+    return items
+
+
+_END = object()
+
+
+def _next_or_end(it: Iterator[tuple[str, Any]]) -> Any:
+    """线程内消化 StopIteration，避免经 to_thread 回传到事件循环时挂起/异常。"""
+    try:
+        return next(it)
+    except StopIteration:
+        return _END
+
+
+async def _async_iter_sync(gen: Iterator[tuple[str, Any]]) -> AsyncIterator[tuple[str, Any]]:
+    """在线程池中拉取同步生成器，避免长时间阻塞事件循环。"""
+    it = iter(gen)
+    while True:
+        item = await asyncio.to_thread(_next_or_end, it)
+        if item is _END:
+            break
+        yield item
+
+
+async def sse_chat_stream(
+    message: str,
+    session_id: str,
+    request_id: str,
+    http_request: Request,
+) -> AsyncIterator[str]:
+    sources: list = []
+    try:
+        async for kind, payload in _async_iter_sync(iter_agent_events(message, [], request_id)):
+            if await http_request.is_disconnected():
+                return
+            if kind == "status" and isinstance(payload, dict):
+                yield format_sse("status", payload)
+            elif kind == "token" and isinstance(payload, dict):
+                yield format_sse("token", payload)
+            elif kind == "sources":
+                sources = extract_sources_items(payload)
+            elif kind == "error" and isinstance(payload, dict):
+                yield format_sse(
+                    "error",
+                    {
+                        "message": payload.get("message", "回答生成失败，请重试"),
+                        "code": payload.get("code", "internal_error"),
+                        "retryable": bool(payload.get("retryable", True)),
+                        "request_id": request_id,
+                    },
+                )
+                return
+
+        if await http_request.is_disconnected():
+            return
+
+        yield format_sse("sources", {"items": ensure_citation_ids(sources)})
+        yield format_sse(
+            "done",
+            {
+                "message_id": f"m-{uuid.uuid4().hex[:6]}",
+                "session_id": session_id,
+                "request_id": request_id,
+            },
+        )
+    except Exception as exc:  # noqa: BLE001 —— SSE 内异常须变为 error 事件
+        print(f"[api] 生成失败 request_id={request_id}：{exc}")
+        yield format_sse(
+            "error",
+            {
+                "message": "回答生成失败，请重试",
+                "code": "internal_error",
+                "retryable": True,
+                "request_id": request_id,
+            },
+        )

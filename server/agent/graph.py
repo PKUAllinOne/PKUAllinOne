@@ -47,11 +47,14 @@ def format_node(state: State) -> dict:
         if c["source_url"] in seen:
             continue
         seen.add(c["source_url"])
+        citation_id = str(len(sources) + 1)
         sources.append(
             {
+                "citation_id": citation_id,
                 "title": c["title"],
                 "url": c["source_url"],
                 "snippet": c["text"][:80],
+                "source_type": "official",
             }
         )
     return {"sources": sources}
