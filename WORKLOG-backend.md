@@ -114,5 +114,10 @@
 - 现有 `web/`：固定 `session_id=demo`，忽略 `status`；类型缺 `citation_id`——后端已兼容，建议前端后续补类型/解析 ApiError
 - 其他分支：`docs/stage1-submission`、`chore/data-into-git`、`hli`（偏文档/历史）
 
+### 适配跟进（探查结论落地）
+- Source 透传 doc_id/chunk_id/section_path；source_type 可透传否则 official
+- stream_reply：request_id 日志 + retrieval_unavailable 映射
+- 测试：status 线格式、追溯字段；**未改** `server/retrieval/`（留给 feat/rag-baseline）
+
 ### 待办派工
-- corner case 测试 + 空白 message 校验；文档记前端/RAG 适配注意
+- RAG 合入后再对 search 签名做二次联调；可选开 PR
