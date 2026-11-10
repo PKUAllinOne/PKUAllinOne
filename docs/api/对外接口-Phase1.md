@@ -138,7 +138,18 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
-## 5. 联调检查清单（前端）
+## 5. 并发冒烟（后端自测）
+
+```bash
+MOCK_LLM=1 MOCK_SEARCH=1 PYTHONPATH=. python scripts/smoke_concurrent_chat.py
+# 可选：SMOKE_CONCURRENCY=20
+```
+
+期望：全部为 `200` 或 `429`（全局限流），无 5xx；打印 p50/max 耗时。说明见《软件需求说明书》≥20 并发目标。
+
+---
+
+## 6. 联调检查清单（前端）
 
 - [ ] health / hello 可通
 - [ ] chat SSE 顺序与 `done` 三字段
@@ -149,6 +160,6 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
-## 6. 变更流程
+## 7. 变更流程
 
 对外可见的字段、事件顺序、错误码变更：同 PR 更新 `contracts/openapi.yaml`、本文、联调指南与测试，并通知前端 / Agent。
