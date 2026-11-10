@@ -70,6 +70,7 @@ def test_chat_sse_done_and_sources() -> None:
     kinds = [name for name, _ in events]
     assert "sources" in kinds
     assert "done" in kinds
+    assert kinds.index("sources") < kinds.index("done")
 
     _, sources_payload = next(item for item in events if item[0] == "sources")
     assert "items" in sources_payload
@@ -82,3 +83,30 @@ def test_chat_sse_done_and_sources() -> None:
     assert done_payload.get("message_id")
     assert done_payload.get("session_id")
     assert sources_payload["items"]
+
+
+def test_chat_session_id_null_echoed_in_done() -> None:
+    with TestClient(app) as client:
+        res = client.post(
+            "/api/chat",
+            json={"message": "补退选怎么操作？", "session_id": None},
+        )
+    assert res.status_code == 200
+    events = _parse_sse(res.text)
+    _, done_payload = next(item for item in events if item[0] == "done")
+    assert done_payload.get("session_id")
+    assert isinstance(done_payload["session_id"], str)
+
+
+def test_chat_rate_limited_returns_429(monkeypatch: pytest.MonkeyPatch) -> None:
+    from server.api import main as api_main
+    from server.api.rate_limit import TokenBucket
+
+    monkeypatch.setattr(api_main, "CHAT_RATE_LIMITER", TokenBucket(rate=0.0, capacity=0.0))
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+    assert res.status_code == 429
+    body = res.json()
+    assert body["code"] == "rate_limited"
+    assert body["retryable"] is True
+    assert body.get("request_id")
