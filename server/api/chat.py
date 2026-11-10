@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import uuid
 from collections.abc import AsyncIterator, Iterator
 from typing import Any
@@ -11,6 +12,8 @@ from fastapi import Request
 
 from server.api.agent_events import extract_sources_items, iter_agent_events
 from server.api.sse import format_sse
+
+logger = logging.getLogger("server.api.chat")
 
 
 def ensure_citation_ids(sources: list) -> list:
@@ -85,8 +88,8 @@ async def sse_chat_stream(
                 "request_id": request_id,
             },
         )
-    except Exception as exc:  # noqa: BLE001 —— SSE 内异常须变为 error 事件
-        print(f"[api] 生成失败 request_id={request_id}：{exc}")
+    except Exception:  # noqa: BLE001 —— SSE 内异常须变为 error 事件
+        logger.exception("chat stream failed request_id=%s", request_id)
         yield format_sse(
             "error",
             {

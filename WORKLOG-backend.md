@@ -99,5 +99,11 @@
 - `py -3.12`：**5 passed**；`python` 3.10：**test_api_sse 4 passed**（含 SSE）
 - **WP2 功能收口**
 
+### 迭代提交（用户授权 commit）
+- `59ccdba` feat: Phase1 契约④最小交付
+- `85a2dad` docs: 对外接口 Phase1 + OpenAPI 实现状态
+- `e1dcf5f` test: 扩 API 契约用例
+- `79da2eb` chore: 并发冒烟脚本 + 对外文档
+
 ### 待办派工
-- WP3 扩测 + WP5；CRITIC 续盯；可选 commit/PR
+- P1 小修分 commit（日志已动手）；CRITIC 续盯；需要时再 push/PR
