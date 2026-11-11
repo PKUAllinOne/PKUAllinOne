@@ -10,6 +10,7 @@ from crawler.treehole.client import Client, LoginError, load_session, save_sessi
 
 @pytest.fixture
 def client(monkeypatch):
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     for key, value in {
         "TREEHOLE_BASE_URL": "https://example.test",
         "TREEHOLE_IAAA_URL": "https://login.example.test/auth",
@@ -120,7 +121,7 @@ def test_transport_errors_are_redacted(client, failure, message):
     assert "private" not in str(error.value)
 
 
-def test_logout_then_whoami(monkeypatch, tmp_path, capsys):
+def test_logout_then_whoami(client, monkeypatch, tmp_path, capsys):
     from crawler.treehole.__main__ import main
 
     path = tmp_path / "session"
