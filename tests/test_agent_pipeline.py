@@ -133,6 +133,16 @@ def test_generation_prompt_carries_history_but_last_is_original_question():
     assert "说明采样范围" in messages[0]["content"]
 
 
+def test_prompt_guards_link_only_and_undated_material():
+    """教务数据现状：PDF 附件还没清洗入库，正文里只有链接标题；文档没有 published_at。"""
+    prompt = build_messages("培养方案在哪", group_by_source([
+        make_hit("a1", URL_A, "培养方案（更新日期：2022-08-30） · 选课办法.pdf"),
+    ]))[0]["content"]
+
+    assert "不许凭标题推断内容" in prompt
+    assert "以教务部最新通知为准" in prompt
+
+
 @pytest.fixture
 def wired(monkeypatch):
     """一次请求的桩：官方 + 经验两路命中，模型回答引用 [1][2]。"""
