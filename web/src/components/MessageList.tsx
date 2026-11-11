@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Message, Source } from '../types'
 import { renderMarkdown } from '../lib/markdown'
-import { IconBook, IconCap, IconCopy, IconExternal } from './icons'
+import { IconBook, IconCap, IconCopy, IconExternal, IconRetry, IconShield } from './icons'
 
 function Typing() {
   return (
@@ -22,38 +22,68 @@ function hostOf(url: string): string {
   }
 }
 
-function SourcesBlock({ sources }: { sources: Source[] }) {
+function isCommunitySource(source: Source): boolean {
+  return source.source_type?.toLowerCase().includes('treehole') === true || hostOf(source.url).includes('treehole')
+}
+
+function SourcesBlock({ sources, idPrefix }: { sources: Source[]; idPrefix: string }) {
   if (!sources.length) return null
   return (
-    <div className="mt-3 border-t border-line pt-3">
-      <div className="mb-2 flex items-center gap-1.5 text-[12.5px] text-ink-3">
-        <IconBook className="h-[13px] w-[13px]" />
-        参考来源 · {sources.length}
+    <div className="mt-5 border-t border-line pt-4">
+      <div className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold text-ink-3">
+        <IconBook className="h-3.5 w-3.5" />
+        引用来源
+        <span className="rounded-full bg-[#efebe8] px-1.5 py-0.5 text-[10px] font-medium">{sources.length}</span>
       </div>
-      {sources.map((s, i) => (
-        <div
-          key={s.url}
-          id={`src-${i + 1}`}
-          className="mb-[7px] flex gap-2.5 rounded-[10px] border border-line bg-[#faf9f8] px-3 py-2.5 scroll-mt-24"
-        >
-          <span className="flex h-[21px] w-[21px] flex-shrink-0 items-center justify-center rounded-md bg-maroon-soft text-xs font-bold text-maroon">
-            {i + 1}
-          </span>
-          <div className="min-w-0">
+      <div className="grid gap-2">
+        {sources.map((source, index) => {
+          const citationId = source.citation_id || String(index + 1)
+          const community = isCommunitySource(source)
+          return (
             <a
-              href={s.url}
+              key={`${source.url}-${citationId}`}
+              id={`${idPrefix}-${citationId}`}
+              href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-maroon hover:underline"
+              className="group scroll-mt-24 rounded-xl border border-[#e6e1de] bg-white px-3.5 py-3 transition-all hover:border-[#d4beb9] hover:shadow-[0_7px_20px_rgba(50,35,32,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
             >
-              {s.title}
-              <IconExternal className="h-3 w-3" />
+              <div className="flex items-start gap-2.5">
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-maroon-soft text-[11px] font-bold text-maroon">
+                  {citationId}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start gap-1.5 text-[13px] font-semibold leading-5 text-maroon">
+                    <span>{source.title}</span>
+                    <IconExternal className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                  <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10.5px] text-ink-3">{hostOf(source.url)}</span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9.5px] font-medium ${
+                        community ? 'bg-[#fff3dc] text-[#8a5a13]' : 'bg-[#edf6f1] text-[#2f6f58]'
+                      }`}
+                    >
+                      {!community && <IconShield className="h-2.5 w-2.5" />}
+                      {community ? '社区讨论' : '官方来源'}
+                    </span>
+                  </span>
+                  {source.snippet && (
+                    <span className="mt-2 block text-[12px] leading-5 text-ink-2">{source.snippet}</span>
+                  )}
+                  {(community || source.access_required) && (
+                    <span className="mt-2 block border-t border-[#eee9e6] pt-2 text-[10.5px] leading-4 text-ink-3">
+                      {community ? '个人经验，非官方依据。' : ''}
+                      {community && source.access_required ? ' ' : ''}
+                      {source.access_required ? '访问原文可能需要登录或相应权限。' : ''}
+                    </span>
+                  )}
+                </span>
+              </div>
             </a>
-            <div className="text-xs text-ink-3">{hostOf(s.url)}</div>
-            {s.snippet && <div className="mt-[3px] text-[12.5px] leading-relaxed text-ink-2">{s.snippet}</div>}
-          </div>
-        </div>
-      ))}
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -68,42 +98,68 @@ function CopyButton({ text }: { text: string }) {
           setTimeout(() => setCopied(false), 1400)
         })
       }}
-      className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-ink-3 hover:bg-[#f2f3f5] hover:text-ink-2"
+      title="复制回答"
+      className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] text-ink-3 transition-colors hover:bg-[#efebe8] hover:text-ink-2"
     >
-      <IconCopy className="h-[13px] w-[13px]" />
+      <IconCopy className="h-3.5 w-3.5" />
       {copied ? '已复制' : '复制'}
     </button>
   )
 }
 
-function MessageRow({ m }: { m: Message }) {
+function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
   const isUser = m.role === 'user'
+  const sourcePrefix = `src-${m.id}`
   return (
-    <div className={`mb-[22px] flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`}>
+    <div className={`message-enter mb-7 flex gap-3.5 ${isUser ? 'flex-row-reverse' : ''}`}>
       <div
-        className={`flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center text-[13px] font-semibold ${
-          isUser ? 'rounded-full bg-[#d8dadd] text-[#5f6672]' : 'rounded-[9px] bg-maroon text-white'
+        className={`flex h-8 w-8 flex-shrink-0 items-center justify-center text-[12px] font-semibold shadow-sm ${
+          isUser ? 'rounded-full bg-[#e5dfdb] text-[#655c58]' : 'rounded-[10px] bg-maroon text-white'
         }`}
       >
-        {isUser ? '我' : <IconCap className="h-4 w-4" />}
+        {isUser ? '我' : <IconCap className="h-[18px] w-[18px]" />}
       </div>
-      <div className={`min-w-0 ${isUser ? 'flex max-w-full justify-end' : 'max-w-[calc(100%-48px)]'}`}>
+      <div className={`min-w-0 ${isUser ? 'flex max-w-full justify-end' : 'max-w-[calc(100%-46px)] flex-1'}`}>
         <div className={isUser ? 'max-w-full' : ''}>
-          {!isUser && <div className="mb-[5px] text-[12.5px] text-ink-3">北大百事通</div>}
+          {!isUser && (
+            <div className="mb-1.5 flex items-center gap-2">
+              <span className="text-[12px] font-semibold text-ink">北大百事通</span>
+              {m.stopped && <span className="rounded-full bg-[#f0efed] px-2 py-0.5 text-[9.5px] text-ink-3">已停止</span>}
+            </div>
+          )}
           {m.error ? (
-            <div className="rounded-[10px] border border-[#f5d2cf] bg-[#fdf0ef] px-3.5 py-2.5 text-[14.5px] leading-[1.75] text-[#c0392b]">
-              {m.text || '回答生成失败，请重试'}
+            <div className="rounded-xl border border-[#edd2ce] bg-[#fdf4f2] px-4 py-3.5">
+              <div className="text-[13.5px] leading-6 text-[#9b3730]">{m.text || '回答生成失败，请重试'}</div>
+              {onRetry && (
+                <button
+                  onClick={onRetry}
+                  className="mt-2.5 inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#e3c4bf] bg-white px-2.5 text-[11.5px] font-medium text-[#8c3a32] transition-colors hover:border-[#c99992] hover:bg-[#fffafa]"
+                >
+                  <IconRetry className="h-3.5 w-3.5" />
+                  重新回答
+                </button>
+              )}
             </div>
           ) : isUser ? (
-            <div className="rounded-[14px] rounded-br-[4px] bg-user-bubble px-[15px] py-2.5 text-[14.5px] leading-[1.75]">
+            <div className="rounded-2xl rounded-tr-md border border-[#e5dfdb] bg-[#f3efec] px-4 py-2.5 text-[14px] leading-7 text-ink">
               {m.text}
             </div>
           ) : (
-            <div className="text-[14.5px] leading-[1.75]">
-              {m.text ? renderMarkdown(m.text) : <Typing />}
-              <SourcesBlock sources={m.sources} />
-              {m.done && m.text && (
-                <div className="mt-1 flex">
+            <div className="border-l border-[#e8dfdc] pl-4 text-[14.5px] leading-7 text-ink max-md:pl-3.5">
+              {m.text ? renderMarkdown(m.text, sourcePrefix) : <Typing />}
+              <SourcesBlock sources={m.sources} idPrefix={sourcePrefix} />
+              {m.stopped && (
+                <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f4f2f0] px-3 py-2 text-[11px] text-ink-3">
+                  <span>已停止生成，可以继续提问或重新回答。</span>
+                  {onRetry && (
+                    <button onClick={onRetry} className="ml-auto font-medium text-maroon hover:underline">
+                      重试
+                    </button>
+                  )}
+                </div>
+              )}
+              {m.done && m.text && !m.stopped && (
+                <div className="mt-2 flex">
                   <CopyButton text={m.text} />
                 </div>
               )}
@@ -115,7 +171,13 @@ function MessageRow({ m }: { m: Message }) {
   )
 }
 
-export default function MessageList({ messages }: { messages: Message[] }) {
+export default function MessageList({
+  messages,
+  onRetry,
+}: {
+  messages: Message[]
+  onRetry: (question: string) => void
+}) {
   const bottomRef = useRef<HTMLDivElement>(null)
   const lastText = messages[messages.length - 1]?.text ?? ''
 
@@ -125,10 +187,20 @@ export default function MessageList({ messages }: { messages: Message[] }) {
   }, [lastText, messages.length])
 
   return (
-    <div className="px-0 pb-4 pt-6">
-      {messages.map((m) => (
-        <MessageRow key={m.id} m={m} />
-      ))}
+    <div className="px-0 pb-5 pt-7" aria-live="polite">
+      {messages.map((message, index) => {
+        const question =
+          message.role === 'bot'
+            ? [...messages.slice(0, index)].reverse().find((item) => item.role === 'user')?.text
+            : undefined
+        return (
+          <MessageRow
+            key={message.id}
+            m={message}
+            onRetry={question ? () => onRetry(question) : undefined}
+          />
+        )
+      })}
       <div ref={bottomRef} />
     </div>
   )

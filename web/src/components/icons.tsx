@@ -80,3 +80,25 @@ export const IconCopy = ({ className = '' }: { className?: string }) => (
     <path d="M5 15V5a2 2 0 0 1 2-2h10" />
   </svg>
 )
+
+export const IconStop = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+export const IconRetry = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M20 7v5h-5" />
+    <path d="M4 17v-5h5" />
+    <path d="M6.1 8.2A7 7 0 0 1 18.7 7L20 12" />
+    <path d="M17.9 15.8A7 7 0 0 1 5.3 17L4 12" />
+  </svg>
+)
+
+export const IconShield = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M12 3 20 6v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-3Z" />
+    <path d="m8.5 12 2.2 2.2 4.8-5" />
+  </svg>
+)

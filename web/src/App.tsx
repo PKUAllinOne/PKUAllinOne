@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Sidebar from './components/Sidebar'
 import Welcome from './components/Welcome'
 import MessageList from './components/MessageList'
 import Composer from './components/Composer'
-import { IconMenu } from './components/icons'
+import { IconMenu, IconShield } from './components/icons'
 import { streamChat } from './api/chat'
 import type { Conversation, Message } from './types'
 
@@ -26,6 +26,7 @@ export default function App() {
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const requestRef = useRef<AbortController | null>(null)
 
   // 会话历史只存浏览器本地（多轮持久化是后端后置端点，前端不碰契约外接口）
   useEffect(() => {
@@ -47,6 +48,8 @@ export default function App() {
   const ask = async (question: string) => {
     const q = question.trim()
     if (busy || !q) return
+    const controller = new AbortController()
+    requestRef.current = controller
     setBusy(true)
 
     // 首轮提问即创建会话（标题取首问前 20 字）
@@ -70,6 +73,7 @@ export default function App() {
     )
 
     let got = ''
+    let streamFailed = false
     try {
       await streamChat(q, {
         onToken: (t) => {
@@ -78,24 +82,54 @@ export default function App() {
         },
         onSources: (items) => patchMessage(convId!, botMsg.id, { sources: items }),
         onDone: () => patchMessage(convId!, botMsg.id, { done: true }),
-        onError: (msg) =>
-          patchMessage(convId!, botMsg.id, { error: true, text: msg, done: true }),
-      })
-      if (!got) {
+        onError: (msg) => {
+          streamFailed = true
+          patchMessage(convId!, botMsg.id, { error: true, text: msg, done: true })
+        },
+      }, controller.signal)
+      if (!streamFailed && !got) {
         patchMessage(convId!, botMsg.id, { text: '（空回复）', done: true })
-      } else {
+      } else if (!streamFailed) {
         patchMessage(convId!, botMsg.id, { done: true })
       }
     } catch {
-      // 断网 / 后端崩溃 / 超时的兜底（契约④：绝不允许白屏或卡死）
-      patchMessage(convId!, botMsg.id, {
-        error: true,
-        text: got ? got + '\n（连接中断，请重试）' : '连接失败，请稍后重试。',
-        done: true,
-      })
+      if (controller.signal.aborted) {
+        patchMessage(convId!, botMsg.id, {
+          error: false,
+          stopped: true,
+          text: got || '已停止生成。',
+          done: true,
+        })
+      } else {
+        // 断网 / 后端崩溃 / 超时的兜底（契约④：绝不允许白屏或卡死）
+        patchMessage(convId!, botMsg.id, {
+          error: true,
+          text: got ? got + '\n\n回答中断，请重试。' : '连接失败，请稍后重试。',
+          done: true,
+        })
+      }
     } finally {
+      if (requestRef.current === controller) requestRef.current = null
       setBusy(false)
     }
+  }
+
+  const handleStop = () => {
+    requestRef.current?.abort()
+  }
+
+  const handleRetry = (question: string) => {
+    if (busy || !currentId) return
+    setConversations((prev) =>
+      prev.map((conversation) => {
+        if (conversation.id !== currentId) return conversation
+        const messages = [...conversation.messages]
+        while (messages.length && messages[messages.length - 1].role !== 'user') messages.pop()
+        if (messages.length) messages.pop()
+        return { ...conversation, messages }
+      }),
+    )
+    void ask(question)
   }
 
   const handleNew = () => {
@@ -105,19 +139,23 @@ export default function App() {
   }
 
   const handleDelete = (id: string) => {
+    if (busy) return
     setConversations((prev) => prev.filter((c) => c.id !== id))
     if (currentId === id) setCurrentId(null)
   }
 
   return (
-    <div className="flex h-full overflow-hidden bg-white">
+    <div className="flex h-full overflow-hidden bg-[#fbfaf9]">
       {/* 移动端遮罩 */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-20 bg-black/30 md:hidden" onClick={() => setSidebarOpen(false)} />
+        <div
+          className="fixed inset-0 z-20 bg-[#171313]/30 backdrop-blur-[2px] md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
       )}
 
       <div
-        className={`fixed inset-y-0 left-0 z-30 md:static md:flex ${
+        className={`fixed inset-y-0 left-0 z-30 shadow-2xl md:static md:flex md:shadow-none ${
           sidebarOpen ? 'flex' : 'hidden'
         }`}
       >
@@ -137,30 +175,50 @@ export default function App() {
         />
       </div>
 
-      <main className="flex h-full min-w-0 flex-1 flex-col">
+      <main className="workspace-canvas flex h-full min-w-0 flex-1 flex-col">
         {/* 顶栏 */}
-        <header className="flex h-[52px] flex-shrink-0 items-center gap-2.5 border-b border-line px-[22px]">
+        <header className="flex h-16 flex-shrink-0 items-center gap-3 border-b border-line/90 bg-white/90 px-4 backdrop-blur-sm md:px-6">
           <button
             onClick={() => setSidebarOpen(true)}
             title="展开侧栏"
-            className="flex h-[30px] w-[30px] items-center justify-center rounded-lg text-ink-2 hover:bg-[#ececee] hover:text-ink md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-2 transition-colors hover:bg-[#f3efed] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon md:hidden"
           >
             <IconMenu className="h-[18px] w-[18px]" />
           </button>
-          <div className="ml-auto flex items-center gap-1.5 rounded-full bg-maroon-soft px-[11px] py-[5px] text-[12.5px] text-ink-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-maroon" />
-            答案只来自知识库 · 教务部通知
+          <div className="flex min-w-0 items-center gap-2 md:hidden">
+            <span className="h-2 w-2 rounded-full bg-maroon" />
+            <span className="truncate text-sm font-semibold text-ink">北大百事通</span>
+          </div>
+          <div className="hidden min-w-0 items-center gap-3 md:flex">
+            <span className="flex items-center gap-2 text-[13px] font-medium text-ink-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#2f7d61]/25" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2f7d61]" />
+              </span>
+              知识库在线
+            </span>
+            <span className="h-4 w-px bg-line" />
+            <span className="truncate text-[13px] text-ink-3">{current?.title ?? '新对话'}</span>
+          </div>
+          <div className="ml-auto flex items-center gap-2 rounded-full border border-[#eadfdd] bg-[#fbf7f6] px-3 py-1.5 text-[12px] text-ink-2">
+            <IconShield className="h-3.5 w-3.5 text-maroon" />
+            <span className="hidden sm:inline">答案可溯源 · 教务知识库</span>
+            <span className="sm:hidden">可溯源</span>
           </div>
         </header>
 
         {/* 消息区 */}
         <div className="nice-scroll flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-[820px] px-6 max-md:px-3.5">
-            {current && current.messages.length ? <MessageList messages={current.messages} /> : <Welcome onAsk={ask} />}
+          <div className="mx-auto max-w-[860px] px-6 max-md:px-4">
+            {current && current.messages.length ? (
+              <MessageList messages={current.messages} onRetry={handleRetry} />
+            ) : (
+              <Welcome onAsk={ask} />
+            )}
           </div>
         </div>
 
-        <Composer busy={busy} onSend={ask} />
+        <Composer busy={busy} onSend={ask} onStop={handleStop} />
       </main>
     </div>
   )

@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 
 const INLINE_RE = /(\*\*[^*]+\*\*|`[^`]+`|\[\d{1,2}\])/g
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+function renderInline(text: string, keyPrefix: string, sourcePrefix: string): ReactNode[] {
   return text.split(INLINE_RE).map((part, i) => {
     const key = `${keyPrefix}-${i}`
     if (part.startsWith('**') && part.endsWith('**')) {
@@ -25,7 +25,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       return (
         <a
           key={key}
-          href={`#src-${n}`}
+          href={`#${sourcePrefix}-${n}`}
           title={`跳转到来源 ${n}`}
           className="mx-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-[5px] bg-maroon-soft px-1 align-[1px] text-[11px] font-semibold text-maroon hover:underline"
         >
@@ -37,7 +37,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   })
 }
 
-export function renderMarkdown(text: string): ReactNode {
+export function renderMarkdown(text: string, sourcePrefix = 'src'): ReactNode {
   const blocks = text.replace(/\r\n/g, '\n').split(/\n{2,}/)
   return blocks.map((raw, bi) => {
     const block = raw.trim()
@@ -48,7 +48,7 @@ export function renderMarkdown(text: string): ReactNode {
         <ul key={bi} className="my-1 list-none pl-0">
           {lines.map((l, li) => (
             <li key={li} className="relative my-1 pl-4 before:absolute before:left-[3px] before:top-[11px] before:h-1 before:w-1 before:rounded-full before:bg-maroon">
-              {renderInline(l.replace(/^\s*[-*]\s+/, ''), `${bi}-${li}`)}
+              {renderInline(l.replace(/^\s*[-*]\s+/, ''), `${bi}-${li}`, sourcePrefix)}
             </li>
           ))}
         </ul>
@@ -59,7 +59,7 @@ export function renderMarkdown(text: string): ReactNode {
         {block.split('\n').map((line, li) => (
           <span key={li}>
             {li > 0 && <br />}
-            {renderInline(line, `${bi}-${li}`)}
+            {renderInline(line, `${bi}-${li}`, sourcePrefix)}
           </span>
         ))}
       </p>

@@ -14,6 +14,8 @@
 
 **对接后端 HTTP**：先读 [docs/api/对外接口-Phase1.md](docs/api/对外接口-Phase1.md)（本期已实现 / 未实现一览），字段权威见 [`contracts/openapi.yaml`](contracts/openapi.yaml)，联调示例见 [docs/roles/后端服务-联调指南.md](docs/roles/后端服务-联调指南.md)。
 
+**前端开发与接口调用**：启动方式、SSE 事件、来源字段和组件职责见 [web/README.md](web/README.md)。
+
 ## 环境配置（clone 后先做一次）
 
 先安装 [uv](https://docs.astral.sh/uv/) 和 Node.js 18+；只有冒险模式需要 Docker。
@@ -64,7 +66,7 @@ uv run uvicorn server.api.main:app --port 8000
 | `server/retrieval/` | 向量化入库 + 检索（契约③） | RAG 架构 |
 | `server/agent/` | 问答编排与提示词 | Agent 岗 |
 | `server/api/` | FastAPI 服务、SSE 流式接口（契约④） | 后端服务 |
-| `web/` | 聊天前端（React + Vite + Tailwind） | 前端 |
+| `web/` | 聊天前端（React + Vite + Tailwind），使用说明见 [web/README.md](web/README.md) | 前端 |
 | `core/` | 共享基础设施：配置、数据库、embedding、LLM 客户端与回放 fixtures | 全员共护 |
 | `eval/` | 评测集（契约⑤，人工标注资产，进 git） | 数据域负责人出题、全员共用 |
 | `deploy/` | `.env` 模板、docker-compose（pgvector） | 后端服务 |
