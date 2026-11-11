@@ -1,5 +1,12 @@
-# 各自本地起 pgvector 开发库（规划文档 8.4：不维护共享开发库）
-# 用法：docker compose -f deploy/docker-compose.yml up -d
+# 本地开发 / Demo 容器编排（规划文档 8.4：各自本地起库，不维护共享开发库）
+#
+# 放映模式（默认 MOCK）：可只起 api —— docker compose -f deploy/docker-compose.yml up -d api
+# 冒险模式：cp deploy/.env.example .env 后填 key，MOCK_*=0，并 up db + api
+#
+# 从仓库根目录推荐：
+#   cp deploy/.env.example .env
+#   docker compose -f deploy/docker-compose.yml --env-file .env up -d --build
+
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -17,6 +24,36 @@ services:
       interval: 3s
       timeout: 3s
       retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: pku-demo-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      # 容器内访问 pgvector 用服务名 db（覆盖 .env 里的 localhost）
+      DATABASE_URL: postgresql://pku:pku@db:5432/pku_demo
+      MOCK_LLM: ${MOCK_LLM:-1}
+      MOCK_SEARCH: ${MOCK_SEARCH:-1}
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'python -c "import urllib.request; urllib.request.urlopen(''http://127.0.0.1:8000/api/health'', timeout=2)"',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
 volumes:
   pgdata:

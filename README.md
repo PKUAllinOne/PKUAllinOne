@@ -12,6 +12,8 @@
 
 给 AI 编程助手看的组规（红线、领地划分）在 [AGENTS.md](AGENTS.md)。
 
+**对接后端 HTTP**：先读 [docs/api/对外接口-Phase1.md](docs/api/对外接口-Phase1.md)（本期已实现 / 未实现一览），字段权威见 [`contracts/openapi.yaml`](contracts/openapi.yaml)，联调示例见 [docs/roles/后端服务-联调指南.md](docs/roles/后端服务-联调指南.md)。
+
 ## 环境配置（clone 后先做一次）
 
 先安装 [uv](https://docs.astral.sh/uv/) 和 Node.js 18+；只有冒险模式需要 Docker。
