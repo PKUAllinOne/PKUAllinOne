@@ -49,6 +49,21 @@ class Client:
     def status(self):
         return self.request(self.base + "/api/mail/un_read")
 
+    def search(self, keyword, page=1, limit=5):
+        if not keyword.strip() or page < 1 or not 1 <= limit <= 20:
+            raise LoginError("关键词不能为空，page 必须大于零，limit 必须为 1–20。")
+        result = self.request(self.base + "/chapi/api/v3/hole/list_comments?" + urlencode({
+            "keyword": keyword.strip(), "page": page, "limit": limit, "comment_limit": 0,
+        }))
+        if not isinstance(result, dict) or result.get("code") != 20000:
+            raise LoginError("搜索未成功，请先用 whoami 检查会话，或稍后重试。")
+        data = result.get("data")
+        if (not isinstance(data, dict) or not isinstance(data.get("list"), list)
+                or any(not isinstance(row, dict) for row in data["list"])):
+            raise LoginError("搜索响应格式异常。")
+        return {"keyword": keyword.strip(), "page": page, "limit": limit,
+                "total": data.get("total"), "items": data["list"]}
+
     def login(self, username, password, ask=input):
         result = self.request(self.iaaa, {
             "appid": self.appid, "userName": username, "password": password,
