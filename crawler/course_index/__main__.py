@@ -23,7 +23,7 @@ import random
 import time
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -92,7 +92,7 @@ def build_links(course_id: str, providers: list[dict], probe: bool) -> list[dict
                 "requires_login": ("/login" in final_url) if probe else None,
                 "status": status,
                 "final_url": final_url if probe else None,
-                "checked_at": date.today().isoformat(),
+                "checked_at": datetime.now(TZ).date().isoformat(),
             }
         )
         if probe:
@@ -135,7 +135,7 @@ def main() -> None:
         / "data"
         / "raw"
         / "course_index"
-        / date.today().isoformat()
+        / datetime.now(TZ).date().isoformat()
         / "course_index.jsonl"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
