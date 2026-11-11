@@ -71,3 +71,19 @@ def test_source_exhausted(monkeypatch, tmp_path):
 def test_reject_target_without_review(tmp_path):
     with pytest.raises(ValueError, match="review"):
         run(tmp_path / "demo", ["校园网"], synthetic=True, target_chunks=1)
+
+
+@pytest.mark.parametrize("decision", ["drop", "error"])
+def test_document_keep_cannot_bypass_chunk_review(monkeypatch, tmp_path, decision):
+    setup(monkeypatch)
+
+    def reviewer(doc):
+        return {"decision": "keep" if doc["content"].startswith("# ") else decision,
+                "reasons": ["fixture"]}
+
+    reviewer.model = "fixture"
+    monkeypatch.setattr("scripts.treehole_demo.Reviewer", lambda: reviewer)
+    report = run(tmp_path / "demo", ["校园网"], review=True, target_chunks=1, max_pages=1)
+    assert report["documents"] == 0
+    assert report["chunks"] == 0
+    assert report["target_reached"] is False
