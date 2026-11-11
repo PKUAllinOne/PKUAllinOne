@@ -2,17 +2,25 @@
 
 import argparse
 import getpass
+import json
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from .client import Client, LoginError, load_session, save_session, session_path
+from .threads import comments, post, search_threads, thread
 
 
 def main():
     parser = argparse.ArgumentParser(description="树洞本地认证（不连接 AllinOne 网页登录）")
-    parser.add_argument("command", choices=["login", "whoami", "logout"])
+    parser.add_argument("command", choices=[
+        "login", "whoami", "logout", "search", "post", "comments", "thread", "collect",
+    ])
+    parser.add_argument("keyword", nargs="?", help="search 的关键词")
+    parser.add_argument("--page", type=int, default=1)
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--max-comments", type=int, default=40)
     args = parser.parse_args()
     load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     try:
@@ -22,13 +30,34 @@ def main():
             print("已清除本地会话（不会撤销服务端会话）。")
             return 0
         client = Client()
-        if args.command == "whoami":
+        if args.command not in ("login", "logout"):
             client.token = load_session(path)
             if not client.token:
                 raise LoginError("尚无本地会话，请先运行 login。")
             if client.status().get("success") is not True:
                 raise LoginError("会话已失效或仍需验证，请运行 login。")
-            print("登录态有效。")
+            if args.command in ("search", "collect"):
+                if not args.keyword:
+                    raise LoginError("请提供搜索关键词。")
+                if args.command == "search":
+                    result = client.search(args.keyword, page=args.page, limit=args.limit)
+                else:
+                    result = search_threads(client, args.keyword, args.limit, args.max_comments)
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            elif args.command in ("post", "comments", "thread"):
+                try:
+                    pid = int(args.keyword or "")
+                except ValueError:
+                    raise LoginError("请提供有效帖子 ID。") from None
+                if args.command == "post":
+                    result = post(client, pid)
+                elif args.command == "comments":
+                    result = comments(client, pid, args.max_comments)
+                else:
+                    result = thread(client, pid, args.max_comments)
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print("登录态有效。")
             return 0
         username = os.getenv("TREEHOLE_USERNAME") or input("学号：").strip()
         password = getpass.getpass("密码（不显示）：")
