@@ -1,0 +1,2 @@
+# Preserve raw crawl bytes across Windows/Linux so SHA-256 checks remain valid.
+data/raw/jiaowu-web/dean.pku.edu.cn/2026-11-11-demo/*.html -text
