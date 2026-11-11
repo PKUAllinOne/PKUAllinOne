@@ -2,9 +2,12 @@
 // 前端只认识契约④，不依赖 server/ 里的任何内部结构。
 
 export interface Source {
+  citation_id?: string
   title: string
   url: string
   snippet: string
+  source_type?: string
+  access_required?: boolean
 }
 
 export type Role = 'user' | 'bot'
@@ -16,6 +19,7 @@ export interface Message {
   sources: Source[]
   done: boolean
   error: boolean
+  stopped?: boolean
 }
 
 export interface Conversation {
