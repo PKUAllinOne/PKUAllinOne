@@ -23,6 +23,8 @@ PR #12 合入 feat/treehole-clean-review，尚不代表清洗演示已经进入 
 ```
 
 讲解顺序：本人短信登录→确认会话有效→关键词发现帖子→读取正文和相关评论。
+login负责认证并保存加密会话；whoami检查会话；search只返回搜索结果；
+collect进一步读取最多limit个帖子的正文和每帖最多max-comments条评论，均不生成chunk。
 comments.complete=false 表示采样上限或失败，不可据此判断社区没有其他意见。
 上述命令不主动落盘原文，但终端滚屏可留存。它们不调用 LLM 或 embedding，
 也不代表主项目 Agent 已能实时调用树洞。没有结果时请按真实情况展示。
@@ -89,3 +91,18 @@ source_type=community；source_url目前是树洞入口，extra.thread_id用于�
 ```
 
 测试使用合成配置/回放，不依赖真实key，不自动上传帖子给模型。
+
+## 六、已有 chunk → embedding 命令演示
+
+先运行第二节的生成chunk命令。下面读取其已有产物，不重复爬取或审核：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.treehole_embed --chunks "$HOME\desktop\treehole-demo\handoff-run-01\chunks.jsonl" --output "$HOME\desktop\treehole-demo\handoff-run-01\embeddings.jsonl"
+```
+
+替换为你的实际目录；输出文件必须不存在且在仓库外。若演示使用target-03，两个路径都改为target-03。
+在本地.env配置SILICONFLOW_API_KEY；默认服务为硅基流动、模型BAAI/bge-m3。
+DeepSeek官方聊天key不能代替；也可使用已准备好的本地BGE-M3与依赖。
+运行会将chunk文字发送给配置的embedding服务，可能产生费用；失败后现有工具尝试本地模型。
+成功显示vectors和dimension（1024），文件保留chunk_id、doc_id、model、embedding对应关系。
+不会写数据库、不会修改原chunk或原report.json；入库和授权检索仍由RAG接手。
