@@ -18,8 +18,9 @@ os.environ["MOCK_SEARCH"] = "0"
 
 from core.config import ROOT
 from core.llm import chat_stream
-from server.agent.prompts import render_context
-from server.retrieval.search import search
+from server.agent.graph import MAX_SOURCES, collect_hits
+from server.agent.prompts import build_messages
+from server.agent.sources import group_by_source
 
 SEARCH_FIXTURES = ROOT / "server" / "retrieval" / "fixtures" / "search"
 LLM_FIXTURES = ROOT / "core" / "llm" / "fixtures"
@@ -39,7 +40,8 @@ def main() -> None:
     recorded = datetime.now(UTC).isoformat(timespec="seconds")
 
     for i, q in enumerate(QUESTIONS, start=1):
-        chunks = search(q, top_k=3)
+        # 走 Agent 的真实路径：两路检索 → 按来源归并编号 → 与线上同一份 prompt
+        hits = collect_hits(q)
         (SEARCH_FIXTURES / f"q{i}.json").write_text(
             json.dumps(
                 {
@@ -50,7 +52,7 @@ def main() -> None:
                         "recorded_at": recorded,
                     },
                     "question": q,
-                    "chunks": chunks,
+                    "chunks": hits,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -58,15 +60,8 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        messages = [
-            {"role": "system", "content": "占位（record 不经 graph，直接用 render_context）"},
-            {"role": "user", "content": q},
-        ]
-        context = render_context(chunks)
-        from server.agent.prompts import PROMPT_TEMPLATE
-
-        messages[0]["content"] = PROMPT_TEMPLATE.format(chunks=context)
-        tokens = list(chat_stream(messages))
+        materials = group_by_source(hits)[:MAX_SOURCES]
+        tokens = list(chat_stream(build_messages(q, materials)))
 
         lines = [
             json.dumps(
@@ -86,7 +81,7 @@ def main() -> None:
         (LLM_FIXTURES / f"q{i}.stream.jsonl").write_text(
             "\n".join(lines) + "\n", encoding="utf-8"
         )
-        print(f"q{i} 录制完成：{len(chunks)} 条检索、{len(tokens)} 段生成")
+        print(f"q{i} 录制完成：{len(hits)} 条检索、{len(materials)} 份资料、{len(tokens)} 段生成")
 
     print("全部录制完成。提醒：q2 建议手工打磨（chunks 置空 + 拒答措辞逐字校对）。")
 

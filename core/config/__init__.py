@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")  # 显式从仓库根加载
 
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "")
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://pku:pku@localhost:5432/pku_demo")
 
