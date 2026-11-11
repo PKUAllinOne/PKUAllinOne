@@ -1,0 +1,14 @@
+[
+  {
+    "key": "plib",
+    "label": "Plib 课程资料",
+    "url": "https://e.pkuhub.cn/course/{course_id}",
+    "enabled": true
+  },
+  {
+    "key": "pinzhi",
+    "label": "课程测评（站点维护中，暂不探测）",
+    "url": "https://courses.pinzhixiaoyuan.com/",
+    "enabled": false
+  }
+]

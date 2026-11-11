@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2022-12/schema",
+  "$id": "contracts/course_index.schema.json",
+  "title": "CourseIndexRecord（课程资源索引记录）",
+  "description": "课程号到外部资源入口的指向关系。本契约只约束「指针 + 可达性状态」，不承载任何外站正文、资料文件或评论内容；课程元数据本体仍以 contracts/course.schema.json 为准。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["course_id", "name", "links", "source_url", "updated_at", "extra"],
+  "properties": {
+    "course_id": { "type": "string", "minLength": 1 },
+    "name": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "与 course.schema.json 的 name 同源；元数据尚未 join 到时为 null，最终交付前必须补全。"
+    },
+    "department": { "type": ["string", "null"] },
+    "teachers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "credits": { "type": ["number", "null"], "minimum": 0 },
+    "semesters": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "该课程号出现过的学期；索引层不按学期拆记录。"
+    },
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "description": "外部资源入口。只存 URL 与可达性，不存内容快照。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "label", "url", "requires_login", "checked_at"],
+        "properties": {
+          "provider": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "requires_login": {
+            "type": ["boolean", "null"],
+            "description": "探测到跳转登录页为 true；未探测为 null。"
+          },
+          "status": { "type": ["integer", "null"] },
+          "final_url": { "type": ["string", "null"], "format": "uri" },
+          "checked_at": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "source_url": { "type": "string", "format": "uri" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "extra": { "type": "object" }
+  }
+}

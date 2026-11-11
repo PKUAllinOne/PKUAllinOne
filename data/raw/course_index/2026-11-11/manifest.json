@@ -1,0 +1,11 @@
+{
+  "domain": "course_index",
+  "generated_at": "2026-11-11T22:16:32+08:00",
+  "courses": 5,
+  "named": 0,
+  "links": 5,
+  "requires_login": 5,
+  "providers": [
+    "plib"
+  ]
+}
