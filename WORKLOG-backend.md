@@ -119,5 +119,10 @@
 - stream_reply：request_id 日志 + retrieval_unavailable 映射
 - 测试：status 线格式、追溯字段；**未改** `server/retrieval/`（留给 feat/rag-baseline）
 
+### PR / merge 同步
+- 已 `merge origin/main`（含 RAG #1）→ `6f43e1b`，重跑 API 相关测试 **18 passed**
+- 已开 PR：**https://github.com/PKUAllinOne/PKUAllinOne/pull/2**
+- **尚未 merge 进 main**；需至少一人 review 后由有权限同学合并
+
 ### 待办派工
-- RAG 合入后再对 search 签名做二次联调；可选开 PR
+- 等 review；RAG 合入后的二次联调可在 PR 评论跟进
