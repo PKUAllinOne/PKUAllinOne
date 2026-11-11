@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+.python-runtime/
 .ruff_cache/
 web/node_modules/
 web/dist/
