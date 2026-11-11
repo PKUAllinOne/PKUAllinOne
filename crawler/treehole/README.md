@@ -36,3 +36,47 @@ Windows 也可用 `.\.venv\Scripts\python.exe -m pytest` 和
 客户端位于 client.py，不依赖 server 或 pipeline，未增加依赖、未改契约。
 协议参考 https://github.com/SunVapor/pku_treehole_search_skill ，独立实现。
 调用方可以使用 Client.login / status；不要记录认证响应、token 或带 token 的 URL。
+
+## 关键词搜索
+
+```powershell
+.\.venv\Scripts\python.exe -m crawler.treehole search "校园网" --limit 5
+.\.venv\Scripts\python.exe -m crawler.treehole search "校园网" --limit 5 --page 2
+```
+
+复用已保存的会话，先检查登录状态，再按关键词单页搜索。limit 范围为 1–20。
+输出 JSON，包括关键词、页码、总数和原始结果 items；没有结果时 items 为空数组。
+不在本地截断服务返回的正文，但搜索接口自身未必返回完整讨论串。
+当前不自动落盘真实帖子，终端输出同样属于受限资料，不应直接提交 Git。
+
+## 正文与评论（请求内存模式）
+
+```powershell
+# 将 123456 替换成搜索结果里的真实 pid
+.\.venv\Scripts\python.exe -m crawler.treehole post 123456
+.\.venv\Scripts\python.exe -m crawler.treehole comments 123456 --max-comments 40
+.\.venv\Scripts\python.exe -m crawler.treehole thread 123456 --max-comments 40
+# 一次搜索并读取最多 3 个讨论串
+.\.venv\Scripts\python.exe -m crawler.treehole collect "校园网" --limit 3 --max-comments 40
+```
+
+正文不做本地截断；评论按时间升序、固定每页 20 条读取，cid 去重。
+每串默认最多 40 条评论，允许指定 1–200 条。输出 `complete=false` 表示未取得全部评论，
+`reason=limit` 为数量上限，`fetch_failed` 为中途请求失败，`page_limit` 为页数上限。
+失败或缺失不能解释为没有人提出反对意见。帖子删除或不可访问时不复用旧内容。
+
+`threads.search_threads(client, keyword, limit, max_comments)` 是后续适配入口，返回
+局部 dict/list；采集代码不写文件、数据库、向量库，也不设置跨请求缓存。
+CLI 为验证而打印 JSON；终端滚屏及重定向仍可能保留文字，不能等同于安全销毁。
+Python 不保证立即擦除内存；请求结束释放引用是生命周期管理，不是物理内存清零。
+
+目标流程为：本次用户会话认证 → 关键词搜索 → 读取有限讨论串 → Agent 综合并标明
+社区经验、时间、分歧和采样不完整性 → 返回结论和最少必要来源 → 释放原文引用。
+当前尚未接入 Agent，也未调用 LLM。接入时由 retrieval 提供适配入口，不能让 agent
+直接依赖 crawler；共享网络能力需要按领地约定另行整理。服务不能复用开发者本地 token
+作为所有用户身份，必须使用当前用户自己的树洞授权。
+
+要实现“返回后不保存原文”，还需确保 Agent 的状态检查点、对话历史、HTTP 日志、
+错误报告、LLM 追踪均不记录抓取正文或评论。不使用持久化 checkpointer。
+发送给外部 LLM 还涉及其服务端留存，单靠本地内存模式不能保证外部零留存。
+最终答案可能概括原文；若答案进入聊天历史，它仍然会保留摘要，需要明确产品保留策略。
