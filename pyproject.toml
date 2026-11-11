@@ -30,7 +30,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 # 模块成熟后可拆成 uv workspace 多包（规划文档 8.1）；当前单一环境 = "全仓库统一"
-packages = ["core", "pipeline", "server"]
+packages = ["core", "pipeline", "server", "crawler"]
 
 [[tool.uv.index]]
 url = "https://mirrors.aliyun.com/pypi/simple/"
