@@ -1,75 +1,167 @@
-"""契约③ ingest 工具雏形：data/clean/*.jsonl → BGE-M3 向量化 → pgvector。
+"""契约③入库：全批预校验，按文档向量化，事务内替换该文档的全部 chunks。"""
 
-用法：uv run python -m server.retrieval.ingest
-前置：docker compose -f deploy/docker-compose.yml up -d；.env 配好 SILICONFLOW_API_KEY；
-     已跑过 pipeline.clean（产出已通过 contracts/ schema 校验）。
-
-契约③的设计：数据域负责人将来不碰数据库，只调这个工具完成"数据就位"；
-向量化模型全局只有一份（core/embeddings），离线入库与在线查询天然一致。
-"""
-
+import argparse
+import hashlib
 import json
+from collections import defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
 
 from core.config import DATA_DIR
-from core.db import connect, init_schema, vec_str
-from core.embeddings import embed_texts
+from core.db import connect, init_schema, psycopg, vec_str
+from core.embeddings import MODEL_NAME, EmbeddingError, embed_texts
+from server.retrieval.chunking import DEFAULT_CHUNKING, chunk_document
+from server.retrieval.types import IngestReport, RetrievalError
+from server.retrieval.validation import normalize_document, validate_record
 
 CLEAN_DIR = DATA_DIR / "clean"
+DOCUMENT_COLUMNS = (
+    "doc_id", "domain", "source_url", "department", "category", "title", "content",
+    "raw_path", "fetched_at", "cleaned_at", "extra", "source_type", "published_at", "content_hash",
+)
+UPSERT_DOCUMENT = (
+    f"INSERT INTO documents ({','.join(DOCUMENT_COLUMNS)}) "
+    f"VALUES ({','.join(['%s'] * len(DOCUMENT_COLUMNS))}) ON CONFLICT (doc_id) DO UPDATE SET "
+    + ",".join(f"{key}=EXCLUDED.{key}" for key in DOCUMENT_COLUMNS if key != "doc_id")
+)
+
+
+def _prepare(documents: list[dict], chunks: list[dict] | None):
+    if not isinstance(documents, list) or (chunks is not None and not isinstance(chunks, list)):
+        raise RetrievalError("invalid_input", "documents/chunks 必须为列表")
+    docs = [normalize_document(d) for d in documents]
+    ids = [d["doc_id"] for d in docs]
+    if len(ids) != len(set(ids)):
+        raise RetrievalError("invalid_input", "存在重复 doc_id")
+    actual = chunks if chunks is not None else [c for d in docs for c in chunk_document(d)]
+    grouped, chunk_ids, positions = defaultdict(list), set(), set()
+    for chunk in actual:
+        validate_record("chunk", chunk)
+        position = (chunk["doc_id"], chunk["order_in_doc"])
+        if chunk["chunk_id"] in chunk_ids or position in positions:
+            raise RetrievalError("invalid_input", "存在重复 chunk_id 或文档内顺序")
+        if chunk["doc_id"] not in ids:
+            raise RetrievalError("invalid_input", "chunk 引用不存在于本批的 document")
+        chunk_ids.add(chunk["chunk_id"])
+        positions.add(position)
+        grouped[chunk["doc_id"]].append(chunk)
+    if any(not grouped[doc_id] for doc_id in ids):
+        raise RetrievalError("invalid_input", "每份 document 至少需要一个非空 chunk")
+    return docs, grouped
+
+
+def _replace_document(document: dict, chunks: list[dict], vectors: list[list[float]]) -> None:
+    if len(chunks) != len(vectors):
+        raise RetrievalError("invalid_response", "向量数量与 chunk 数量不一致")
+    values = {**document,
+              "content_hash": hashlib.sha256(document["content"].encode()).hexdigest(),
+              "extra": psycopg.types.json.Jsonb(document["extra"])}
+    # connect 上下文提交/回滚整个文档；upsert 获得文档行锁，序列化同一文档的更新。
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(UPSERT_DOCUMENT, [values[key] for key in DOCUMENT_COLUMNS])
+        cur.execute(
+            "SELECT chunk_id FROM chunks WHERE chunk_id = ANY(%s) AND doc_id <> %s LIMIT 1",
+            ([c["chunk_id"] for c in chunks], document["doc_id"]),
+        )
+        if cur.fetchone():
+            raise RetrievalError("invalid_input", "chunk_id 已属于其他文档")
+        cur.execute("DELETE FROM chunks WHERE doc_id = %s", (document["doc_id"],))
+        cur.executemany(
+            """INSERT INTO chunks
+               (chunk_id, doc_id, text, heading, section_path, order_in_doc, extra, embedding)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s::vector)""",
+            [(c["chunk_id"], c["doc_id"], c["text"], c["heading"], c["section_path"],
+              c["order_in_doc"], psycopg.types.json.Jsonb(c["extra"]), vec_str(v))
+             for c, v in zip(chunks, vectors, strict=True)],
+        )
+
+
+def ingest(documents: list[dict], chunks: list[dict] | None = None) -> IngestReport:
+    """无效输入整批拒绝且不写库；运行期失败逐文档报告，保留该文档旧版本。"""
+    docs, grouped = _prepare(documents, chunks)
+    report = IngestReport(
+        document_count=len(docs), input_chunk_count=len(chunks) if chunks is not None else 0,
+        chunking={"mode": "default", **DEFAULT_CHUNKING} if chunks is None else {
+            "mode": "supplied", "configurations": [json.loads(value) for value in sorted({
+                json.dumps({k: c["extra"][k] for k in DEFAULT_CHUNKING if k in c["extra"]},
+                           sort_keys=True) for c in chunks
+            })],
+        },
+        embedding_model=MODEL_NAME, ingested_at=datetime.now(UTC).isoformat(),
+    )
+    if not docs:
+        return report
+    try:
+        with connect() as conn:
+            init_schema(conn)
+    except (psycopg.errors.ConnectionTimeout, psycopg.errors.QueryCanceled) as exc:
+        raise RetrievalError("timeout", "数据库初始化超时", True) from exc
+    except psycopg.Error as exc:
+        raise RetrievalError("unavailable", "数据库初始化失败", True) from exc
+    except ValueError as exc:
+        raise RetrievalError("invalid_config", "数据库连接配置无效") from exc
+    for document in docs:
+        doc_chunks = sorted(grouped[document["doc_id"]], key=lambda c: c["order_in_doc"])
+        try:
+            vectors = embed_texts([c["text"] for c in doc_chunks])
+            _replace_document(document, doc_chunks, vectors)
+        except (EmbeddingError, RetrievalError, psycopg.Error, TimeoutError) as exc:
+            if isinstance(exc, (TimeoutError, psycopg.errors.QueryCanceled,
+                                psycopg.errors.ConnectionTimeout)):
+                exc = RetrievalError("timeout", "文档写入超时，旧版本已保留", True)
+            elif isinstance(exc, psycopg.IntegrityError):
+                exc = RetrievalError("invalid_input", "文档数据违反数据库约束")
+            report.failed += 1
+            report.failures.append({
+                "doc_id": document["doc_id"], "code": getattr(exc, "code", "unavailable"),
+                "message": getattr(exc, "message", "文档写入失败，旧版本已保留"),
+                "retryable": getattr(exc, "retryable", True),
+            })
+        else:
+            report.succeeded += 1
+            report.chunk_count += len(doc_chunks)
+    return report
+
+
+def _read_jsonl(path: Path) -> list[dict]:
+    try:
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
+                if line.strip()]
+    except (OSError, ValueError) as exc:
+        raise RetrievalError("invalid_input", f"无法读取 JSONL：{path.name}") from exc
+
+
+def load_clean_data(root: Path = CLEAN_DIR) -> tuple[list[dict], list[dict]]:
+    """分域目录优先；仅没有任何分域产物时读取旧 Demo，避免重复导入。"""
+    domains = sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+    folders = [p for p in domains if (p / "documents.jsonl").exists()
+               or (p / "chunks.jsonl").exists()]
+    if not folders:
+        folders = [root]
+    documents, chunks = [], []
+    for folder in folders:
+        domain_docs = _read_jsonl(folder / "documents.jsonl")
+        if folder != root and any(not isinstance(d, dict) or d.get("domain") != folder.name
+                                  for d in domain_docs):
+            raise RetrievalError("invalid_input", "目录名与 document.domain 不一致")
+        documents.extend(domain_docs)
+        chunks.extend(_read_jsonl(folder / "chunks.jsonl"))
+    return documents, chunks
 
 
 def main() -> None:
-    docs_path = CLEAN_DIR / "documents.jsonl"
-    chunks_path = CLEAN_DIR / "chunks.jsonl"
-    if not docs_path.exists() or not chunks_path.exists():
-        raise SystemExit("data/clean/ 下没有数据——先手工收集页面并跑 pipeline.clean（见其文件头说明）")
-
-    docs = [json.loads(l) for l in docs_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    chunks = [json.loads(l) for l in chunks_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-
-    print(f"向量化 {len(chunks)} 个 chunk（BGE-M3 @ 硅基流动）…")
-    vectors = embed_texts([c["text"] for c in chunks])
-
-    with connect() as conn:
-        init_schema(conn)
-        with conn.cursor() as cur:
-            cur.executemany(
-                """
-                INSERT INTO documents (doc_id, domain, source_url, department, category,
-                                       title, content, raw_path, fetched_at, cleaned_at, extra)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (doc_id) DO UPDATE
-                    SET content = EXCLUDED.content, cleaned_at = EXCLUDED.cleaned_at
-                """,
-                [
-                    (
-                        d["doc_id"], d["domain"], d["source_url"], d["department"],
-                        d["category"], d["title"], d["content"], d.get("raw_path"),
-                        d.get("fetched_at"), d.get("cleaned_at"),
-                        json.dumps(d.get("extra", {}), ensure_ascii=False),
-                    )
-                    for d in docs
-                ],
-            )
-            cur.executemany(
-                """
-                INSERT INTO chunks (chunk_id, doc_id, text, heading, section_path,
-                                    order_in_doc, embedding)
-                VALUES (%s,%s,%s,%s,%s,%s,%s::vector)
-                ON CONFLICT (chunk_id) DO UPDATE
-                    SET text = EXCLUDED.text, embedding = EXCLUDED.embedding
-                """,
-                [
-                    (
-                        c["chunk_id"], c["doc_id"], c["text"], c.get("heading"),
-                        c.get("section_path"), c.get("order_in_doc"), vec_str(v),
-                    )
-                    for c, v in zip(chunks, vectors)
-                ],
-            )
-
-    # 契约③：ingest 返回入库报告
-    print(f"入库完成：{len(docs)} 份 document、{len(chunks)} 个 chunk → pgvector")
-    print("下一步：uv run python record.py 录制三问的 fixtures")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=CLEAN_DIR)
+    args = parser.parse_args()
+    try:
+        report = ingest(*load_clean_data(args.data_dir))
+    except RetrievalError as exc:
+        print(json.dumps({"code": exc.code, "message": exc.message,
+                          "retryable": exc.retryable}, ensure_ascii=False))
+        raise SystemExit(1) from exc
+    print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    if report.failed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

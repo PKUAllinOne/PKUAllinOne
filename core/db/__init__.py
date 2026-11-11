@@ -3,9 +3,20 @@
 表结构改动需通知所有人（core 是大家的）。
 """
 
-import psycopg
+import os
+import sys
+from importlib import import_module
+from importlib.util import find_spec
 
 from core.config import DATABASE_URL
+
+# Windows 中已安装的 PyArrow 与 psycopg-binary 包含同名原生库；当前环境实测
+# driver 先加载会使后续 PyArrow import 发生 access violation。提前加载现有 Arrow，
+# 不新增此依赖、不加载模型；没有安装 Arrow 或非 Windows 时不做任何事。
+if sys.platform == "win32" and find_spec("pyarrow") is not None:
+    import_module("pyarrow")
+
+psycopg = import_module("psycopg")
 
 DDL_STATEMENTS = [
     # pgvector 镜像只带扩展二进制，不自动装——首次入库时激活
@@ -37,12 +48,25 @@ DDL_STATEMENTS = [
     )
     """,
     "CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id)",
+    # 兼容已有 Demo 库的加法迁移；不删除表或现有列。
+    "ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_type TEXT",
+    "ALTER TABLE documents ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ",
+    "ALTER TABLE documents ADD COLUMN IF NOT EXISTS content_hash TEXT",
+    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS extra JSONB DEFAULT '{}'",
+    """
+    UPDATE documents SET source_type = 'official'
+    WHERE source_type IS NULL AND domain = 'jiaowu-web'
+      AND source_url LIKE 'https://dean.pku.edu.cn/%'
+    """,
 ]
 
 
 def connect():
     """每人各自本地起的 pgvector（docker compose -f deploy/docker-compose.yml up -d）。"""
-    return psycopg.connect(DATABASE_URL)
+    return psycopg.connect(
+        DATABASE_URL, connect_timeout=int(os.getenv("RAG_DB_CONNECT_TIMEOUT", "5")),
+        options=f"-c statement_timeout={int(os.getenv('RAG_DB_STATEMENT_TIMEOUT_MS', '10000'))}",
+    )
 
 
 def init_schema(conn) -> None:

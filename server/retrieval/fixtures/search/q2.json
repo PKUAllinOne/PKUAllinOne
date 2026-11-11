@@ -4,7 +4,8 @@
     "real": "pgvector 向量检索（server/retrieval/search.py）",
     "owner": "开工后 RAG 架构岗接管替换",
     "recorded_at": "2026-10-05T02:45:50+00:00",
-    "note": "手工打磨（docs/roles/06 纪律）：真实 pgvector 检索返回 3 条低相关块，真实 DeepSeek 按 prompt 规则 2 拒答（见 llm fixture）。为让拒答画面干净、来源列表不误导，chunks 置空。"
+    "note": "手工打磨（docs/roles/06 纪律）：真实 pgvector 检索返回 3 条低相关块，真实 DeepSeek 按 prompt 规则 2 拒答（见 llm fixture）。为让拒答画面干净、来源列表不误导，chunks 置空。",
+    "metadata_note": "补齐已知教务 Demo 的来源元数据；原命中、分数及 recorded_at 保留，非重新录制。"
   },
   "question": "北大哪家食堂最好吃？",
   "chunks": []
