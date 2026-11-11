@@ -17,9 +17,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 os.environ.setdefault("MOCK_LLM", "1")
 os.environ.setdefault("MOCK_SEARCH", "1")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from server.api.main import app  # noqa: E402
+from server.api.main import app
 
 
 def _one(i: int) -> tuple[int, float, int]:

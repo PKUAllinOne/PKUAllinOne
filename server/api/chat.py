@@ -88,7 +88,7 @@ async def sse_chat_stream(
                 "request_id": request_id,
             },
         )
-    except Exception:  # noqa: BLE001 —— SSE 内异常须变为 error 事件
+    except Exception:  # SSE 内异常须变为 error 事件
         logger.exception("chat stream failed request_id=%s", request_id)
         yield format_sse(
             "error",

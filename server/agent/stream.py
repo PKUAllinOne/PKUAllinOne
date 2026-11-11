@@ -43,7 +43,7 @@ def stream_reply(
                 for delta in payload.values():
                     if isinstance(delta, dict) and "sources" in delta:
                         sources = list(delta["sources"])
-    except Exception as exc:  # noqa: BLE001 —— 须映射为契约 error 事件
+    except Exception as exc:  # 须映射为契约 error 事件
         code, retryable, user_message = _map_exception(exc)
         logger.exception(
             "stream_reply failed request_id=%s code=%s",
