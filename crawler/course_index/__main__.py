@@ -75,7 +75,7 @@ def head(url: str) -> tuple[int | None, str]:
             return resp.status, resp.geturl()
     except urllib.error.HTTPError as exc:
         return exc.code, url
-    except Exception:  # 网络异常，不影响产出，只标记未知
+    except (urllib.error.URLError, TimeoutError, OSError):  # 网络异常，标记未知
         return None, url
 
 
@@ -131,7 +131,12 @@ def main() -> None:
     out_path = (
         Path(args.out)
         if args.out
-        else ROOT / "data" / "raw" / "course_index" / date.today().isoformat() / "course_index.jsonl"
+        else ROOT
+        / "data"
+        / "raw"
+        / "course_index"
+        / date.today().isoformat()
+        / "course_index.jsonl"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -156,9 +161,7 @@ def main() -> None:
         "courses": len(records),
         "named": named,
         "links": sum(len(r["links"]) for r in records),
-        "requires_login": sum(
-            1 for r in records for link in r["links"] if link["requires_login"]
-        ),
+        "requires_login": sum(1 for r in records for link in r["links"] if link["requires_login"]),
         "providers": [p["key"] for p in providers],
     }
     out_path.with_name("manifest.json").write_text(
