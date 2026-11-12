@@ -51,9 +51,9 @@ def cited_ids(answer: str) -> set[str]:
 
 
 def to_sources(materials: list[dict], answer: str = "") -> list[dict]:
-    """落到契约④ 的 Source：只保留公开字段；正文有引用标记时只返回被引到的来源。
+    """落到契约④ 的 Source：只返回正文实际引用且编号匹配的来源。
 
-    模型整段没打编号时（例如拒答）不做过滤，避免把真实来源凭空丢掉。
+    模型整段没打编号时（例如拒答）返回空，避免把未被使用的召回展示成答案依据。
     """
     cited = cited_ids(answer)
     payload_fields = (
@@ -63,7 +63,7 @@ def to_sources(materials: list[dict], answer: str = "") -> list[dict]:
     items = [
         {key: material[key] for key in payload_fields if material.get(key) is not None}
         for material in materials
-        if not cited or material["citation_id"] in cited
+        if material["citation_id"] in cited
     ]
     for item in items:
         item.setdefault("access_required", False)
