@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1458" height="554" viewBox="0 0 1458 554" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1458" height="554" fill="#fafaf8"/>
+<text x="14.0" y="40.0" font-size="21" font-weight="700" fill="#1a1816" text-anchor="start">G · 流程与交付</text>
+<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">项目管理 + 机动 ｜ 详见 docs/roles/00-总览.md §3.6</text>
+<circle cx="1373.9" cy="34" r="5" fill="#b0761a"/>
+<text x="1383.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">进行中 5</text>
+<line x1="10" y1="64" x2="1448" y2="64" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
+<rect x="10" y="78" width="1438" height="34" fill="#f4f3f0"/>
+<text x="20.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">编号</text>
+<text x="108.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
+<text x="364.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">优先级</text>
+<text x="418.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">规模</text>
+<text x="452.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议负责</text>
+<text x="592.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">依赖</text>
+<text x="684.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">完成标准 / 已完成要点</text>
+<text x="1411.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
+<line x1="10" y1="112" x2="1448" y2="112" stroke="#d8d5d0" stroke-width="1"/>
+<rect x="10" y="112" width="1438" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="133.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-01</text>
+<text x="108.0" y="133.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课堂报告节点（11.19 / 12.10 / 12.22）</text>
+<rect x="343" y="122" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="134.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="134.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="134.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="592.0" y="134.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">各组进度</text>
+<text x="684.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 11.12 首次课堂报告已交付（HTML + PPTX + 讲稿 + 界面截图）</text>
+<text x="684.0" y="148.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 11.19：至少 60% 核心功能实现并可演示</text>
+<text x="684.0" y="164.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 12.10：至少 80% 核心功能实现，展示测试分析</text>
+<text x="684.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 12.22：总体成果展示与总结</text>
+<text x="684.0" y="196.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 每次报告前发一次进度盘点（由 backlog 状态列导出）</text>
+<text x="1411.0" y="134.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="210" x2="1448" y2="210" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="231.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-02</text>
+<text x="108.0" y="231.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">待决断清单收口</text>
+<rect x="343" y="220" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="232.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="232.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="452.0" y="232.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="592.0" y="232.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="684.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：认领表已收口（8 人到位，三个域已定）</text>
+<text x="684.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：00-总览.md §六 其余 6 条给出结论并写回（含日期与来源）</text>
+<text x="684.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：若结论改变契约或目录结构，同 PR 改 contracts/ 与相关文档</text>
+<text x="1411.0" y="232.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="276" x2="1448" y2="276" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="276" width="1438" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="297.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-03</text>
+<text x="108.0" y="297.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">阶段与交付文档</text>
+<rect x="343" y="286" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="298.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="298.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="298.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理 + 全员</text>
+<text x="592.0" y="298.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-S-05</text>
+<text x="684.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：开发计划、需求说明书、UI 设计稿、AI 辅助开发计划已成稿</text>
+<text x="684.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：概要/详细设计、面向对象分析设计文档齐全且与代码一致</text>
+<text x="684.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：测试分析报告（含用例清单、覆盖率说明、缺陷统计）</text>
+<text x="684.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：项目开发总结报告、AI 工具使用报告</text>
+<text x="684.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：12.27 前完成网盘提交，含分工说明与 GitHub 链接</text>
+<text x="1411.0" y="298.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="374" x2="1448" y2="374" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="395.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-04</text>
+<text x="108.0" y="395.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">契约与实现同步核查</text>
+<rect x="343" y="384" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="360.0" y="396.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="418.0" y="396.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="452.0" y="396.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="592.0" y="396.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">各组 PR</text>
+<text x="684.0" y="394.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：5 份 schema + openapi 落库，契约测试进 CI</text>
+<text x="684.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：逐个抽查 contracts/ 里的 schema/接口，代码都有实现与测试</text>
+<text x="684.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：docs/roles/01–05 与 contracts/ 无冲突</text>
+<text x="684.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：发现不一致开 issue 挂到责任人</text>
+<text x="1411.0" y="396.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="456" x2="1448" y2="456" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="456" width="1438" height="82" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="477.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-05</text>
+<text x="108.0" y="477.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">PR 规范执行</text>
+<rect x="343" y="466" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
+<text x="360.0" y="478.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="418.0" y="478.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="452.0" y="478.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="592.0" y="478.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="684.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：PR 模板写明契约自检与自测项</text>
+<text x="684.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：CI 跑 ruff + pytest 作为合并守门</text>
+<text x="684.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：PR 24 小时内有人响应；单 PR ≤ 400 行，超了要求拆分</text>
+<text x="684.0" y="524.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：合并前至少 1 人 approve</text>
+<text x="1411.0" y="478.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="538" x2="1448" y2="538" stroke="#eae7e2" stroke-width="1"/>
+</svg>

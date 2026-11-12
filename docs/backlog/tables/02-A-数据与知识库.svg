@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1458" height="798" viewBox="0 0 1458 798" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1458" height="798" fill="#fafaf8"/>
+<text x="14.0" y="40.0" font-size="21" font-weight="700" fill="#1a1816" text-anchor="start">A · 数据与知识库</text>
+<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">领地：crawler/&lt;域&gt;/、pipeline/&lt;域&gt;/ ｜ 产物格式遵守契约②，只加不改</text>
+<circle cx="1298.8" cy="34" r="5" fill="#b0761a"/>
+<text x="1308.8" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">进行中 4</text>
+<circle cx="1373.8999999999999" cy="34" r="5" fill="#d8d5d0"/>
+<text x="1383.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">未开始 3</text>
+<line x1="10" y1="64" x2="1448" y2="64" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
+<rect x="10" y="78" width="1438" height="34" fill="#f4f3f0"/>
+<text x="20.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">编号</text>
+<text x="108.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
+<text x="364.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">优先级</text>
+<text x="418.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">规模</text>
+<text x="452.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议负责</text>
+<text x="592.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">依赖</text>
+<text x="684.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">完成标准 / 已完成要点</text>
+<text x="1411.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
+<line x1="10" y1="112" x2="1448" y2="112" stroke="#d8d5d0" stroke-width="1"/>
+<rect x="10" y="112" width="1438" height="82" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="133.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-01</text>
+<text x="108.0" y="133.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">三个数据域的具体认领落定</text>
+<rect x="343" y="122" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="134.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="134.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="452.0" y="134.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="592.0" y="134.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="684.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：8 人认领表已收口，三个数据域已定</text>
+<text x="684.0" y="148.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：00-总览.md §四「认领人」列填上具体姓名</text>
+<text x="684.0" y="164.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：开发计划 B1–B3 / C1 负责人列同步</text>
+<text x="684.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：每人认领后 3 天内群里报备</text>
+<text x="1411.0" y="134.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="194" x2="1448" y2="194" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="215.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-02</text>
+<text x="108.0" y="215.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">教务域：扩到真实可答的规模</text>
+<rect x="343" y="204" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="216.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="216.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="216.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">教务域负责人</text>
+<text x="592.0" y="216.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="684.0" y="214.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已存 10 篇教务部公开页面（2026-10-03 批）+ 3 篇演示批次</text>
+<text x="684.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：扩到 ≥ 30 篇，覆盖 5 类（选退课/成绩毕业/培养方案/学费奖助/办事流程）</text>
+<text x="684.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：≥ 5 份培养方案 PDF 解析入库，回答「某专业要修哪些课」能给出正文出处</text>
+<text x="684.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：published_at 不拿抓取时间冒充，页面更新/修订时间单独记</text>
+<text x="684.0" y="278.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：crawl_log.jsonl 字段完整，失败批次不静默跳过</text>
+<text x="684.0" y="294.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：人工抽查 3 chunk/文档，条件时间链接未被截断</text>
+<text x="1411.0" y="216.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="308" x2="1448" y2="308" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="308" width="1438" height="114" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="329.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-03</text>
+<text x="108.0" y="329.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课程域：结构化课程记录入库</text>
+<rect x="343" y="318" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="330.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="330.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="330.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="592.0" y="330.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="684.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：course_index 指针层与 course_index.schema.json 落地</text>
+<text x="684.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：按 course.schema.json 产出 CourseRecord，通过 schema 校验</text>
+<text x="684.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：覆盖 ≥ 2 个学期，semester 明确，不混学期</text>
+<text x="684.0" y="376.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：course_index 的 name: null 补全率 100%（manifest 里看补全率）</text>
+<text x="684.0" y="392.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：抽 20 条与官网核对课号/课名/教师/学分</text>
+<text x="684.0" y="408.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：走 ingest_courses 幂等入库，重复执行不产生重复行</text>
+<text x="1411.0" y="330.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="422" x2="1448" y2="422" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="443.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-04</text>
+<text x="108.0" y="443.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课程域：课程介绍正文进知识库</text>
+<rect x="343" y="432" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="360.0" y="444.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="418.0" y="444.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="444.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="592.0" y="444.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-03</text>
+<text x="684.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· ≥ 30 门课介绍/大纲进 document+chunk，domain=course</text>
+<text x="684.0" y="458.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 「AI 概论讲什么」这类语义问题能检索到</text>
+<text x="684.0" y="474.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 与结构化记录用 course_id 关联，不重复采集元数据</text>
+<text x="1411.0" y="444.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="488" x2="1448" y2="488" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="488" width="1438" height="162" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="509.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-05</text>
+<text x="108.0" y="509.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">树洞域：讨论串进知识库（建议拆三块）</text>
+<rect x="343" y="498" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="360.0" y="510.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="418.0" y="510.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="452.0" y="510.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">树洞域负责人</text>
+<text x="592.0" y="510.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="684.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：树洞登录/搜索/正文/评论客户端，内存模式不落盘</text>
+<text x="684.0" y="524.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办 D-05a 采集落盘：进 data/raw/treehole/，沿用契约①字段</text>
+<text x="684.0" y="540.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办 D-05b 匿名化清洗：作者/头像/用户名不落库，保留主帖背景与时间戳</text>
+<text x="684.0" y="556.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办 D-05c 经验标注：source_type=community，与官方可区分</text>
+<text x="684.0" y="572.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：≥ 50 个讨论串入库，主帖背景在 chunk 可见</text>
+<text x="684.0" y="588.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：全库检索 username/头像 URL 零命中</text>
+<text x="684.0" y="604.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：access_required=true 在回答与 sources 标注需登录</text>
+<text x="684.0" y="620.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：已删除/无权限帖子不入库且不残留旧内容</text>
+<text x="684.0" y="636.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：用「有同学提到」表述，不概括成「大家都认为」</text>
+<text x="1411.0" y="510.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="650" x2="1448" y2="650" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="671.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-06</text>
+<text x="108.0" y="671.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">联系方式类结构化数据（电话/地点）</text>
+<rect x="343" y="660" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="360.0" y="672.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="418.0" y="672.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="672.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">教务域负责人</text>
+<text x="592.0" y="672.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02</text>
+<text x="684.0" y="670.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 整理 ≥ 20 条部门联系方式（部门/电话/地点/来源 URL）</text>
+<text x="684.0" y="686.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 每条可追到来源链接</text>
+<text x="684.0" y="702.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 与文档分开存放，不混进向量库</text>
+<text x="1411.0" y="672.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="716" x2="1448" y2="716" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="716" width="1438" height="66" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="737.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-07</text>
+<text x="108.0" y="737.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">数据更新机制（增量重爬）</text>
+<rect x="343" y="726" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
+<text x="360.0" y="738.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="418.0" y="738.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="452.0" y="738.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">数据域负责人 ×3</text>
+<text x="592.0" y="738.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02/03</text>
+<text x="684.0" y="736.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 重跑采集只处理新增或内容变化的页面（靠 content_hash）</text>
+<text x="684.0" y="752.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变化文档整篇替换旧 chunk，不留孤儿片段</text>
+<text x="684.0" y="768.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变更写进日志，能回答「这条信息何时更新」</text>
+<text x="1411.0" y="738.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="782" x2="1448" y2="782" stroke="#eae7e2" stroke-width="1"/>
+</svg>
