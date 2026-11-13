@@ -31,7 +31,7 @@
 - main 永远可用：改动一律走分支 + PR，至少一人 review 通过才能合并（目前仓库为私有，GitHub 免费版不支持强制分支保护，此条暂靠自觉；转公开后由项目管理岗在仓库设置里启用）；
 - 分支命名：`feat/<做什么>` / `fix/<修什么>` / `docs/<主题>`，小写、中划线分隔；
 - commit message：`feat|fix|docs|chore: 一句话说清改了什么`（中文即可）；
-- 单个 PR ≤ 400 行改动，太大了拆小；发 PR 按 `.github/PULL_REQUEST_TEMPLATE.md` 填。
+- 发 PR 按 `.github/PULL_REQUEST_TEMPLATE.md` 填。
 
 ## 测试
 

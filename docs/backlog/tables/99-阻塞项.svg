@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="566" viewBox="0 0 1136 566" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1136" height="566" fill="#fafaf8"/>
+<text x="14.0" y="40.0" font-size="22" font-weight="700" fill="#1a1816" text-anchor="start">阻塞项清单</text>
+<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">以下问题不解决，下游任务全部卡住 ｜ 需要拍板而非继续讨论</text>
+<line x1="10" y1="78" x2="1126" y2="78" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
+<rect x="10" y="92" width="1116" height="32" fill="#f4f3f0"/>
+<text x="28.0" y="112.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">#</text>
+<text x="56.0" y="112.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">阻塞内容</text>
+<text x="526.0" y="112.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">卡住了谁</text>
+<text x="776.0" y="112.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">需要谁拍板</text>
+<text x="996.0" y="112.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议解决时间</text>
+<rect x="10" y="124" width="1116" height="44" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="28.0" y="150.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">1</text>
+<text x="56.0" y="150.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">三个数据域各自由谁负责还没定（人已到位，域未分配）</text>
+<text x="526.0" y="150.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">BL-D-02~06、BL-E-01</text>
+<text x="776.0" y="150.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">项目管理召集短会</text>
+<text x="996.0" y="150.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">本周内</text>
+<line x1="10" y1="168" x2="1126" y2="168" stroke="#eae7e2" stroke-width="1"/>
+<text x="28.0" y="194.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">2</text>
+<text x="56.0" y="194.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">course.schema.json 的 semester 与 course_index 去重口径冲突</text>
+<text x="526.0" y="194.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">BL-D-03、BL-R-03</text>
+<text x="776.0" y="194.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">RAG + 课程域过会</text>
+<text x="996.0" y="194.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">本周内</text>
+<line x1="10" y1="212" x2="1126" y2="212" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="212" width="1116" height="44" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="28.0" y="238.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">3</text>
+<text x="56.0" y="238.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">树洞域合规边界（登录态/匿名化/能否入库）无全组结论</text>
+<text x="526.0" y="238.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">BL-D-05</text>
+<text x="776.0" y="238.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">全组讨论（红线）</text>
+<text x="996.0" y="238.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">本周内</text>
+<line x1="10" y1="256" x2="1126" y2="256" stroke="#eae7e2" stroke-width="1"/>
+<text x="28.0" y="282.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">4</text>
+<text x="56.0" y="282.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">精确查询走 query_table 还是先扩 search 的 filters</text>
+<text x="526.0" y="282.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">BL-R-03、BL-A-01</text>
+<text x="776.0" y="282.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">RAG + Agent 互审</text>
+<text x="996.0" y="282.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">11 月中</text>
+<line x1="10" y1="300" x2="1126" y2="300" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="300" width="1116" height="44" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="28.0" y="326.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">5</text>
+<text x="56.0" y="326.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">前端是否要上登录（OpenAPI 有鉴权路径，本期是否必须）</text>
+<text x="526.0" y="326.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">BL-S-01、BL-W-03</text>
+<text x="776.0" y="326.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">后端 + 前端 + PM</text>
+<text x="996.0" y="326.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">11 月中</text>
+<line x1="10" y1="344" x2="1126" y2="344" stroke="#eae7e2" stroke-width="1"/>
+<text x="28.0" y="370.0" font-size="12" font-weight="700" fill="#94070a" text-anchor="middle">6</text>
+<text x="56.0" y="370.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">演示数据进 git 的策略与数据量增长后的边界</text>
+<text x="526.0" y="370.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据全组</text>
+<text x="776.0" y="370.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">PM + 数据组</text>
+<text x="996.0" y="370.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="start">11 月中</text>
+<line x1="10" y1="388" x2="1126" y2="388" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="388" width="1116" height="44" fill="#ffffff" opacity=".35" rx="3"/>
+<text x="28.0" y="414.0" font-size="12" font-weight="700" fill="#9a928a" text-anchor="middle">7</text>
+<text x="56" y="414.0" font-size="11.5" fill="#9a928a" text-decoration="line-through">Agent 框架选型（LangGraph / LlamaIndex / Pydantic AI）</text>
+<text x="526.0" y="414.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="start">已定：LangGraph，骨架已上线</text>
+<text x="776.0" y="414.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="996.0" y="414.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">已解决</text>
+<line x1="10" y1="432" x2="1126" y2="432" stroke="#eae7e2" stroke-width="1"/>
+<text x="28.0" y="458.0" font-size="12" font-weight="700" fill="#9a928a" text-anchor="middle">8</text>
+<text x="56" y="458.0" font-size="11.5" fill="#9a928a" text-decoration="line-through">契约与代码同步机制（谁改契约谁通知）</text>
+<text x="526.0" y="458.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="start">已定：变更流程写进 00-总览.md §一</text>
+<text x="776.0" y="458.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="996.0" y="458.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">已解决</text>
+<line x1="10" y1="476" x2="1126" y2="476" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="476" width="1116" height="44" fill="#ffffff" opacity=".35" rx="3"/>
+<text x="28.0" y="502.0" font-size="12" font-weight="700" fill="#9a928a" text-anchor="middle">9</text>
+<text x="56" y="502.0" font-size="11.5" fill="#9a928a" text-decoration="line-through">演示模式与冒险模式的切换方式</text>
+<text x="526.0" y="502.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="start">已定：MOCK_LLM / MOCK_SEARCH 环境变量开关</text>
+<text x="776.0" y="502.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="996.0" y="502.0" font-size="11" font-weight="400" fill="#9a928a" text-anchor="start">已解决</text>
+<line x1="10" y1="520" x2="1126" y2="520" stroke="#eae7e2" stroke-width="1"/>
+<text x="14.0" y="552.0" font-size="10.5" font-weight="400" fill="#9a928a" text-anchor="start">数据源：docs/backlog/gen_backlog_table.py</text>
+</svg>

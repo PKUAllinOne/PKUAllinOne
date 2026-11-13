@@ -51,8 +51,8 @@ def test_sources_only_keep_cited_materials():
 
     cited = to_sources(materials, answer="结论见 [2]。")
     assert [s["citation_id"] for s in cited] == ["2"]
-    # 模型整段没打编号（含拒答）时不过滤，避免把真实来源凭空丢掉
-    assert len(to_sources(materials, answer="知识库里没有相关资料。")) == 2
+    # 模型整段没打编号（含拒答）时，召回资料未被实际引用，不应展示成答案依据
+    assert to_sources(materials, answer="知识库里没有相关资料。") == []
     assert all("text" not in s and "label" not in s for s in cited)
 
 

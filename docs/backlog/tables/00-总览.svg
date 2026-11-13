@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="1478" viewBox="0 0 992 1478" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="992" height="1478" fill="#fafaf8"/>
+<text x="14.0" y="40.0" font-size="22" font-weight="700" fill="#1a1816" text-anchor="start">PKUAllinOne Backlog 总览</text>
+<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">共 48 项任务 ｜ 优先级：P0 = 12.10 课堂报告前必须，P1 = 交付前必须，P2 = 有余量就做</text>
+<text x="14.0" y="80.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">规模 S/M/L 指工作体量而非工期；依赖列写前置任务编号</text>
+<rect x="14" y="96" width="241.0" height="14" fill="#2f7d5c"/>
+<text x="134.5" y="106.5" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">已完成 12</text>
+<rect x="255.0" y="96" width="381.6" height="14" fill="#b0761a"/>
+<text x="445.8" y="106.5" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">进行中 19</text>
+<rect x="636.5833333333333" y="96" width="341.4" height="14" fill="#d8d5d0"/>
+<text x="807.3" y="106.5" font-size="10" font-weight="700" fill="#5c5650" text-anchor="middle">未开始 17</text>
+<text x="14.0" y="128.0" font-size="12" font-weight="700" fill="#1a1816" text-anchor="start">整体完成度 25%（已完成 12 ｜ 进行中 19 ｜ 未开始 17）</text>
+<line x1="10" y1="126" x2="982" y2="126" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
+<rect x="10" y="140" width="972" height="32" fill="#f4f3f0"/>
+<text x="20.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">编号</text>
+<text x="112.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
+<text x="412.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">分组</text>
+<text x="573.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">优先级</text>
+<text x="629.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">规模</text>
+<text x="664.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议负责</text>
+<text x="814.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">依赖</text>
+<text x="943.0" y="160.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
+<line x1="10" y1="172" x2="982" y2="172" stroke="#d8d5d0" stroke-width="1"/>
+<rect x="10" y="172" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="189.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-05</text>
+<text x="112.0" y="189.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">上下文与多轮</text>
+<text x="412.0" y="189.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">问答编排</text>
+<rect x="555" y="177.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="189.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="189.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="189.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="189.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="189.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="198" x2="982" y2="198" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="215.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-01</text>
+<text x="112.0" y="215.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">契约体系与人话版文档</text>
+<text x="412.0" y="215.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="203.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="215.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="215.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="215.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="215.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="215.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="224" x2="982" y2="224" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="224" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="241.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-02</text>
+<text x="112.0" y="241.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">端到端链路跑通（放映 + 冒险双模式）</text>
+<text x="412.0" y="241.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="229.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="241.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="241.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="664.0" y="241.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">全员</text>
+<text x="814.0" y="241.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="241.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="250" x2="982" y2="250" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="267.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-03</text>
+<text x="112.0" y="267.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">后端契约④最小实现</text>
+<text x="412.0" y="267.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="255.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="267.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="267.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="267.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="267.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="267.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="276" x2="982" y2="276" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="276" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="293.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-04</text>
+<text x="112.0" y="293.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">Agent 固定流水线骨架</text>
+<text x="412.0" y="293.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="281.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="293.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="293.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="293.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="293.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="293.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="302" x2="982" y2="302" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="319.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-05</text>
+<text x="112.0" y="319.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">前端聊天页骨架</text>
+<text x="412.0" y="319.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="307.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="319.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="319.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="319.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="319.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="319.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="328" x2="982" y2="328" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="328" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="345.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-06</text>
+<text x="112.0" y="345.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">树洞本地登录与内容读取客户端</text>
+<text x="412.0" y="345.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="333.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="345.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="345.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="345.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">树洞域负责人</text>
+<text x="814.0" y="345.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="345.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="354" x2="982" y2="354" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="371.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-07</text>
+<text x="112.0" y="371.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">课程索引指针层与新增契约</text>
+<text x="412.0" y="371.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="359.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="371.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="371.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="371.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="814.0" y="371.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="371.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="380" x2="982" y2="380" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="380" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="397.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-08</text>
+<text x="112.0" y="397.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">测试与 CI 门禁</text>
+<text x="412.0" y="397.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="385.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="397.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="397.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="397.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">全员</text>
+<text x="814.0" y="397.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="397.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="406" x2="982" y2="406" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="423.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-B-09</text>
+<text x="112.0" y="423.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">文档与课堂报告材料</text>
+<text x="412.0" y="423.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已交付基线</text>
+<rect x="555" y="411.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="423.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="423.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="423.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="423.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="423.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="432" x2="982" y2="432" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="432" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="449.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-01</text>
+<text x="112.0" y="449.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">来源引用交互做完整</text>
+<text x="412.0" y="449.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="437.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="449.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="449.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="449.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="449.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="449.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="458" x2="982" y2="458" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="475.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-06</text>
+<text x="112.0" y="475.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">停止生成与重试</text>
+<text x="412.0" y="475.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="463.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="475.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="475.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="475.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="475.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="475.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="484" x2="982" y2="484" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="484" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="501.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-01</text>
+<text x="112.0" y="501.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">工具注册与工具选择</text>
+<text x="412.0" y="501.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">问答编排</text>
+<rect x="555" y="489.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="501.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="501.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="501.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="501.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-03</text>
+<text x="943.0" y="501.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="510" x2="982" y2="510" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="527.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-03</text>
+<text x="112.0" y="527.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">检索自检与重试</text>
+<text x="412.0" y="527.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">问答编排</text>
+<rect x="555" y="515.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="527.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="527.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="527.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="527.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-05/01</text>
+<text x="943.0" y="527.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="536" x2="982" y2="536" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="536" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="553.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-04</text>
+<text x="112.0" y="553.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">拒答策略与提示词版本化</text>
+<text x="412.0" y="553.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">问答编排</text>
+<rect x="555" y="541.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="553.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="553.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="553.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="553.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-A-03</text>
+<text x="943.0" y="553.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="562" x2="982" y2="562" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="579.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-01</text>
+<text x="112.0" y="579.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">三个数据域的具体认领落定</text>
+<text x="412.0" y="579.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="567.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="579.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="579.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="579.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="579.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="579.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="588" x2="982" y2="588" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="588" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="605.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-02</text>
+<text x="112.0" y="605.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">教务域：扩到真实可答的规模</text>
+<text x="412.0" y="605.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="593.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="605.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="605.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="605.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">教务域负责人</text>
+<text x="814.0" y="605.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="943.0" y="605.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="614" x2="982" y2="614" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="631.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-03</text>
+<text x="112.0" y="631.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">课程域：结构化课程记录入库</text>
+<text x="412.0" y="631.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="619.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="631.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="631.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="631.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="814.0" y="631.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="943.0" y="631.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="640" x2="982" y2="640" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="640" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="657.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-05</text>
+<text x="112.0" y="657.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">树洞域：讨论串进知识库（建议拆三块）</text>
+<text x="412.0" y="657.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="645.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="657.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="657.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="664.0" y="657.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">树洞域负责人</text>
+<text x="814.0" y="657.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-01</text>
+<text x="943.0" y="657.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="666" x2="982" y2="666" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="683.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-E-01</text>
+<text x="112.0" y="683.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">评测集扩到 60+ 题</text>
+<text x="412.0" y="683.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">评测与质量</text>
+<rect x="555" y="671.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="683.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="683.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="683.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">数据域 ×3 出题</text>
+<text x="814.0" y="683.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02/03</text>
+<text x="943.0" y="683.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="692" x2="982" y2="692" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="692" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="709.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-01</text>
+<text x="112.0" y="709.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">课堂报告节点（11.19 / 12.10 / 12.22）</text>
+<text x="412.0" y="709.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">流程与交付</text>
+<rect x="555" y="697.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="709.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="709.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="709.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="709.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">各组进度</text>
+<text x="943.0" y="709.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="718" x2="982" y2="718" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="735.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-02</text>
+<text x="112.0" y="735.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">待决断清单收口</text>
+<text x="412.0" y="735.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">流程与交付</text>
+<rect x="555" y="723.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="735.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="735.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="735.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="735.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="735.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="744" x2="982" y2="744" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="744" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="761.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-03</text>
+<text x="112.0" y="761.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">阶段与交付文档</text>
+<text x="412.0" y="761.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">流程与交付</text>
+<rect x="555" y="749.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="761.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="761.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="761.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理 + 全员</text>
+<text x="814.0" y="761.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-S-05</text>
+<text x="943.0" y="761.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="770" x2="982" y2="770" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="787.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-04</text>
+<text x="112.0" y="787.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">契约与实现同步核查</text>
+<text x="412.0" y="787.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">流程与交付</text>
+<rect x="555" y="775.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="787.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="787.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="787.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="787.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">各组 PR</text>
+<text x="943.0" y="787.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="796" x2="982" y2="796" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="796" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="813.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-P-05</text>
+<text x="112.0" y="813.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">PR 规范执行</text>
+<text x="412.0" y="813.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">流程与交付</text>
+<rect x="555" y="801.0" width="34" height="16" rx="8" fill="#6b7280" opacity=".13"/>
+<text x="572.0" y="813.0" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="629.0" y="813.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="813.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="813.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="813.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="822" x2="982" y2="822" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="839.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-05</text>
+<text x="112.0" y="839.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">检索质量信号</text>
+<text x="412.0" y="839.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="827.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="839.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="839.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="839.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="839.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-01</text>
+<text x="943.0" y="839.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="848" x2="982" y2="848" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="848" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="865.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-03</text>
+<text x="112.0" y="865.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">错误处理、日志与可观测性</text>
+<text x="412.0" y="865.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="853.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="865.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="865.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="865.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="865.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="865.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="874" x2="982" y2="874" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="891.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-04</text>
+<text x="112.0" y="891.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">限流与并发</text>
+<text x="412.0" y="891.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="879.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="891.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="891.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="891.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="891.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="891.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="900" x2="982" y2="900" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="900" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="917.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-06</text>
+<text x="112.0" y="917.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">部署文档与安装包</text>
+<text x="412.0" y="917.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="905.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="917.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="917.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="917.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="917.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-S-05</text>
+<text x="943.0" y="917.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="926" x2="982" y2="926" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="943.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-02</text>
+<text x="112.0" y="943.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">状态与异常反馈</text>
+<text x="412.0" y="943.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="931.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="943.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="943.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="943.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="943.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="943.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="952" x2="982" y2="952" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="952" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="969.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-05</text>
+<text x="112.0" y="969.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">移动端与多分辨率适配</text>
+<text x="412.0" y="969.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="957.0" width="34" height="16" rx="8" fill="#6b7280" opacity=".13"/>
+<text x="572.0" y="969.0" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="629.0" y="969.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="969.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="969.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="969.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="978" x2="982" y2="978" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="995.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-02</text>
+<text x="112.0" y="995.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">复合问题拆解</text>
+<text x="412.0" y="995.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">问答编排</text>
+<rect x="555" y="983.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="995.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="995.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="664.0" y="995.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="814.0" y="995.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-A-01</text>
+<text x="943.0" y="995.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1004" x2="982" y2="1004" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1004" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1021.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-04</text>
+<text x="112.0" y="1021.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">课程域：课程介绍正文进知识库</text>
+<text x="412.0" y="1021.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="1009.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1021.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1021.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1021.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="814.0" y="1021.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-03</text>
+<text x="943.0" y="1021.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1030" x2="982" y2="1030" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1047.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-06</text>
+<text x="112.0" y="1047.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">联系方式类结构化数据（电话/地点）</text>
+<text x="412.0" y="1047.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="1035.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1047.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1047.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1047.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">教务域负责人</text>
+<text x="814.0" y="1047.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02</text>
+<text x="943.0" y="1047.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1056" x2="982" y2="1056" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1056" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1073.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-D-07</text>
+<text x="112.0" y="1073.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">数据更新机制（增量重爬）</text>
+<text x="412.0" y="1073.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">数据与知识库</text>
+<rect x="555" y="1061.0" width="34" height="16" rx="8" fill="#6b7280" opacity=".13"/>
+<text x="572.0" y="1073.0" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="629.0" y="1073.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1073.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">数据域负责人 ×3</text>
+<text x="814.0" y="1073.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02/03</text>
+<text x="943.0" y="1073.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1082" x2="982" y2="1082" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1099.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-E-02</text>
+<text x="112.0" y="1099.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">评测脚本与分层评分</text>
+<text x="412.0" y="1099.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">评测与质量</text>
+<rect x="555" y="1087.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1099.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1099.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1099.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG + Agent</text>
+<text x="814.0" y="1099.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-E-01</text>
+<text x="943.0" y="1099.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1108" x2="982" y2="1108" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1108" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1125.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-E-03</text>
+<text x="112.0" y="1125.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">基线记录</text>
+<text x="412.0" y="1125.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">评测与质量</text>
+<rect x="555" y="1113.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1125.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1125.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="1125.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">项目管理</text>
+<text x="814.0" y="1125.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-E-02</text>
+<text x="943.0" y="1125.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1134" x2="982" y2="1134" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1151.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-E-04</text>
+<text x="112.0" y="1151.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">bad case 回流</text>
+<text x="412.0" y="1151.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">评测与质量</text>
+<rect x="555" y="1139.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1151.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1151.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="1151.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">张璐怡 + 郭林科</text>
+<text x="814.0" y="1151.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-E-02</text>
+<text x="943.0" y="1151.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1160" x2="982" y2="1160" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1160" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1177.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-01</text>
+<text x="112.0" y="1177.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">混合检索：向量 + 关键词</text>
+<text x="412.0" y="1177.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="1165.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1177.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1177.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1177.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="1177.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="1177.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1186" x2="982" y2="1186" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1203.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-02</text>
+<text x="112.0" y="1203.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">重排（Rerank）</text>
+<text x="412.0" y="1203.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="1191.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1203.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1203.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1203.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="1203.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-01</text>
+<text x="943.0" y="1203.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1212" x2="982" y2="1212" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1212" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1229.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-03</text>
+<text x="112.0" y="1229.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">query_table：结构化精确查询</text>
+<text x="412.0" y="1229.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="1217.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1229.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1229.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1229.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="1229.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-03/06</text>
+<text x="943.0" y="1229.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1238" x2="982" y2="1238" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1255.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-04</text>
+<text x="112.0" y="1255.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">增量入库</text>
+<text x="412.0" y="1255.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="1243.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1255.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1255.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="1255.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="1255.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="1255.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1264" x2="982" y2="1264" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1264" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1281.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-R-06</text>
+<text x="112.0" y="1281.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">检索性能与容量</text>
+<text x="412.0" y="1281.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">检索工具链</text>
+<rect x="555" y="1269.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1281.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1281.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="1281.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">RAG 架构</text>
+<text x="814.0" y="1281.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02/03</text>
+<text x="943.0" y="1281.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1290" x2="982" y2="1290" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1307.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-01</text>
+<text x="112.0" y="1307.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">会话持久化与会话接口</text>
+<text x="412.0" y="1307.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="1295.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1307.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1307.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1307.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="1307.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="943.0" y="1307.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1316" x2="982" y2="1316" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1316" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1333.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-02</text>
+<text x="112.0" y="1333.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">分类浏览接口</text>
+<text x="412.0" y="1333.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="1321.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1333.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1333.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="664.0" y="1333.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="1333.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02</text>
+<text x="943.0" y="1333.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1342" x2="982" y2="1342" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1359.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-S-05</text>
+<text x="112.0" y="1359.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">上云部署</text>
+<text x="412.0" y="1359.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">对外服务</text>
+<rect x="555" y="1347.0" width="34" height="16" rx="8" fill="#b3261e" opacity=".13"/>
+<text x="572.0" y="1359.0" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="629.0" y="1359.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1359.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="814.0" y="1359.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-D-02/01</text>
+<text x="943.0" y="1359.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1368" x2="982" y2="1368" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="1368" width="972" height="26" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="1385.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-03</text>
+<text x="112.0" y="1385.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">会话历史接后端</text>
+<text x="412.0" y="1385.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="1373.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1385.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1385.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1385.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="1385.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-S-01</text>
+<text x="943.0" y="1385.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1394" x2="982" y2="1394" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="1411.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-W-04</text>
+<text x="112.0" y="1411.0" font-size="11.5" font-weight="400" fill="#1a1816" text-anchor="start">分类浏览页</text>
+<text x="412.0" y="1411.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">交互体验</text>
+<rect x="555" y="1399.0" width="34" height="16" rx="8" fill="#b0761a" opacity=".13"/>
+<text x="572.0" y="1411.0" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="629.0" y="1411.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="664.0" y="1411.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">前端</text>
+<text x="814.0" y="1411.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-S-02</text>
+<text x="943.0" y="1411.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="1420" x2="982" y2="1420" stroke="#eae7e2" stroke-width="1"/>
+<text x="14.0" y="1448.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">图例</text>
+<circle cx="56" cy="1444" r="5.5" fill="#b3261e"/>
+<text x="68.0" y="1448.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">P0 必做</text>
+<circle cx="136.15" cy="1444" r="5.5" fill="#b0761a"/>
+<text x="148.2" y="1448.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">P1 应做</text>
+<circle cx="216.3" cy="1444" r="5.5" fill="#6b7280"/>
+<text x="228.3" y="1448.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">P2 选做</text>
+<text x="14.0" y="1468.0" font-size="10.5" font-weight="400" fill="#9a928a" text-anchor="start">数据源：docs/backlog/gen_backlog_table.py ｜ 改任务改脚本重跑，勿手改图片</text>
+</svg>
