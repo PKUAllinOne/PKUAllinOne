@@ -74,7 +74,7 @@ DOC/契约对齐 → Writer 实现 → Reviewer 对照契约审查
 1. **同一 WP 的 Writer / Reviewer / Tester 必须是三个不同 agent**（不同 agent_id）。
 2. Reviewer **默认只读**：输出缺陷清单；禁止顺手扩 scope。
 3. Tester **以失败为默认**：先写契约测试，禁止「只 curl 一次算过」。
-4. 单 PR ≤ 400 行；跨领地改动必须在本手册或 PR 中单列。
+4. 跨领地改动必须在本手册或 PR 中单列。
 5. 合入前：`uv run pytest`（与 CI 一致）；本期默认 **不改** `contracts/`。
 6. 分支命名：`feat/<做什么>`；commit：`feat|fix|docs|chore: …`。
 
