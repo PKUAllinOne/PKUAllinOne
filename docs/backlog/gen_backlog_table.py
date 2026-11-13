@@ -1036,7 +1036,8 @@ def render_overview() -> tuple[str, int, int]:
         f'viewBox="0 0 {W} {H}" font-family="{FONT}">')
     add(f'<rect width="{W}" height="{H}" fill="{BG}"/>')
     add(svg_text(PAD + 4, 40, "PKUAllinOne Backlog 总览", 22, INK, "700"))
-    add(svg_text(PAD + 4, 62, "共 %d 项任务 ｜ 优先级：P0 = 12.10 课堂报告前必须，P1 = 交付前必须，P2 = 有余量就做" % len(rows),
+    add(svg_text(PAD + 4, 62,
+                 f"共 {len(rows)} 项任务 ｜ 优先级：P0 = 12.10 课堂报告前必须，P1 = 交付前必须，P2 = 有余量就做",
                  11.5, MUTED))
     add(svg_text(PAD + 4, 80, "规模 S/M/L 指工作体量而非工期；依赖列写前置任务编号", 11.5, MUTED))
 
