@@ -9,7 +9,7 @@
 2. **配置全部外置**：key、连接串只走 `.env`（模板在 `deploy/.env.example`）；代码里硬编码 = PR 拒绝（规划文档 8.4）；
 3. **依赖只准单向**：`server/api → server/agent → server/retrieval → core`，`pipeline → core`；禁止回头引用；
 4. **Demo 期的 `data/` 进 git**：`data/raw/`（手工收集的原始页面）和 `data/clean/`（清洗产物）都提交，保证 clone 下来就能复现整条链路；日后数据量变大（批量爬取、大附件）再开会定忽略策略。`eval/` 评测集是人工标注资产，同样必须进版本管理；
-5. **mock 只能长在契约接口上**：同签名的假实现 + fixtures 回放，用环境变量切换；不许散落成 if 分支（docs/demo/Demo示范实现指南 §二）。
+5. **打桩只能长在契约接口上**：测试用同签名的假实现（monkeypatch/依赖注入）；不许在业务代码里散落 if 真假分支；
 
 ## 领地
 
@@ -18,6 +18,7 @@
 ## 环境与 key（规划文档 8.4）
 
 - 配置只走 `.env`（模板在 `deploy/.env.example`）：key、连接串不进代码、不进 git、不进聊天记录和文档；
+- **环境分档**：`APP_ENV`（`dev` / `ci` / `staging` / `production`）。`staging` / `production` 启动期强制校验（缺 key、`DATABASE_URL` 指着开发库 `pku_demo` 时拒绝启动）；共享环境配置放**仓库外**（如 `/etc/pkuallinone/`），见 [deploy/README.md](deploy/README.md) §0。写共享库的破坏性操作（如 `ingest`）须显式确认；
 - 数据库各自本地起：`docker compose -f deploy/docker-compose.yml up -d`，不维护共享开发库；
 - API key（DeepSeek / 硅基流动）各自申请、各自保管，放各自本地 `.env`；不搞统一分发。
 
@@ -37,4 +38,4 @@
 
 - 跑法：`uv run pytest`（CI 同款，见 `.github/workflows/ci.yml`）；
 - 进 main 的代码带基本测试：新函数至少覆盖一条正常路径；动契约的 PR 必须连测试一起改；
-- 测试不依赖外部服务：不连真数据库、不调真 API（回放 fixtures 的做法见 docs/demo/Demo示范实现指南 §二）。
+- 测试不依赖外部服务：不连真数据库、不调真 API（在契约接口上打桩，示例见 `tests/`）。
