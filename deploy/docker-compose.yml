@@ -1,16 +1,15 @@
 # 本地开发 / Demo 容器编排（规划文档 8.4：各自本地起库，不维护共享开发库）
 #
-# 放映模式（默认 MOCK）：可只起 api —— docker compose -f deploy/docker-compose.yml up -d api
-# 冒险模式：cp deploy/.env.example .env 后填 key，MOCK_*=0，并 up db + api
-#
 # 从仓库根目录推荐：
-#   cp deploy/.env.example .env
+#   cp deploy/.env.example .env   # 填入 DEEPSEEK_API_KEY / SILICONFLOW_API_KEY
 #   docker compose -f deploy/docker-compose.yml --env-file .env up -d --build
+#
+# 共享环境（staging / production）编排见 docker-compose.prod.yml；
+# 不写死 container_name——容器名由 compose project（-p）决定，同机多套不打架。
 
 services:
   db:
     image: pgvector/pgvector:pg16
-    container_name: pku-demo-db
     environment:
       POSTGRES_USER: pku
       POSTGRES_PASSWORD: pku
@@ -29,7 +28,6 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    container_name: pku-demo-api
     ports:
       - "8000:8000"
     env_file:
@@ -38,8 +36,7 @@ services:
     environment:
       # 容器内访问 pgvector 用服务名 db（覆盖 .env 里的 localhost）
       DATABASE_URL: postgresql://pku:pku@db:5432/pku_demo
-      MOCK_LLM: ${MOCK_LLM:-1}
-      MOCK_SEARCH: ${MOCK_SEARCH:-1}
+      APP_ENV: ${APP_ENV:-dev}
     depends_on:
       db:
         condition: service_healthy

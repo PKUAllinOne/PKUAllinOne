@@ -52,10 +52,12 @@ async def sse_chat_stream(
     session_id: str,
     request_id: str,
     http_request: Request,
+    history: list | None = None,
 ) -> AsyncIterator[str]:
     sources: list = []
     try:
-        async for kind, payload in _async_iter_sync(iter_agent_events(message, [], request_id)):
+        # history 由调用方（会话落库后从库里读）传入；本期无会话存储时恒为空。
+        async for kind, payload in _async_iter_sync(iter_agent_events(message, history or [], request_id)):
             if await http_request.is_disconnected():
                 return
             if kind == "status" and isinstance(payload, dict):

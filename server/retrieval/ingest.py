@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from core.config import DATA_DIR
+from core.config import DATA_DIR, app_env, is_shared_env
 from core.db import connect, init_schema, psycopg, vec_str
 from core.embeddings import MODEL_NAME, EmbeddingError, embed_texts
 from server.retrieval.chunking import DEFAULT_CHUNKING, chunk_document
@@ -152,7 +152,19 @@ def load_clean_data(root: Path = CLEAN_DIR) -> tuple[list[dict], list[dict]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=CLEAN_DIR)
+    parser.add_argument(
+        "--force", action="store_true",
+        help="共享环境（staging/production）写库前必须显式确认：ingest 是事务内替换文档全部 chunks 的破坏性写入",
+    )
     args = parser.parse_args()
+    if is_shared_env() and not args.force:
+        print(json.dumps({
+            "code": "confirm_required",
+            "message": f"当前 APP_ENV={app_env()} 是共享环境；"
+                       "ingest 会替换目标库中已有文档的全部 chunks，确认无误后加 --force 重跑",
+            "retryable": False,
+        }, ensure_ascii=False))
+        raise SystemExit(2)
     try:
         report = ingest(*load_clean_data(args.data_dir))
     except RetrievalError as exc:
