@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/material.schema.json",
+  "title": "MaterialRecord（学习资料目录条目）",
+  "description": "Plib（e.pkuhub.cn）等校内资料共享站的资料目录条目。只索引元数据与原站链接，不含资料正文——正文由用户自行登录原站下载，服务器不中转。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "material_id",
+    "title",
+    "source_url",
+    "updated_at",
+    "extra"
+  ],
+  "properties": {
+    "material_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "稳定且全局唯一；来源站内的资料 ID"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "资料标题"
+    },
+    "course_id": {
+      "type": ["string", "null"],
+      "description": "北大课程号；与来源站内部 ID 互为重定向时统一成课程号，无法确定时留空"
+    },
+    "course_name": {
+      "type": ["string", "null"],
+      "description": "课程名称"
+    },
+    "department": {
+      "type": ["string", "null"],
+      "description": "开课院系"
+    },
+    "type": {
+      "type": ["string", "null"],
+      "description": "资料类型，如 试卷 / 笔记 / 课本"
+    },
+    "semester": {
+      "type": ["string", "null"],
+      "description": "资料所属学期；来源站未标注时留空"
+    },
+    "uploader": {
+      "type": ["string", "null"],
+      "description": "上传者显示名；这是来源站公开展示的信息，不是用户身份"
+    },
+    "downloads": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "来源站展示的下载次数，是互动数字，不代表资料质量或权威性"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "原站详情页地址；用户打开需自行登录原站"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["official", "community", "personal"],
+      "description": "来源性质，取值与 document.schema.json 一致。本项目当前只交付学生上传的资料目录，故均为 community。"
+    },
+    "access_required": {
+      "type": "boolean",
+      "description": "打开原站是否需要登录"
+    },
+    "published_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "原站标注的发布时间；未知时留空，不能用抓取时间冒充"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "来源站标注的资料更新时间或本次索引时间"
+    },
+    "extra": {
+      "type": "object",
+      "description": "扩展字段，如来源站名称、抓取批次"
+    }
+  }
+}

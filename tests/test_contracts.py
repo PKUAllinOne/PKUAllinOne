@@ -19,6 +19,10 @@ COURSE_VALIDATOR = Draft202012Validator(
     json.loads((CONTRACTS_DIR / "course.schema.json").read_text(encoding="utf-8")),
     format_checker=Draft202012Validator.FORMAT_CHECKER,
 )
+MATERIAL_VALIDATOR = Draft202012Validator(
+    json.loads((CONTRACTS_DIR / "material.schema.json").read_text(encoding="utf-8")),
+    format_checker=Draft202012Validator.FORMAT_CHECKER,
+)
 
 SAMPLE_DOCUMENT = {
     "doc_id": "test-001",
@@ -133,6 +137,40 @@ def test_course_record_schema() -> None:
         COURSE_VALIDATOR.validate(missing_semester)
 
 
+def test_material_record_schema() -> None:
+    """Plib 资料索引条目：只含元数据与原站链接，不含资料正文（契约① §4 红线）。"""
+    material = {
+        "material_id": "1070",
+        "title": "2025、2026 秋 高等数学 B 上期中试题",
+        "course_id": "00130201",
+        "course_name": "高等数学 (B) (一)",
+        "department": "数学科学学院",
+        "type": "试卷",
+        "semester": "2025-2026学年第一学期",
+        "uploader": "某同学",
+        "downloads": 58,
+        "source_url": "https://e.pkuhub.cn/material/1070",
+        "source_type": "community",
+        "access_required": True,
+        "published_at": None,
+        "updated_at": NOW,
+        "extra": {"site": "plib"},
+    }
+    MATERIAL_VALIDATOR.validate(material)
+
+    missing_title = {k: v for k, v in material.items() if k != "title"}
+    with pytest.raises(ValidationError):
+        MATERIAL_VALIDATOR.validate(missing_title)
+
+    # 正文字段不在 schema 里——传进来会被 additionalProperties 拦下
+    with pytest.raises(ValidationError):
+        MATERIAL_VALIDATOR.validate({**material, "content": "试卷正文……"})
+
+    # source_type 取值与 document.schema.json 保持一致
+    with pytest.raises(ValidationError):
+        MATERIAL_VALIDATOR.validate({**material, "source_type": "unknown"})
+
+
 def test_demo_jsonl_artifacts_validate_and_link() -> None:
     clean_dir = ROOT / "data" / "clean"
     documents = [
@@ -169,3 +207,30 @@ def test_eval_questions_follow_agentic_rag_contract() -> None:
         assert question["answer_points"]
         if question["expected_behavior"] == "refusal":
             assert question["source_urls"] == []
+
+
+def test_each_domain_has_ten_sample_questions() -> None:
+    """每位数据域负责人交付本域 10 条示例问题（契约⑤ §本域示例问题的交付要求）。
+
+    行为说明：一个域的题还没交时这道测试不报错（此时 by_domain 里没有该域）；
+    一旦某个域开始交题，就必须交够 10 条且含至少 2 道拒答题，否则测试变红。
+    也就是说——"谁欠多少题"在 CI 上是看得见的。
+    """
+    lines = (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines()
+    questions = [json.loads(line) for line in lines if line.strip()]
+
+    # 只统计两位数据域负责人交付的示例题，demo-* 是流程样例不算在内
+    domain_questions = [q for q in questions if not q["qid"].startswith("demo-")]
+    by_domain: dict[str, list[dict]] = {}
+    for question in domain_questions:
+        by_domain.setdefault(question["domain"], []).append(question)
+
+    for domain, items in by_domain.items():
+        assert len(items) == 10, f"{domain} 域应有 10 条示例问题，实有 {len(items)}"
+        # 应答的题必须给出来源，否则没法判召回命中
+        for item in items:
+            if item["expected_behavior"] == "answer":
+                assert item["source_urls"], f"{item['qid']} 应答答案必须给出来源"
+        # 至少两题拒答，用来测"该拒答时有没有乱答"
+        refusals = [i for i in items if i["expected_behavior"] == "refusal"]
+        assert len(refusals) >= 2, f"{domain} 域至少要有 2 道拒答题"
