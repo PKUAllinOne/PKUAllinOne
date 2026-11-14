@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 SNIPPET_CHARS = 80
-LABELS = {"official": "官方资料", "community": "同学经验"}
+LABELS = {"official": "官方资料", "community": "学生分享资料"}
 CITATION_PATTERN = re.compile(r"\[(\d+)\]")
 
 

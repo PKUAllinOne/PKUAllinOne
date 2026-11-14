@@ -178,3 +178,23 @@ def test_domain_directory_requires_complete_pair(tmp_path):
     with pytest.raises(RetrievalError) as caught:
         ingestion.load_clean_data(tmp_path)
     assert caught.value.code == "invalid_input"
+
+
+def test_shared_env_ingest_requires_explicit_force(monkeypatch, capsys):
+    """共享环境写库是破坏性替换，必须显式 --force 确认（防呆）。"""
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setattr(ingestion, "ingest", lambda *args: pytest.fail("ingest called"))
+    monkeypatch.setattr("sys.argv", ["ingest"])
+    with pytest.raises(SystemExit) as caught:
+        ingestion.main()
+    assert caught.value.code == 2
+    assert "confirm_required" in capsys.readouterr().out
+
+
+def test_dev_env_ingest_needs_no_force(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "dev")
+    monkeypatch.setattr(ingestion, "load_clean_data", lambda root: ([], []))
+    monkeypatch.setattr(ingestion, "ingest", lambda docs, chunks: ingestion.IngestReport(
+        document_count=0, input_chunk_count=0))
+    monkeypatch.setattr("sys.argv", ["ingest"])
+    ingestion.main()  # 不抛即通过

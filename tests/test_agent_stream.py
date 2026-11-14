@@ -1,4 +1,4 @@
-"""P0：stream_reply 不经 FastAPI（MOCK_LLM / MOCK_SEARCH）。"""
+"""P0：stream_reply 不经 FastAPI 的事件契约（检索/生成打桩，不连外部服务）。"""
 
 from __future__ import annotations
 
@@ -8,12 +8,30 @@ from server.agent.stream import stream_reply
 
 _ALLOWED_TYPES = frozenset({"status", "token", "sources", "error"})
 _DEMO_QUESTION = "补退选怎么操作？"
+_URL = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
+
+
+def _fake_search(query, top_k=3, filters=None):
+    return [{
+        "text": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
+        "chunk_id": "demo-001-c007", "doc_id": "demo-001",
+        "heading": "2026-2027学年第一学期本科生选课通知",
+        "title": "2026-2027学年第一学期本科生选课通知", "source_url": _URL,
+        "section_path": "教务部 > 本科生选课", "score": 0.6332, "domain": "jiaowu-web",
+        "department": "教务部", "category": "课程", "source_type": "official",
+        "published_at": None, "fetched_at": "2026-10-03T14:42:19+00:00",
+        "access_required": False,
+    }]
+
+
+def _fake_stream(messages):
+    yield from ["补退选分两个阶段[1]。"]
 
 
 @pytest.fixture(autouse=True)
-def _mock_fixtures(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("MOCK_LLM", "1")
-    monkeypatch.setenv("MOCK_SEARCH", "1")
+def _stub_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("server.agent.graph.search", _fake_search)
+    monkeypatch.setattr("server.agent.graph.chat_stream", _fake_stream)
 
 
 def test_stream_reply_event_contract() -> None:

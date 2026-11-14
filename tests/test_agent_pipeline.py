@@ -56,7 +56,8 @@ def test_sources_only_keep_cited_materials():
     assert all("text" not in s and "label" not in s for s in cited)
 
 
-def test_community_route_only_for_experience_questions(monkeypatch):
+def test_search_only_queries_official_materials(monkeypatch):
+    """本期不接社区经验检索（树洞不采集），检索只走官方一路。"""
     calls = []
 
     def fake_search(query, top_k=3, filters=None):
@@ -65,27 +66,30 @@ def test_community_route_only_for_experience_questions(monkeypatch):
 
     monkeypatch.setattr("server.agent.graph.search", fake_search)
     assert len(collect_hits("补退选怎么操作？")) == 1
-    assert calls == [None]  # 政策类问题不多花一次 embedding
+    assert calls == [None]
 
     calls.clear()
     collect_hits("这门课体验怎么样，选课建议有吗？")
-    assert calls == [None, {"source_type": "community"}]
+    assert calls == [None]  # 不为体验类问题多花一次 embedding
 
 
-def test_official_hits_are_not_crowded_out_by_experience(monkeypatch):
+def test_community_materials_keep_markers_for_frontend(monkeypatch):
+    """学生分享资料（Plib 目录条目）作为 community 进来时，标记与权限位要带对。"""
     def fake_search(query, top_k=3, filters=None):
-        if (filters or {}).get("source_type") == "community":
-            return [make_hit("t1", "https://treehole.pku.edu.cn/post/1", "同学经验",
-                             source_type="community", score=0.9)]
-        return [make_hit("a1", URL_A, "官方资料", source_type="official", score=0.4)]
+        return [
+            make_hit("a1", URL_A, "官方资料", source_type="official", score=0.4),
+            make_hit("m1", "https://e.pkuhub.cn/material/1070", "高数B上期中试题",
+                     source_type="community", score=0.9),
+        ]
 
     monkeypatch.setattr("server.agent.graph.search", fake_search)
-    hits = collect_hits("大家怎么选这门课？")
+    hits = collect_hits("高数B有哪些往年卷？")
 
     assert [h["source_type"] for h in hits] == ["official", "community"]
     materials = group_by_source(hits)
-    assert materials[0]["label"] == "官方资料" and materials[1]["label"] == "同学经验"
-    assert "同学经验" in materials[1]["text"]
+    assert materials[0]["label"] == "官方资料" and materials[1]["label"] == "学生分享资料"
+    assert materials[1]["access_required"] is True
+    assert "高数B上期中试题" in materials[1]["text"]
 
 
 def test_rewrite_skipped_without_history(monkeypatch):
@@ -127,8 +131,8 @@ def test_generation_prompt_carries_history_but_last_is_original_question():
     assert messages[-1] == {"role": "user", "content": "那第二阶段呢？"}  # fixtures 按它匹配
     assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
     assert "只能使用下面已经给出的编号" in messages[0]["content"]
-    # 树洞交接要求：标明社区经验、分歧与采样范围（crawler/treehole 交接说明）
-    assert "有同学提到" in messages[0]["content"]
+    # 学生分享资料交接要求：标明来源性质、分歧与采样范围
+    assert "有同学分享" in messages[0]["content"]
     assert "并列写出分歧" in messages[0]["content"]
     assert "说明采样范围" in messages[0]["content"]
 
@@ -145,17 +149,14 @@ def test_prompt_guards_link_only_and_undated_material():
 
 @pytest.fixture
 def wired(monkeypatch):
-    """一次请求的桩：官方 + 经验两路命中，模型回答引用 [1][2]。"""
+    """一次请求的桩：官方资料命中两篇通知，模型回答引用 [1][2]。"""
 
     def fake_search(query, top_k=3, filters=None):
-        if (filters or {}).get("source_type") == "community":
-            return [make_hit("t1", "https://treehole.pku.edu.cn/post/1", "有同学提到排课紧",
-                             source_type="community")]
         return [make_hit("a1", URL_A, "候补抽签"), make_hit("a2", URL_A, "先到先得"),
                 make_hit("b1", URL_B, "退课时间")]
 
     def fake_stream(messages):
-        yield from ["选课分三个阶段[1]，退课见通知[2]。", "有同学提到排课紧[3]。"]
+        yield from ["选课分三个阶段[1]，退课见通知[2]。"]
 
     monkeypatch.setattr("server.agent.graph.search", fake_search)
     monkeypatch.setattr("server.agent.graph.chat_stream", fake_stream)
@@ -163,7 +164,7 @@ def wired(monkeypatch):
 
 
 def test_stream_reply_events_match_contract(wired):
-    events = list(stream_reply("大家怎么选这门课，退课呢？", [], "r-1"))
+    events = list(stream_reply("补退选怎么操作，退课呢？", [], "r-1"))
     kinds = [event["type"] for event in events]
 
     assert events[0] == {"type": "status", "step": "retrieving", "message": "正在查找相关资料"}
@@ -173,18 +174,24 @@ def test_stream_reply_events_match_contract(wired):
     assert "".join(event["text"] for event in events if event["type"] == "token")
 
     sources = events[-1]["items"]
-    assert [s["citation_id"] for s in sources] == ["1", "2", "3"]  # 同篇通知的两块已合并
+    assert [s["citation_id"] for s in sources] == ["1", "2"]  # 同篇通知的两块已合并
     assert not {"citation_id", "title", "url", "snippet", "source_type"} - set(sources[0])
     assert set(sources[0]) <= {"citation_id", "title", "url", "snippet", "source_type",
                                "doc_id", "chunk_id", "section_path", "published_at",
                                "access_required"}
 
 
-def test_community_sources_keep_markers_for_frontend(wired):
-    events = list(stream_reply("大家怎么选这门课？", None, "r-2"))
-    community = [s for s in events[-1]["items"] if s["source_type"] == "community"]
+def test_community_sources_keep_markers_for_frontend():
+    """学生分享资料进 sources 时要带社区标识与权限位（契约④ §3）。"""
+    materials = group_by_source([
+        make_hit("m1", "https://e.pkuhub.cn/material/1070", "高数B上期中试题",
+                 source_type="community"),
+    ])
 
-    assert community and community[0]["access_required"] is True
+    cited = to_sources(materials, answer="有同学分享过这份试题[1]。")
+    assert cited and cited[0]["source_type"] == "community"
+    assert cited[0]["access_required"] is True
+    assert cited[0]["url"] == "https://e.pkuhub.cn/material/1070"
 
 
 def test_history_reaches_the_graph(monkeypatch):

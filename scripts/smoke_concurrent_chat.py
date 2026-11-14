@@ -1,10 +1,11 @@
-"""WP5 冒烟：MOCK 下并发 POST /api/chat，观察成功率与耗时。
+"""WP5 冒烟：检索/生成打桩后并发 POST /api/chat，观察成功率与耗时。
 
 用法（仓库根目录，服务已在 8000 监听，或本脚本自起 TestClient）：
 
-    MOCK_LLM=1 MOCK_SEARCH=1 python scripts/smoke_concurrent_chat.py
+    python scripts/smoke_concurrent_chat.py
 
 不依赖 Redis；仅打印摘要，退出码 0 表示全部成功。
+压测打桩 Agent 上游，不打爆第三方 API。
 """
 
 from __future__ import annotations
@@ -14,12 +15,32 @@ import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-os.environ.setdefault("MOCK_LLM", "1")
-os.environ.setdefault("MOCK_SEARCH", "1")
-
 from fastapi.testclient import TestClient
 
+import server.agent.graph as agent_graph
 from server.api.main import app
+
+_URL = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
+
+
+def _fake_search(query, top_k=3, filters=None):
+    return [{
+        "text": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
+        "chunk_id": "demo-001-c007", "doc_id": "demo-001",
+        "heading": "选课通知", "title": "2026-2027学年第一学期本科生选课通知",
+        "source_url": _URL, "section_path": "教务部 > 本科生选课",
+        "score": 0.6332, "domain": "jiaowu-web", "department": "教务部",
+        "category": "课程", "source_type": "official", "published_at": None,
+        "fetched_at": "2026-10-03T14:42:19+00:00", "access_required": False,
+    }]
+
+
+def _fake_stream(messages):
+    yield from ["补退选分两个阶段[1]。"]
+
+
+agent_graph.search = _fake_search
+agent_graph.chat_stream = _fake_stream
 
 
 def _one(i: int) -> tuple[int, float, int]:
@@ -37,7 +58,7 @@ def _one(i: int) -> tuple[int, float, int]:
 
 def main() -> int:
     n = int(os.environ.get("SMOKE_CONCURRENCY", "20"))
-    print(f"concurrency={n} MOCK_LLM={os.environ.get('MOCK_LLM')} MOCK_SEARCH={os.environ.get('MOCK_SEARCH')}")
+    print(f"concurrency={n}（检索/生成已打桩）")
     latencies: list[float] = []
     codes: list[int] = []
     with ThreadPoolExecutor(max_workers=n) as pool:
