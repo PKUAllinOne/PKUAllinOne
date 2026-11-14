@@ -1,4 +1,4 @@
-"""入库前置校验及真实/回放共用的过滤语义。"""
+"""入库前置校验与检索参数校验。"""
 
 import json
 from datetime import datetime
@@ -86,19 +86,3 @@ def normalize_document(document: dict) -> dict:
             raise RetrievalError("invalid_input", f"extra.{name} 必须为布尔值")
     result.setdefault("published_at", None)
     return result
-
-
-def matches_filters(hit: dict, filters: dict) -> bool:
-    for key, value in filters.items():
-        if key in {"published_after", "published_before"}:
-            if not hit.get("published_at"):
-                return False
-            published = parse_time(hit["published_at"])
-            bound = parse_time(value)
-            if key == "published_after" and published < bound:
-                return False
-            if key == "published_before" and published > bound:
-                return False
-        elif hit.get(key) != value:
-            return False
-    return not any(hit.get(k, False) for k in ("access_required", "deleted", "restricted"))

@@ -1,17 +1,13 @@
-"""DeepSeek 客户端：流式给回答、非流式给短任务（query 改写），真实现调 API / mock 回放 fixtures（同接口，环境变量 MOCK_LLM 切换）。
+"""DeepSeek 客户端：流式给回答、非流式给短任务（query 改写），真实现调 API。
 
-mock 纪律（docs/demo/Demo示范实现指南 §二）：fixtures 录制自真实运行（record.py），
-接口签名零私货；q2 拒答回放逐字手工打磨。
+上层（agent/api）只依赖 `chat_stream` / `chat` 两个入口；失败统一收敛为 LLMError，
+供 Agent 把模型故障和拒答、检索故障区分开（契约④要求）。
 """
 
-import json
 import logging
-import time
-from pathlib import Path
 
-from core.config import DEEPSEEK_API_KEY, DEEPSEEK_MODEL, mock_llm
+from core.config import DEEPSEEK_API_KEY, DEEPSEEK_MODEL, env_float
 
-FIXTURES_DIR = Path(__file__).parent / "fixtures"
 logger = logging.getLogger("core.llm")
 
 
@@ -24,59 +20,13 @@ class LLMError(RuntimeError):
 
 
 def chat_stream(messages: list[dict]):
-    """流式生成：逐段 yield 回答文本。两种模式同一个接口——上层（agent/api）无感知。"""
-    if mock_llm():
-        yield from _stream_mock(messages)
-    else:
-        yield from _stream_real(messages)
+    """流式生成：逐段 yield 回答文本。"""
+    yield from _stream_real(messages)
 
 
 def chat(messages: list[dict]) -> str:
-    """非流式单轮生成，用于检索 query 改写这类短任务。真/mock 同接口。"""
-    if mock_llm():
-        return _chat_mock(messages)
+    """非流式单轮生成，用于检索 query 改写这类短任务。"""
     return _chat_real(messages)
-
-
-
-def _normalize(q: str) -> str:
-    return q.strip().rstrip("？！?!。.")
-
-
-def _last_user(messages: list[dict]) -> str:
-    for m in reversed(messages):
-        if m.get("role") == "user":
-            return m.get("content", "")
-    return ""
-
-
-# ---------- mock：同接口的假实现，按"最后一问"匹配 fixtures 回放 ----------
-
-
-def _stream_mock(messages: list[dict]):
-    target = _normalize(_last_user(messages))
-    for path in sorted(FIXTURES_DIR.glob("*.stream.jsonl")):
-        lines = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
-        meta = lines[0].get("_meta", {})
-        if _normalize(meta.get("question", "")) == target:
-            for obj in lines[1:]:
-                if "text" in obj:
-                    time.sleep(0.04)  # 打字机节奏
-                    yield obj["text"]
-            return
-    # 无 fixture（放映模式遇到未录制的问题）：走拒答，行为与 prompt 规则 2 一致
-    for piece in ["抱歉，", "知识库里没有相关资料，", "这个问题我回答不了。"]:
-        time.sleep(0.04)
-        yield piece
-
-
-def _chat_mock(messages: list[dict]) -> str:
-    """回放里模型不改写：原样返回 rewrite 请求里的 question，保证放映模式行为确定。"""
-    payload = _last_user(messages)
-    try:
-        return str(json.loads(payload).get("question", payload))
-    except (json.JSONDecodeError, AttributeError):
-        return payload
 
 
 # ---------- 真实现：DeepSeek ----------
@@ -87,7 +37,9 @@ def _client():
 
     if not DEEPSEEK_API_KEY:
         raise LLMError("model_unavailable", "未配置 DEEPSEEK_API_KEY（cp deploy/.env.example .env 并填写）")
-    return OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com")
+    # timeout 必须显式给：openai 默认不限时，上游卡住会把 SSE 拖到客户端超时
+    return OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com",
+                  timeout=env_float("DEEPSEEK_TIMEOUT", 60.0), max_retries=1)
 
 
 def _wrap(exc: Exception) -> LLMError:

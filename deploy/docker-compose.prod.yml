@@ -1,0 +1,65 @@
+# 共享环境容器编排（staging / production 同机各起一套）。
+#
+# 配置放仓库外、不进 git（模板见 deploy/.env.prod.example）：
+#   cp deploy/.env.prod.example /etc/pkuallinone/prod.env    # 填好 key、库名、密码
+#
+# 用法（仓库根目录）：
+#   docker compose -p pku-prod -f deploy/docker-compose.prod.yml --env-file /etc/pkuallinone/prod.env up -d --build
+#
+# 预发环境：换 project 名 + env 文件 + 对外端口（env 文件里 HOST_PORT 改掉），其余不变：
+#   docker compose -p pku-staging -f deploy/docker-compose.prod.yml --env-file /etc/pkuallinone/staging.env up -d --build
+#
+# 与开发编排（docker-compose.yml）的差别：
+#   - 数据库端口**不映射到宿主机**——只在 compose 内网可达，外部无从连接；
+#   - 配置从仓库外的 env 文件注入（含 APP_ENV、key、库名、限流参数）；
+#   - healthcheck 指向 /api/health/ready（校验配置 + DB 可达），而非轻量 /api/health；
+#   - 不写死 container_name——同机 staging/prod 各靠 -p 自己的命名空间，互不打架。
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: pku
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 env 文件中设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?请在 env 文件中设置 POSTGRES_DB}
+    # 不写 ports：数据库仅 compose 内网可达
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pku -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    environment:
+      # --env-file 只负责给本文件插值，容器环境要在这里显式透传（缺了起不来，fail-fast）
+      APP_ENV: ${APP_ENV:?请在 env 文件中设置 APP_ENV（staging/production）}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?请在 env 文件中设置 DEEPSEEK_API_KEY}
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:?请在 env 文件中设置 SILICONFLOW_API_KEY}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DATABASE_URL: postgresql://pku:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      CHAT_RATE_LIMIT: ${CHAT_RATE_LIMIT:-0.2}
+      CHAT_RATE_BURST: ${CHAT_RATE_BURST:-5}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # 就绪检查：配置校验 + DB 可达（不真调上游 API）
+      test:
+        [
+          "CMD-SHELL",
+          'python -c "import urllib.request; urllib.request.urlopen(''http://127.0.0.1:8000/api/health/ready'', timeout=2)"',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  pgdata:

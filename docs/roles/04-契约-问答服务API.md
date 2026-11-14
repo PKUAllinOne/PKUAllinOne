@@ -4,21 +4,20 @@
 
 > 目的：固定两段边界——后端怎样调用 Agent，前端怎样调用后端。机器可校验版本见 `contracts/openapi.yaml`。
 
-## 本期最小交付
+## 交付节奏
 
-本期网站不做登录和对话持久化，每次打开都是新会话，只要求：
+**Phase1（已交付）**：匿名问答链路——`POST /api/chat` 流式返回 `token / sources / done`；静态前端挂载 `web/dist`；`GET /test/hello`、`GET /api/health` 探活；Source 至少包含 `citation_id`、`title`、`url`、`snippet`、`source_type`。该阶段不带登录和对话持久化。
 
-- `POST /api/chat`：接收 `message`，流式返回 `token / sources / done`，失败返回 `error`；
-- 静态前端：后端统一挂载 `web/dist` 并提供可访问网站；
-- `GET /test/hello` 或 `/api/health`：用于检查服务是否在线；
-- Source 至少包含 `citation_id`、`title`、`url`、`snippet`、`source_type`，前端据此展示引用、来源性质和跳转；
-- Agent 可先给后端固定事件流，前端可使用现有放映模式，三方不必串行等待。
+**当前阶段（第三次课堂展示前，登录与会话落库）**：
 
-后续登录、会话历史和权限接口保留在契约中，但不是本期实现前置条件。OpenAPI 中 bearerAuth 当前为可选，启用用户体系后再按环境收紧。
+- 实现 `/api/auth/register`、`/api/auth/login`、`GET /api/me`（自建账号，不接校内统一身份认证）；
+- 实现 `/api/sessions*`：用户、会话、消息、sources 落库，历史对话可恢复；
+- `/api/chat` 带 `Authorization: Bearer <token>`，按当前用户校验会话归属后调用 Agent；
+- OpenAPI 的 `bearerAuth` 从可选收紧为受保护接口必需。
 
 ## 1. 后端调用 Agent
 
-后续完整服务在鉴权、会话归属检查、历史读取和用户消息保存后调用 Agent；本期不做这些前置步骤，直接传 `message`、`history=[]` 和 `request_id`：
+完整服务在鉴权、会话归属检查、历史读取和用户消息保存后调用 Agent：
 
 ```python
 stream_reply(
@@ -90,11 +89,13 @@ data: {"message_id":"m-8f3a2c","session_id":"abc123","request_id":"r-123"}
 
 Agent 只返回实际用于回答的来源并去重。正文引用 ID 必须在 sources 中存在，未使用的检索结果不列为答案依据。
 
-当 `source_type=community` 时，前端必须展示“个人经验/社区讨论”标识和固定鉴别提示，不能只显示普通链接。`access_required=true` 时显示“原帖需登录或权限”，无权限用户不能获得对应 snippet。
+当 `source_type=community` 时，前端必须展示“学生分享/社区资料”标识和固定鉴别提示，不能只显示普通链接。`access_required=true` 时显示“原站需登录后打开”，无权限用户不能获得对应 snippet。
 
-## 4. 后续登录与会话、本期健康检查
+## 4. 登录与会话
 
-本期允许匿名调用问答接口。启用用户体系后，对外产品 API 使用 `Authorization: Bearer <token>`；注册和登录不需要 token，其余受保护接口需要。
+**本期启用自建账号体系**。产品 API 使用 `Authorization: Bearer <token>`；注册和登录不需要 token，其余受保护接口需要。
+
+**不接校内统一身份认证（IAAA）**：作为第三方应用接入需要注册与联调，周期不可控，会拖累本阶段节点。是否在后续版本接入，另行评估（见总览待定清单 #8）。接口形状不变，将来替换认证实现时前端无需改。
 
 | 接口 | 用途 |
 | --- | --- |
@@ -110,7 +111,7 @@ Agent 只返回实际用于回答的来源并去重。正文引用 ID 必须在 
 
 后端保存用户、会话、消息及 sources。所有会话和消息查询都按当前用户过滤，不能仅凭 `session_id` 取数。
 
-个人课表只属于对应用户，不能进入共享检索结果。树洞等受限内容在检索、历史消息读取和 sources 展示时都要校验权限；登录后可见内容不能因被模型引用就变成公开内容。
+个人课表只属于对应用户，不能进入共享检索结果。Plib 资料等受限内容在检索、历史消息读取和 sources 展示时都要校验权限；原站需登录才能打开的，sources 中标注 `access_required=true`，且不能把原站正文抓回来充当 snippet——snippet 用我们自己索引的元数据字段（标题、课程、类型、学期、更新时间）。
 
 ## 5. 错误
 

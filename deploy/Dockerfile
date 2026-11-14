@@ -1,5 +1,15 @@
-# API 镜像：放映模式（MOCK_*）可不依赖 pgvector；冒险模式需 compose 中的 db 服务。
+# API 镜像：需要 compose 中的 db 服务（pgvector）与 .env 中的 API key。
 # 构建上下文为仓库根目录：docker compose -f deploy/docker-compose.yml build
+
+# ---- 前端构建（React + Vite + Tailwind）----
+FROM node:20-slim AS web
+WORKDIR /build
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build
+
+# ---- API ----
 FROM python:3.12-slim-bookworm
 
 WORKDIR /app
@@ -14,10 +24,15 @@ COPY pyproject.toml uv.lock ./
 COPY core/ core/
 COPY pipeline/ pipeline/
 COPY server/ server/
+# contracts/ 是运行时依赖：schema 校验（server/retrieval/validation）在 import 时读取
+COPY contracts/ contracts/
 
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
+
+# 前端产物：server/api/main.py 挂载 web/dist 提供静态站点
+COPY --from=web /build/dist web/dist
 
 EXPOSE 8000
 

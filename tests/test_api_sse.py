@@ -1,4 +1,4 @@
-"""契约④ P0：/api/health 与 /api/chat SSE（不连真 DB/API）。"""
+"""契约④ P0：/api/health 与 /api/chat SSE（检索/生成打桩，不连真 DB/API）。"""
 
 import json
 
@@ -7,11 +7,47 @@ from fastapi.testclient import TestClient
 
 from server.api.main import app
 
+_URL_A = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
+_URL_B = "https://dean.pku.edu.cn/web/notice_details.php?id=703"
+
+
+def _fake_search(query, top_k=3, filters=None):
+    return [
+        {
+            "text": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
+            "chunk_id": "demo-001-c007", "doc_id": "demo-001",
+            "heading": "选课通知", "title": "2026-2027学年第一学期本科生选课通知",
+            "source_url": _URL_A, "section_path": "教务部 > 本科生选课",
+            "score": 0.6332, "domain": "jiaowu-web", "department": "教务部",
+            "category": "课程", "source_type": "official", "published_at": None,
+            "fetched_at": "2026-10-03T14:42:19+00:00", "access_required": False,
+        },
+        {
+            "text": "中期退课时间为第八周周一早9:00至第九周周五中午12:00。",
+            "chunk_id": "demo-002-c001", "doc_id": "demo-002",
+            "heading": "中期退课通知", "title": "本科生中期退课通知",
+            "source_url": _URL_B, "section_path": "教务部 > 退课",
+            "score": 0.51, "domain": "jiaowu-web", "department": "教务部",
+            "category": "办事流程", "source_type": "official", "published_at": None,
+            "fetched_at": "2026-10-03T14:42:19+00:00", "access_required": False,
+        },
+    ]
+
+
+def _fake_stream(messages):
+    yield from ["补退选分两个阶段[1]，退课时间见通知[2]。"]
+
 
 @pytest.fixture(autouse=True)
-def _mock_agent_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("MOCK_LLM", "1")
-    monkeypatch.setenv("MOCK_SEARCH", "1")
+def _stub_agent_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("server.agent.graph.search", _fake_search)
+    monkeypatch.setattr("server.agent.graph.chat_stream", _fake_stream)
+    # lifespan 的启动建表也不能碰真库（AGENTS.md「测试」）；用例需要时自行覆盖本桩
+    monkeypatch.setattr("server.api.main.db_connect", _refuse_db)
+
+
+def _refuse_db():
+    raise OSError("tests must not touch a real database")
 
 
 def _parse_sse(body: str) -> list[tuple[str, dict]]:
@@ -202,6 +238,114 @@ def test_chat_sources_include_trace_fields() -> None:
     first = sources_payload["items"][0]
     assert first.get("citation_id")
     assert first.get("source_type")
-    # fixtures 含 doc_id/chunk_id/section_path，应透传到 SSE
+    # 打桩命中带 doc_id/chunk_id/section_path，应透传到 SSE
     assert first.get("doc_id")
     assert first.get("chunk_id")
+
+
+class _FakeConn:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return None
+
+    def cursor(self):
+        return self
+
+    def execute(self, sql):
+        return None
+
+    def commit(self):
+        return None
+
+
+def test_ready_ok_when_config_and_db_reachable(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("server.api.main.db_connect", lambda: _FakeConn())
+    with TestClient(app) as client:
+        res = client.get("/api/health/ready")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["status"] == "ok"
+    assert body["checks"] == {"config": "ok", "db": "ok"}
+    assert body["env"] in {"dev", "ci", "staging", "production"}
+
+
+def test_ready_503_when_db_unreachable(monkeypatch: pytest.MonkeyPatch) -> None:
+    def _fail():
+        raise OSError("connection refused")
+
+    monkeypatch.setattr("server.api.main.db_connect", _fail)
+    with TestClient(app) as client:
+        res = client.get("/api/health/ready")
+    assert res.status_code == 503
+    body = res.json()
+    assert body["status"] == "degraded"
+    assert body["checks"]["db"] == "unavailable"
+
+
+def test_ready_503_when_shared_env_config_invalid(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("server.api.main.db_connect", lambda: _FakeConn())
+    with TestClient(app) as client:
+        # 先正常启动（lifespan 的启动校验只在 boot 时跑），再把环境调成不合法，
+        # 验证 ready 端点自身的配置检查会给出 503 与缺项说明。
+        monkeypatch.setenv("APP_ENV", "production")
+        monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+        res = client.get("/api/health/ready")
+    assert res.status_code == 503
+    assert "DEEPSEEK_API_KEY" in res.json()["checks"]["config"]
+
+
+def test_startup_rejects_bad_shared_env_config(monkeypatch: pytest.MonkeyPatch) -> None:
+    """共享环境配置非法时启动即拒绝（fail-fast），而不是带着坏配置静默跑。"""
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="启动配置不合法"), TestClient(app):
+        pass
+
+
+def test_health_stays_light_without_db(monkeypatch: pytest.MonkeyPatch) -> None:
+    """/api/health 是轻量探活，不碰 DB（契约④约定）。"""
+    def _fail():
+        raise OSError("connection refused")
+
+    monkeypatch.setattr("server.api.main.db_connect", _fail)
+    with TestClient(app) as client:
+        res = client.get("/api/health")
+    assert res.status_code == 200
+    assert res.json() == {"status": "ok"}
+
+
+def test_startup_init_schema_runs_idempotent_migration(monkeypatch: pytest.MonkeyPatch) -> None:
+    """启动时建表（幂等 DDL）；后续 users/sessions 表从同一入口进。"""
+    called = []
+    monkeypatch.setattr("server.api.main.init_schema", lambda conn: called.append(conn))
+    monkeypatch.setattr("server.api.main.db_connect", lambda: _FakeConn())
+    with TestClient(app):
+        pass
+    assert called
+
+
+def test_startup_schema_failure_degrades_in_dev(monkeypatch: pytest.MonkeyPatch) -> None:
+    """dev 没起 pgvector 时启动告警继续，方便先起 API 看页面。"""
+    def _fail():
+        raise OSError("connection refused")
+
+    monkeypatch.setenv("APP_ENV", "dev")
+    monkeypatch.setattr("server.api.main.db_connect", _fail)
+    with TestClient(app):
+        pass  # 不抛即通过
+
+
+def test_startup_schema_failure_rejects_shared_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """共享环境建不了表必须拒启，不能空着库对外服务。"""
+    def _fail():
+        raise OSError("connection refused")
+
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "k")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_prod")
+    monkeypatch.setattr("server.api.main.db_connect", _fail)
+    with pytest.raises(RuntimeError, match="数据库建表失败"), TestClient(app):
+        pass

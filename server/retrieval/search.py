@@ -1,20 +1,15 @@
-"""契约③第一阶段：过滤后的精确向量检索 + 同签名 fixtures 回放。"""
+"""契约③第一阶段：过滤后的精确向量检索。"""
 
 import hashlib
-import json
 import logging
-import math
-from pathlib import Path
 from time import perf_counter
 
-from core.config import mock_search
 from core.db import connect, psycopg, vec_str
 from core.embeddings import EmbeddingError, embed_texts
 from server.retrieval.types import RetrievalError, SearchHit
-from server.retrieval.validation import matches_filters, validate_search
+from server.retrieval.validation import validate_search
 
 logger = logging.getLogger(__name__)
-FIXTURES_DIR = Path(__file__).parent / "fixtures" / "search"
 
 
 def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[SearchHit]:
@@ -25,8 +20,7 @@ def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[Sear
     values = validate_search(query, top_k, filters)
     start = perf_counter()
     try:
-        hits = (_search_mock(query, top_k, values) if mock_search()
-                else _search_pgvector(query, top_k, values))
+        hits = _search_pgvector(query, top_k, values)
     except RetrievalError as exc:
         logger.warning("retrieval_failed code=%s duration_ms=%.1f", exc.code,
                        (perf_counter() - start) * 1000)
@@ -35,32 +29,6 @@ def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[Sear
                 hashlib.sha256(query.encode()).hexdigest()[:16], sorted(values),
                 [hit["chunk_id"] for hit in hits], (perf_counter() - start) * 1000)
     return hits
-
-
-def _normalize(query: str) -> str:
-    return query.strip().rstrip("？！?!。.")
-
-
-def _search_mock(query: str, top_k: int, filters: dict) -> list[SearchHit]:
-    try:
-        paths = sorted(FIXTURES_DIR.glob("*.json"))
-        if not paths:
-            raise RetrievalError("unavailable", "检索 fixtures 不存在")
-        for path in paths:
-            fixture = json.loads(path.read_text(encoding="utf-8"))
-            if _normalize(fixture["question"]) != _normalize(query):
-                continue
-            hits = fixture["chunks"]
-            for hit in hits:
-                if SearchHit.__required_keys__ - hit.keys() or not math.isfinite(hit["score"]):
-                    raise ValueError("invalid fixture")
-            return sorted((h for h in hits if matches_filters(h, filters)),
-                          key=lambda h: (-h["score"], h["chunk_id"]))[:top_k]
-        return []  # 只有没有对应录制的合法问题才返回空。
-    except RetrievalError:
-        raise
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        raise RetrievalError("unavailable", "检索 fixtures 损坏或无法读取") from exc
 
 
 def _search_pgvector(query: str, top_k: int, filters: dict) -> list[SearchHit]:

@@ -28,7 +28,7 @@
 | P0-6 | 联调文档齐全 | `docs/roles/` |
 | P0-7 | API Dockerfile + Compose + 部署 README + healthcheck | `deploy/` |
 | P0-8 | 无真 DB / 真外网 API 的契约测试 | `tests/` |
-| P0-9 | 性能白名单：限流 429、上游超时、非阻塞 SSE、`request_id` 日志；MOCK 下 ≥20 并发不崩 | `server/api/` + 压测脚本 |
+| P0-9 | 性能白名单：限流 429、上游超时、非阻塞 SSE、`request_id` 日志；打桩下 ≥20 并发不崩 | `server/api/` + 压测脚本 |
 
 ### 1.3 本期禁止（不少做之外的红线）
 
@@ -114,7 +114,7 @@ DOC/契约对齐 → Writer 实现 → Reviewer 对照契约审查
 
 - SSE 顺序与缺字段；断连是否停止上游
 - `request_id` 是否贯穿日志
-- MOCK 下 ≥20 并发是否饿死事件循环 / 内存泄漏迹象
+- 打桩下 ≥20 并发是否饿死事件循环 / 内存泄漏迹象
 - 限流是否返回 OpenAPI 的 `rate_limited`
 - 是否违反依赖方向或硬编码密钥
 - 文档是否与实现漂移
@@ -141,7 +141,7 @@ DOC/契约对齐 → Writer 实现 → Reviewer 对照契约审查
 | Reviewer | REVIEW_AGENT |
 | Tester | QA |
 
-**完成标准**：脱离 FastAPI 可测；事件 `status/token/sources/error`；不发 `done`；MOCK 稳定；Source 含 `citation_id`。
+**完成标准**：脱离 FastAPI 可测；事件 `status/token/sources/error`；不发 `done`；打桩下稳定；Source 含 `citation_id`。
 
 ### WP2 — API / SSE / Health
 
@@ -176,7 +176,7 @@ DOC/契约对齐 → Writer 实现 → Reviewer 对照契约审查
 依据《软件需求说明书》：并发 ≥20；首字 ≤5s；完整 ≤30s；检索 ≤1s（检索属 RAG）。
 
 **白名单**：进程内限流 → 429；上游超时 → `retryable=true`；SSE 不堵事件循环；`request_id` 日志。  
-**验收**：MOCK 下 ≥20 并发短请求不崩；记录 p50/p95 首事件时间到 WORKLOG。
+**验收**：打桩下 ≥20 并发短请求不崩；记录 p50/p95 首事件时间到 WORKLOG。
 
 ### 排期
 
