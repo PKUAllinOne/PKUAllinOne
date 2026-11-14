@@ -31,7 +31,7 @@ stream_reply(
 - `history` 是后端查好的历史消息；Agent 决定哪些进入提示词；
 - `request_id` 贯穿后端、Agent、RAG 和模型日志；
 - `user_context` 只放回答所需信息，不放密码、登录 token 或密钥；
-- Agent 产生 `status`、`token`、`sources` 内部事件，异常使用带 `code` 和 `retryable` 的 `AgentError`；
+- Agent 产生 `status`、`thinking`、`tool_call`、`tool_result`、`token`、`sources` 内部事件（见 §2 的事件规则），异常使用带 `code` 和 `retryable` 的 `AgentError`；
 - `message_id`、数据库写入和 SSE 由后端负责。
 
 ## 2. 流式问答 `POST /api/chat`
@@ -52,7 +52,16 @@ stream_reply(
 
 ```text
 event: status
-data: {"step":"retrieving","message":"正在查找相关资料"}
+data: {"step":"retrieving","message":"召回中"}
+
+event: thinking
+data: {"text":"这是资料目录类问题，直接走 query_table…"}
+
+event: tool_call
+data: {"tool_call_id":"tc_1","name":"query_table","args":{"kind":"material","course":"高数B","type":"试卷"}}
+
+event: tool_result
+data: {"tool_call_id":"tc_1","ok":true,"summary":"找到 3 份往年卷","count":3}
 
 event: token
 data: {"text":"补退选分两个阶段："}
@@ -64,13 +73,19 @@ event: done
 data: {"message_id":"m-8f3a2c","session_id":"abc123","request_id":"r-123"}
 ```
 
-规则：
+时序：`status* → (thinking | tool_call | tool_result | token)* → sources → done`；SSE 单连接保序，事件不需要序号；`error` 可出现在任何阶段并结束流。
 
-- `status` 可出现多次，只描述“检索中、生成中”等高层状态，**不输出模型隐式思考过程**；
+事件规则：
+
+- `status` 可出现多次，`step` 是枚举：`thinking / retrieving / reranking / querying / generating`，只描述阶段进度；`message` 可选，中文文案默认由前端按 `step` 映射，后端只在偏离常规时才给；
+- `thinking` 是 **Agent 的显式思考步骤**（ReAct think 输出给用户看的过程叙述，一两句话的行动计划），**不是模型隐式思维链**——隐式思维链不出流。按增量小块发送，不攒大段；
+- `tool_call` / `tool_result` 成对出现，`tool_call_id` 配对；`tool_result` 只给摘要（`summary`、`count`），工具返回的明细不进 SSE，进正文或 sources；`ok=false` 时结果卡显示失败但流继续，Agent 可改道或降级；
 - `token` 按生成顺序追加；
 - 成功结束时必须发一次 `sources`，没有来源就发空数组；
 - `done` 最后发送，并返回消息、会话和请求 ID；
 - 客户端断开时，后端停止后续模型/工具调用并记录消息状态。
+
+旧客户端兼容：不认识的事件名直接忽略即可（新事件对旧前端不可见，旧前端行为不变）。
 
 ## 3. 来源与引用
 

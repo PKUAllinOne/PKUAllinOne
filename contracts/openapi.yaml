@@ -3,7 +3,8 @@ info:
   title: PKUAllinOne API
   version: 0.2.0
   description: |
-    Agentic RAG 产品 API。成功问答的 SSE 顺序为 status* → token* → sources → done；
+    Agentic RAG 产品 API。成功问答的 SSE 顺序为
+    status* → (thinking|tool_call|tool_result|token)* → sources → done；
     任意阶段失败以 error 结束。Source.citation_id 与正文 [1] 等引用对应。
 
     ## 实现状态
@@ -129,11 +130,16 @@ paths:
       summary: 流式问答
       description: |
         session_id 为空时由后端创建会话。SSE 事件：
-        - status: {"step":"retrieving|generating","message":"高层状态"}，不输出隐式思考过程；
+        - status: {"step":"thinking|retrieving|reranking|querying|generating","message":"可选，中文文案默认由前端按 step 映射"}；
+        - thinking: {"text":"..."}，Agent 显式思考步骤（ReAct think 过程叙述）的增量文本，非模型隐式思维链；
+        - tool_call: {"tool_call_id":"tc_1","name":"query_table","args":{...}}，工具调用开始；
+        - tool_result: {"tool_call_id":"tc_1","ok":true,"summary":"...","count":3}，与 tool_call 按 id 配对，只给摘要不给明细；
         - token: {"text":"..."}；
         - sources: {"items":[Source]}，成功时必须出现一次，空来源使用空数组；
         - done: {"message_id":"...","session_id":"...","request_id":"..."}；
         - error: ApiError 加 request_id，可出现在任何阶段并结束流。
+        时序 status* → (thinking|tool_call|tool_result|token)* → sources → done，单连接保序。
+        旧客户端忽略不认识的事件名即可（新增事件向后兼容）。
       requestBody:
         required: true
         content:
