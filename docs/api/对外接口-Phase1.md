@@ -15,7 +15,7 @@
 | 内容类型（JSON） | `application/json` |
 | 流式问答 | `POST /api/chat` → `text/event-stream` |
 | 鉴权（本期） | **不需要**；OpenAPI 中 bearer 为后置可选 |
-| 放映模式 | `MOCK_LLM=1`、`MOCK_SEARCH=1`（零 key / 可不启 DB） |
+| 上游依赖 | DeepSeek / 硅基流动 API key + pgvector（`.env` 配置） |
 
 启动：
 
@@ -40,6 +40,10 @@ Docker：见 [`deploy/README.md`](../../deploy/README.md)。
 ```json
 {"status": "ok"}
 ```
+
+### 2.1b `GET /api/health/ready`
+
+就绪检查（运维用，**不在 OpenAPI**）：配置校验 + 数据库可达，不真调上游 API。不可用返回 **503**，`checks` 里写明是配置还是 DB 问题。compose healthcheck 指向它。
 
 ### 2.2 `GET /test/hello`
 
@@ -157,11 +161,11 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 ## 6. 并发冒烟（后端自测）
 
 ```bash
-MOCK_LLM=1 MOCK_SEARCH=1 PYTHONPATH=. python scripts/smoke_concurrent_chat.py
+PYTHONPATH=. python scripts/smoke_concurrent_chat.py
 # 可选：SMOKE_CONCURRENCY=20
 ```
 
-期望：全部为 `200` 或 `429`（全局限流），无 5xx；打印 p50/max 耗时。说明见《软件需求说明书》≥20 并发目标。
+期望：全部为 `200` 或 `429`（全局限流），无 5xx；打印 p50/max 耗时。说明见《软件需求说明书》≥20 并发目标。脚本内打桩 Agent 上游，不打爆第三方 API。
 
 ---
 

@@ -2,7 +2,8 @@
 
 范围：`server/retrieval/`、RAG 使用的 `core/embeddings/` / `core/db/`、RAG 测试及依赖声明。
 不修改 `contracts/`、数据域 pipeline、Agent、HTTP API、前端或部署文件。
-本阶段只有带过滤的精确向量检索，BM25、融合、重排、课程表查询留在后续阶段。
+当前阶段（第三次课堂展示前）：混合检索（语义+关键词）、重排（BGE-reranker）、
+`query_table`（course/material）与一键评测脚本 `uv run python -m eval.run`。
 
 ## 给 Agent
 
@@ -25,10 +26,9 @@ hits = search("补退选怎么操作？", top_k=3, filters={"domain": "jiaowu-we
 - 无鉴权上下文，因此本期只返回无需额外授权的共享内容；`extra.access_required`、
   `extra.restricted`、`extra.deleted` 为 true 的资料被排除，个人资料不进入共享库。
   社区资料未提供 `extra.access_required` 时保守视为受限，公开授权样例须显式填 false。
-- `MOCK_SEARCH=1` 回放 fixtures；相同的输入校验、过滤、排序和 top_k 生效。
-  未录制问题为 `[]`，目录为空/不存在或读取到损坏的 fixture 文件时明确报错。
+- `MOCK_SEARCH` 已移除（放映模式随代码退役）；测试打桩 `search`/`connect`，见 `tests/`。
 - 真实向量查询可能返回低相关块；本期没有未经评测的统一拒答阈值。
-  Agent 仍需检查证据是否足以作答。食堂拒答 fixture 保留原有手工置空说明，不充当检索成绩。
+  Agent 仍需检查证据是否足以作答。
 - Agent 后续负责将这些字段转换为契约④的 Source，并统一正文引用和 `citation_id`。
 
 ## 给数据域
@@ -63,8 +63,8 @@ print(report.to_dict())
 
 ## 配置及本地模型
 
-以下变量放在仓库根 `.env` 或进程环境，均不写入代码。复用已有 `SILICONFLOW_API_KEY`、
-`DATABASE_URL` 和 `MOCK_SEARCH`；无需修改 `deploy/`。
+以下变量放在仓库根 `.env` 或进程环境，均不写入代码。复用已有 `SILICONFLOW_API_KEY` 和
+`DATABASE_URL`；无需修改 `deploy/`。
 
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
