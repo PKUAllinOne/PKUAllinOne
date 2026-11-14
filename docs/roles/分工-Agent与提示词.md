@@ -16,6 +16,7 @@
   - "这门课有哪些往年卷" → `query_table(kind="material")`；
   - "课程讲什么内容" → `search(domain="course")`。
 - **多轮对话**要做真正的上下文管理，不只是"改写 query"：指代消解、上下文继承、话题切换。
+- **过程事件输出**（给前端渲染 loading 用，随 ReAct 改造一起做）：按契约④ §2 的事件规则产出 `status`（step 枚举 `thinking|retrieving|reranking|querying|generating`）、`thinking`（think 步骤的显式过程叙述，**一两句话的行动计划**，增量小块发送——不是模型隐式思维链，也不写长篇推理）、`tool_call` / `tool_result`（`tool_call_id` 配对，result 只给 `summary` 和 `count` 摘要，明细进正文或 sources）。事件 payload 见契约④ §2 示例。
 - `search_experience`（树洞）本期不实现，工具清单里不要留空壳。
 
 ## 目标
