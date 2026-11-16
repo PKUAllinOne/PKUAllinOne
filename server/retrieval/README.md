@@ -109,6 +109,41 @@ PowerShell 从仓库根执行：
 
 测试只使用 mock/临时文件，不依赖外部服务；真实 GPU/pgvector 验证单独执行。
 
+## 混合召回、重排及评测（本次新增）
+
+`search(query, top_k=3, filters=None)` 签名和 SearchHit 字段保持不变。
+默认两路召回：BGE-M3 dense + 中文二/三元词组和英文/数字关键词；关键词在 PostgreSQL 中匹配
+标题、章节和正文（权重 3/2/1），两路均在 LIMIT 前应用相同的来源、权限、时间和域过滤。
+按 chunk_id 去重，使用等权 RRF 合并，取候选池送 BGE-reranker，再返回 Top-k。
+关键词实现面向当前课程项目规模，不需要中文分词依赖、搜索服务或数据库扩展迁移；
+语料明显增大后可在接口内部替换为有索引的检索实现。
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `RAG_RETRIEVAL_MODE` | `hybrid` | `hybrid` 或 `dense`，方便保存向量基线 |
+| `RAG_CANDIDATE_K` | `30` | 每路和送重排候选上限，实际至少 top_k，范围 1–200 |
+| `RAG_RRF_K` | `60` | RRF 平滑常数，范围 1–1000 |
+| `RAG_RERANK_MODE` | `auto` | `auto` 有 key 用 API、无 key 用本地；另可显式 `local` / `api` / `none` |
+| `RAG_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | API 重排模型 |
+| `RAG_RERANK_BASE_URL` | `https://api.siliconflow.cn/v1` | API 根地址，自动追加 `/rerank` |
+| `RAG_RERANK_TIMEOUT` | `20` | API 请求超时秒数，范围 (0,120] |
+| `BGE_RERANKER_LOCAL_PATH` | `BAAI/bge-reranker-v2-m3` | 已缓存模型 ID 或本地目录，绝不自动下载 |
+| `BGE_RERANKER_LOCAL_DEVICE` | `auto` | 有 CUDA 用 CUDA，否则 CPU |
+| `BGE_RERANKER_LOCAL_BATCH_SIZE` | `4` | 本地推理批量，范围 1–64 |
+| `BGE_RERANKER_MAX_LENGTH` | `1024` | query+片段输入的 token 截断上限，范围 32–8192 |
+
+本地部署为用户授权的开发机方案，复用已有 `local-embedding` 可选依赖中的 CrossEncoder 和 CUDA
+PyTorch，不引入新依赖。缓存路径先解析为本地快照，避免模型库的 processor 探测意外联网。
+本地与 API 均使用“正文 + 标题 + 章节”作为重排文本；本地 sigmoid 分数只用于本次排序，
+不作为拒答阈值。超长片段可能被截断，调长窗口需评估显存和延迟。
+API 故障或本地模型不可用仍抛 RetrievalError，不静默降级成无重排结果；`none` 仅用于显式基线。
+模型按进程延迟加载和复用，本地推理串行保护 GPU；多个服务进程会各加载一份，部署时须留意显存。
+
+评测入口：`python -m eval.run --targets eval/targets.demo.jsonl`，详细标注说明、参数和对照命令见
+[`eval/README.md`](../../eval/README.md)。`search_with_trace` 仅为评测暴露中间排名，Agent 继续调用 search。
+本次不改 contracts/core/deploy/Agent，结构化 query_table 不在本次交付范围。
+跨领地的 eval 文档/标注/脚本需数据域负责人 review；API/重排后 score 语义请 Agent 岗一起确认。
+
 ## 本次验证记录
 
 - 65 项 pytest 测试通过，包含已有 8 项契约测试；RAG 相关文件的 Ruff 检查通过。
