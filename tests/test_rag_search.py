@@ -13,6 +13,14 @@ from server.retrieval.types import RetrievalError, SearchHit
 retrieval = importlib.import_module("server.retrieval.search")
 
 
+@pytest.fixture(autouse=True)
+def dense_baseline(monkeypatch):
+    # 原有单路 SQL/异常测试固定基线；混合召回和重排另有专项测试。
+    monkeypatch.setenv("RAG_RETRIEVAL_MODE", "dense")
+    monkeypatch.setenv("RAG_RERANK_MODE", "none")
+    monkeypatch.setenv("RAG_CANDIDATE_K", "1")
+
+
 def _stub_db(monkeypatch, rows):
     monkeypatch.setattr(retrieval, "embed_texts", lambda _: [[1.0] + [0.0] * 1023])
     conn, cur = MagicMock(), MagicMock()
