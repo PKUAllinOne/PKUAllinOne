@@ -11,3 +11,6 @@ web/dist/
 .~lock.*#
 # macOS 系统文件
 .DS_Store
+.pytest-tmp-plib*/
+/data/raw/plib/collector.lock
+/data/raw/plib/*.tmp
