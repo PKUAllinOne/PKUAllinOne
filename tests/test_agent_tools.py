@@ -104,6 +104,17 @@ def test_bad_arguments_become_tool_error_for_the_model_to_fix(monkeypatch):
     assert run_tool("query_table", {"kind": "course", "conditions": {"teacher": "张三"}}).ok is False
 
 
+def test_filters_at_the_wrong_level_are_rejected_not_ignored():
+    """真实事故：course_id 挂在顶层被静默忽略，条件为空的查询退化成全表，
+    模型据此回答"查不到高等代数（I）的往年卷"——而实际有 12 条。"""
+    outcome = run_tool("query_table", {"kind": "material", "course_id": COURSE_WITH_MATERIALS,
+                                       "type": "试卷"})
+
+    assert outcome.ok is False
+    assert "conditions" in outcome.summary and "course_id" in outcome.summary
+    assert run_tool("search", {"query": "补退选", "top_k": 5}).ok is False
+
+
 # ---------- query_table：课程与资料目录 ----------
 
 

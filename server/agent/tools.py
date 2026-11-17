@@ -140,7 +140,23 @@ def run_tool(name: str, args: dict, request_id: str = "") -> ToolOutcome:
 # ---------- search ----------
 
 
+def _misplaced_args(args: dict, allowed: set[str], hint: str) -> ToolOutcome | None:
+    """顶层多余参数不能静默忽略：条件被丢掉，查询会退化成全表。
+
+    真实事故：模型把 course_id 直接挂在 args 上，conditions 为空，于是"共匹配 1929 条"，
+    回答变成了"查不到高等代数（I）的往年卷"。报参数错误它下一轮就会改对。
+    """
+    extra = sorted(set(args) - allowed)
+    if not extra:
+        return None
+    return ToolOutcome(False, f"参数 {', '.join(extra)} 放错了层级：{hint}", 0)
+
+
 def _run_search(args: dict) -> ToolOutcome:
+    misplaced = _misplaced_args(args, {"query", "domain"},
+                                "search 顶层只有 query 和 domain")
+    if misplaced:
+        return misplaced
     query = str(args.get("query") or "").strip()
     if not query:
         return ToolOutcome(False, "检索问题不能为空", 0)
@@ -160,6 +176,13 @@ def _run_search(args: dict) -> ToolOutcome:
 
 def _run_query_table(args: dict) -> ToolOutcome:
     kind = str(args.get("kind") or "").strip()
+    fields = "、".join(sorted(CONDITION_FIELDS.get(kind, ())))
+    misplaced = _misplaced_args(
+        args, {"kind", "conditions", "sort", "limit"},
+        f"过滤条件要放进 conditions{'（可用：' + fields + '）' if fields else ''}，"
+        "顶层只有 kind/conditions/sort/limit")
+    if misplaced:
+        return misplaced
     conditions = args.get("conditions") or {}
     if not isinstance(conditions, dict):
         return ToolOutcome(False, "conditions 必须是对象", 0)
