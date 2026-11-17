@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 SNIPPET_CHARS = 80
+MAX_SOURCES = 6  # 一次回答最多拼几份资料（语义检索 + 目录查询合起来算）
 LABELS = {"official": "官方资料", "community": "学生分享资料"}
 CITATION_PATTERN = re.compile(r"\[(\d+)\]")
 
@@ -48,6 +49,27 @@ def group_by_source(hits: list[dict]) -> list[dict]:
 def cited_ids(answer: str) -> set[str]:
     """从回答正文里收集实际引用到的编号。"""
     return set(CITATION_PATTERN.findall(answer or ""))
+
+
+def assign_citations(batches: list[list[dict]]) -> list[dict]:
+    """把多次工具调用收到的资料合成一份编号表。
+
+    ReAct 一次回答可能查好几轮，同一来源会重复出现：按 URL 合并正文，再顺序编号，
+    编号只在这里定一次，prompt 与 sources 读同一份，正文 [3] 不会对应不上（契约④ §3）。
+    """
+    merged: dict[str, dict] = {}
+    for batch in batches:
+        for material in batch:
+            known = merged.get(material["url"])
+            if known is None:
+                merged[material["url"]] = dict(material)
+                continue
+            known["text"] = f"{known['text']}\n\n{material['text']}"
+
+    materials = list(merged.values())[:MAX_SOURCES]
+    for index, material in enumerate(materials, start=1):
+        material["citation_id"] = str(index)
+    return materials
 
 
 def to_sources(materials: list[dict], answer: str = "") -> list[dict]:
