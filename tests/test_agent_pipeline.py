@@ -158,6 +158,22 @@ def test_community_materials_keep_markers_for_frontend():
     assert cited[0]["url"] == "https://e.pkuhub.cn/material/1070"
 
 
+def test_copied_links_count_as_cited():
+    """真实事故：目录回答把每条原站链接抄进正文却没标 [N]，community 与需登录标识整个丢了。"""
+    catalog = material("1", "https://e.pkuhub.cn/course/00132321",
+                       text="高等代数一往年题 https://e.pkuhub.cn/material/77",
+                       source_type="community", label="学生分享资料", access_required=True)
+    other = material("2", "https://e.pkuhub.cn/course/00132372",
+                     text="高等代数II 往年题 https://e.pkuhub.cn/material/88")
+
+    answer = "有这些卷子：\n- 高等代数一往年题 — https://e.pkuhub.cn/material/77。"
+    cited = to_sources([catalog, other], answer=answer)
+
+    assert [s["citation_id"] for s in cited] == ["1"]  # 抄了链接才算用到，没抄的仍不列
+    assert cited[0]["source_type"] == "community" and cited[0]["access_required"] is True
+    assert "text" not in cited[0] and "label" not in cited[0]
+
+
 # ---------- 多轮上下文 ----------
 
 
@@ -278,7 +294,7 @@ def test_generation_prompt_carries_history_but_last_is_original_question():
 
     assert messages[-1] == {"role": "user", "content": "那第二阶段呢？"}
     assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
-    assert "只能使用下面已经给出的编号" in messages[0]["content"]
+    assert "只能使用已经给出的编号" in messages[0]["content"]
     assert "有同学分享" in messages[0]["content"]  # 学生分享资料鉴别要求
     assert "并列写出分歧" in messages[0]["content"] and "说明采样范围" in messages[0]["content"]
 
@@ -295,7 +311,15 @@ def test_prompt_guards_link_only_and_undated_material():
 
 def test_prompt_version_is_stated_for_eval_comparison():
     """同批题前后对照要靠版本号认版本（契约⑤ §4、BL-A-04）。"""
-    assert PROMPT_VERSION == "v3-react"
+    assert PROMPT_VERSION == "v4-cite"
+
+
+def test_prompt_requires_numbers_not_just_links():
+    """真模型会把目录里的原站链接整列抄进正文却不标编号，来源就空了。"""
+    prompt = build_messages("高等代数（I）有哪些往年卷", [])[0]["content"]
+
+    assert "贴原站链接不能代替编号" in prompt
+    assert "需登录" in prompt  # 说明编号是给前端展示来源性质用的，模型才知道为什么不能省
 
 
 def test_refusal_prompt_suggests_official_channel():
@@ -337,6 +361,17 @@ def test_stream_reply_emits_process_events(monkeypatch, stub_search, answering):
     assert set(call) == {"type", "tool_call_id", "name", "args"}
     assert set(result) == {"type", "tool_call_id", "ok", "summary", "count"}
     assert "第一阶段候补抽签" not in result["summary"]  # 明细不进 SSE，只给摘要
+
+
+def test_final_round_narration_is_not_a_process_event(monkeypatch, stub_search, answering):
+    """收口那句往往是模型提前写好的答案，再当计划发一次前端就重复了。"""
+    monkeypatch.setattr("server.agent.graph.chat_tools", planned(
+        {"content": "先查一次", "tool_calls": [search_call("补退选")]},
+        {"content": "选课分三个阶段：第一阶段候补抽签……（提前写的整段答案）", "tool_calls": []}))
+    events = list(stream_reply("补退选怎么操作？", [], "r-6"))
+
+    assert {"type": "thinking", "text": "先查一次"} in events
+    assert not [e for e in events if e["type"] == "thinking" and "候补抽签" in e["text"]]
 
 
 def test_stream_reply_status_steps_match_contract_enum(monkeypatch, stub_search, answering):

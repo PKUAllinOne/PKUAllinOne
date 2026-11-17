@@ -79,7 +79,9 @@ TOOL_SPECS: list[dict] = [
                         "type": "object",
                         "properties": {
                             "course_id": {"type": "string", "description": "8 位课程号，如 00132321"},
-                            "name": {"type": "string", "description": "课程名称，可以是部分名称"},
+                            "name": {"type": "string",
+                                     "description": "课程名称：报完整名称（含 I / II / 实验班）时只返回那门课，"
+                                                    "只报一部分时按包含匹配，可能带出同名课程"},
                             "department": {"type": "string", "description": "开课院系"},
                             "type": {"type": "string", "description": "资料类型：试卷 / 笔记 / 课本 / 答案"},
                             "semester": {"type": "string", "description": "学期，如 2023-2024学年第一学期"},
@@ -172,18 +174,28 @@ def _run_query_table(args: dict) -> ToolOutcome:
     table = "\n".join([" | ".join(columns)] +
                       [" | ".join(str(row.get(column) or "") for column in columns) for row in rows])
     label = "份资料" if kind == "material" else "门课程"
-    return ToolOutcome(True, f"找到 {len(rows)} {label}（共匹配 {result['total']} 条）", len(rows),
-                       detail=f"查询结果：\n{table}", materials=[_catalog_material(kind, conditions, result)])
+    note = ""
+    if kind == "material":
+        names = {row.get("course_name") for row in rows if row.get("course_name")}
+        if result.get("matched") == "fuzzy" and len(names) > 1:
+            note = f"，跨 {len(names)} 门同名课程，按 course_name 区分清楚再答"
+    return ToolOutcome(True, f"找到 {len(rows)} {label}（共匹配 {result['total']} 条{note}）", len(rows),
+                       detail=f"查询结果：\n{table}",
+                       materials=[_catalog_material(kind, conditions, result)])
 
 
 def _catalog_material(kind: str, conditions: dict, result: dict) -> dict:
     """把表格结果拼成一份资料块——正文 [N] 与 sources 同源生成（契约④ §3）。"""
     rows = result["rows"]
-    course_name = next((row.get("course_name") or row.get("name") for row in rows
-                        if row.get("course_name") or row.get("name")), "")
-    course_id = next((row.get("course_id") for row in rows if row.get("course_id")), "")
+    course_name = result.get("course_name") or next(
+        (row.get("course_name") or row.get("name") for row in rows
+         if row.get("course_name") or row.get("name")), "")
+    course_id = result.get("course_id") or next(
+        (row.get("course_id") for row in rows if row.get("course_id")), "")
+    others = len({row.get("course_name") or row.get("name") or "" for row in rows})
+    suffix = f"等 {others} 门课" if result.get("matched") == "fuzzy" and others > 1 else ""
     if kind == "material" and course_name:
-        title = f"《{course_name}》资料目录（Plib 收录 {result['total']} 条）"
+        title = f"《{course_name}》{suffix}资料目录（Plib 收录 {result['total']} 条）"
     else:
         title = f"课程目录（{result['total']} 条记录）"
     # 来源链接指向课程页而不是某一条资料：一次目录查询的依据是这份目录本身
@@ -346,10 +358,29 @@ def _query_courses(catalog: Catalog, conditions: dict, limit: int) -> dict:
         "material_count": len(catalog.rows_of(key)),
         "source_url": catalog.url_of(key),
     } for key in keys]
+    matched = "fuzzy"
+    if conditions.get("name"):
+        target = _norm(conditions["name"])
+        exact = [row for row in rows if _norm(row["name"]) == target]
+        if exact:
+            rows, matched = exact, "exact"
     rows.sort(key=lambda row: (-row["material_count"], row["name"]))
+    top_id = _dominant([row["course_id"] for row in rows])
     return {"kind": "course",
             "columns": ["course_id", "name", "department", "material_count", "source_url"],
-            "rows": rows[:limit], "total": len(rows)}
+            "rows": rows[:limit], "total": len(rows), "matched": matched,
+            "course_name": _dominant([row["name"] for row in rows]),
+            "course_id": top_id,
+            "course_url": catalog.url_of(top_id) if top_id else ""}
+
+
+def _dominant(values: list[str]) -> str:
+    """命中行里最多的那个值：目录标题和来源链接按它定，不能取排序后的第一行。"""
+    counts: dict[str, int] = {}
+    for value in values:
+        if value:
+            counts[value] = counts.get(value, 0) + 1
+    return max(counts, key=counts.get) if counts else ""
 
 
 def _query_materials(catalog: Catalog, conditions: dict, limit: int, sort: str) -> dict:
@@ -370,6 +401,13 @@ def _query_materials(catalog: Catalog, conditions: dict, limit: int, sort: str) 
             continue
         rows.append(row)
 
+    matched = "fuzzy"
+    if conditions.get("name"):
+        target = _norm(conditions["name"])
+        exact = [row for row in rows if _norm(row.get("course_name")) == target]
+        if exact:
+            rows, matched = exact, "exact"  # 报了完整课名就只要这门课
+
     if sort == "downloads":
         rows.sort(key=lambda row: (int(row.get("downloads") or 0), str(row.get("material_id") or "")),
                   reverse=True)
@@ -377,8 +415,13 @@ def _query_materials(catalog: Catalog, conditions: dict, limit: int, sort: str) 
         rows.sort(key=lambda row: (str(row.get("updated_at") or ""), str(row.get("material_id") or "")),
                   reverse=True)
     columns = ["course_id", "course_name", "title", "type", "semester", "downloads", "source_url"]
-    top_key = catalog.group_of_material.get(rows[0]["material_id"], "") if rows else ""
+    # 标题与来源链接按命中最多的那个课程分组定，不取排序后的第一行：
+    # 目录查询的依据是「哪门课的目录」，第一行只是分页的副产品。
+    top_key = _dominant([catalog.group_of_material.get(row["material_id"], "") for row in rows])
+    top_group = catalog.groups.get(top_key, {})
     return {"kind": "material", "columns": columns,
             "rows": [{column: row.get(column) for column in columns} for row in rows[:limit]],
-            "total": len(rows),
+            "total": len(rows), "matched": matched,
+            "course_name": str(top_group.get("name") or ""),
+            "course_id": str(top_group.get("course_id") or ""),
             "course_url": catalog.url_of(top_key) if top_key else ""}

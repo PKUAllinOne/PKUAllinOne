@@ -12,6 +12,7 @@ SNIPPET_CHARS = 80
 MAX_SOURCES = 6  # 一次回答最多拼几份资料（语义检索 + 目录查询合起来算）
 LABELS = {"official": "官方资料", "community": "学生分享资料"}
 CITATION_PATTERN = re.compile(r"\[(\d+)\]")
+URL_PATTERN = re.compile(r"https?://[^\s)）,，、;；。！？：:\"'<>[\]【】]+")
 
 
 def group_by_source(hits: list[dict]) -> list[dict]:
@@ -76,8 +77,14 @@ def to_sources(materials: list[dict], answer: str = "") -> list[dict]:
     """落到契约④ 的 Source：只返回正文实际引用且编号匹配的来源。
 
     模型整段没打编号时（例如拒答）返回空，避免把未被使用的召回展示成答案依据。
+    正文照抄了资料里的链接却漏标编号同样算"用到了"——目录类回答经常这样，
+    此时若不列来源，前端就丢了 community 与需登录标识（契约④ §3 要求必须展示）。
     """
     cited = cited_ids(answer)
+    links = set(URL_PATTERN.findall(answer or ""))
+    if links:
+        cited |= {m["citation_id"] for m in materials
+                  if links & set(URL_PATTERN.findall(f"{m.get('url', '')}\n{m.get('text', '')}"))}
     payload_fields = (
         "citation_id", "title", "url", "snippet", "source_type",
         "doc_id", "chunk_id", "section_path", "published_at", "access_required",

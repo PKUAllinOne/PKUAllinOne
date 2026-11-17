@@ -88,7 +88,9 @@ def plan(state: State) -> dict:
     calls = decision["tool_calls"][:budget] if budget > 0 else []
 
     narration = decision["content"].strip()
-    if narration:
+    if narration and calls:
+        # 只有紧跟工具调用的那句才算行动计划；收口那句往往是模型提前写的答案，
+        # 发出去会和 generate 的正文重复，正文由 generate 流式给。
         _emit(kind="thinking", text=narration)
     assistant: dict = {"role": "assistant", "content": decision["content"]}
     if calls:

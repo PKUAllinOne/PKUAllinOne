@@ -191,6 +191,36 @@ def test_courses_without_an_8_digit_id_are_still_queryable():
     assert materials["course_url"] == row["source_url"]
 
 
+def test_full_course_name_does_not_pull_in_other_numbers():
+    """归一化后「高等代数（I）」是「高等代数 (II )」的子串：报完整课名就只要那门课。"""
+    result = _query_table("material", {"name": "高等代数（I）", "type": "试卷"})
+
+    assert result["matched"] == "exact" and result["total"] > 0
+    assert {row["course_name"] for row in result["rows"]} == {"高等代数（I）"}
+
+    fuzzy = _query_table("material", {"name": "代数"})
+    assert fuzzy["matched"] == "fuzzy"  # 没有同名课程时才退回包含匹配
+    assert len({row["course_name"] for row in fuzzy["rows"]}) > 1
+
+
+def test_source_label_follows_the_matched_course_not_the_first_row():
+    """真实事故：按 updated 排序后第一行是 II 实验班，引用被挂到了另一门课上。"""
+    outcome = run_tool("query_table", {"kind": "material",
+                                       "conditions": {"name": "高等代数（I）", "type": "试卷"}})
+
+    assert outcome.materials[0]["url"] == f"https://e.pkuhub.cn/course/{COURSE_WITH_MATERIALS}"
+    assert outcome.materials[0]["title"].startswith("《高等代数（I）》")
+    assert outcome.materials[0]["doc_id"] == f"plib-catalog-{COURSE_WITH_MATERIALS}"
+    assert "门课" not in outcome.materials[0]["title"]  # 精确命中不写成「等 N 门课」
+
+
+def test_fuzzy_catalog_says_it_spanned_several_courses():
+    outcome = run_tool("query_table", {"kind": "material", "conditions": {"name": "代数"}})
+
+    assert "跨" in outcome.summary and "course_name" in outcome.summary
+    assert "门课" in outcome.materials[0]["title"]  # 标题承认这不是单门课的目录
+
+
 def test_catalog_loads_once_and_groups_every_material():
     first = load_catalog()
 
