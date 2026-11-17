@@ -30,11 +30,13 @@ def test_shared_envs_require_keys_and_own_db(monkeypatch, env):
     monkeypatch.setenv("APP_ENV", env)
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("JWT_SECRET", raising=False)
     monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_demo")
     with pytest.raises(RuntimeError) as caught:
         config.assert_runtime_config()
     message = str(caught.value)
     assert "DEEPSEEK_API_KEY" in message and "SILICONFLOW_API_KEY" in message
+    assert "JWT_SECRET" in message
     assert "pku_demo" in message  # 共享环境不能指着开发库
 
 
@@ -42,6 +44,7 @@ def test_shared_env_passes_with_keys_and_own_db(monkeypatch):
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
     monkeypatch.setenv("SILICONFLOW_API_KEY", "k")
+    monkeypatch.setenv("JWT_SECRET", "k")
     monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_prod")
     config.assert_runtime_config()
 

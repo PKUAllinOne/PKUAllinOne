@@ -1,19 +1,22 @@
-"""POST /api/chat SSE 编排。"""
+"""POST /api/chat SSE 编排：读历史、落库用户/助手消息与 sources。"""
 
 from __future__ import annotations
 
 import asyncio
 import logging
-import uuid
 from collections.abc import AsyncIterator, Iterator
 from typing import Any
 
 from fastapi import Request
 
+from server.api import sessions_repo
 from server.api.agent_events import extract_sources_items, iter_agent_events
+from server.api.errors import ApiHTTPError
 from server.api.sse import format_sse
 
 logger = logging.getLogger("server.api.chat")
+
+_TITLE_MAX = 40
 
 
 def ensure_citation_ids(sources: list) -> list:
@@ -24,6 +27,42 @@ def ensure_citation_ids(sources: list) -> list:
             src["citation_id"] = str(i)
         items.append(src)
     return items
+
+
+def _title_from_message(message: str) -> str:
+    text = message.strip().replace("\n", " ")
+    if len(text) <= _TITLE_MAX:
+        return text
+    return text[:_TITLE_MAX].rstrip() + "…"
+
+
+def prepare_chat(
+    user_id: str,
+    session_id: str | None,
+    message: str,
+) -> tuple[str, list[dict[str, str]]]:
+    """校验/创建会话、读历史、写入用户消息。返回 (session_id, history)。"""
+    if session_id:
+        owned = sessions_repo.get_session_for_user(user_id, session_id)
+        if owned is None:
+            raise ApiHTTPError(404, "not_found", "会话不存在或不属于当前用户", retryable=False)
+        history = sessions_repo.load_history_for_agent(user_id, session_id) or []
+        sid = session_id
+    else:
+        created = sessions_repo.create_session(user_id, title=_title_from_message(message))
+        sid = created.id
+        history = []
+
+    sessions_repo.insert_message(
+        sid,
+        role="user",
+        content=message,
+        status="completed",
+        sources=[],
+    )
+    if session_id:
+        sessions_repo.touch_session(sid, title=_title_from_message(message))
+    return sid, history
 
 
 _END = object()
@@ -53,20 +92,43 @@ async def sse_chat_stream(
     request_id: str,
     http_request: Request,
     history: list | None = None,
+    *,
+    persist: bool = True,
 ) -> AsyncIterator[str]:
     sources: list = []
+    token_parts: list[str] = []
     try:
-        # history 由调用方（会话落库后从库里读）传入；本期无会话存储时恒为空。
-        async for kind, payload in _async_iter_sync(iter_agent_events(message, history or [], request_id)):
+        async for kind, payload in _async_iter_sync(
+            iter_agent_events(message, history or [], request_id)
+        ):
             if await http_request.is_disconnected():
+                if persist:
+                    sessions_repo.insert_message(
+                        session_id,
+                        role="assistant",
+                        content="".join(token_parts),
+                        status="cancelled",
+                        sources=[],
+                    )
                 return
             if kind == "status" and isinstance(payload, dict):
                 yield format_sse("status", payload)
             elif kind == "token" and isinstance(payload, dict):
+                text = payload.get("text")
+                if isinstance(text, str):
+                    token_parts.append(text)
                 yield format_sse("token", payload)
             elif kind == "sources":
                 sources = extract_sources_items(payload)
             elif kind == "error" and isinstance(payload, dict):
+                if persist:
+                    sessions_repo.insert_message(
+                        session_id,
+                        role="assistant",
+                        content="".join(token_parts),
+                        status="failed",
+                        sources=[],
+                    )
                 yield format_sse(
                     "error",
                     {
@@ -79,19 +141,50 @@ async def sse_chat_stream(
                 return
 
         if await http_request.is_disconnected():
+            if persist:
+                sessions_repo.insert_message(
+                    session_id,
+                    role="assistant",
+                    content="".join(token_parts),
+                    status="cancelled",
+                    sources=[],
+                )
             return
 
-        yield format_sse("sources", {"items": ensure_citation_ids(sources)})
+        cited = ensure_citation_ids(sources)
+        message_id = sessions_repo.new_message_id()
+        if persist:
+            sessions_repo.insert_message(
+                session_id,
+                role="assistant",
+                content="".join(token_parts),
+                status="completed",
+                sources=cited,
+                message_id=message_id,
+            )
+
+        yield format_sse("sources", {"items": cited})
         yield format_sse(
             "done",
             {
-                "message_id": f"m-{uuid.uuid4().hex[:6]}",
+                "message_id": message_id,
                 "session_id": session_id,
                 "request_id": request_id,
             },
         )
     except Exception:  # SSE 内异常须变为 error 事件
         logger.exception("chat stream failed request_id=%s", request_id)
+        if persist:
+            try:
+                sessions_repo.insert_message(
+                    session_id,
+                    role="assistant",
+                    content="".join(token_parts),
+                    status="failed",
+                    sources=[],
+                )
+            except Exception:  # 落库失败不掩盖 SSE error
+                logger.exception("persist failed assistant message request_id=%s", request_id)
         yield format_sse(
             "error",
             {

@@ -1,4 +1,7 @@
-"""契约④ P0：/api/health 与 /api/chat SSE（检索/生成打桩，不连真 DB/API）。"""
+"""契约④ P0：/api/health 与 /api/chat SSE（检索/生成打桩，不连真 DB/API）。
+
+chat 现需 Bearer；本文件用内存假用户/会话落库。
+"""
 
 import json
 
@@ -6,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from server.api.main import app
+from tests.auth_fakes import MemoryStore
 
 _URL_A = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
 _URL_B = "https://dean.pku.edu.cn/web/notice_details.php?id=703"
@@ -38,16 +42,34 @@ def _fake_stream(messages):
     yield from ["补退选分两个阶段[1]，退课时间见通知[2]。"]
 
 
+def _refuse_db():
+    raise OSError("tests must not touch a real database")
+
+
 @pytest.fixture(autouse=True)
-def _stub_agent_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
+def _stub_agent_dependencies(monkeypatch: pytest.MonkeyPatch) -> MemoryStore:
+    monkeypatch.setenv("JWT_SECRET", "test-jwt-secret-at-least-32-bytes!!")
     monkeypatch.setattr("server.agent.graph.search", _fake_search)
     monkeypatch.setattr("server.agent.graph.chat_stream", _fake_stream)
     # lifespan 的启动建表也不能碰真库（AGENTS.md「测试」）；用例需要时自行覆盖本桩
     monkeypatch.setattr("server.api.main.db_connect", _refuse_db)
+    store = MemoryStore()
+    store.install(monkeypatch)
+    return store
 
 
-def _refuse_db():
-    raise OSError("tests must not touch a real database")
+def _auth_headers(client: TestClient, account: str = "sse-user") -> dict[str, str]:
+    res = client.post(
+        "/api/auth/register",
+        json={"account": account, "password": "password1"},
+    )
+    if res.status_code == 409:
+        res = client.post(
+            "/api/auth/login",
+            json={"account": account, "password": "password1"},
+        )
+    token = res.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
 
 
 def _parse_sse(body: str) -> list[tuple[str, dict]]:
@@ -83,7 +105,8 @@ def test_test_hello() -> None:
 
 def test_chat_empty_message_returns_api_error() -> None:
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": ""})
+        headers = _auth_headers(client, "empty-msg")
+        res = client.post("/api/chat", headers=headers, json={"message": ""})
     assert res.status_code == 400
     body = res.json()
     assert body["code"] == "invalid_request"
@@ -92,11 +115,20 @@ def test_chat_empty_message_returns_api_error() -> None:
     assert body.get("request_id")
 
 
+def test_chat_unauthorized_without_token() -> None:
+    with TestClient(app) as client:
+        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+    assert res.status_code == 401
+    assert res.json()["code"] == "unauthorized"
+
+
 def test_chat_sse_done_and_sources() -> None:
     client_request_id = "test-req-001"
     with TestClient(app) as client:
+        headers = _auth_headers(client, "sse-done")
         res = client.post(
             "/api/chat",
+            headers=headers,
             json={"message": "补退选怎么操作？", "client_request_id": client_request_id},
         )
     assert res.status_code == 200
@@ -121,10 +153,12 @@ def test_chat_sse_done_and_sources() -> None:
     assert sources_payload["items"]
 
 
-def test_chat_session_id_null_echoed_in_done() -> None:
+def test_chat_session_id_null_creates_persisted_session() -> None:
     with TestClient(app) as client:
+        headers = _auth_headers(client, "null-sid")
         res = client.post(
             "/api/chat",
+            headers=headers,
             json={"message": "补退选怎么操作？", "session_id": None},
         )
     assert res.status_code == 200
@@ -132,6 +166,7 @@ def test_chat_session_id_null_echoed_in_done() -> None:
     _, done_payload = next(item for item in events if item[0] == "done")
     assert done_payload.get("session_id")
     assert isinstance(done_payload["session_id"], str)
+    assert done_payload["session_id"].startswith("s-")
 
 
 def test_chat_rate_limited_returns_429(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -140,7 +175,8 @@ def test_chat_rate_limited_returns_429(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(api_main, "CHAT_RATE_LIMITER", TokenBucket(rate=0.0, capacity=0.0))
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+        headers = _auth_headers(client, "rate-user")
+        res = client.post("/api/chat", headers=headers, json={"message": "补退选怎么操作？"})
     assert res.status_code == 429
     body = res.json()
     assert body["code"] == "rate_limited"
@@ -150,17 +186,20 @@ def test_chat_rate_limited_returns_429(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_chat_whitespace_message_returns_400() -> None:
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "   "})
+        headers = _auth_headers(client, "ws-msg")
+        res = client.post("/api/chat", headers=headers, json={"message": "   "})
     assert res.status_code == 400
     assert res.json()["code"] == "invalid_request"
 
 
-def test_chat_frontend_demo_session_compatible() -> None:
-    """对齐现有 web/src/api/chat.ts：固定 session_id=demo、无 client_request_id。"""
+def test_chat_known_session_id_echoed_in_done(_stub_agent_dependencies: MemoryStore) -> None:
     with TestClient(app) as client:
+        headers = _auth_headers(client, "known-sid")
+        sid = client.post("/api/sessions", headers=headers, json={"title": "demo"}).json()["id"]
         res = client.post(
             "/api/chat",
-            json={"session_id": "demo", "message": "补退选怎么操作？"},
+            headers=headers,
+            json={"session_id": sid, "message": "补退选怎么操作？"},
         )
     assert res.status_code == 200
     events = _parse_sse(res.text)
@@ -168,10 +207,9 @@ def test_chat_frontend_demo_session_compatible() -> None:
     assert "token" in kinds
     assert "sources" in kinds
     assert "done" in kinds
-    # 前端当前忽略 status；后端仍可发送，但不能缺核心三件
     assert kinds.index("sources") < kinds.index("done")
     _, done = next(item for item in events if item[0] == "done")
-    assert done["session_id"] == "demo"
+    assert done["session_id"] == sid
 
 
 def test_chat_agent_error_becomes_sse_error(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -185,7 +223,8 @@ def test_chat_agent_error_becomes_sse_error(monkeypatch: pytest.MonkeyPatch) -> 
 
     monkeypatch.setattr("server.api.agent_events.stream_reply", _boom)
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "任意问题"})
+        headers = _auth_headers(client, "err-user")
+        res = client.post("/api/chat", headers=headers, json={"message": "任意问题"})
     assert res.status_code == 200
     events = _parse_sse(res.text)
     assert any(name == "error" for name, _ in events)
@@ -203,7 +242,8 @@ def test_chat_empty_sources_still_emits_sources_event(monkeypatch: pytest.Monkey
 
     monkeypatch.setattr("server.api.agent_events.stream_reply", _empty_sources)
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "北大哪家食堂最好吃？"})
+        headers = _auth_headers(client, "empty-src")
+        res = client.post("/api/chat", headers=headers, json={"message": "北大哪家食堂最好吃？"})
     events = _parse_sse(res.text)
     sources_events = [p for n, p in events if n == "sources"]
     assert len(sources_events) == 1
@@ -211,16 +251,18 @@ def test_chat_empty_sources_still_emits_sources_event(monkeypatch: pytest.Monkey
     assert any(n == "done" for n, _ in events)
 
 
-def test_unimplemented_sessions_returns_404() -> None:
+def test_sessions_requires_auth() -> None:
     with TestClient(app) as client:
         res = client.get("/api/sessions")
-    assert res.status_code == 404
+    assert res.status_code == 401
+    assert res.json()["code"] == "unauthorized"
 
 
 def test_chat_status_sse_wire_format() -> None:
     """OpenAPI/联调：status data 为 {step,message}，不含内部 type 字段。"""
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+        headers = _auth_headers(client, "status-fmt")
+        res = client.post("/api/chat", headers=headers, json={"message": "补退选怎么操作？"})
     events = _parse_sse(res.text)
     status_events = [p for n, p in events if n == "status"]
     assert status_events
@@ -232,7 +274,8 @@ def test_chat_status_sse_wire_format() -> None:
 
 def test_chat_sources_include_trace_fields() -> None:
     with TestClient(app) as client:
-        res = client.post("/api/chat", json={"message": "补退选怎么操作？"})
+        headers = _auth_headers(client, "trace-src")
+        res = client.post("/api/chat", headers=headers, json={"message": "补退选怎么操作？"})
     _, sources_payload = next(item for item in _parse_sse(res.text) if item[0] == "sources")
     assert sources_payload["items"]
     first = sources_payload["items"][0]
@@ -317,7 +360,7 @@ def test_health_stays_light_without_db(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_startup_init_schema_runs_idempotent_migration(monkeypatch: pytest.MonkeyPatch) -> None:
-    """启动时建表（幂等 DDL）；后续 users/sessions 表从同一入口进。"""
+    """启动时建表（幂等 DDL）；users/sessions 表从同一入口进。"""
     called = []
     monkeypatch.setattr("server.api.main.init_schema", lambda conn: called.append(conn))
     monkeypatch.setattr("server.api.main.db_connect", lambda: _FakeConn())
@@ -345,6 +388,7 @@ def test_startup_schema_failure_rejects_shared_env(monkeypatch: pytest.MonkeyPat
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
     monkeypatch.setenv("SILICONFLOW_API_KEY", "k")
+    monkeypatch.setenv("JWT_SECRET", "prod-jwt")
     monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_prod")
     monkeypatch.setattr("server.api.main.db_connect", _fail)
     with pytest.raises(RuntimeError, match="数据库建表失败"), TestClient(app):

@@ -57,6 +57,8 @@ def assert_runtime_config() -> None:
         problems.append("缺少 DEEPSEEK_API_KEY")
     if not os.getenv("SILICONFLOW_API_KEY", "").strip():
         problems.append("缺少 SILICONFLOW_API_KEY")
+    if not os.getenv("JWT_SECRET", "").strip():
+        problems.append("缺少 JWT_SECRET")
     name = target_db_name()
     if not name:
         problems.append("缺少 DATABASE_URL")
@@ -64,6 +66,17 @@ def assert_runtime_config() -> None:
         problems.append(f"DATABASE_URL 指向开发库 pku_demo——{env} 须使用独立库（如 pku_prod）")
     if problems:
         raise RuntimeError(f"启动配置不合法（APP_ENV={env}）：" + "；".join(problems))
+
+
+def jwt_secret() -> str:
+    """HS256 签名密钥；共享环境由 assert_runtime_config 强制要求，dev 可走模板占位。"""
+    secret = os.getenv("JWT_SECRET", "").strip()
+    if secret:
+        return secret
+    if is_shared_env():
+        raise RuntimeError(f"启动配置不合法（APP_ENV={app_env()}）：缺少 JWT_SECRET")
+    # 仅本地/CI 默认：切勿用于共享环境（≥32 字节以满足 HS256 建议）
+    return "dev-only-jwt-secret-change-me-32b!!"
 
 
 def env_float(name: str, default: float) -> float:

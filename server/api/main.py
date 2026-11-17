@@ -1,10 +1,8 @@
-"""契约④的最小实现：POST /api/chat → SSE 事件流（token / sources / done / error）。
+"""契约④：auth / sessions / chat（Bearer）+ health / hello。
 
 快速开始（需 .env 的 API key 与 pgvector，见 README.md）：
     cp deploy/.env.example .env && uv sync
     uv run uvicorn server.api.main:app --port 8000    # 打开 http://127.0.0.1:8000
-
-开工后由后端服务岗接管：会话管理、部署等（契约④的辅助端点均后置）。
 """
 
 import logging
@@ -21,8 +19,12 @@ from pydantic import BaseModel, Field, field_validator
 from core.config import app_env, assert_runtime_config, is_shared_env
 from core.db import connect as db_connect
 from core.db import init_schema, psycopg
-from server.api.chat import sse_chat_stream
+from server.api.auth_routes import router as auth_router
+from server.api.chat import prepare_chat, sse_chat_stream
+from server.api.deps import RequireUser
+from server.api.errors import ApiHTTPError
 from server.api.rate_limit import CHAT_RATE_LIMITER
+from server.api.sessions_routes import router as sessions_router
 
 logger = logging.getLogger("server.api.main")
 
@@ -38,7 +40,7 @@ async def lifespan(app: FastAPI):
 
 
 def _init_schema_or_degrade() -> None:
-    """启动时幂等建表（core/db 的加法迁移；后续 users/sessions 表也从这里进）。
+    """启动时幂等建表（core/db 的加法迁移；users/sessions/messages 也从这里进）。
 
     共享环境建不了表就拒启；dev 允许先起 API 看页面（没起 pgvector 时告警继续）。
     """
@@ -53,6 +55,8 @@ def _init_schema_or_degrade() -> None:
 
 
 app = FastAPI(title="PKUAllinOne Demo", lifespan=lifespan)
+app.include_router(auth_router)
+app.include_router(sessions_router)
 
 # 前端构建产物（web/ 下 npm run build 产出）。开发期用 `npm run dev`（vite 代理 /api）。
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
@@ -71,6 +75,13 @@ class ChatRequest(BaseModel):
             raise ValueError("blank message")
         return stripped
 
+    @field_validator("session_id")
+    @classmethod
+    def empty_session_id_as_none(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            return None
+        return value
+
     @field_validator("client_request_id")
     @classmethod
     def empty_client_request_id_as_none(cls, value: str | None) -> str | None:
@@ -88,7 +99,16 @@ def _validation_message(exc: RequestValidationError) -> str:
         loc = err.get("loc", ())
         if loc and loc[-1] == "message":
             return "请输入有效的问题内容"
+        if loc and loc[-1] == "password":
+            return "密码至少 8 位"
+        if loc and loc[-1] == "account":
+            return "请输入账号"
     return "请求参数无效"
+
+
+@app.exception_handler(ApiHTTPError)
+async def api_http_error_handler(request: Request, exc: ApiHTTPError) -> JSONResponse:
+    return JSONResponse(status_code=exc.status_code, content=exc.as_body())
 
 
 @app.exception_handler(RequestValidationError)
@@ -137,7 +157,7 @@ def ready():
 
 
 @app.post("/api/chat")
-async def chat(req: ChatRequest, request: Request):
+async def chat(req: ChatRequest, request: Request, user: RequireUser):
     request_id = req.client_request_id or _new_request_id()
     if not CHAT_RATE_LIMITER.consume():
         return JSONResponse(
@@ -150,9 +170,15 @@ async def chat(req: ChatRequest, request: Request):
             },
         )
 
-    session_id = req.session_id if req.session_id else _new_request_id()
+    try:
+        session_id, history = prepare_chat(user.id, req.session_id, req.message)
+    except ApiHTTPError as exc:
+        if not exc.request_id:
+            exc.request_id = request_id
+        raise
+
     return StreamingResponse(
-        sse_chat_stream(req.message, session_id, request_id, request),
+        sse_chat_stream(req.message, session_id, request_id, request, history),
         media_type="text/event-stream",
     )
 
