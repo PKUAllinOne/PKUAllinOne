@@ -1,4 +1,4 @@
-"""契约④ P0：/api/health 与 /api/chat SSE（检索/生成打桩，不连真 DB/API）。"""
+"""契约④ P0：/api/health 与 /api/chat SSE（检索、工具决策、生成各自打桩，不连真 DB/API）。"""
 
 import json
 
@@ -38,9 +38,18 @@ def _fake_stream(messages):
     yield from ["补退选分两个阶段[1]，退课时间见通知[2]。"]
 
 
+def _fake_planner(messages, tools):
+    """ReAct 循环打桩：第一轮点 search，看到工具返回后收口去生成。"""
+    if any(message.get("role") == "tool" for message in messages):
+        return {"content": "", "tool_calls": []}
+    return {"content": "", "tool_calls": [{"id": "tc_1", "name": "search",
+                                          "args": {"query": "补退选怎么操作？"}}]}
+
+
 @pytest.fixture(autouse=True)
 def _stub_agent_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("server.agent.graph.search", _fake_search)
+    monkeypatch.setattr("server.agent.tools.search", _fake_search)
+    monkeypatch.setattr("server.agent.graph.chat_tools", _fake_planner)
     monkeypatch.setattr("server.agent.graph.chat_stream", _fake_stream)
     # lifespan 的启动建表也不能碰真库（AGENTS.md「测试」）；用例需要时自行覆盖本桩
     monkeypatch.setattr("server.api.main.db_connect", _refuse_db)
@@ -226,7 +235,8 @@ def test_chat_status_sse_wire_format() -> None:
     assert status_events
     for payload in status_events:
         assert "type" not in payload
-        assert payload.get("step") in {"retrieving", "generating"}
+        assert payload.get("step") in {"thinking", "retrieving", "reranking", "querying",
+                                       "generating"}  # 契约④ §2 的进度枚举
         assert isinstance(payload.get("message"), str)
 
 
