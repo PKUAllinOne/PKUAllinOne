@@ -95,7 +95,7 @@ def test_interruption_and_resume_does_not_repeat_completed_details(tmp_path):
     assert BASE + "/material/1" not in site.calls
 
 
-def test_new_item_during_scan_requires_third_round(tmp_path):
+def test_check_finds_new_item_without_third_round(tmp_path):
     site = Site()
     count = [0]
 
@@ -106,7 +106,9 @@ def test_new_item_during_scan_requires_third_round(tmp_path):
     site.pages[listing_url(URL, 2)] = last_page
     site.pages[BASE + "/material/3"] = detail("新资料")
     result = synchronize(site, URL, tmp_path)
-    assert result["round"] == 3 and result["discovered"] == 3
+    assert result["round"] == 2 and result["discovered"] == 3
+    assert result["check_added"] == ["plib:3"]
+    assert count[0] == 2
     assert BASE + "/material/3" in site.calls
 
 
@@ -184,7 +186,7 @@ def test_missing_next_marker_with_future_page_is_not_terminal():
         parse_listing(html, URL, 1)
 
 
-def test_unstable_scan_never_publishes(tmp_path):
+def test_check_difference_is_reported_without_requiring_convergence(tmp_path):
     site = Site()
     counter = [0]
 
@@ -194,9 +196,11 @@ def test_unstable_scan_never_publishes(tmp_path):
 
     site.pages[listing_url(URL, 1)] = unstable
     site.pages[BASE + "/material/3"] = detail()
-    with pytest.raises(StopCollection, match="收敛"):
-        synchronize(site, URL, tmp_path, max_rounds=3)
-    assert not (tmp_path / "data/raw/plib/current.json").exists()
+    result = synchronize(site, URL, tmp_path, max_rounds=3)
+    assert result["complete"]
+    assert result["check_added"] == ["plib:2"]
+    assert result["check_absent"] == ["plib:1"]
+    assert counter[0] == 2
 
 
 def test_resume_mid_scan_rewinds_to_first_page(tmp_path):
@@ -267,3 +271,36 @@ def test_persistent_file_lock_preserves_previous_state(tmp_path, monkeypatch):
     with pytest.raises(PermissionError):
         storage.save_json(target, {"new": True})
     assert json.loads(target.read_text("utf-8")) == {"old": True}
+
+
+@pytest.mark.parametrize("phase", ["scan", "details"])
+def test_legacy_third_round_can_finish_without_new_listing_requests(tmp_path, phase):
+    site = Site()
+    synchronize(site, URL, tmp_path)
+    path = tmp_path / "data/raw/plib/sync-state.json"
+    state = load(tmp_path)
+    state.update(complete=False, phase=phase, round=3, previous_seen=["plib:1", "plib:2"],
+                 seen=["plib:1"] if phase == "scan" else ["plib:1", "plib:2"], pending=[])
+    state.pop("collection_seen", None)
+    path.write_text(json.dumps(state), "utf-8")
+    (tmp_path / "data/raw/plib/current.json").unlink()
+    site.calls.clear()
+    result = synchronize(site, URL, tmp_path)
+    assert result["complete"] and site.calls == []
+    assert result["completion_policy"] == "one_collection_one_check"
+
+
+def test_check_new_detail_failure_does_not_publish(tmp_path):
+    site = Site()
+    calls = [0]
+
+    def last_page():
+        calls[0] += 1
+        return listing([2]) if calls[0] == 1 else listing([2, 3])
+
+    site.pages[listing_url(URL, 2)] = last_page
+    site.pages[BASE + "/material/3"] = StopCollection("403")
+    with pytest.raises(StopCollection):
+        synchronize(site, URL, tmp_path)
+    assert not (tmp_path / "data/raw/plib/current.json").exists()
+    assert load(tmp_path)["pending"] == ["plib:3"]

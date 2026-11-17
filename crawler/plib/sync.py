@@ -1,4 +1,4 @@
-"""分页全量同步；单进程、检查点恢复、两轮对账后才发布完整批次。"""
+"""分页同步：一轮采集、一轮检查；补采新增并记录差异，不要求ID完全一致。"""
 import hashlib
 import json
 import math
@@ -117,11 +117,11 @@ def _seed(raw):
 
 
 def synchronize(client, url, root, *, max_pages=1000, max_requests=10000,
-                max_seconds=86400, max_rounds=3, recheck_hours=0, new_run=False):
+                max_seconds=86400, max_rounds=2, recheck_hours=0, new_run=False):
     """预算按本次进程计；默认逐条刷新。失败只存检查点，不切换完整产物指针。"""
     if (min(max_pages, max_requests, max_seconds) <= 0 or max_rounds < 2
             or not math.isfinite(recheck_hours) or recheck_hours < 0):
-        raise ValueError("运行预算必须为正，至少两轮对账")
+        raise ValueError("运行预算必须为正，需允许一轮采集和一轮检查")
     root = Path(root)
     raw = root / "data" / "raw" / "plib"
     canonical = listing_url(url, 1)
@@ -138,6 +138,11 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
         raise ValueError("检查点的数据源不同，请使用独立数据目录")
     if old and not old["complete"] and not new_run:
         state = old
+        # 老策略可能已进入第三轮；上一次完整扫描足以作为检查轮，不再追加扫描。
+        if state["round"] > 2 and state["phase"] == "scan" and state["previous_seen"] is not None:
+            state["seen"] = state["previous_seen"]
+            state["pending"] = sorted(set(state["discovered"])-set(state["checked"]))
+            state["phase"] = "details"
         # 从第一页重扫未完成的这一轮，避免中断后分页移动造成漏项。
         if state["phase"] == "scan":
             state.update(page=1, seen=[], page_signatures=[])
@@ -147,9 +152,10 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
                      "round": 1, "page": 1, "records": records, "seen": [], "previous_seen": None,
                      "page_signatures": [], "baseline": sorted(records), "pending": [], "checked": [],
                      "discovered": [], "added": [], "changed": [], "unchanged": [], "skipped_recent": [],
-                     "pages_scanned": 0, "started_at": stamp(), "errors": []}
-    if state["round"] > max_rounds:
-        raise ValueError("恢复任务的轮次超过预算，请提高max-rounds或显式开启新任务")
+                     "pages_scanned": 0, "started_at": stamp(), "errors": [],
+                     "collection_seen": None}
+    state.setdefault("collection_seen", state["previous_seen"])
+    state["completion_policy"] = "one_collection_one_check"
     requests = 0
     started = time.monotonic()
 
@@ -167,6 +173,11 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
         found = set(state["discovered"])
         return {"run_id": state["run_id"], "complete": state["complete"],
                     "scope": "all_materials_newest", "absolute_snapshot_guaranteed": False,
+                    "completion_policy": "one_collection_one_check",
+                    "check_added": sorted(set(state["seen"])-set(state["collection_seen"] or []))
+                    if state["round"] >= 2 else [],
+                    "check_absent": sorted(set(state["collection_seen"] or [])-set(state["seen"]))
+                    if state["round"] >= 2 else [],
                     "reason": reason, "round": state["round"], "pages_scanned": state["pages_scanned"],
                     "requests_this_invocation": requests, "discovered": len(found),
                     "fetched": len(found & state["records"].keys()), "pending": len(state["pending"]),
@@ -232,12 +243,11 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
                 state["pending"].pop(0)
                 save()
                 print(json.dumps({"checked": mid, "remaining": len(state["pending"]) }), flush=True)
-            if state["previous_seen"] == state["seen"]:
+            if state["round"] >= 2:
                 state["phase"] = "publish"
                 save()
                 break
-            if state["round"] >= max_rounds:
-                raise StopCollection("多轮目录尚未收敛，不能标记全量完成")
+            state["collection_seen"] = list(state["seen"])
             state.update(previous_seen=state["seen"], seen=[], page=1,
                          page_signatures=[], phase="scan", round=state["round"]+1)
             save()

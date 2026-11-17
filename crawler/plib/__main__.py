@@ -22,7 +22,8 @@ def main():
     parser.add_argument("--max-pages", type=int, default=1000)
     parser.add_argument("--max-requests", type=int, default=10000)
     parser.add_argument("--max-seconds", type=int, default=86400)
-    parser.add_argument("--max-rounds", type=int, default=3)
+    parser.add_argument("--max-rounds", type=int, default=2,
+                        help="兼容旧命令，需>=2；实际固定一轮采集加一轮检查，不追加轮次")
     parser.add_argument("--recheck-hours", type=float, default=0,
                         help="跳过最近检查的资料；默认0表示每个新任务刷新全部详情")
     args = parser.parse_args()
