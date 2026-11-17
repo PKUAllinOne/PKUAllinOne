@@ -1,6 +1,7 @@
 """原子检查点、操作系统进程锁与完整批次指针。"""
 import json
 import os
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -13,7 +14,15 @@ def save_json(path, value):
         json.dump(value, stream, ensure_ascii=False, indent=2)
         stream.flush()
         os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    # Windows索引/杀毒软件可能短暂占用文件；只重试本地原子替换，不重试网络。
+    for attempt in range(5):
+        try:
+            os.replace(temporary, path)
+            break
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.05 * (2**attempt))
 
 
 @contextmanager

@@ -176,3 +176,7 @@ $plibCurrent = Get-Content data/raw/plib/current.json | ConvertFrom-Json
 - 已暂存文件与本机实际密钥/Cookie比对未发现泄露；未暂存.env或运行检查点；
 - 全仓库pytest在API的test_health_ok处长时间无进展，已停止，未宣称全套通过；
 - 仍需Linux CI确认全套测试，人工来源抽查、RAG/Agent联调及目录覆盖收敛。
+
+同步最新main后，扩展Plib、契约、RAG入库/检索/混合召回/评测回归至156项，全部通过。
+回归期间修复Windows临时文件占用导致的原子替换失败：仅有限重试本地文件操作，
+持续失败仍保留旧检查点，不改变网络异常不重试的策略。

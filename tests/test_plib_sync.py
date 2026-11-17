@@ -233,3 +233,37 @@ def test_nested_lock_is_rejected(tmp_path):
     path = tmp_path / "lock"
     with process_lock(path), pytest.raises(RuntimeError), process_lock(path):
         pass
+
+
+def test_checkpoint_transient_file_lock_retries_locally(tmp_path, monkeypatch):
+    from crawler.plib import storage
+    original = storage.os.replace
+    attempts = []
+    monkeypatch.setattr(storage.time, "sleep", lambda seconds: None)
+
+    def locked_twice(source, target):
+        attempts.append(target)
+        if len(attempts) < 3:
+            raise PermissionError("synthetic file lock")
+        original(source, target)
+
+    monkeypatch.setattr(storage.os, "replace", locked_twice)
+    target = tmp_path / "state.json"
+    storage.save_json(target, {"complete": False})
+    assert len(attempts) == 3
+    assert json.loads(target.read_text("utf-8")) == {"complete": False}
+
+
+def test_persistent_file_lock_preserves_previous_state(tmp_path, monkeypatch):
+    from crawler.plib import storage
+    target = tmp_path / "state.json"
+    target.write_text('{"old":true}', "utf-8")
+    monkeypatch.setattr(storage.time, "sleep", lambda seconds: None)
+
+    def locked(source, target):
+        raise PermissionError("synthetic persistent lock")
+
+    monkeypatch.setattr(storage.os, "replace", locked)
+    with pytest.raises(PermissionError):
+        storage.save_json(target, {"new": True})
+    assert json.loads(target.read_text("utf-8")) == {"old": True}
