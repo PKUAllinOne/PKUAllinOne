@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学2023年本科教学改革项目立项公示 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D519">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">北京大学2023年本科教学改革项目立项公示</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学2023年本科教学改革项目立项公示</h1>
+                    <span>2023-03-31</span>
+                    <p>为全面深化本科教育教学改革，落实立德树人根本任务，创新人才培养模式，提升人才培养质量，教务部于2023年1月启动了&ldquo;北京大学2023年本科教学改革项目&rdquo;立项工作，3月10日-3月29日，经过资格审查、专家网络评审、线下会评等评审环节，最终有153个项目获得通过立项。</p>
+
+<p>现将通过立项的项目进行公示，如有争议，请发正式邮件提出异议理由，并于2023年4月7日17：00前将发邮件给fengxs@pku.edu.cn，意见必须写出真实单位名称、个人姓名及联系方式，匿名信恕不受理。</p>
+
+<p>本部联系人：冯老师，电话：62755459</p>
+
+<p>医学部联系人：仇老师，电话：82802295</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: right;">教务部</p>
+
+<p style="text-align: right;">医学部教育处/教师教学发展中心</p>
+
+<p style="text-align: right;">2023年3月31日</p>
+
+<p style="text-indent:0;">&nbsp;<strong>附件：</strong><strong>2023</strong><strong>年本科教改项目立项公示名单</strong></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:104.18%">
+	<tbody>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">项目名称</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">项目负责人</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">单位</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《数值方法：原理、算法及应用》的慕课课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">卢朓</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">数学科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《行星科学导论》课程到国家天文台兴隆观测站的实习教学</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨军</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">物理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">法拉第斑图实验中动力学参数的指数行为现象探究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">周路群</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">物理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">面向生物医学专业的普通化学课程改革与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张俊龙</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">化学与分子工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">以科研方法训练为导向的有机化学实验项目建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">边磊</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">化学与分子工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">普通化学实验挑战班实验项目建设&mdash;&mdash;太阳能电池探究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李维红</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">化学与分子工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">新医科背景下微观分子与晶体结构实验数字化改革探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘志伟</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">化学与分子工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">物理化学的热力学量热实验项目建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吴忠云</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">化学与分子工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于数字切片的动物组织胚胎学（含实验）的慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">董巍</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《生物标本制作与艺术》慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">辛广伟</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">生物学综合野外实习课程中劳动模块的建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">龙玉</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">新工科背景下的《生物荧光成像实验》与跨学科能力培养</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李美琪</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">R语言在&ldquo;生物信息学实验&rdquo;教学中的应用</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘凤麟</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">细胞骨架和细胞器动态功能研究综合实验</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张丽君</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">生命科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">面向应用型人才培养的《详细规划》教学改革探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">戴林琳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">城市与环境学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">启蒙与实践：《城市规划原理》课程改革探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">马亮</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">城市与环境学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于学科交叉思维与互动式理念的城市社会地理学教学改革&nbsp;&nbsp;</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">冯健</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">城市与环境学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《行为地理学》慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">柴彦威</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">城市与环境学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《环境生物学》实验课的丰富完善</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">黄崇</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">城市与环境学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《行星物质科学》之沉积学一体化教学探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">董琳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">数据结构与算法B课程考核方案改革与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈斌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">雷达遥感课程思政典型案例建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">法文哲</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">地学时空大数据Geoscene教学课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李梅</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于深度学习的遥感影像应用实验教学系统建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈宁</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">深时数字地球大数据实践平台建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">熊文涛</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">古生物实验教学标本数字平台建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">周敏</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">地球与空间科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《社会心理学》课程思政教学创新</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">姜佟琳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">心理与认知科学学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&quot;网络实用技术&quot;课程考核方案改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">钱丽艳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">智能硬件应用实验课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨延军</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《光电子学》课程教学模式创新与实践改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王兴军</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/电子学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《显示技术概论》课程思政建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">康佳昊</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/电子学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;离散数学基础&rdquo;课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">曹永知</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">101计划牵引下操作系统课程知识体系重构及多元化教案实施</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈向群</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于教育部&ldquo;101计划&rdquo;的体系结构课程改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陆俊林</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">与教学实践有机结合的软件工程教材建设与出版研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">孙艳春</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">胜任力模型在《数据结构与算法》课程思政教育中的案例研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张铭</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">计算机视觉导论慕课建设项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王鹤</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">挑战问题驱动的ICPC编程实践基地建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">罗国杰</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《数字图像处理》课程中的高互动实践教学探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈毅松</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">面向101计划的中外计算机专业人才培养模式对比研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">边凯归</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/计算机学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《集成电路原理与设计》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王源</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/集成电路学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《可视化看中国》慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">袁晓如</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/智能学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">程序设计课程案例教学实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘家瑛</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息科学技术学院/王选计算机研究所</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《材料力学实验》课程建设与改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈建霖</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《空气动力学基础》课程建设与改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吕本帅</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">必修课《化工原理》课程创设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">徐克</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">新工科《概率与数理统计》课程建设与改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张玺</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《信号与系统》课程思政建设项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张飞天</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《CAD工程设计基础》慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈军</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;有理、有样、有情&rdquo;，创新机器人实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">喻俊志</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">细胞与分子生物学综合探究实验</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">孙红芳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">工学院/未来技术学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">升级《金工实习》课程 助力新工科发展</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">高嵩</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">材料科学与工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;医工结合&rdquo;本科教学及实践探索&nbsp;</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">崔悦</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">材料科学与工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">机器智能与科学实验</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">莫凡洋</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">材料科学与工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">从基础材料到工程制造的3D打印教学实验</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张杨飞</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">材料科学与工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">交叉科学实验</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">窦锦虎</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">材料科学与工程学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">先秦秦汉出土文献与校勘学课程改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李更</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">中国语言文学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">新媒体创意写作课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">樊迎春</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">中国语言文学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">汉语音韵学基础</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张渭毅</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">中国语言文学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&nbsp;练习+本研 -《欧美近现代史练习》重点课程建设项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李维</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">历史学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《中国近代政治与外交》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘晨</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">历史学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">大班教学中的报告与讨论：&ldquo;中国古代史（上）&rdquo;考核方式调整与实践</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">叶炜</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">历史学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">西方古典学文物实践实作</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吴靖远</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">历史学系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">铸牢中华民族共同体意识与古代民族考古教学实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">倪润安</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">考古文博学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">兼顾专业与通识的《伦理学导论》课程改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈斯一</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">哲学系（宗教学系）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">以问题为主导的西方古代中世纪哲学</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">程炜</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">哲学系（宗教学系）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">美育实践意义引导下的《美学原理》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">宁晓萌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">哲学系（宗教学系）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《西班牙文学史和文学选读（上）》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">范晔</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">英语系写作（一）课程改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王逊佳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">人文融合型人才培养模式下的&ldquo;韩国（朝鲜）文学简史（上）&rdquo;课程建设</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">文丽华</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">新文科背景下&ldquo;法语精读（三、四）&rdquo;课程改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨国政</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">朝鲜半岛近现代史教材建设与出版研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李婷婷</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《犹太教概述》课程教材设计相关研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">梅华龙</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">结合新媒体与AI技术的《非洲葡语文学作家作品选读》课程考核创新</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王渊</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:48px; width:49.54%">
+			<p style="text-indent:0;">阿拉伯语口译训练思政项目</p>
+			</td>
+			<td style="height:48px; width:21.34%">
+			<p style="text-indent:0;">ALAA ELDIN MAMDOUH SAAD AHMED AKEF</p>
+			</td>
+			<td style="height:48px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《英语非虚构作品中的近当代中国社会与文化》 课程思政建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈冰</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于全过程育人理念的&ldquo;基础韩国（朝鲜）语&rdquo;课程思政教学改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">丁一</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《美国短篇小说与电影》课程思政建设与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">马乃强</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">体验式教学模式下的西班牙语翻译课程思政实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张慧玲</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;多元与和谐&rdquo;主题英语演讲比赛&mdash;北京大学&ldquo;国际战略年&rdquo;大学英语学习共同体建设</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">李淑静</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">元宇宙视域下外语虚拟仿真课程的建设与展望</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">宋扬</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">外国语学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《当代艺术与文化资源》教学改革</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">董丽慧</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">艺术学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《书画理论与实践》课程改革创新暨教学成果展</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">祝帅</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">艺术学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;翻转课堂&rdquo;在《中文作为第二语言教学法》课程中的探索与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">蔡云凌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">对外汉语教育学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">国际法与国际关系的场景式教学实践探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">赖华夏</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国际关系学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">国际胜任力培养与大班额交互式教学模式探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘莲莲</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国际关系学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《全球化与当代国际关系》本科生课程教材研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王栋</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国际关系学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">国关青年&ldquo;经世致用&rdquo;创新实习项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">祝诣博</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国际关系学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《国际发展政策》的混合式教学</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈沐阳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国际关系学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《法律导论》混合式课程建设项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">凌斌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">法学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《文本挖掘技术》教材编写研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">化柏林</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息管理系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">信息资源建设课程思政建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">梁兴堃</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息管理系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;数说中国&rdquo;：数据叙事（Data Storytelling）课程思政建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">闫蒲</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息管理系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《复杂网络理论与实践》课程混合式教学模式探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">步一</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">信息管理系</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">中国特色城市管理专业《城市交通与土地利用》课程教材研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张洪谋</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">政府管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《行政学研究方法》课程思政建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨立华</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">政府管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《公共政策评估》课程思政的教学实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨文辉</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">政府管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《科技政治学》跨学科课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">顾超</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">政府管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">宪法与行政法学跨学科课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王越端</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">政府管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">洋为中用、古为今用：&ldquo;西方政治思想史&rdquo;课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈文旭</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">马克思主义学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&nbsp;基于&ldquo;易见史料&rdquo;利用的《改革开放史》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">裴植</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">马克思主义学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;中国近现代史&rdquo;课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">史春风</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">马克思主义学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">探索中共党史党建学赋能马克思主义理论本科人才培养</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">林绪武</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">马克思主义学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">人力资源开发基础</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吴峰</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教育学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《学习科学导论》慕课建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">尚俊杰</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教育学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《传播学理论》课程作业虚拟档案馆创新教学项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王洪喆</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">新闻与传播学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">航空体育课程体系建设与教学模式改革研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李宁</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">体育教研部</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&nbsp;新时代大学生体质健康促进研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吴飞</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">体育教研部</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">安全教育与自卫防身慕课教学模式的探索与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张锐</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">体育教研部</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《宏观经济学》中的微观基础</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李伦</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">经济学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">金融经济学导论</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">宋芳秀</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">经济学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《保险精算》课程考核方案改革与实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陈凯</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">经济学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">中国资本市场改革与发展</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">高明</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">经济学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">货币经济学</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">肖筱林</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">光华管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">Finance in China</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘晓蕾</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">光华管理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">真实世界的《中级宏观经济学》：理论、现实与政策应对</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">胡佳胤</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国家发展研究院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《计量经济学》课程改革探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">黄炜</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国家发展研究院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《劳动经济学》教材改革探索</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张丹丹</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">国家发展研究院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">生生不息：发挥&ldquo;大先生&rdquo;的引领示范效应的教学生态构建研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">宋鑫</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教务长办公室</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">国际战略合作背景下的教师数字素养提升策略研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">孙华</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教师教学发展中心</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">北大教学新思路2.0管理平台建设与优秀案例推广</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王肖群</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教师教学发展中心</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">构建支撑混合式培训的平台设计与应用研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">于青青</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教师教学发展中心</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《劳动教育实践》慕课项目</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">胡新龙</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">会议中心</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;基础医学+X&rdquo;课程群《医学中的理工信》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">陶昶煜</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">基础医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《医学病毒学》数字教材建设方案研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">彭宜红</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">基础医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于多学科的基础医学专业泌尿系统整合课程的建设和实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">康继宏</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">基础医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">建立以生物安全为基石的《医学微生物学》实验课程的多元化教学模式</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">沈弢</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">基础医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">药理学实验规范操作与教学演示视频制作</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">铁璐</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">基础医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于暴露组学大数据平台的环境健康专业教学实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王斌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">公共卫生学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">预防医学专业信息化教材建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">许雅君</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">公共卫生学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">基于产出导向理论的护理学虚拟仿真实验教学项目持续改进的行动研究</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">李珂</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">护理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于项目学习的《护理信息学》跨学科课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">吴雪</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">护理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">课程思政在肿瘤护理课程中的融入式设计</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">金三丽</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">护理学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《药用植物野外实习》课程建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">杨雁芳</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">药学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">医学类专业《大学计算机》课程思政建设路径与策略研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">王晨</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">医学人文学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">构建基于围术期危机情境模拟的医学生麻醉学实习课程</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张鸿</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第一临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">神经内科学（北大精品慕课）</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">李凡</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第一临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">&ldquo;手术室麻醉学院&rdquo;课外实习课</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">刘硕</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第二临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于全息影像的混合现实技术在泌尿外科腹腔镜手术教学中的应用</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">安立哲</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第二临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">临床医学模拟教学数字化教材体系的建设</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">张媛媛</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第二临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">医学本科生《临床药理学》课程思政示范课建设研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">钟雪</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学第二临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">临床医学院跨学科本科生课程建设的探索与实践&mdash;&mdash;以《临床伦理学》为例</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">韩江莉</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学第三临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">慕课联合翻转课堂及医学模拟教学方法 在儿科学教学中的应用及评价体系建立</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">张娟</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学第三临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">《口腔颌面颈部临床解剖学》整合课程实践</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">许向亮</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学口腔医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">基于逆向设计的三阶线上线下混合式教学模式在&ldquo;口腔正畸学&rdquo;本科生教学中的应用</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">李小彤</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学口腔医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">口腔医学生临床实习综合诊疗思维培养</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">安娜</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">北京大学口腔医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">基于认知理论的临床思维评价指标体系构建</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">兰学立</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学航天临床医</p><p>
+			学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">生产实习阶段开展临床解剖实操课程的可行性研究</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">梁永辉</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学航天临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">五年制临床医学专业本科生临床阶段科研能力提升计划的实践探索</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">马瑞卿</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学航天临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:49.54%">
+			<p style="text-indent:0;">基于超声-解剖-病理多元化整合的混合式教学法在&ldquo;以器官系统为中心&rdquo;课程改革中的应用探索</p>
+			</td>
+			<td style="height:32px; width:21.34%">
+			<p style="text-indent:0;">梁蕾</p>
+			</td>
+			<td style="height:32px; width:29.12%">
+			<p style="text-indent:0;">北京大学航天临床医学院</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">推动医学教育高质量发展背景下北大医学招生改革的效果与策略研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">罗友晖</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教育处</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">临床器官系统整合课程的效果评价与调整优化</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">鲁曼</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教育处</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:49.54%">
+			<p style="text-indent:0;">基于DBR的教师专业学习社群设计与应用研究</p>
+			</td>
+			<td style="height:19px; width:21.34%">
+			<p style="text-indent:0;">郑兰斌</p>
+			</td>
+			<td style="height:19px; width:29.12%">
+			<p style="text-indent:0;">教育处</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-indent:0;">&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=520">上海交通大学2023年暑期学校报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=520">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=518">北京大学2021-2022年本科教学改革项目结题情况公示</a></p>
+                            <a class="cur" href="notice_details.php?id=518">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

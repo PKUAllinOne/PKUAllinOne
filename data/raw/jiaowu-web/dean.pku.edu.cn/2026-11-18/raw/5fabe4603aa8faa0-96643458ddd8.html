@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2022年“古典语文学”项目  （第十三届）招生简章--北京大学人文基础跨学科拔尖学生培养计划 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D459">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2022年“古典语文学”项目  （第十三届）招生简章--北京大学人文基础跨学科拔尖学生培养计划</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2022年“古典语文学”项目  （第十三届）招生简章--北京大学人文基础跨学科拔尖学生培养计划</h1>
+                    <span>2022-04-26</span>
+                    <p><strong><u>北京大学人文基础跨学科拔尖学生培养计划</u></strong></p>
+
+<p><strong>2022</strong><strong>年&ldquo;古典语文学&rdquo;项目</strong></p>
+
+<p><strong>（第十三届）招生简章</strong></p>
+
+<p>&nbsp;</p>
+
+<p>北京大学&ldquo;古典语文学&rdquo;项目，今日起启动第十三届（2022年）招生。本项目旨在为北大为国家培养一批既精通东西方古典与古典语言，又有时代意识与创新精神的学术骨干，会通中外文明，致力于未来的中国文化建设。</p>
+
+<p>自2009年夏天酝酿至今，项目已经十三年，现已招收十二届共297位同学进入项目培养，目前在校三个年级共92位同学。2012-2021年共有九届169人毕业，毕业生近百分之百到世界各地名校深造，攻读硕士或博士学位。最近刚编成2021版《北大古典学同学录》（古典班毕业生可跟哲学系本科教务联系索取赠书）。</p>
+
+<p>该项目以&ldquo;学术与课程&rdquo;为纽带，以&ldquo;经典与语言&rdquo;为关键，激励学生的学习主动性。学生自主编辑发行完全属于自己的学术刊物《北大古典学》，现已出九辑，自己组织举办青年学者学术研讨会，自己搭建学生主导的读书会（适当邀请老师串讲）、午餐会（本学期受疫情影响暂停数周），围绕项目核心课程开展有深度的学术研究，推出微信平台&ldquo;北大古典语文学&rdquo;。疫情前每年有一批同学赴欧美名校留学、参加暑期学校，到港台地区的大学交流学习，形成了遍及欧美亚的学生国际交流机制。2019年9月古典语文学项目还组团前往法国巴黎高师等机构短期访问，积极探索本科生短期学术交流的常态化机制。疫情之中，该项目正在探索新型国际国内学生交流模式，正积极探索大四已保研或直博本科生的学业规划辅导方案。</p>
+
+<p>作为北京大学人文基础跨学科拔尖学生培养计划，今日起启动2022年招生录取工作，接收北大中文系、历史系、考古文博学院、哲学系、外国语学院、艺术学院和元培学院本科一年级新生的报名。古典语文学项目有&ldquo;中国古典学&rdquo;（&ldquo;先秦两汉经典传习班&rdquo;、&ldquo;敦煌与中外文明研究班&rdquo;）、&ldquo;西方古典学&rdquo;和&ldquo;亚非古典学&rdquo;三大方向，初步形成了相辅相成的古典学教学体系，2021年被纳入首批教育部新文科建设项目。在2022年最新发布的QS排名中，北京大学&ldquo;古典学与古代史&rdquo;（classics and ancient history）位列全球第14、亚洲第一。</p>
+
+<p>今年新招&ldquo;西方古典学&rdquo;&ldquo;亚非古典学&rdquo;方向学生执行&ldquo;古典语文学项目培养方案2020年版&rdquo;。中国古典学方向&ldquo;先秦两汉经典传习班&rdquo;和&ldquo;敦煌与中外文明研究班&rdquo;，将在2020年版培养方案基础上略微调整（另行公布微调后培养方案）。以上分支均设导师团。鉴于北大中文、历史、哲学三系均已纳入教育部本科拔尖人才基地，古典班和院系拔尖班（此处指单设学分要求的拔尖班；如果不设专门的学分要求，则不在此列）不重复招生，即每位本科生只能参加学部内一个拔尖项目。以强基计划入学的同学，均可报名，同样只能参加一个拔尖项目。</p>
+
+<p>招生规模：&ldquo;先秦两汉经典传习班&rdquo;和&ldquo;敦煌与中外文明研究班&rdquo;，每个班各招5人左右；西方古典学招收8人左右，亚非古典学招收5人左右。</p>
+
+<p>本年度古典语文学项目总招生规模30人以内。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>一、工夫之养成，思想之锤炼&mdash;&mdash;我们的培养理念</strong></p>
+
+<p>本项目对学生的总体要求是，既要有&ldquo;工夫之养成&rdquo;，具备扎实的语言功底与阅读古典的能力，又要有&ldquo;思想之锤炼&rdquo;，具备必要的哲学素养与思想的创新能力。项目的课程体系、培养过程主要包括&ldquo;语言学习&rdquo;与&ldquo;经典研究&rdquo;两大部分，实现跨学科的人才培养，达到对&ldquo;古典&rdquo;进行综合整体研究的目的，对学生的问题意识、反思能力与写作表达能力给予个性化的指导，让进入项目的学生有&ldquo;真功夫&rdquo;与&ldquo;新思想&rdquo;。</p>
+
+<p>1．&ldquo;古典语文学&rdquo;项目拔尖学生，应有&ldquo;本硕博&rdquo;（含本科直博）连续深造的学术理想；本科期间重在古典语言与原典方面打基础、培养兴趣，为硕士、博士阶段的学习创造条件。</p>
+
+<p>2．打通文史哲和外院的课程体系，精心组织一批专业基础课程与跨学科联合课程，形成多元的课程模块供学生选择，以小班授课、科研项目的方式强化学生的阅读、写作与表达能力。</p>
+
+<p>3．采取派遣留学、参加暑期学校或国际学术会议等多种方式，开拓学生的国际学术视野，形成全球布局的国际化培养机制。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>二、2020年版培养方案简介</strong></p>
+
+<p>经过多次培养方案的实践与调整，中国古典学、西方古典学、亚非古典学三个方向，形成了北京大学古典语文学项目培养方案2020年版。课程与学分设置大致如下：</p>
+
+<p>&nbsp;</p>
+
+<p><strong>第一，&ldquo;中国古典学&rdquo;方向</strong><strong> &nbsp;</strong><strong>24</strong><strong>学分</strong></p>
+
+<p>A<strong>学术基础课与专题研讨课</strong>（8学分）：</p>
+
+<p>在&ldquo;学术基础课&rdquo;与&ldquo;专题研讨课&rdquo;两个系列里各选4学分。</p>
+
+<p>（1）学术基础课系列：版本目录学基础、文字音韵训诂基础、古文字学通论、古籍阅读与整理实践、先秦史专题、先秦哲学、逻辑与论证、考古学通论</p>
+
+<p>（2）专题研讨课系列：古典语文学专题研讨课（先秦、秦汉、魏晋南北朝、隋唐、两宋、元明清系列）</p>
+
+<p>B<strong>典籍精读</strong>（8学分）：</p>
+
+<p>（1）&ldquo;人文经典与前沿&rdquo;系列课程，2学分。</p>
+
+<p>（2）&ldquo;原典阅读&rdquo;系列课程，6学分：《四库全书总目提要》《诗经》《尚书》《周易》《礼记》《左传》《论语》《孟子》《史记》《老子》《庄子》《楚辞》《淮南子》《文选》、汉译佛典选读等。</p>
+
+<p>C<strong>类型选修课</strong>（在以下类型，跨院系混合选修8学分）：</p>
+
+<p>（1）文学艺术类，4学分；</p>
+
+<p>（2）历史考古类，4学分；</p>
+
+<p>（3）哲学宗教类，4学分；</p>
+
+<p>（4）古典学类，2学分：西方古典学导论，或西方古典学、亚非古典学、印度古典学任意一门A类课程。</p>
+
+<p><strong>第二，&ldquo;西方古典学&rdquo;方向 &nbsp;24学分</strong></p>
+
+<p>A<strong>基础课程</strong>（10学分）：</p>
+
+<p>方案一：</p>
+
+<p>古希腊文&nbsp; 1学年（每学期4学时2学分），共4学分；</p>
+
+<p>拉丁文 1学年（每学期4学时2学分），共4学分；</p>
+
+<p>西方古典学导论或中世纪研究概论 2学分。</p>
+
+<p>方案二：</p>
+
+<p>古希腊文或拉丁文 2学年（每学期4学时2学分），共8学分；</p>
+
+<p>西方古典学导论或中世纪研究概论 2学分。</p>
+
+<p>B<strong>西方古典文献精读</strong>（8学分）：</p>
+
+<p>古希腊文或拉丁文中高级阅读课程（语言课）4学分；</p>
+
+<p>以西方古代或中世纪典籍为教学内容的课程4学分。</p>
+
+<p>C<strong>类型选修课</strong>（6学分）：</p>
+
+<p>希腊（罗马）哲学类 2学分；西方古典文学类&nbsp; 2学分；基督教文明史类&nbsp; 2学分；中国古典学类&nbsp; 2学分（任选中国古典学A类或B类课程）。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>第三，&ldquo;亚非古典学&rdquo;方向&nbsp; 24学分</strong></p>
+
+<p><strong>A </strong><strong>基础课程</strong>（10学分）：</p>
+
+<p>西亚史2学分，古埃及文明2学分，美索不达米亚文明2学分，古代安那托利亚文明2学分，相关学科课程2学分（西亚北非神话与艺术、宗教学导论或中国宗教史类、考古学导论或地中海考古或世界考古）。</p>
+
+<p><strong>B </strong><strong>古典语言</strong>(8学分)：</p>
+
+<p>学生依各自兴趣分成三个分支：</p>
+
+<p>（1）古埃及文明：希腊语，中埃及语，新埃及语等；（2）美索不达米亚文明：苏美尔语，阿卡德语，苏美尔语文献阅读，阿卡德语文献阅读等；（3）古代安那托利亚文明：赫梯语，鲁维语，吕细亚语，吕底亚语，赫梯语文献阅读等。</p>
+
+<p><strong>C </strong><strong>类型选修课</strong>（6学分）：</p>
+
+<p>I 分支选修课（４学分）：</p>
+
+<p>第一种，导师指定学习第二门古典语言或区域相关语言，4学分：古典叙利亚语、古典希伯来语、波斯语、三个分支古代语言。</p>
+
+<p>第二种，对应B类课程所选的三个分支之一，4学分：（1）埃及学专题，希腊化时期文献导读，埃及考古史，世界古代史导论，古代东方文明，古埃及艺术与建筑等；（2）亚述学专题，亚述学前沿论著导读，楔文法典，楔文文学，东方古典法学思想，亚述浮雕专题，古代美索不达米亚艺术与文明等；（3）赫梯学专题，赫梯历史文化，赫梯法典与训文，赫梯条约与书信等。</p>
+
+<p>II 区域相关课程（2学分）：</p>
+
+<p>拜占庭史、波斯史、犹太简史、犹太教概述、古典叙利亚语文献等。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>特别说明：</strong></p>
+
+<p><strong>本项目有较高学术要求，不允许进入项目的同学选修双学位或辅修专业。</strong></p>
+
+<p><strong>被录取以后的选课，务请直接依据&ldquo;古典语文学项目培养方案</strong><strong>2020</strong><strong>年版&rdquo;。</strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>三、报名程序</strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>（一）时间安排：</strong></p>
+
+<p>4月25日在各院系、人文学部网站与&ldquo;北大古典语文学&rdquo;微信公众号公布&ldquo;招生说明&rdquo;，并开始接受报名；<strong><u>5</u></strong><strong><u>月</u></strong><strong><u>23</u></strong><strong><u>日</u></strong><strong><u>17</u></strong><strong><u>点结束报名</u></strong>。</p>
+
+<p><strong><u>5</u></strong><strong><u>月</u></strong><strong><u>27</u></strong><strong><u>日（周五）上午组织面试</u></strong>。</p>
+
+<p><strong>（二）报名地点：</strong></p>
+
+<p>报名申请表，请到哲学系、历史系、中文系、外国语学院、艺术学院、考古文博学院和元培学院网站下载。项目招生说明，亦可搜索&ldquo;北大古典语文学&rdquo;公众微信号。报名材料包括：（1）报名申请表<a href="/userfiles/upload/ckeditor/202204261302594202.doc">（点此下载报名表）</a>；（2）报名申请表要求填写的个人陈述；（3）入学以来的成绩单（<a href="https://dean.pku.edu.cn">教务部网站</a>学生网上服务中心申请）。</p>
+
+<p>疫情期间，请同学们将报名材料以电邮或直接送达的方式，按所报的不同方向交给下列两位教务老师，或交给本院系本科教务老师。</p>
+
+<p>中国古典学&ldquo;先秦两汉经典传习班&rdquo;和西方古典学方向报名材料，由各院系教务员于<strong>5</strong><strong>月</strong><strong>24</strong><strong>日下午</strong><strong>1</strong><strong>点</strong>前汇总到哲学系本科教务杨老师，电话62755347，电邮：<a href="mailto:yangyuphil@pku.edu.cn">yangyuphil@pku.edu.cn</a></p>
+
+<p>中国古典学&ldquo;敦煌与中外文明研究班&rdquo;和亚非古典学方向报名材料，由各院系教务员于<strong>5</strong><strong>月</strong><strong>24</strong><strong>日下午</strong><strong>1</strong><strong>点</strong>前汇总到历史系本科教务王老师，电话62757444，电邮：<a href="mailto:hisjwb@pku.edu.cn">hisjwb@pku.edu.cn</a></p>
+
+<p>&nbsp;</p>
+
+<p><strong>（三）招生对象：</strong></p>
+
+<p>北大中文系、历史系、哲学系、考古文博学院、外国语学院、艺术学院和元培学院本科一年级新生。极个别高年级同学，个案处理。</p>
+
+<p><strong>（四）招生人数：</strong><strong>30</strong>名以内。</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">北京大学人文学部</p>
+
+<p style="text-align:right">古典语文学项目</p>
+
+<p style="text-align:right">&nbsp;</p>
+
+<p style="text-align:right">2022年4月25日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=460">2022年北京大学“思想与社会”本科项目招生简章</a></p>
+                            <a class="cur" href="notice_details.php?id=460">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=458">国家发展研究院经济学（国家发展方向）本科专业二次招生开放日通知</a></p>
+                            <a class="cur" href="notice_details.php?id=458">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

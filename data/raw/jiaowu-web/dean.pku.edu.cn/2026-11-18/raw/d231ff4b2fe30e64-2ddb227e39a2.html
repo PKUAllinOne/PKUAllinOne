@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学 2021年“政治、法律与社会”联合培养项目招生简章 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D382">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">北京大学 2021年“政治、法律与社会”联合培养项目招生简章</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学 2021年“政治、法律与社会”联合培养项目招生简章</h1>
+                    <span>2021-05-04</span>
+                    <p>根据《北京大学本科教育综合改革指导意见》，为了探索新的本科生培养模式，推动社会科学交叉学科对于重大问题的教学和研究，在教务部的领导和社会科学部的组织下，相关院系和机构的支持下，北京大学政府管理学院、中国政治学研究中心、法学院、社会学系，自 2018 年 9 月起，在本科生二年级中设立&ldquo;政治、法律与社会&rdquo;联合培养项目。</p>
+
+<h1>一、&ldquo;政治、法律与社会&rdquo;项目理念</h1>
+
+<p style="margin-left:5.9pt">北京大学政府管理学院、中国政治学研究中心、法学院、社会学系等院系的老师，在过去十多年的时间里参与多门跨学科的研讨课、学术会议、新生讨论班和通识教育系列课程。&ldquo;政治、法律与社会&rdquo;的本科联合培养项目，希望能在已有尝试的基础上，借鉴国外大学类似项目的经验，系统地推动从社会科学研究的总体视角出发，建设高水平的本科生教育，创造优良的读书氛围，培养学生系统掌握政治学、法学与社会学交叉领域的理论、方法与技能，为他们进一步在相关跨学科专业攻读硕士和博士学位打下宽广的基础，为党政机关、社会组织和科研机构培养视野开阔、基础扎实、综合素质高、适应力强，能够引领未来的领导型人才。</p>
+
+<h1>二、&ldquo;政治、法律与社会&rdquo;项目教学计划</h1>
+
+<p style="margin-left:23.9pt">总学分：39 学分 参加&ldquo;政治、法律与社会&rdquo;项目的同学需完成：</p>
+
+<h2>（一）基础必修课 （14 学分）</h2>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td style="height:34px; width:73px">
+			<p style="margin-left:4.45pt"><strong>课号</strong></p>
+			</td>
+			<td style="height:34px; width:176px">
+			<p style="margin-left:41.7pt"><strong>课程名称</strong></p>
+			</td>
+			<td style="height:34px; width:59px">
+			<p style="margin-left:5.0pt"><strong>周学时</strong></p>
+			</td>
+			<td style="height:34px; width:49px">
+			<p style="margin-left:5.4pt"><strong>学分</strong></p>
+			</td>
+			<td style="height:34px; width:183px">
+			<p style="margin-left:44.2pt"><strong>任课老师</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">03233050</p>
+			</td>
+			<td style="height:31px; width:176px">
+			<p style="margin-left:5.25pt">新政治学</p>
+			</td>
+			<td style="height:31px; width:59px">
+			<p style="margin-left:.1pt">3</p>
+			</td>
+			<td style="height:31px; width:49px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:183px">
+			<p style="margin-left:5.2pt">俞可平（主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">02930010</p>
+			</td>
+			<td style="height:31px; width:176px">
+			<p style="margin-left:5.25pt">法理学</p>
+			</td>
+			<td style="height:31px; width:59px">
+			<p style="margin-left:.1pt">4</p>
+			</td>
+			<td style="height:31px; width:49px">
+			<p style="margin-left:.25pt">4</p>
+			</td>
+			<td style="height:31px; width:183px">
+			<p style="margin-left:5.2pt">强世功、朱苏力、凌斌</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">03130010</p>
+			</td>
+			<td style="height:31px; width:176px">
+			<p style="margin-left:5.25pt">社会学概论</p>
+			</td>
+			<td style="height:31px; width:59px">
+			<p style="margin-left:.1pt">4</p>
+			</td>
+			<td style="height:31px; width:49px">
+			<p style="margin-left:.25pt">4</p>
+			</td>
+			<td style="height:31px; width:183px">
+			<p style="margin-left:5.2pt">刘爱玉、刘能</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">03232610</p>
+			</td>
+			<td style="height:31px; width:176px">
+			<p style="margin-left:5.25pt">社会科学经典与前沿</p>
+			</td>
+			<td style="height:31px; width:59px">
+			<p style="margin-left:.1pt">3</p>
+			</td>
+			<td style="height:31px; width:49px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:183px">
+			<p style="margin-left:5.2pt">杨河、关海庭（主持人）</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong>说明：</strong>《新政治学》是仅面向本项目学生开放，实行小班教学的特色基础课程。</p>
+
+<h2>（二） 项目特设核心课程 （9 学分）</h2>
+
+<p>&nbsp;</p>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt"><strong>课号</strong></p>
+			</td>
+			<td style="height:31px; width:205px">
+			<p style="margin-left:51.75pt"><strong>课程名称</strong></p>
+			</td>
+			<td style="height:31px; width:62px">
+			<p style="margin-left:6.25pt"><strong>周学时</strong></p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:8.3pt"><strong>学分</strong></p>
+			</td>
+			<td style="height:31px; width:161px">
+			<p style="margin-left:36.05pt"><strong>任课老师</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:73px">
+			<p style="margin-left:4.45pt">03232960</p>
+			</td>
+			<td style="height:36px; width:205px">
+			<p style="margin-left:5.25pt">中国政府与政治</p>
+			</td>
+			<td style="height:36px; width:62px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:36px; width:57px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:36px; width:161px">
+			<p>何增科（主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:33px; width:73px">
+			<p style="margin-left:4.45pt">02930192</p>
+			</td>
+			<td style="height:33px; width:205px">
+			<p style="margin-left:5.25pt">法律思维与法学方法</p>
+			</td>
+			<td style="height:33px; width:62px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:33px; width:57px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:33px; width:161px">
+			<p>车浩（主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">03132130</p>
+			</td>
+			<td style="height:31px; width:205px">
+			<p style="margin-left:5.25pt">社会学与中国社会</p>
+			</td>
+			<td style="height:31px; width:62px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:161px">
+			<p>谢雯</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:73px">
+			<p style="margin-left:4.45pt">03232830</p>
+			</td>
+			<td style="height:31px; width:205px">
+			<p style="margin-left:5.25pt">政治、法律与社会经典阅读</p>
+			</td>
+			<td style="height:31px; width:62px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:161px">
+			<p>包万超（主持人）</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong>说明：</strong>特设核心课程仅面向本项目学生开放，实行小班教学。</p>
+
+<h2>（三）跨学科限选专业课程（13 学分）</h2>
+
+<table border="1" cellpadding="0" cellspacing="0", width=&#39;980&#39;>
+	<tbody>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p style="margin-left:17.25pt"><strong>课号</strong></p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p style="margin-left:45.7pt"><strong>课程名称</strong></p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:4.35pt"><strong>周学时</strong></p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:4.75pt"><strong>学分</strong></p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:38.5pt"><strong>任课老师</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03232840</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>政治学研究方法</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">马啸 （主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03232850</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>政治心理学导论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">刘颜俊</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03232860</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>计算政治学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">马啸 （主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03232870</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>欧洲政治思想史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">费海汀</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:33px; width:78px">
+			<p>03230780</p>
+			</td>
+			<td style="height:33px; width:186px">
+			<p>中国政治思想史</p>
+			</td>
+			<td style="height:33px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:33px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:33px; width:167px">
+			<p style="margin-left:5.25pt">孙明 （主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03230770</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>中国政治制度史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">孙明 （主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:78px">
+			<p>03232620</p>
+			</td>
+			<td style="height:32px; width:186px">
+			<p>宪法与行政法学</p>
+			</td>
+			<td style="height:32px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:32px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:32px; width:167px">
+			<p style="margin-left:5.25pt">包万超（主持人）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:78px">
+			<p>02930480</p>
+			</td>
+			<td style="height:32px; width:186px">
+			<p>国际公法</p>
+			</td>
+			<td style="height:32px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:32px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:32px; width:167px">
+			<p style="margin-left:5.25pt">宋英</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>0293008a</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>民法总论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">葛云松、薛军</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:33px; width:78px">
+			<p>02930152</p>
+			</td>
+			<td style="height:33px; width:186px">
+			<p>刑法总论</p>
+			</td>
+			<td style="height:33px; width:57px">
+			<p style="margin-left:.2pt">4</p>
+			</td>
+			<td style="height:33px; width:47px">
+			<p style="margin-left:.25pt">4</p>
+			</td>
+			<td style="height:33px; width:167px">
+			<p style="margin-left:5.25pt">陈兴良、车浩</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02930050</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>民事诉讼法学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">潘剑锋、傅郁林</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02930920</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>刑事诉讼法学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">陈瑞华、汪建成</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03131500</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>社会调查与研究方法</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">4</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">4</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">卢晖临、王迪</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130590</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>中国社会</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">王迪</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03100130</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>国外社会学说（上）</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">李康</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130020</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>国外社会学说（下）</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">孙飞宇</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130210</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>社会心理学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">4</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">4</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">方文</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130560</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>组织社会学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">邱泽奇</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03131740</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>中国社会学史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">渠敬东</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03131010</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>社会学专题讲座</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">刘爱玉</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03232460</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>公共组织行为学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:.25pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">田凯</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03233040</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>政治学阶梯：体系与问题</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">6</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">4</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">张健、周强、段德敏</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03230020</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>政治学原理</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">燕继荣、马啸</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03230790</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>西方政治思想史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">段德敏</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03231700</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>政党学概论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">金安平</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03230040</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>比较政治学概论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">刘颜俊</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03230100</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>当代西方国家政治制度</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">袁瑞军</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02930060</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>宪法学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">张千帆</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02930040</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>西方法律思想史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">章永乐</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02930153</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>刑法分论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">4</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">4</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">车浩、梁根林</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130471</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>社会问题与社会政策</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">高翔</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130120</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>社会统计学</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">4</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">4</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">张春泥、周皓</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03131520</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>马列经典著作阅读</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">渠敬东</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130880</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>西方社会思想史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">谢立中</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130050</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>中国社会思想史</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">周飞舟</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>03130940</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>人类学导论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">朱晓阳</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>01830540</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>市场调查</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">2</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">2</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">刘德寰</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02430010</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>国际政治概论</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">王联，王逸舟</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:62px; width:78px">
+			<p>&nbsp;</p>
+
+			<p>02430140</p>
+			</td>
+			<td style="height:62px; width:186px">
+			<p>中华人民共和国对外关</p>
+
+			<p>系</p>
+			</td>
+			<td style="height:62px; width:57px">
+			<p>&nbsp;</p>
+
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:62px; width:47px">
+			<p>&nbsp;</p>
+
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:62px; width:167px">
+			<p>&nbsp;</p>
+
+			<p style="margin-left:5.25pt">牛军、汪卫华、赫佳妮</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:31px; width:78px">
+			<p>02330371</p>
+			</td>
+			<td style="height:31px; width:186px">
+			<p>马克思国家理论研究</p>
+			</td>
+			<td style="height:31px; width:57px">
+			<p style="margin-left:.2pt">3</p>
+			</td>
+			<td style="height:31px; width:47px">
+			<p style="margin-left:14.6pt">3</p>
+			</td>
+			<td style="height:31px; width:167px">
+			<p style="margin-left:5.25pt">方博</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left:5.9pt"><strong>说明：</strong>政治学类、法学类、社会学类至少各选一门（政治学类课程对政治学相关专业的学生不作强制要求，法学类课程对法学相关专业的学生不作强制要求，社会学类课程对社会学相关专业的学生不作强制要求），其他类课程不作强制要求。上述课程若属本项目学生所在专业的必修课，学生应选列表内的其它课程。本项目每期开设的课程， 由项目教学委员会确定。该类课程原则上同相关专业学生共同选课、学习，并遵守统一的考试要求。</p>
+
+<h2>（四）实践与调研（3 学分）</h2>
+
+<p style="margin-left:5.9pt">本项目提供资金和其他便利条件，要求学生在导师的指导下，参与政治、法律与社会实践与调研，并撰写报告（6000 字以上），由导师做出成绩评定。</p>
+
+<h2>（五）学分替换</h2>
+
+<p style="margin-left:5.9pt">参加&ldquo;政治、法律与社会&rdquo;项目的同学所完成的课程学分，可以用来满足各院系培养方案中的专业限选和自主选修课程的学分要求。本项目开设的&ldquo;政治、法律与社会经典阅读&rdquo;课程和&ldquo;实践与调研&rdquo;课程，可替代相关院系对读书会、实践与调研方面的学分要求。原则上不鼓励学生大幅增加总体学分数量，根据上述方案，本学部学生增加学分控制在 15 学分之内。</p>
+
+<h1>三、&ldquo;政治、法律与社会&rdquo;项目培养特色</h1>
+
+<h2>本项目旨在创造学生与老师共同读书、调研和切磋交流的学术共同体。重点训练学生交叉学科的思维能力和提升实践水平。</h2>
+
+<p style="margin-left:26.9pt"><strong>（一） 小班特色教学与导师制</strong></p>
+
+<p style="margin-left:5.9pt">本项目专门开设五门特色课程（含特色基础课程《新政治学》和四门特色核心课程）和为期两周的实践课程，实行小班教学。项目组织跨学科一流导师团队。根据双向选择原则，项目教学委员会和参加&ldquo;政治、法律与社会&rdquo;项目的学生， 共同商定指导教师，指导课程选修与课外自主阅读，并可以担任学生的学术与实践导师，及本科科研指导教师。在完成基础必修课程和部分特色核心课程学习后， 从三年级起，根据学生的具体要求，项目将委托指导教师为每位学生设计后两年的课程计划和独立研究计划。</p>
+
+<h2>（二） 招生机制</h2>
+
+<p style="margin-left:5.9pt">本项目面向人文、社科学部和元培学院选择人文、社科学部相关院系专业的本科二年级学生开放报名，不接受已选修双学位或辅修专业的学生，每年招收和培养学生不超过 20 名。首届招生 2017 级本科生 20 名，2019 年和2020年本项目分别面向 2018 级和2019级本科生 招生20 名，2021年5 月起招生，2021年秋季开学。</p>
+
+<h2>（三）退出机制</h2>
+
+<p style="margin-left:5.9pt">在修读&ldquo;政治、法律与社会&rdquo;项目期间，同学可以随时向项目教学办提出书面申请，退出项目，已经完成的学分，将按北京大学现有本科培养方案，根据各院系具体规定，转变为相应类型的限选课或选修课学分。如第三学年（大学四年级）五月份未能通过结业答辩，视为自动退出该项目。</p>
+
+<h2>（四）结业答辩</h2>
+
+<p style="margin-left:5.9pt">参加&ldquo;政治、法律与社会&rdquo;项目的同学，在四年级春季学期结束前与导师协商，在政治、法律、社会学科专业范围，特别是在交叉领域内确定结业答辩选题， 通过答辩，汇报自己对相关文本和主题的思考，回答考核小组提出的问题。</p>
+
+<h2>（五）荣誉证书</h2>
+
+<p style="margin-left:5.9pt">参加&ldquo;政治、法律与社会&rdquo;项目的同学仍需完成学生学籍所在院系的本科专业教学要求，并在毕业时获得该专业的学位证书。&ldquo;政治、法律与社会&rdquo;项目， 将依据北京大学相关跨学科项目的统一管理方案，在本科主修专业毕业时同时授予北京大学&ldquo;政治、法律与社会&rdquo;项目荣誉证书。</p>
+
+<h2>（六）未来发展</h2>
+
+<p style="margin-left:5.9pt">&ldquo;政治、法律与社会&rdquo;项目鼓励和指导同学在相关院系攻读硕士和博士（直博）学位。</p>
+
+<h1>四、项目管理</h1>
+
+<p style="margin-left:5.9pt">选修&ldquo;政治、法律与社会项目&rdquo;的学生，其原所在院系学籍不变。北京大学政府管理学院、中国政治学研究中心、法学院和社会学系共同设立项目教学委员会，教学办公室设在中国政治学研究中心。</p>
+
+<h1>五、招生报名方式</h1>
+
+<p style="margin-left:5.9pt">申请报名学生需填写《<a href="/userfiles/upload/ckeditor/202105041101119585.doc">政治、法律与社会联合培养项目报名表</a>》，提供 3000字左右的论文代表作品。所有申请者请将报名表和论文代表作电子版发到邮箱<a href="mailto:weilu@pku.edu.cn">weilu@pku.edu.cn </a>并将相对应的纸质版签名后提交到项目教学办教务老师处（地址：北京大学廖凯原楼 2-401 室）。2021年本项目申请报名截止时间为 2021年5月17日 17：00（北京时间）。</p>
+
+<p style="margin-left:5.9pt">政府管理学院本科教务 曲晓妍：62751643 <a href="mailto:zgpx@pku.edu.cn">zgpx@pku.edu.cn</a></p>
+
+<p style="margin-left:5.9pt">法学院本科教务 费海伲：62765129 <a href="mailto:gfxy6@pku.edu.cn">gfxy6@pku.edu.cn</a></p>
+
+<p style="margin-left:5.9pt">社会学系本科教务 迟孟昕：62752840 <a href="mailto:chimx@pku.edu.cn">chimx@pku.edu.cn</a></p>
+
+<p style="margin-left:5.9pt">项目教学委员会办公室（设在中国政治学研究中心,地址：北京大学廖凯原楼 2-401 室）</p>
+
+<p style="margin-left:5.9pt">项目教学办教务 鲁伟：62758864&nbsp;&nbsp;&nbsp; <a href="mailto:weilu@pku.edu.cn">weilu@pku.edu.cn</a></p>
+
+<p style="margin-left:5.9pt">招生见面会将于 2021 年 5 月 10 日晚 18：30，在北京大学政府管理学院（廖凯原楼东北角）一楼咖啡厅举行。欢迎有兴趣的同学参加！</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=383">2021年暑期学校校内本科生选课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=383">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=381">北京大学“计算艺术”本科教育项目报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=381">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

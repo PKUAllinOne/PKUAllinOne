@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>哈尔滨工业大学2025年“遇见冰港智慧，共创自主未来” 国际联合寒期学校报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D709">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">哈尔滨工业大学2025年“遇见冰港智慧，共创自主未来” 国际联合寒期学校报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>哈尔滨工业大学2025年“遇见冰港智慧，共创自主未来” 国际联合寒期学校报名通知</h1>
+                    <span>2025-12-01</span>
+                    <p>一、主办单位：哈尔滨工业大学</p>
+
+<p>二、联合单位：香港中文大学</p>
+
+<p><strong>三、活动日期：25年12月20日～25年12月26日</strong></p>
+
+<p><strong>四、项目介绍：</strong></p>
+
+<p>&ldquo;<strong>遇见冰港智慧，共创自主未来</strong>&rdquo;国际寒期学校主题，深刻呼应时代技术浪潮与我校未来技术学院的先锋定位。&ldquo;<strong>遇见冰港智慧，共创自主未来</strong>&rdquo;旨在构建一个跨学科交融的创新场域，以&ldquo;人工智能&rdquo;为智慧内核，驱动&ldquo;智能制造&rdquo;的精密骨骼，并赋能&ldquo;生命健康&rdquo;的温暖脉络。学员们将围绕&ldquo;自主智能系统&rdquo;领域，在此探索算法如何重塑工业范式，感知智能技术怎样守护人类健康，于思维的碰撞中勾勒未来科技的融合图景。</p>
+
+<p>本项目充分依托我校与香港地区高水平大学的战略合作资源，精心打造&ldquo;港校名师领衔+跨文化团队研学+前沿课题实践&rdquo;的融合模式。一方面，我们邀请香港高校的资深学者及领域专家联合授课，引入国际前沿的课程体系与案例，确保教学内容的深度与广度；另一方面，组织我校学生与香港师生共同组建跨文化学习小组，围绕&ldquo;自主智能系统&rdquo;等核心领域展开专题研讨与项目实践，在协作中激发创新火花，提升跨文化沟通与解决复杂问题的能力。</p>
+
+<p>项目结束后，将通过学术报告会与创新项目成果展等形式，集中展示学员的学习与实践成果。此举不仅旨在为我校学生提供顶尖的海外寒期教育资源，打造哈工大未来技术学院的寒期品牌，更致力于培养学员的全球化视野，促进青年教师与国际学者的深度学术对话，全面提升我校未来技术学院在国内外的学术影响力与创新声誉，为培育定义未来的杰出工程师和科学家奠定坚实基础。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>五、行程表：</strong></p>
+
+<table align="center" border="1" cellpadding="0" cellspacing="0" style="height:1247px; width:905px">
+	<thead>
+		<tr>
+			<th style="height:41px; width:186px">
+			<p><strong>日期</strong></p>
+			</th>
+			<th style="height:41px; width:134px">
+			<p><strong>时间</strong></p>
+			</th>
+			<th style="height:41px; width:302px">
+			<p><strong>活动内容</strong></p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="3" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月20日（周六）</strong></p>
+
+			<p><strong>Day1</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:30-08:50</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Opening Ceremony</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>09:30-11:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Academic Lecture 1</p>
+
+			<p>哈尔滨工业大学</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 1</p>
+
+			<p>香港中文大学 陈本美 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月21日（周日）</strong></p>
+
+			<p><strong>Day2</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 1</p>
+
+			<p>香港中文大学 陈本美 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>A组 创新实践-操作（格物楼430）/ B组</p>
+
+			<p>参观大创基地</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月22日（周一）</strong></p>
+
+			<p><strong>Day3</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 1</p>
+
+			<p>香港中文大学 陈本美 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>B组 创新实践-操作（格物楼430）/ A组</p>
+
+			<p>参观大创基地</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月23日（周二）</strong></p>
+
+			<p><strong>Day4</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 1</p>
+
+			<p>香港中文大学 陈本美 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>A组 创新实践-操作（格物楼430）/ B组</p>
+
+			<p>参观校园</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月24日（周三）</strong></p>
+
+			<p><strong>Day5</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 2</p>
+
+			<p>香港中文大学 陈翡 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>B组 创新实践-操作（格物楼430）/ A组</p>
+
+			<p>参观校园</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月25日（周四）</strong></p>
+
+			<p><strong>Day6</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Course 2</p>
+
+			<p>香港中文大学 陈翡 教授</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Academic Lecture 2</p>
+
+			<p>哈尔滨工业大学</p>
+			</th>
+		</tr>
+		<tr>
+			<th rowspan="2" style="height:57px; width:186px">
+			<p><strong>12</strong><strong>月26日（周五）</strong></p>
+
+			<p><strong>Day7</strong></p>
+			</th>
+			<th style="height:57px; width:134px">
+			<p>08:00-11:45</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Academic Lecture 3</p>
+
+			<p>香港中文大学</p>
+			</th>
+		</tr>
+		<tr>
+			<th style="height:57px; width:134px">
+			<p>13:45-17:30</p>
+			</th>
+			<th style="height:57px; width:302px">
+			<p>Closing Ceremony</p>
+			</th>
+		</tr>
+	</thead>
+</table>
+
+<p style="margin-left:-3.6pt"><strong>* </strong><strong>具体行程会因为当时情况灵活调整</strong>。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>六、报名及有关事宜</strong></p>
+
+<p><strong>1. </strong><strong>招生对象和名额</strong><strong>：</strong></p>
+
+<p>仅面向全日制在校本科生，5人，报名以邮件收到时间为准，先到先得。</p>
+
+<p><strong>2. </strong><strong>授课语言及授课形式</strong></p>
+
+<p>采用英文授课，故报名者需具备英语交流能力。报名者线下参加相应主题项目。</p>
+
+<p><strong>3. </strong><strong>费用：</strong></p>
+
+<p>免收学费、住宿费，其他费用自理。</p>
+
+<p><strong>4. </strong><strong>报名时间</strong><strong>:</strong></p>
+
+<p>&nbsp;25年12月8日12:00之前需将报名表（附件）和电子版照片（照片涉及入校权限，请务必保证正面、免冠，大小不低于15K且不超过5M）一并发至邮箱：<strong>0006163025</strong><strong>@</strong><strong>pku.edu.cn</strong>。</p>
+
+<p><strong>5. </strong><strong>报名截止后，后续报到事宜将由项目负责教师通过建立</strong><strong>QQ</strong><strong>群等方式直接通知学生。</strong></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;<strong>联系人</strong><strong>：</strong><strong>郭老师</strong><strong>，</strong><strong>电话</strong><strong>：</strong><strong>62765483</strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>附件：<a href="/userfiles/upload/ckeditor/202512011410177403.xls">哈尔滨工业大学2025年国际寒期学校学生报名汇总表</a></strong></p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">&nbsp;</p>
+
+<p style="text-align:right"><strong>北京大学</strong><strong>教务部</strong></p>
+
+<p style="text-align:right"><strong>202</strong><strong>5</strong><strong>年</strong><strong>11</strong><strong>月</strong><strong>28</strong><strong>日</strong></p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=710">2025年12月13日全国大学英语四、六级考试考前通知</a></p>
+                            <a class="cur" href="notice_details.php?id=710">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=708">关于2025年 “短期本科生科研训练”立项的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=708">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>高等学校预防与处理学术不端行为办法(教育部40号令) - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D18">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">高等学校预防与处理学术不端行为办法(教育部40号令)</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>高等学校预防与处理学术不端行为办法(教育部40号令)</h1>
+                    <h1 style="text-align:center">中华人民共和国教育部令第40号</h1>
+
+<p style="text-align:center">　　《高等学校预防与处理学术不端行为办法》已于2016年4月5日经教育部2016年第14次部长办公会议审议通过，现予发布，自2016年9月1日起施行。</p>
+
+<p style="text-align:right">　　&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 教育部部长</p>
+
+<p style="text-align:right">　　&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2016年6月16日</p>
+
+<p>&nbsp;</p>
+
+<h1 style="text-align:center"><strong>高等学校预防与处理学术不端行为办法</strong></h1>
+
+<h2 style="text-align:center">&nbsp;</h2>
+
+<h2 style="text-align:center"><strong>第一章　总则</strong></h2>
+
+<p>　<strong>　第一条</strong>　为有效预防和严肃查处高等学校发生的学术不端行为，维护学术诚信，促进学术创新和发展，根据《中华人民共和国高等教育法》《中华人民共和国科学技术进步法》《中华人民共和国学位条例》等法律法规，制定本办法。</p>
+
+<p>　　<strong>第二条</strong>　本办法所称学术不端行为是指高等学校及其教学科研人员、管理人员和学生，在科学研究及相关活动中发生的违反公认的学术准则、违背学术诚信的行为。</p>
+
+<p>　　<strong>第三条　</strong>高等学校预防与处理学术不端行为应坚持预防为主、教育与惩戒结合的原则。</p>
+
+<p>　　<strong>第四条</strong>　教育部、国务院有关部门和省级教育部门负责制定高等学校学风建设的宏观政策，指导和监督高等学校学风建设工作，建立健全对所主管高等学校重大学术不端行为的处理机制，建立高校学术不端行为的通报与相关信息公开制度。</p>
+
+<p>　　<strong>第五条</strong>　高等学校是学术不端行为预防与处理的主体。高等学校应当建设集教育、预防、监督、惩治于一体的学术诚信体系，建立由主要负责人领导的学风建设工作机制，明确职责分工；依据本办法完善本校学术不端行为预防与处理的规则与程序。</p>
+
+<p>　　高等学校应当充分发挥学术委员会在学风建设方面的作用，支持和保障学术委员会依法履行职责，调查、认定学术不端行为。</p>
+
+<p>　　</p>
+
+<h2 style="text-align:center"><strong>第二章　教育与预防</strong></h2>
+
+<p>　　<strong>第六条</strong>　高等学校应当完善学术治理体系，建立科学公正的学术评价和学术发展制度，营造鼓励创新、宽容失败、不骄不躁、风清气正的学术环境。</p>
+
+<p>　　高等学校教学科研人员、管理人员、学生在科研活动中应当遵循实事求是的科学精神和严谨认真的治学态度，恪守学术诚信，遵循学术准则，尊重和保护他人知识产权等合法权益。</p>
+
+<p>　　<strong>第七条</strong>　高等学校应当将学术规范和学术诚信教育，作为教师培训和学生教育的必要内容，以多种形式开展教育、培训。</p>
+
+<p>　　教师对其指导的学生应当进行学术规范、学术诚信教育和指导，对学生公开发表论文、研究和撰写学位论文是否符合学术规范、学术诚信要求，进行必要的检查与审核。</p>
+
+<p>　　<strong>第八条</strong>　高等学校应当利用信息技术等手段，建立对学术成果、学位论文所涉及内容的知识产权查询制度，健全学术规范监督机制。</p>
+
+<p>　　<strong>第九条</strong>　高等学校应当建立健全科研管理制度，在合理期限内保存研究的原始数据和资料，保证科研档案和数据的真实性、完整性。</p>
+
+<p>　　高等学校应当完善科研项目评审、学术成果鉴定程序，结合学科特点，对非涉密的科研项目申报材料、学术成果的基本信息以适当方式进行公开。</p>
+
+<p>　　<strong>第十条</strong>　高等学校应当遵循学术研究规律，建立科学的学术水平考核评价标准、办法，引导教学科研人员和学生潜心研究，形成具有创新性、独创性的研究成果。</p>
+
+<p>　　<strong>第十一条</strong>　高等学校应当建立教学科研人员学术诚信记录，在年度考核、职称评定、岗位聘用、课题立项、人才计划、评优奖励中强化学术诚信考核。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第三章　受理与调查</strong></h2>
+
+<p>　　<strong>第十二条</strong>　高等学校应当明确具体部门，负责受理社会组织、个人对本校教学科研人员、管理人员及学生学术不端行为的举报；有条件的，可以设立专门岗位或者指定专人，负责学术诚信和不端行为举报相关事宜的咨询、受理、调查等工作。</p>
+
+<p>　　<strong>第十三条</strong>　对学术不端行为的举报，一般应当以书面方式实名提出，并符合下列条件：</p>
+
+<p>　　（一）有明确的举报对象；</p>
+
+<p>　　（二）有实施学术不端行为的事实；</p>
+
+<p>　　（三）有客观的证据材料或者查证线索。</p>
+
+<p>　　以匿名方式举报，但事实清楚、证据充分或者线索明确的，高等学校应当视情况予以受理。</p>
+
+<p>　　<strong>第十四条</strong>　高等学校对媒体公开报道、其他学术机构或者社会组织主动披露的涉及本校人员的学术不端行为，应当依据职权，主动进行调查处理。</p>
+
+<p>　　<strong>第十五条</strong>　高等学校受理机构认为举报材料符合条件的，应当及时作出受理决定，并通知举报人。不予受理的，应当书面说明理由。</p>
+
+<p>　　<strong>第十六条</strong>　学术不端行为举报受理后，应当交由学校学术委员会按照相关程序组织开展调查。</p>
+
+<p>　　学术委员会可委托有关专家就举报内容的合理性、调查的可能性等进行初步审查，并作出是否进入正式调查的决定。</p>
+
+<p>　　决定不进入正式调查的，应当告知举报人。举报人如有新的证据，可以提出异议。异议成立的，应当进入正式调查。</p>
+
+<p>　　<strong>第十七条</strong>　高等学校学术委员会决定进入正式调查的，应当通知被举报人。</p>
+
+<p>　　被调查行为涉及资助项目的，可以同时通知项目资助方。</p>
+
+<p>　　<strong>第十八条</strong>　高等学校学术委员会应当组成调查组，负责对被举报行为进行调查；但对事实清楚、证据确凿、情节简单的被举报行为，也可以采用简易调查程序，具体办法由学术委员会确定。</p>
+
+<p>　　调查组应当不少于３人，必要时应当包括学校纪检、监察机构指派的工作人员，可以邀请同行专家参与调查或者以咨询等方式提供学术判断。</p>
+
+<p>　　被调查行为涉及资助项目的，可以邀请项目资助方委派相关专业人员参与调查组。</p>
+
+<p>　　<strong>第十九条</strong>　调查组的组成人员与举报人或者被举报人有合作研究、亲属或者导师学生等直接利害关系的，应当回避。</p>
+
+<p>　　<strong>第二十条</strong>　调查可通过查询资料、现场查看、实验检验、询问证人、询问举报人和被举报人等方式进行。调查组认为有必要的，可以委托无利害关系的专家或者第三方专业机构就有关事项进行独立调查或者验证。</p>
+
+<p>　　<strong>第二十一条</strong>　调查组在调查过程中，应当认真听取被举报人的陈述、申辩，对有关事实、理由和证据进行核实；认为必要的，可以采取听证方式。</p>
+
+<p>　　<strong>第二十二条</strong>　有关单位和个人应当为调查组开展工作提供必要的便利和协助。</p>
+
+<p>　　举报人、被举报人、证人及其他有关人员应当如实回答询问，配合调查，提供相关证据材料，不得隐瞒或者提供虚假信息。</p>
+
+<p>　　<strong>第二十三条</strong>　调查过程中，出现知识产权等争议引发的法律纠纷的，且该争议可能影响行为定性的，应当中止调查，待争议解决后重启调查。</p>
+
+<p>　<strong>　第二十四条　</strong>调查组应当在查清事实的基础上形成调查报告。调查报告应当包括学术不端行为责任人的确认、调查过程、事实认定及理由、调查结论等。</p>
+
+<p>　　学术不端行为由多人集体做出的，调查报告中应当区别各责任人在行为中所发挥的作用。</p>
+
+<p>　　<strong>第二十五条</strong>　接触举报材料和参与调查处理的人员，不得向无关人员透露举报人、被举报人个人信息及调查情况。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第四章　认定</strong></h2>
+
+<p>　　<strong>第二十六条</strong>　高等学校学术委员会应当对调查组提交的调查报告进行审查；必要的，应当听取调查组的汇报。</p>
+
+<p>　　学术委员会可以召开全体会议或者授权专门委员会对被调查行为是否构成学术不端行为以及行为的性质、情节等作出认定结论，并依职权作出处理或建议学校作出相应处理。</p>
+
+<p>　　<strong>第二十七条</strong>　经调查，确认被举报人在科学研究及相关活动中有下列行为之一的，应当认定为构成学术不端行为：</p>
+
+<p>　　（一）剽窃、抄袭、侵占他人学术成果；</p>
+
+<p>　　（二）篡改他人研究成果；</p>
+
+<p>　　（三）伪造科研数据、资料、文献、注释，或者捏造事实、编造虚假研究成果；</p>
+
+<p>　　（四）未参加研究或创作而在研究成果、学术论文上署名，未经他人许可而不当使用他人署名，虚构合作者共同署名，或者多人共同完成研究而在成果中未注明他人工作、贡献；</p>
+
+<p>　　（五）在申报课题、成果、奖励和职务评审评定、申请学位等过程中提供虚假学术信息；</p>
+
+<p>　　（六）买卖论文、由他人代写或者为他人代写论文；</p>
+
+<p>　　（七）其他根据高等学校或者有关学术组织、相关科研管理机构制定的规则，属于学术不端的行为。</p>
+
+<p>　　<strong>第二十八条　</strong>有学术不端行为且有下列情形之一的，应当认定为情节严重：</p>
+
+<p>　　（一）造成恶劣影响的；</p>
+
+<p>　　（二）存在利益输送或者利益交换的；</p>
+
+<p>　　（三）对举报人进行打击报复的；</p>
+
+<p>　　（四）有组织实施学术不端行为的；</p>
+
+<p>　　（五）多次实施学术不端行为的；</p>
+
+<p>　　（六）其他造成严重后果或者恶劣影响的。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第五章　处理</strong></h2>
+
+<p>　　<strong>第二十九条</strong>　高等学校应当根据学术委员会的认定结论和处理建议，结合行为性质和情节轻重，依职权和规定程序对学术不端行为责任人作出如下处理：</p>
+
+<p>　　（一）通报批评；</p>
+
+<p>　　（二）终止或者撤销相关的科研项目，并在一定期限内取消申请资格；</p>
+
+<p>　　（三）撤销学术奖励或者荣誉称号；</p>
+
+<p>　　（四）辞退或解聘；</p>
+
+<p>　　（五）法律、法规及规章规定的其他处理措施。</p>
+
+<p>　　同时，可以依照有关规定，给予警告、记过、降低岗位等级或者撤职、开除等处分。</p>
+
+<p>　　学术不端行为责任人获得有关部门、机构设立的科研项目、学术奖励或者荣誉称号等利益的，学校应当同时向有关主管部门提出处理建议。</p>
+
+<p>　　学生有学术不端行为的，还应当按照学生管理的相关规定，给予相应的学籍处分。</p>
+
+<p>　　学术不端行为与获得学位有直接关联的，由学位授予单位作暂缓授予学位、不授予学位或者依法撤销学位等处理。</p>
+
+<p>　　<strong>第三十条</strong>　高等学校对学术不端行为作出处理决定，应当制作处理决定书，载明以下内容：</p>
+
+<p>　　（一）责任人的基本情况；</p>
+
+<p>　　（二）经查证的学术不端行为事实；</p>
+
+<p>　　（三）处理意见和依据；</p>
+
+<p>　　（四）救济途径和期限；</p>
+
+<p>　　（五）其他必要内容。</p>
+
+<p>　　<strong>第三十一条</strong>　经调查认定，不构成学术不端行为的，根据被举报人申请，高等学校应当通过一定方式为其消除影响、恢复名誉等。</p>
+
+<p>　　调查处理过程中，发现举报人存在捏造事实、诬告陷害等行为的，应当认定为举报不实或者虚假举报，举报人应当承担相应责任。属于本单位人员的，高等学校应当按照有关规定给予处理；不属于本单位人员的，应通报其所在单位，并提出处理建议。</p>
+
+<p>　　<strong>第三十二条</strong>　参与举报受理、调查和处理的人员违反保密等规定，造成不良影响的，按照有关规定给予处分或其他处理。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第六章　复核</strong></h2>
+
+<p>　　<strong>第三十三条</strong>　举报人或者学术不端行为责任人对处理决定不服的，可以在收到处理决定之日起30日内，以书面形式向高等学校提出异议或者复核申请。</p>
+
+<p>　　异议和复核不影响处理决定的执行。</p>
+
+<p>　　<strong>第三十四条</strong>　高等学校收到异议或者复核申请后，应当交由学术委员会组织讨论，并于15日内作出是否受理的决定。</p>
+
+<p>　　决定受理的，学校或者学术委员会可以另行组织调查组或者委托第三方机构进行调查；决定不予受理的，应当书面通知当事人。</p>
+
+<p><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 第三十五条</strong>　当事人对复核决定不服，仍以同一事实和理由提出异议或者申请复核的，不予受理；向有关主管部门提出申诉的，按照相关规定执行。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align: center;"><strong>第七章　监督</strong></h2>
+
+<p>　　<strong>第三十六条</strong>　高等学校应当按年度发布学风建设工作报告，并向社会公开，接受社会监督。</p>
+
+<p>　　<strong>第三十七条</strong>　高等学校处理学术不端行为推诿塞责、隐瞒包庇、查处不力的，主管部门可以直接组织或者委托相关机构查处。</p>
+
+<p>　　<strong>第三十八条　</strong>高等学校对本校发生的学术不端行为，未能及时查处并做出公正结论，造成恶劣影响的，主管部门应当追究相关领导的责任，并进行通报。</p>
+
+<p>　　高等学校为获得相关利益，有组织实施学术不端行为的，主管部门调查确认后，应当撤销高等学校由此获得的相关权利、项目以及其他利益，并追究学校主要负责人、直接负责人的责任。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第八章　附则</strong></h2>
+
+<p>　　<strong>第三十九条</strong>　高等学校应当根据本办法，结合学校实际和学科特点，制定本校学术不端行为查处规则及处理办法，明确各类学术不端行为的惩处标准。有关规则应当经学校学术委员会和教职工代表大会讨论通过。</p>
+
+<p>　　<strong>第四十条</strong>　高等学校主管部门对直接受理的学术不端案件，可自行组织调查组或者指定、委托高等学校、有关机构组织调查、认定。对学术不端行为责任人的处理，根据本办法及国家有关规定执行。</p>
+
+<p>　　教育系统所属科研机构及其他单位有关人员学术不端行为的调查与处理，可参照本办法执行。</p>
+
+<p>　　<strong>第四十一条</strong>　本办法自2016年9月1日起施行。教育部此前发布的有关规章、文件中的相关规定与本办法不一致的，以本办法为准。</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=19">国家教育考试违规处理办法（教育部33号令）</a></p>
+                            <a class="cur" href="rules_info.php?id=19">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=28">学校招收和培养国际学生管理办法(教育部42号令)</a></p>
+                            <a class="cur" href="rules_info.php?id=28">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

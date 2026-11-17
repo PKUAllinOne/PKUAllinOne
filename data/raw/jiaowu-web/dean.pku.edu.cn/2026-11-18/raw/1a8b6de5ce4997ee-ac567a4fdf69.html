@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2020年9月全国大学英语四、六级考试报名工作通知  - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D320">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2020年9月全国大学英语四、六级考试报名工作通知 </a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2020年9月全国大学英语四、六级考试报名工作通知 </h1>
+                    <span>2020-07-06</span>
+                    <p style="text-align:center">2020年9月全国大学英语四、六级考试报名工作通知</p>
+
+<p>特别提示：</p>
+
+<p>&nbsp;&nbsp;&nbsp; 根据北京教育考试院工作安排，原定于2020年6月13日举行的北京地区全国大学英语四、六级考试延期至9月19日举行，考试报名时间定在7月8日至7月21日期间。本次考试报名距离9月19日四、六级考试长达二个月时间。因疫情发展的诸多不确定性，目前难以对9月份疫情发展做出预判，考试能否如期举行取决于北京市疫情防控总体情况,。当前北京市疫情尚未解除，因此请考生根据个人具体情况，慎重做出选择后，再决定是否报名参加此次考试。</p>
+
+<p>提请考生注意的几个问题；</p>
+
+<p>（1）根据教育部考试中心《关于2020年上半年四、六级考试延期举行的公告》、北京教育考试院《关于2020年上半年北京地区英语四、六级报名工作的通知》要求：保留2020年7月毕业离校学生的报考资格并允许9月返校参加考试，但仅限于参加本年度9月考试，以后将不再安排毕业学生返校参加四、六级考试。经学校研究决定：本次考试允许2020年毕业学生报名。但目前北京市疫情发展难以预料，考虑到部分毕业班学生已离京，9月返京参加考试存在一定风险，因此提醒2020年毕业学生根据本人具体情况，慎重做出选择。若因个人原因造成报名后无法参加考试的，后果由本人承担。</p>
+
+<p>（2）在当前疫情条件下，本次考试不接受目前尚在境外的学生，含留学生、港、澳、台学生报名。</p>
+
+<p>（3）学校将于近期公布开学返校时间，请在校学生关注，并确认在考试前能够返校后再行报名。因疫情存在不确定性，如对北京市疫情有所担心，为避免出现延误考试的情况，建议不要报考9月考试，可考虑报名下次考试。</p>
+
+<p>（4）如考前教育考试院要求考生参加考试需提供个人核酸检测或健康证明，我们将提前通知考生，以保障考生顺利参加考试。</p>
+
+<p>（5）为在疫情防控的特殊时期平稳、顺利实施考试，确保全体考生身体健康，请考生考前密切关注校园网有关四、六级考试通知，我们将根据教育考试院防控工作要求及相关部署，在网上时时发布疫情防控信息，告知考生参加考试的注意事项及如何做好个人防护的具体要求，以保障考生安全。</p>
+
+<p>（6）报名后，由于个人原因无法正常参加考试，报名费不予退还。因疫情变化全市范围取消考试，退费问题由教育部考试中心统一解决，其他有关退费问题请咨询教育部考试中心。</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;根据教育部考试中心《2020年全国大学英语四、六级考试报名工作有关事宜的通知》要求。为保障广大考生和考务人员的生命安全和身体健康，确保考试平稳、顺利实施，教育考试院根据当前疫情防控工作相关规定，要求各考点学校对考场容量进行调整并对报考人数做出相应限制。现将我校2020年9月全国大学英语四、六级（CET4）（CET6）及小语种考试报名人数规定如下：</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;英语四级考试报名人数：2000人</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;英语六级考试报名人数：2500人</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;各小语种报考人数：（不作限制）</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;开考时间及科目公布如下：</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;英语四级考试时间：9月19日上午9:00&mdash;11:20</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日语四级考试时间：9月19日上午 9:00&mdash;11:00</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;德语四级考试时间：9月19日上午9:00&mdash;11:00</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;俄语四级考试时间：9月19日上午9:00&mdash;11:00</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;法语四级考试时间：9月19日上午9:00&mdash;11:00</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;英语六级考试时间：9月19日下午15:00&mdash;17:25</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日语六级考试时间：9月19日下午15:00&mdash;17:10</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;德语六级考试时间：9月19日下午15:00&mdash;17:10</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;俄语六级考试时间：9月19日下午15:00&mdash;17:10</p>
+
+<p>&nbsp; 考试报名的具体要求、方法及时间安排如下：</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;考试报名全部采取网上报名方式，考生通过登录北京教育考试院报名网站（详见网上报名流程）上传个人信息、网上缴费及上网打印准考证。我校本次考试报名仅限于在校研究生、全日制普通本科生；残疾考生报考可将本人残疾证、身份证、校园卡（证件复印件）一并通过邮箱上传考试中心。</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;报考英语六级限于修完英语六级课程且（CET4）成绩达到425分的学生。四、六级考试不可同时报名，（同级别科目仅能报考一科）如：英语四级与小语种四级不可同时报名，如同时报考将被取消考试资格。</p>
+
+<p>&nbsp; 网上报名时间：&nbsp; 7月8日9:30&mdash;7月21日17:00</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;网上报名流程</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; （一）阅读考生须知</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;考生需提前登录http://cet-bm.neea.edu.cn网站，</p>
+
+<p>&ldquo;点击考生须知&rdquo;下载考生须知并认真阅读，熟悉报名和考试相关事项。</p>
+
+<p>&nbsp;&nbsp; （二）考生注册</p>
+
+<p>考生在规定时间内登录http://cet-bm.neea.edu.cn网站，点击&ldquo;注册新用户&rdquo;，用个人常用电子邮箱注册通行证账号，已经有通行证账号的可以直接使用。考生可通过该邮箱收到缴费成功通知。通行证注册后及时验证邮箱，以免输错邮箱。</p>
+
+<p>&nbsp;&nbsp; （三）考生登录</p>
+
+<p>&nbsp; 网报系统主页面点击&ldquo;进入报名&rdquo;，输入账号、密码及</p>
+
+<p>&nbsp; 验证码，点击&ldquo;登录&rdquo;进入资格确认复核界面。</p>
+
+<p>（四）报名资格确认与复核</p>
+
+<p>&nbsp;1．考生进行报名资格确认（包括检查学校、院系、照片等基本信息是否正确，查看报名资格科目，报名资格确认有问题的考生要进行自行复核，自行复核不通过的需要提交学校进行资格复核。考生要认真填写、核对本人信息并对自己所填报的各项信息负责。</p>
+
+<p>&nbsp;2．考生报考六级时，系统自动对其四级成绩进行审核，若未查到，考生可在线提交英语四级成绩在425分及以上考试准考证号进行再次审核。</p>
+
+<p>&nbsp;3．以下几种情况，考生需联系考点学校进行线下处理：</p>
+
+<p>&nbsp;（1）考生符合报考条件，但未查询到报考资格</p>
+
+<p>&nbsp;（2）考生学校、院系及照片信息有误</p>
+
+<p>&nbsp;&nbsp;（五）笔试报名</p>
+
+<p>&nbsp;&nbsp;通过了学籍、资格验证后，系统自动绑定学籍学生，即可进入 报名界面选择笔试科目报名（同级别科目仅能报考一科）。</p>
+
+<p>（六）网上缴费</p>
+
+<p>&nbsp;1．考试费用标准：四级15元/人，六级17元/人。</p>
+
+<p>&nbsp;2．考试报名费支持网银及支付宝两种支付方式。</p>
+
+<p>&nbsp;3．考生要在规定缴费时间内完成网上缴费。未完成缴费的，系统会在24小时后删除考生报考信息。信息删除后，在报名规定时间内考生可重新报考。考生报名成功&nbsp;&nbsp; 的唯一标识是：对应科目的支付状态为&ldquo;已支付&rdquo;。</p>
+
+<p>&nbsp;4．在规定报名时间内，已报考未支付的科目可以随&nbsp;&nbsp; 时修改，已支付的科目不可修改或取消。</p>
+
+<p>5．缴费时，如银行扣费成功，但系统显示科目支付状态为&ldquo;未支付&rdquo;时，不要重复缴费，可点击&ldquo;更新&rdquo;按钮更新支付状态，或拨打咨询电话查询支付状态。因考务问题或技术问题造成重复缴费需要退费的，教育部考试中心会在考试结束一个月内原路退回考生账户。</p>
+
+<p>（六）准考证打印</p>
+
+<p>&nbsp;&nbsp;考生须于9月1日9时起登录全国大学英语四、六级考试报名网站（http://cet-bm.neea.edu.cn）进入&ldquo;快速打印准考证&rdquo;。</p>
+
+<p>如果忘记通行证密码可以通过邮箱重置，如果忘记通行证可通过&ldquo;找回已报名账号&rdquo;找回。</p>
+
+<p>提示:</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;报名信息中缺少照片的考生请按下列要求自行提供个人照片；电子照片背景为白底或浅蓝色，成像区要求：头部上空1/10，左右各空1/10头部占7/10肩部占1/5，采集图像最小像素为192*144（高*宽）成像区大小为48mm&times;33mm（高*宽），照片大小不超过200KB照片文件存储为jpg格式，文件名为考生学号。考生按上述要求将个人照片通过邮箱发送考试中心，以免耽误报名。</p>
+
+<p>请考生在规定时间登录教育考试院报名网站报名，逾期未报名将无法参加考试。</p>
+
+<p>&nbsp; 自通知发布即日起考生可登录报名网站查询个人信息，如因证件、照片等问题无法登录，请尽快与我中心联系解决，电话：62764111。</p>
+
+<p>手机15210679077或发邮件联系。</p>
+
+<p>邮箱shiqiao@pku.edu.cn。</p>
+
+<p>&nbsp;&nbsp; 由于疫情期间无法接待考生，有关报名问题一律通过电话或邮箱与我们联系。</p>
+
+<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; 北京大学考试中心</p>
+
+<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2020年7月6</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=321">2020-2021学年第一学期本科生选课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=321">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=319">教务部2020暑期值班安排</a></p>
+                            <a class="cur" href="notice_details.php?id=319">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

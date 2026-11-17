@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学“计算艺术”本科教育项目报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D464">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">北京大学“计算艺术”本科教育项目报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学“计算艺术”本科教育项目报名通知</h1>
+                    <span>2022-05-03</span>
+                    <p><strong>一、&ldquo;计算艺术&rdquo;本科教育项目介绍</strong></p>
+
+<p style="margin-left:.55pt">&ldquo;计算艺术&rdquo;（Computing Art）本科教育项目由北京大学艺术学院联合北京大学信息科学技术学院开设,重点训练学生科技艺术交叉学科的思维能力、创新能力、并能够进行高质量的数字艺术作品创作和学术理论思索。旨在培养该交叉研究方向的学术科研人才以及具备深厚文化素养的数字艺术创作、文化艺术管理机构、文化产业行业急缺的复合型综合人才。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>二、&ldquo;计算艺术&rdquo;本科教育项目培养方案</strong></p>
+
+<p>学分要求：总学分25学分。</p>
+
+<p><strong>（一）项目必修课程 （14学分）</strong></p>
+
+<p>1、 项目核心课程（11学分）</p>
+
+<table align="left" border="1" cellpadding="0" cellspacing="0" style="width:578px">
+	<tbody>
+		<tr>
+			<td style="height:25px; width:123px">
+			<p><strong>课号</strong></p>
+			</td>
+			<td style="height:25px; width:255px">
+			<p><strong>课程名称</strong></p>
+			</td>
+			<td style="height:25px; width:114px">
+			<p style="margin-left:.1pt"><strong>周学时</strong></p>
+			</td>
+			<td style="height:25px; width:86px">
+			<p style="margin-left:.05pt"><strong>学分</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:30px; width:123px">
+			<p style="margin-left:.05pt">04834910</p>
+			</td>
+			<td style="height:30px; width:255px">
+			<p style="margin-left:.05pt">可视计算概论 &nbsp;</p>
+			</td>
+			<td style="height:30px; width:114px">
+			<p style="margin-left:.05pt">3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+			</td>
+			<td style="height:30px; width:86px">
+			<p style="margin-left:.05pt">3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:29px; width:123px">
+			<p>04330331</p>
+			</td>
+			<td style="height:29px; width:255px">
+			<p style="margin-left:.05pt">计算艺术思维与实践</p>
+			</td>
+			<td style="height:29px; width:114px">
+			<p>&nbsp;3</p>
+			</td>
+			<td style="height:29px; width:86px">
+			<p style="margin-left:10.35pt">3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:30px; width:123px">
+			<p>04834900</p>
+			</td>
+			<td style="height:30px; width:255px">
+			<p style="margin-left:.05pt">计算影像生成技术</p>
+			</td>
+			<td style="height:30px; width:114px">
+			<p>&nbsp;3</p>
+			</td>
+			<td style="height:30px; width:86px">
+			<p>&nbsp;3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:30px; width:123px">
+			<p style="margin-left:.05pt">新开课</p>
+			</td>
+			<td style="height:30px; width:255px">
+			<p>视觉艺术与计算美学</p>
+			</td>
+			<td style="height:30px; width:114px">
+			<p>&nbsp;2</p>
+			</td>
+			<td style="height:30px; width:86px">
+			<p>&nbsp;2</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p></p><p>
+&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>2、 实践与调研（2学分）</p>
+
+<p>参加&ldquo;计算艺术&rdquo;项目的学生，可选择进行相关领域的调研或实践，在老师指导下参与计算艺术相关实践活动，并撰写5000字以上的报告，由导师做出成绩评定。</p>
+
+<p>&nbsp;</p>
+
+<p>3、 结业设计/论文/报告（1学分）</p>
+
+<p style="margin-left:.55pt">参加&ldquo;计算艺术&rdquo;项目的学生，在修完以上要求学分后，通过与导师协商，选择完成结业设计、报告或论文，并提交项目负责老师审核（以合格/不合格方式评定），不需参加答辩。</p>
+
+<p><strong>新开项目专设必修课程简介</strong>：</p>
+
+<p>（1）《可视计算概论》：课程为可视计算导论性课程。该课程面向对可视计算研究感兴趣并且希望将可视计算的基本方法应用到视觉创作的制作中来的本科生。其主要目的包括两个方面：首先，通过对可视计算基本原理的学习与实践，使学生了解和掌握其基础知识和基本方法；其次，通过对可视计算最新进展的介绍，辅助以动画视频、工具实践、以及现场观摩等方式，充分利用可视计算的感染力和冲击力激发学生对视觉创作的热情，培养视觉内容创作与呈现方面的专业素养与技能，同时也发掘和吸纳有潜力的本科生加入到可视计算的研究与艺术创作中来。</p>
+
+<p>（2）《计算艺术思维与实践》：课程介绍文化艺术与计算机科学交叉领域发展历史与前沿趋势，讲授国内外数字艺术相关案例及背后的技术原理；实践包括人工智能、机器学习、自然语言处理、区块链等计算机技术在艺术创作及管理中的应用。从理论与实践两个角度培养学生在科学与艺术交叉学科的思维能力、实践创新创作能力。</p>
+
+<p>（3）《计算机影像生成技术》：本课程为计算机图形学与计算艺术方向的导论性课程。该课程面向对计算机图形学、计算艺术、虚拟现实等研究领域感兴趣，并且希望将计算影像生成的基本方法应用到影视特效、动画制作、艺术作品的制作过程中的本科生。其主要目的包括两个方面：首先，计算机合成图像（CGI）基本原理的学习与实践，使学生了解和掌握计算机图形学、计算机动画、机器学习等领域的基础知识和基本方法；其次，通过对影视特效领域最新进展的介绍，辅助以动画视频、工具实践、以及现场观摩等方式，充分利用影视特效的感染力和冲击力激发学生对相关领域的兴趣，培养视觉内容创作与呈现方面的专业素养与技能，同时也发掘和吸纳有潜力的本科生和研究生加入到计算机影像生成相关研究的行列中来。</p>
+
+<p>（4）《视觉艺术与计算美学》：视觉艺术与计算美学旨在实现可计算的审美决策与艺术创作，借助计算机技术自动、高效等特点，对美学进行量化建模与高效分析理解，并通过计算方法改进美学工具，完成艺术作品创作。随着计算机算法尤其是人工智能技术的发展，视觉艺术与计算美学的内涵得到了极大地丰富与扩展。本课程从计算机技术的视角了解与分析艺术，介绍视觉艺术与计算美学的基础原理、学科发展与关键技术，并注重应用实践，指导学生掌握&ldquo;计算-艺术&rdquo;跨学科的知识经验，培养计算机技术与艺术的综合素质，使学生掌握利用计算机技术展示艺术理念的能力。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>（二）跨学科选修课程（11学分）</strong></p>
+
+<p>1、项目选修课程（至少选修3门）</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:572px">
+	<tbody>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p style="margin-left:.05pt"><strong>课号</strong></p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p style="margin-left:.05pt"><strong>课程名称</strong></p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p><strong>周学时</strong></p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p><strong>学分</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p>04834920</p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p>计算机视觉导论</p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p>3</p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p>04831730</p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p>机器学习概论</p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p>3</p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p style="margin-left:.05pt">04330088</p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p style="margin-left:.05pt">影视制作（电影剪辑基础）</p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p>2</p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p style="margin-left:.05pt">04330089</p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p style="margin-left:.05pt">信息技术与文化产业</p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p>2</p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:28px; width:117px">
+			<p style="margin-left:.05pt">04831280</p>
+			</td>
+			<td style="height:28px; width:278px">
+			<p style="margin-left:.05pt">可视化与可视化计算概论</p>
+			</td>
+			<td style="height:28px; width:87px">
+			<p>2</p>
+			</td>
+			<td style="height:28px; width:88px">
+			<p>2</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>（选修课程若属本项目学生所在主修专业的必修课，学生应选列表内的其它课程。）</p>
+
+<p>2、项目任选课程：</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:576px">
+	<tbody>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt"><strong>课号</strong></p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt"><strong>课程名称</strong></p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p><strong>周学时</strong></p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.05pt"><strong>学分</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04331791</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">视听语言（电影语言）</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p>04330208</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>视觉文化导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330204</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">当代艺术与文化资源</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04332350</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">文化产业导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p>04330202</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>艺术理论导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04333021</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">美术概论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330218</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">艺术史导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330201</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">艺术批评导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330037</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">创意管理学</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330028</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">跨文化艺术传播学</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330211</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">影视导演</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330214</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">艺术管理导论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04330206</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p style="margin-left:.05pt">艺术博物馆学</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04834520</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>强化学习</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">3</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04831320</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>脑与认知科学</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04833850</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>物联网基础</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04832220</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>智能机器人概论</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04832192</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>互联网数据挖掘</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">2</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>2</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04831300</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>图像处理</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">3</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04832680</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>社会科学中的计算思维方法</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">3</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>3</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:116px">
+			<p style="margin-left:.05pt">04831670</p>
+			</td>
+			<td style="height:23px; width:290px">
+			<p>计算机网络与WEB技术</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p style="margin-left:.3pt">3</p>
+			</td>
+			<td style="height:23px; width:85px">
+			<p>3</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p style="margin-left:-.85pt"><strong>说明：</strong>培养方案和具体课程设置,请以2022年9月录取入学后艺术学院公布的版本为准。</p>
+
+<p style="margin-left:-.85pt">&nbsp;</p>
+
+<p style="margin-left:-.85pt"><strong>三、&ldquo;计算艺术&rdquo;本科教育项目管理</strong></p>
+
+<p>选修&ldquo;计算艺术&rdquo;的学生，其原所在院系学籍不变。北京大学艺术学院、信息科学技术学院共同设立项目教学指导委员会。</p>
+
+<p>（一）特色教学与导师制</p>
+
+<p>本项目专门开设3门特设课程及专为项目开设的实践创作课程。项目组织跨学科一流导师团队，根据双向选择原则，项目教学指导委员会和参加&ldquo;计算艺术&rdquo;项目的学生，共同商定指导教师，由指导教师担任学生的课程指导、创作指导。</p>
+
+<p>（二）退出机制</p>
+
+<p style="margin-left:-.75pt">在修读&ldquo;计算艺术&rdquo;项目期间，学生可以随时向项目教学办提出书面申请，退出项目，已经完成的学分，将按北京大学现有本科培养方案，根据各院系具体规定，转变为相应类型的专业必修课程或选修课程的学分要求。如第三学年（毕业年级）五月份未能满足结业学分要求，视为自动退出该项目。</p>
+
+<p style="margin-left:-.75pt">（三）毕业申请</p>
+
+<p style="margin-left:.85pt">参加&ldquo;计算艺术&rdquo;项目的学生仍需完成学籍所在院系的本科专业教学要求，学生完成本项目学分要求，通过本项目教学指导委员会审核通过后，在本科主修专业毕业获得学历学位证书时，将被授予&ldquo;计算艺术&rdquo;项目结业荣誉证书。</p>
+
+<p>（四）学分替换</p>
+
+<p>参加&ldquo;计算艺术&rdquo;项目的学生所完成的课程学分，可以用来满足符合个人主修培养方案要求的专业必修课程或选修课程的学分要求。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>四、申请报名及录取事宜</strong></p>
+
+<p style="margin-left:-.85pt">（1）报名资格：面向北京大学全日制本科生开放招生，招生2021级本科生20名，极个别高年级学生，考核后酌情录取。</p>
+
+<p style="margin-left:-.85pt">（2）材料提交：请填写《北京大学&ldquo;计算艺术&rdquo;本科教育项目申请表》（<a href="/userfiles/upload/ckeditor/202205030912479752.xlsx">点击下载</a>），并附成绩单，于截止时间前以电子邮件方式提交至：<a href="mailto:sunli0320@pku.edu.cn">sunli0320@pku.edu.cn</a>。</p>
+
+<p style="margin-left:-.85pt">（3）面试：材料审核通过后，现场面试时间待通知；</p>
+
+<p style="margin-left:-.85pt">（4）录取：经考核通过后录取。拟录取公示见艺术学院网站<a href="http://www.art.pku.edu.cn/">http://www.art.pku.edu.cn/</a></p>
+
+<p style="margin-left:-.85pt"><strong>本项目申请报名截止时间为2022年5月27日17:00。</strong></p>
+
+<p style="margin-left:-0.85pt; text-align:right">&nbsp;</p>
+
+<p style="margin-left:-0.85pt; text-align:right">艺术学院、信息科学技术学院</p>
+
+<p style="text-align:right">2022年4月28日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=465">2022年上半年北京地区大学英语四六级口试延考通知</a></p>
+                            <a class="cur" href="notice_details.php?id=465">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=463">2022年“汉语国际教育”本科 跨学科人才培养项目报名</a></p>
+                            <a class="cur" href="notice_details.php?id=463">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

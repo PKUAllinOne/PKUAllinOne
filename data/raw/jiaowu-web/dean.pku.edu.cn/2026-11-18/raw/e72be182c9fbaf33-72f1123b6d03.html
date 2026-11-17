@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学本科教学单位主管领导教学组织管理工作一览 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D6">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学本科教学单位主管领导教学组织管理工作一览</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学本科教学单位主管领导教学组织管理工作一览</h1>
+                    <h1><strong>北京大学本科教学单位主管领导</strong><strong>教学组织管理工作一览</strong></h1>
+
+<table style="width:565px">
+	<tbody>
+		<tr>
+			<td style="width:92px">
+			<p><strong>定期工作</strong></p>
+			</td>
+			<td style="width:472px">
+			<p><strong>工作内容</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>8月底</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】协助开展优秀中学生体验营活动，包括专家讲座、开放实验室、接受招生咨询等；</li>
+				<li>【教学】参加秋季学期学校教学工作会议；检查落实新学期教学安排；</li>
+				<li>【教务】完成上学期成绩登录的扫尾工作；对成绩出现问题的学生进行处理（退学、终止辅修/双学位、试读等），并做好与学生、家长的沟通工作；完成前一学期考试违纪作弊的未尽事宜；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>9月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】报送专家宣讲计划；完成院系招生总结；参加招办组织的招生研讨；制定院系年度招生方案；</li>
+				<li>【教学】启动新开课程申报；开课两周内，组织完成本学期助教申报工作；督促组织好本学期助教管理工作；&nbsp;</li>
+				<li>【教学】组织完成&ldquo;本科生科研基金&rdquo;项目结题即&ldquo;研究课程&rdquo;的成绩认定；</li>
+				<li>【教学】参加学校召开的新学期教学院长/主任工作会，了解学校新学期工作；</li>
+				<li>【教务】组织迎新生、新生入学体检复查及新生入学教育等相关工作；组织在校学生注册，对无故不注册者做出处理；组织本科生导师指导学生选课、学习等；审批学生以自修方式修读课程的申请；受理学生的&ldquo;查卷申请&rdquo;；</li>
+				<li>【教务】组织完成推荐免试研究生工作；</li>
+				<li>【教务】关注应届毕业生学分完成情况，对缺学分较多的学生予以提醒并提出相应解决措施；审批申报拟提前一年毕业的学生名单；</li>
+				<li>【交流】审核学生出境和停学申请；审核学生停复申请；</li>
+				<li>【评估】了解上学期课程评估情况；进行本学期学院领导听课安排；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>10月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织专家开展学科宣讲；</li>
+				<li>【教学】完成下一学年国际暑期学校英文课程新开课程的申请；完成下一学年拟新增设专业的申报材料；主持划分教务部拨付院系的暑期学校开课课程经费；</li>
+				<li>【交流】开学八周内，完成审核学生转学分申请；</li>
+				<li>【教材】提交课程拟选用境外教材名单和相关材料；</li>
+				<li>【教务】统筹组织下学期课程安排；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>11月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织专家开展学科宣讲；</li>
+				<li>【教学】组织完成本院系期中教学检查（教学效果、课程期中测验、考查、学生学习纪律等），如发现问题及时采取措施加以解决；</li>
+				<li>【教学】中旬前，完成下学期新开课程的申报；</li>
+				<li>【教务】审核下学期的课程安排，提交教务部安排教室；</li>
+				<li>【交流】完成校级交换生入学审核；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>12月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织专家开展学科宣讲；</li>
+				<li>【教学】配合学校统计本学期重点课程开课情况；</li>
+				<li>【教务】组织布置期末考试工作，检查期末考试课程；考前组织召开&ldquo;三会&rdquo;即院系领导办公会、任课教师、助教班级主任和监考人员会和学生动员会，集中进行考试纪律和学术规范教育；</li>
+				<li>【评估】组织教师、学生进行课程评估和助教评估；落实领导听课情况；</li>
+				<li>【教材】检查各级立项教材的编写进度及完成、出版情况；</li>
+				<li>【基地】提交本年度院系本科教改工作总结和下一年度院系本科教改工作计划和经费概算；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>1月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织学生开展返乡宣传活动；</li>
+				<li>【教学】主持划分本科重点课程津贴，提交本科重点课程津贴发放表；组织完成毕业班学生毕业论文准备工作；</li>
+				<li>【教务】组织安排期末考试及监考教师，检查考试纪律，及时处理考试作弊学生，督促检查教师评阅试卷并按时录入成绩。</li>
+				<li>【教务】主持分配教务部划分给院系的旁听费。</li>
+				<li>【交流】审核学生出境和停学申请；审核学生停复申请；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>2月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】报送招生简章暨报考指南院系部分基础素材；</li>
+				<li>【教学】参加春季学期学校教学工作会议；检查落实新学期教学安排；</li>
+				<li>【教务】组织在校学生注册，对无故不注册者做出处理；</li>
+				<li>【教务】组织本科生导师对学生给予选课、学习方面的指导；对缺学分较多的学生予以提醒并提出相应解决措施；</li>
+				<li>【教务】组织检查新学期开课、学生选课及重修情况；对成绩出现问题的学生进行处理（退学、终止辅修/双学位、试读等），并做好与学生、家长的沟通工作；完成上学期考试违纪作弊的未尽事宜；受理学生的&ldquo;查卷申请&rdquo;；</li>
+				<li>【教务】组织完成毕业审查的准备工作，核对应届毕业生信息；</li>
+				<li>【交流】审核学生出境和停学申请；</li>
+				<li>【交流】审核学生停复申请；</li>
+				<li>【基地】组织本年度教改项目结题和下一年度本科教改项目立项；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>3月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】报送招办相关招生信息，包括招生计划、招生负责人、地区生源计划等；</li>
+				<li>【教学】启动新开课程（含本学年国内暑期学校课程）申报；组织完成本学期助教申报工作；督促组织好本学期助教管理工作；&nbsp;</li>
+				<li>【教学】组织完成本年度新增本科专业/教育项目（含交叉学科）的申请工作；</li>
+				<li>【本研】组织遴选&ldquo;本科生科研训练&rdquo;项目立项，即学生选修&ldquo;研究课程&rdquo;；</li>
+				<li>【评估】了解上学期课程评估情况；进行本学期学院领导听课安排；</li>
+				<li>【教材】组织申报北京大学优秀教材（每两年评选一次）；</li>
+				<li>【教材】组织制订本院系教材建设计划，申报北京大学规划教材和立项教材（每两年一次）；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>4月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织专家参与自主选拔初审；</li>
+				<li>【教学】月初，完成本学年国内暑期学校的新开课申报；中旬前，完成下学期新开课申报；</li>
+				<li>【本研】中旬前，组织完成大四学生&ldquo;本科生科研训练&rdquo;项目优秀论文评选工作；</li>
+				<li>【本研】组织完成上一年&ldquo;本科生科研训练&rdquo;立项学生的中期检查；</li>
+				<li>【教务】组织完成应届毕业生毕业预审查工作，对不能正常毕业的学生做好相应工作。</li>
+				<li>【教务】组织并公布跨院系转专业工作安排相关信息，做好转入转出相关工作；</li>
+				<li>【交流】开学八周内，完成审核学生转学分申请；</li>
+				<li>【教材】提交课程拟选用境外教材名单和相关材料；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>5月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织招生咨询；组织参与&ldquo;校园开放日&rdquo;，做好招生宣传工作；</li>
+				<li>【教学】组织完成本院系期中教学检查，如发现问题及时采取措施加以解决；配合学校统计本学期重点课程开课情况；</li>
+				<li>【本研】中旬前，组织完成&ldquo;本科生科学训练&rdquo;项目的立项，并报送教务部；</li>
+				<li>【教务】审核下学期的课程安排，提交教务部安排教室；</li>
+				<li>【教务】组织检查毕业班学生学分完成情况及品行情况，审核授予学士学位名单；</li>
+				<li>【教务】提交教务部拟跨院/系转专业学生的材料；</li>
+				<li>【教务】组织完成双学位/辅修的相关工作；</li>
+				<li>【交流】完成校级交换生入学审核；</li>
+				<li>【评估】组织申报学校教学优秀奖；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>6月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织专家参与自主选拔测试相关工作；组织师生参与志愿填报辅导咨询工作；组织专家参与录取现场&ldquo;招生大本营&rdquo;的定期值班；</li>
+				<li>【教学】主持划分本科重点课程津贴，提交本科重点课程津贴发放表；组织毕业论文的审查、答辩；</li>
+				<li>【本研】完成公布&ldquo;本科生科研训练&rdquo;立项项目；</li>
+				<li>【教务】组织安排期末考试工作，及时处理考试作弊学生，督查教师评阅试卷并按时录入成绩；</li>
+				<li>【教务】汇报应届毕业生毕业资格审查情况；检查毕业班学生学籍材料的归档；</li>
+				<li>【交流】审核学生出境和停学申请；审核学生停复申请；</li>
+				<li>【评估】组织教师、学生进行课程评估和助教评估；落实领导听课情况；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>7月</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】组织师生参与志愿填报辅导咨询工作；组织专家参与录取现场&ldquo;招生大本营&rdquo;的定期值班；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>暑期学校</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【教学】【教务】暑期课程教学安排及成绩登录；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>不定期工作</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】利用院系老师学术交流、出差等机会，赴中学开展学科宣讲；鼓励院系师生积极参与招生一线工作；</li>
+				<li>【教学】【基地】管理、使用本院系的教学费用；</li>
+				<li>【教学】组织教师参加学校的教学研讨会；</li>
+				<li>【教务】审批学生的休学、复学、转学、退学等学籍问题；</li>
+				<li>【交流】组织推荐国家公派出国项目、学生校际交流出国（出境）项目等；</li>
+				<li>【教务部】组织完成学校或上级主管单位（教育部、北京市教委等）临时性工作；</li>
+				<li>文科院系报送马工程教材使用情况；</li>
+			</ol>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:92px">
+			<p>建设性工作</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:472px">
+			<ol>
+				<li>【招生】制定招生政策、人才选拔及宣传模式等；开展中学生专业志向早期确立的研究与实践；建立健全院系师生参与招生考核、激励机制；</li>
+				<li>【教学】建设专业；建设课程；</li>
+				<li>【教学】调整培养模式、修订教学计划；</li>
+				<li>【教学】【基地】【本研】探索培养实践创新能力；</li>
+				<li>【基地】建设管理人才培养基地；</li>
+				<li>【评估】评估、监控人才培养质量等；</li>
+				<li>【评估】组织申报各级教学奖；</li>
+				<li>【教材】建设教材、组织申报教材奖等。</li>
+			</ol>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>注：因每学年校历的时间安排会有所变动，各项工作的时间节点可能也随之变化，具体请另行参照教务部发布的相关通知。</p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=5">北京大学本科教学单位主管领导岗位职责</a></p>
+                            <a class="cur" href="rules_info.php?id=5">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=45">北京大学教学管理奖励办法</a></p>
+                            <a class="cur" href="rules_info.php?id=45">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

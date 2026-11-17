@@ -1,0 +1,80 @@
+{
+  "scope": "anonymous linked resources; explicit size limits, unsupported formats and parse errors retained",
+  "crawl": {
+    "updated_at": "2026-11-17T20:05:44.195237+00:00",
+    "discovered": 1808,
+    "status": {
+      "success": 1793,
+      "partial": 15
+    },
+    "kinds": {
+      "list": 129,
+      "article": 825,
+      "attachment": 854
+    },
+    "bytes": 1171613919,
+    "scope": "anonymous linked resources in notice/rules/student/download; not login-only content"
+  },
+  "list_pages": {
+    "notice": {
+      "expected": 47,
+      "success": 47
+    },
+    "download": {
+      "expected": 13,
+      "success": 13
+    }
+  },
+  "local_clean": {
+    "documents": 1465,
+    "chunks": 114924,
+    "unique_content_hashes": 1346,
+    "document_kinds": {
+      "list": 13,
+      "article": 825,
+      "attachment": 627
+    },
+    "formats": {
+      "html": 838,
+      "pdf": 187,
+      "docx": 211,
+      "xls": 107,
+      "xlsx": 122
+    },
+    "outcomes": {
+      "discovery_only": 116,
+      "parsed": 1465,
+      "parse_failed": 212,
+      "partial": 15
+    }
+  },
+  "git_package": {
+    "documents": 1290,
+    "chunks": 47459,
+    "unique_content_hashes": 1212,
+    "document_kinds": {
+      "list": 13,
+      "article": 825,
+      "attachment": 452
+    },
+    "formats": {
+      "html": 838,
+      "pdf": 103,
+      "docx": 167,
+      "xls": 86,
+      "xlsx": 96
+    },
+    "outcomes": {
+      "discovery_only": 116,
+      "parsed": 1290,
+      "partial": 245,
+      "parse_failed": 157
+    }
+  },
+  "package_budget": {
+    "raw_bytes": 99991647,
+    "max_file_bytes": 20000000,
+    "max_total_bytes": 100000000
+  },
+  "local_checkpoint_sha256": "017eca5ec0ab39d2ea9ef8746df4706eaaf4d7f97859f937fa2f5879c509a319"
+}

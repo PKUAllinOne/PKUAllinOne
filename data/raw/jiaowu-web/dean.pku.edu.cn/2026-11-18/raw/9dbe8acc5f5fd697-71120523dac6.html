@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学新生校园网使用指南 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D65">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学新生校园网使用指南</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学新生校园网使用指南</h1>
+                    <p><a name="_Toc439798627"></a><strong>北京大学新生校园网使用指南</strong></p>
+
+<p>&nbsp;</p>
+
+<p>亲爱的新同学，欢迎使用北京大学校园网！</p>
+
+<p>作为中国互联网的开创者之一，北京大学拥有世界领先的网络设施和条件一流的上网环境，无论置身于教室、图书馆、学生宿舍之中，还是徜徉在未名湖边、博雅塔下，校园网随时助你学习交流。校园网资源众多，希望以下基本的网络信息服务，对你的新学业有所帮助。</p>
+
+<p>基本网络信息服务：</p>
+
+<ol>
+	<li>学生网上选课</li>
+	<li>北京大学邮箱</li>
+	<li>校内信息门户</li>
+	<li>无线上网</li>
+	<li>全球无线网eduroam免费访问</li>
+	<li>计算中心机房上机</li>
+	<li>正版软件下载</li>
+	<li>个人计算机病毒防护</li>
+	<li>Windows Update服务</li>
+	<li>VPN服务</li>
+	<li>网络电视</li>
+	<li>IPv6上网</li>
+</ol>
+
+<p>重要信息服务网址：</p>
+
+<ol>
+	<li>北大主页：http://www.pku.edu.cn</li>
+	<li>网络服务：https://its.pku.edu.cn</li>
+	<li>校内门户：https://portal.pku.edu.cn</li>
+	<li>正版软件：http://software.pku.edu.cn</li>
+	<li>图书馆：http://www.lib.pku.edu.cn</li>
+	<li>教学网：http://courses.pku.edu.cn</li>
+	<li>北大慕课：http://mooc.pku.edu.cn</li>
+	<li>未名BBS：http://bbs.pku.edu.cn</li>
+</ol>
+
+<p><strong>一、上网前</strong><strong>的</strong><strong>准备</strong></p>
+
+<p><strong>1.1校园网账号</strong></p>
+
+<p>校园网账号是校园内使用网络、访问信息服务的通用账号。账号是自己的学号，初始密码是本人身份证件上的8位出生日期，如19980101。</p>
+
+<p>使用校园网账号可以上网、收发邮件、查询本人的学籍、成绩、奖助等信息，涉及个人隐私，<strong>为安全起见，请勿借给他人使用，请尽快修改初始密码</strong>。</p>
+
+<p><strong>1.</strong><strong>2</strong><strong>激活</strong><strong>账号获得上网服务</strong></p>
+
+<p>登录&ldquo;网络服务&rdquo;（https://its.pku.edu.cn）即可激活账号，同时绑定手机号，便于忘记密码时重置密码。</p>
+
+<p>账号激活后，仅可使用北京大学邮箱收发电子邮件，缴费后可以上网或在计算中心机房上机。校园网计费系统根据使用情况和收费办法进行计账和收费。可登录&ldquo;网络服务&rdquo;查询网络费用、设置北大邮箱、修改密码。</p>
+
+<p><strong>1.</strong><strong>3缴</strong><strong>费</strong></p>
+
+<p>网费：学生每月10元，最多同时有3个IP网关连接。账号封锁或注销后，从下月1日起停止收取月基本费。网费定期结算，账号余额低于0元即被封锁。为避免影响使用请及时缴费。</p>
+
+<p>若需要在计算中心机房上机，机时费每小时1.20元。</p>
+
+<p><strong>缴费方式：</strong></p>
+
+<ol>
+	<li>网上支付：访问网络服务（https://its.pku.edu.cn/），点击页面右上角&ldquo;缴费&rdquo;，支持支付宝及二十多家银行的网上缴费。</li>
+	<li>微信支付：微信关注&ldquo;北京大学信息门户&rdquo;，通过&ldquo;微燕园&rdquo;栏目中&ldquo;校园网服务&rdquo;可进行网费充值。</li>
+	<li>校园卡缴费：可通过校园卡圈存机自助缴网络费。理科一号楼计算中心一楼大厅、理科一号楼信息学院一楼大厅、学一食堂南门口、图书馆旧馆门厅等已安装校园卡圈存机。校园卡可以现金充值也可通过支付宝转账，现金充值请到餐饮中心现金充值点或新太阳学生中心地下一层南侧&ldquo;校园卡中心&rdquo;。</li>
+</ol>
+
+<p><strong>1.</strong><strong>4</strong><strong>个人计算机网络设置（Windows系统）</strong></p>
+
+<ol>
+	<li>选择[控制面板]&rarr;[网络连接]&rarr;[本地连接]&rarr;[属性]；</li>
+	<li>选择[Internet协议（TCP/IP）]&rarr;[属性]；</li>
+	<li>选择[自动获取IP地址]和[自动获得DNS服务器地址]。</li>
+</ol>
+
+<p>无线上网，需将&ldquo;可用的无线网络&rdquo;设置为&ldquo;Wireless PKU&rdquo;，详情参见&ldquo;https://its.pku.edu.cn/setting_6.jsp&rdquo;。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>二、如何使用校园网</strong></p>
+
+<p><strong>2.1&ldquo;网络服务&rdquo;</strong></p>
+
+<p>&ldquo;网络服务&rdquo;（https://its.pku.edu.cn）是师生使用IP网关、访问邮件系统、了解校园网最近动态、报告网络故障，以及了解校园网各项服务和相关法律法规的主要渠道。建议新入校的同学仔细阅读。</p>
+
+<p><strong>2.</strong><strong>2接入校园网</strong></p>
+
+<p>接入校园网有两种方式：</p>
+
+<ol>
+	<li><strong>有线接入：</strong>学生宿舍和办公科研楼宇都提供有线接入，接入后即可访问北京大学校园网，访问校外请见2.3&ldquo;登录IP网关&rdquo;。建议使用优质网线（详情参见https://its.pku.edu.cn/faq_reticle.jsp）。</li>
+	<li><strong>无线接入：</strong>宿舍、食堂、教室、图书馆、办公科研楼宇等校园绝大部分区域提供无线上网服务，需将&ldquo;可用的无线网络&rdquo;设置为&ldquo;Wireless PKU&rdquo;，详情参见&ldquo;https://its.pku.edu.cn/setting_6.jsp&rdquo;。接入后，登录IP网关可访问北京大学校园网。</li>
+</ol>
+
+<p><strong>2.</strong><strong>3登录</strong><strong>IP网关</strong></p>
+
+<p>访问北京大学以外的网络资源，需登录IP网关，有三种登录方式。</p>
+
+<ol>
+	<li><strong>手机App登录：</strong>1、iOS版本，通过App Store搜索&ldquo;北京大学网关&rdquo;或&ldquo;PKU Gateway&rdquo;；2、安卓版本，访问https://its.pku.edu.cn/download_ipgwclient.jsp，即可下载。</li>
+	<li><strong>IP网关客户端登录</strong><strong>：</strong>访问https://its.pku.edu.cn/download_ipgwclient.jsp，下载软件。</li>
+	<li><strong>Web登录</strong><strong>：</strong>访问&ldquo;网络服务&rdquo;https://its.pku.edu.cn/。</li>
+</ol>
+
+<p>输入校园网账号，点击&ldquo;连接&rdquo;即可。</p>
+
+<p><strong>2.4断开IP网关</strong></p>
+
+<p>可通过手机App、IP网关客户端或通过Web访问&ldquo;网络服务&rdquo;，点击&ldquo;断开连接&rdquo;或&ldquo;选择断开&rdquo;。IP网关客户端支持关机/注销/重启系统时的自动断网功能，有较好的安全性和便利性，建议使用。</p>
+
+<p><strong>2.5收发电子邮件</strong></p>
+
+<p>北京大学为每位同学提供一个&ldquo;学号@pku.edu.cn&rdquo;的免费邮箱，在校期间限额为5GB，毕业离校后限额为500MB，可以终身使用。学校及院系的重要通知将发送到此邮箱。登录&ldquo;网络服务&rdquo;（http://its.pku.edu.cn）激活校园网账号后，设置&ldquo;邮件属性&rdquo;即可收发邮件，步骤如下：1、选择&ldquo;设置邮件&rdquo;；2、设置邮件地址，格式为&ldquo;xxx<strong>@</strong>pku.edu.cn&rdquo;，&ldquo;xxx&rdquo;由用户自己设定，如zhangshan@pku.edu.cn，这个邮件地址与&ldquo;学号@pku.edu.cn&rdquo;是同一个邮箱；3、选择&ldquo;保存&rdquo;即可。</p>
+
+<p>收发电子邮件有两种方式：</p>
+
+<ol>
+	<li><strong>W</strong><strong>eb</strong><strong>方式</strong><strong>：</strong>1、使用校园网账号登录&ldquo;网络服务&rdquo;，点击&ldquo;连接&rdquo;，然后点击&ldquo;邮箱&rdquo;即可；2、访问https://mail.pku.edu.cn，使用邮件地址或校园网账号登录即可。</li>
+	<li><strong>邮件客户端方式：</strong>将邮件客户端（Outlook、Foxmail等）的接收邮件服务器设置为&ldquo;mail.pku.edu.cn&rdquo;，发送（SMTP）邮件服务器设置为&ldquo;mail.pku.edu.cn&rdquo;，输入校园网账号和密码，并在&ldquo;发送邮件服务器&rdquo;选项中选定&ldquo;我的服务器要求身份验证&rdquo;。详情参见&ldquo;https://its.pku.edu.cn/faq_6.jsp&rdquo;。</li>
+</ol>
+
+<p><strong>2.</strong><strong>6</strong><strong>计算中心机房上机</strong></p>
+
+<p>缴费后，即可使用校园网账号在计算中心1~8号机房上机，其中1~6号机房在理科一号楼二层，7~8号机房在理科一号楼三层。在计算中心机房进行计算机上机教学课程，可使用任课老师提供的教学上机账号。</p>
+
+<p><strong>2.</strong><strong>7正版软件下载</strong></p>
+
+<p>同学在校园网内可免费使用学校采购的正版软件，包括：Windows操作系统、MS Office、Matlab等，需登录正版软件共享平台&ldquo;http://software.pku.edu.cn&rdquo;，下载、安装、激活，即可使用。</p>
+
+<p><strong>2.</strong><strong>8</strong><strong>个人计算机病毒防护</strong></p>
+
+<p>同学在校园网内可享受正版的防病毒软件保护，免除计算机病毒侵害。下载和安装NOD32企业版防病毒软件即可。详情参见&ldquo;https://its.pku.edu.cn/download_kill.jsp&rdquo;。</p>
+
+<p><strong>2.</strong><strong>9</strong><strong>&nbsp;Windows Update服务</strong></p>
+
+<p>同学在校园网内可享受正版的Windows操作系统更新服务，及时保护系统和数据的安全。下载和安装Windows自动更新服务的客户端程序即可。详情参见&ldquo;https://its.pku.edu.cn/service_1_windowsupdate.jsp&rdquo;。</p>
+
+<p><strong>2.1</strong><strong>0</strong><strong>&nbsp;VPN服务</strong></p>
+
+<p>VPN为同学从校外访问北京大学校内信息资源提供服务，如访问图书馆的电子资源、校内信息服务、北大未名BBS等资源。下载和安装VPN客户端软件，运行该软件输入校园网账号、密码，即可登录VPN。详情参见&ldquo;https://its.pku.edu.cn/service_1_vpn.jsp&rdquo;。</p>
+
+<p><strong>2</strong><strong>.</strong><strong>1</strong><strong>1 </strong><strong>校外免费访问eduroam</strong></p>
+
+<p>北京大学为全球无线漫游服务eduroam成员单位，北大师生可以免费使用全球eduroam无线网。eduroamID为&ldquo;校园网账号@pku.edu.cn&rdquo;，例如：<a href="mailto:1400011001@pku.edu.cn">1400011001@pku.edu.cn</a>，密码为校园网账号密码。详情参见&ldquo;https://its.pku.edu.cn/eduroam.jsp&rdquo;。</p>
+
+<p><strong>2</strong><strong>.</strong><strong>12</strong>&nbsp;<strong>网络</strong><strong>电视</strong></p>
+
+<p>校园网提供40套公共电视节目。下载和安装网络电视（IPTV）播放插件，即可收看电视节目。详情参见&ldquo;https://its.pku.edu.cn/service_1_iptv.jsp&rdquo;。</p>
+
+<p><strong>2.</strong><strong>13</strong>&nbsp;<strong>IPv6</strong><strong>上</strong><strong>网</strong></p>
+
+<p>校园网支持通过IPv6协议上网，在Windows系统配置IPv6协议栈后，同学可免费访问互联网中的IPv6资源。配置详情参见&ldquo;https://its.pku.edu.cn/setting_2.jsp&rdquo;，IPv6资源访问参见&ldquo;http://ipv6.pku.edu.cn&rdquo;。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>三、校内信息门户（https://portal.pku.edu.cn）</strong></p>
+
+<p><strong>3.1 校内信息门户主要内容</strong></p>
+
+<ol>
+	<li>公共信息：提供通知公告、人员查询、办公电话、校历等；</li>
+	<li>课程信息：提供课程信息、课表信息、导师介绍等；</li>
+	<li>个人信息：提供基本情况、在校成绩、完成学分、个人课表、财务等信息；</li>
+	<li>生活指南：提供一些与校园生活相关的信息，如餐饮、住宿等；</li>
+	<li>其它信息：提供学生网上选课等应用服务。</li>
+</ol>
+
+<p>&nbsp;</p>
+
+<p><strong>3.2学生网上选课</strong></p>
+
+<p>根据学校安排，访问&ldquo;校内信息门户&rdquo;（https://portal.pku.edu.cn），在&ldquo;应用系统&rdquo;版块中选点&ldquo;选课&rdquo;，登录后进行网上选课。</p>
+
+<p>详细安排参见教务部、研究生院通知及理科一号楼计算中心二层大厅的选课通知。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>四、问题与解答</strong></p>
+
+<p><strong>4.1 如何修改密码？</strong></p>
+
+<p>修改密码可以登录&ldquo;网络服务&rdquo;完成，也可以登录&ldquo;校内信息门户&rdquo;完成。</p>
+
+<p><strong>4.</strong><strong>2</strong><strong>用户密码忘记了，怎么办？</strong></p>
+
+<p>1、手机验证重置，访问https://its.pku.edu.cn/resetpwd/，根据短信验证码重置密码。</p>
+
+<p>2、线下方式，凭校园卡、学生证或录取通知书在以下地点办理：</p>
+
+<ol>
+	<li>理科一号楼1层1158信息技术服务办公室，服务时间：8:00 &mdash; 21:00</li>
+</ol>
+
+<p><strong>4.</strong><strong>3</strong><strong>自己没有计算机如何上网？</strong></p>
+
+<p>缴费后，可在理科一号楼计算中心二层或三层1～8号机房上机。</p>
+
+<p><strong>4.</strong><strong>4</strong><strong>出现故障，怎么办？</strong></p>
+
+<p>计算中心提供如下故障报告渠道：</p>
+
+<ol>
+	<li>电话：拨打用户服务热线62751023，此电话为24小时值班电话。</li>
+	<li>邮件：发邮件给netinfo@pku.edu.cn报告故障。</li>
+	<li>Web：访问网络服务主页http://its.pku.edu.cn，在首页中选择&ldquo;反映网络故障&rdquo;进行故障报告。</li>
+</ol>
+
+<p><strong>4.</strong><strong>5</strong><strong>从校外是否能访问校内的信息资源？</strong></p>
+
+<p>可以通过<strong>VPN</strong>服务访问北大图书馆订购的电子杂志和数据库、北大未名BBS等信息。</p>
+
+<p><strong>4.</strong><strong>6</strong><strong>个人信息有问题，怎么办？</strong></p>
+
+<p>如果发现&ldquo;校内信息门户&rdquo;（https://portal.pku.edu.cn）中个人信息有误，请与本院系教务老师或教务部、研究生院联系更改事宜。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>五、技术支持</strong></p>
+
+<ol>
+	<li>服务热线：62751023（7&times;24小时）</li>
+	<li>网络服务：netinfo@pku.edu.cn</li>
+	<li>校内信息门户：sermis@pku.edu.cn</li>
+</ol>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<p><img src="/userfiles/upload/ckeditor/201804241944426382.png" style="float:left; height:70px; width:70px" /><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;北京大学计算中心</strong></p>
+
+<p><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电话：</strong><strong>62751023</strong></p>
+
+<p><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;地址：理科一号楼</strong></p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=73">北京大学学生就业工作指南</a></p>
+                            <a class="cur" href="rules_info.php?id=73">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=56">北京大学学生申诉处理办法</a></p>
+                            <a class="cur" href="rules_info.php?id=56">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

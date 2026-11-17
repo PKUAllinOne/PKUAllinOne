@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学学生申诉处理办法 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D56">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学学生申诉处理办法</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学学生申诉处理办法</h1>
+                    <h1>北京大学学生申诉处理办法</h1>
+
+<p><strong>（</strong><strong>2017</strong><strong>年</strong><strong>6</strong><strong>月</strong><strong>13</strong><strong>日校长办公会讨论通过，北京市教委备案）</strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>第一章</strong>&nbsp;<strong>总则</strong></p>
+
+<p><strong>第一条</strong>&nbsp;&nbsp;&nbsp;为保障学生合法权益，规范学生管理行为，根据《普通高等学校学生管理规定》《北京大学章程》《北京大学学生违纪处分办法》，结合我校实际情况，制定本办法。</p>
+
+<p><strong>第二条</strong>&nbsp;&nbsp;&nbsp;本办法所适用的申诉，是指在我校接受普通高等学历教育的学生对学校作出的取消入学资格、取消学籍、退学等处理决定及警告、严重警告、记过、留校察看、开除学籍等纪律处分决定有异议，而向学校提起的申诉。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>第二章</strong>&nbsp;<strong>申诉处理机构</strong></p>
+
+<p><strong>第三条</strong>&nbsp;&nbsp;&nbsp;学校设立学生申诉处理委员会，负责受理学生提起的申诉，进行复查并作出复查结论。</p>
+
+<p><strong>第四条</strong>&nbsp;&nbsp;学生申诉处理委员会一般设15名委员，由学校分管校领导、相关职能部门负责人、纪检监察部门负责人、校长法律顾问办公室负责人、专任教师代表、学生代表、法律领域专家、教育领域专家等组成，特殊情况下可增加委员人数。</p>
+
+<p>学生申诉处理委员会主任由委员中的校领导担任，负责委员会全面工作，主持召开申诉处理委员会会议。</p>
+
+<p><strong>第五条</strong>&nbsp;&nbsp;&nbsp;学生申诉处理委员会设立办事机构，负责接收学生申诉材料、组织学生申诉处理会议、将复查结论书面告知学生本人及原处理机构。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>第三章</strong>&nbsp;<strong>申诉处理程序</strong></p>
+
+<p><strong>第六条</strong>&nbsp;&nbsp;学生本人对学校处理或处分决定有异议的，可以在学校处理或处分决定书送达之日起10日内，向学生申诉处理委员会书面提出申诉。</p>
+
+<p><strong>第七条</strong>&nbsp;&nbsp;&nbsp;学生本人提起申诉，应提供以下材料：</p>
+
+<ul>
+	<li>申诉人的基本信息；</li>
+	<li>申诉的事项、理由和要求；</li>
+	<li>学校处理或处分决定及送达签收的相关材料。</li>
+</ul>
+
+<p><strong>第八条</strong>&nbsp;&nbsp;学生申诉处理委员会的办事机构认为申诉人的申诉材料不完整或不准确，可建议申诉人在3日内补充或重新提交材料，以充分保障申诉人权益。</p>
+
+<p>申诉人提起申诉的日期为申诉人向学生申诉处理委员会提交满足本办法第七条所列书面申诉材料之日。</p>
+
+<p><strong>第九条</strong>&nbsp;&nbsp;&nbsp;有以下情形之一的，学生申诉处理委员会不予受理：</p>
+
+<p>（一）&nbsp;超过规定的申诉期限提出申诉的；</p>
+
+<p>（二）&nbsp;不在本办法第二条所规定申诉受理范围内的。</p>
+
+<p><strong>第十条</strong>&nbsp;&nbsp;&nbsp;学生申诉处理委员会应在申诉人提起申诉的日期起15日内对申诉进行复查，作出复查结论，并将复查结论告知申诉人。情况复杂不能在规定限期内做出结论的，经校长批准，可延长15日。</p>
+
+<p><strong>第十一条</strong>&nbsp;&nbsp;&nbsp;申诉人在学生申诉处理委员会作出复查结论之前，可以撤回申诉申请。申诉人撤回申诉申请的，申诉复查终止。</p>
+
+<p><strong>第十二条</strong>&nbsp;&nbsp;申诉处理期间相关处理或者处分决定不停止执行。学生申诉处理委员会认为必要的，可以建议学校暂缓执行有关决定。</p>
+
+<p><strong>第十三条</strong>&nbsp;&nbsp;&nbsp;学生申诉处理委员会应对处理或处分的事实、依据、程序等进行复查，按以下情形分别作出复查结论：</p>
+
+<p>（一）&nbsp;事实清楚、依据明确、定性准确、程序正当、处分适当的，予以维持；</p>
+
+<p>（二）&nbsp;认定事实清楚，但认定情节有误、定性不准确，或者适用依据有错误的，建议变更；</p>
+
+<p>（三）&nbsp;认定事实不存在，或相关部门超越职权、违反上位法规定作出决定的，建议撤销。</p>
+
+<p><strong>第十四条</strong>&nbsp;&nbsp;&nbsp;学生申诉处理委员会作出予以维持的复查结论，应书面告知申诉人。作出建议变更或建议撤销的复查结论，按处理或处分的管理权限，由相应部门和机构按程序研究作出是否变更或撤销的复查决定。</p>
+
+<p>申诉人就同一事项只能向学生申诉处理委员会进行一次申诉。</p>
+
+<p><strong>第十五条</strong>&nbsp;&nbsp;申诉人对学生申诉处理委员会的复查结论或学校相关机构的复查决定有异议的，可以在接到复查结论或复查决定之日起15日内，向北京市教育委员会提出书面申诉。</p>
+
+<p style="margin-left:21.0000pt">&nbsp;</p>
+
+<p style="margin-left:21.0000pt">&nbsp;</p>
+
+<p><strong>第四章</strong>&nbsp;<strong>申诉处理委员会工作规则</strong></p>
+
+<p><strong>第十六条</strong>&nbsp;&nbsp;学生申诉处理委员会会议须同时具备以下两个条件为有效：</p>
+
+<p>（一）&nbsp;超过三分之二委员到会；</p>
+
+<p>（二）&nbsp;到会委员中专任教师代表和学生代表不少于委员会中专任教师代表和学生代表的三分之二。</p>
+
+<p>申诉人应当出席申诉处理委员会会议。确有特殊原因不能出席的，经本人申请，学生申诉处理委员会可采取书面审议的方式进行复查。</p>
+
+<p><strong>第十七条</strong>&nbsp;&nbsp;&nbsp;学生申诉处理委员会委员有以下情形之一的，应当回避：</p>
+
+<ul>
+	<li>参与该申诉事项处理或处分过程的；</li>
+	<li>是申诉人近亲属的，或与申诉人有其他关系，可能影响公正处理的；</li>
+	<li>本人或近亲属与申诉人、该申诉事项有利害关系的；</li>
+	<li>存在其他可能妨碍公正处理的。</li>
+</ul>
+
+<p><strong>第十八条</strong>&nbsp;&nbsp;申诉处理委员会会议一般由学生申诉处理委员会主任主持召开，也可由主任委托一名委员主持召开。会议应当遵循下列程序：</p>
+
+<p>（一）&nbsp;主持人介绍参会的申诉处理委员会委员，向申诉人确认有无需回避的人员；如有需回避的人员，申诉人可申请回避；</p>
+
+<p>（二）&nbsp;申诉人陈述，并回答委员提问；或委员会审议未到场申诉人的书面材料；</p>
+
+<p>（三）&nbsp;作出处理或处分决定涉及的机构代表陈述，并回答委员提问；</p>
+
+<p>（四）&nbsp;学生申诉处理委员会进行讨论；</p>
+
+<p>（五）&nbsp;学生申诉处理委员会委员以无记名投票方式进行表决，作出复查结论。复查结论须得到超过实际到会委员的半数同意方为有效。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>第五章</strong>&nbsp;&nbsp;<strong>附</strong>&nbsp;&nbsp;<strong>则</strong></p>
+
+<p><strong>第十九条</strong>&nbsp;&nbsp;&nbsp;涉及学术规范方面的事项申诉及本办法第二条所规定受理范围以外的其他事项申诉，如有相关规定，按照相应规定处理。</p>
+
+<p><strong>第二十条</strong>&nbsp;&nbsp;&nbsp;本办法经2017年6月13日第923次校长办公会讨论通过，自2017年9月1日起实施。&nbsp;原《北京大学学生违纪处理申诉受理暂行办法》同时废止，其他文件中有关申诉的规定与本办法不一致的，以本办法为准。</p>
+
+<p><strong>第二十一条</strong>&nbsp;&nbsp;&nbsp;本办法由北京大学学生申诉处理委员会负责解释。</p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=65">北京大学新生校园网使用指南</a></p>
+                            <a class="cur" href="rules_info.php?id=65">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=55">北京大学学生就医指南</a></p>
+                            <a class="cur" href="rules_info.php?id=55">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

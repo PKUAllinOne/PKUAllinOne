@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2021年“教育与文明发展”本科跨学科人才培养项目报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D378">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2021年“教育与文明发展”本科跨学科人才培养项目报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2021年“教育与文明发展”本科跨学科人才培养项目报名通知</h1>
+                    <span>2021-04-22</span>
+                    <ul>
+	<li>
+	<h2 style="text-indent: 0px;"><strong>一、&ldquo;教育与文明发展&rdquo;项目介绍</strong></h2>
+	</li>
+</ul>
+
+<p>&ldquo;教育与文明发展&rdquo;本科跨学科人才培养项目由北京大学教育学院和社会学系共同主办，联合相关院系师资力量。本项目将汇聚和协调不同学科对教育问题的关注，通过人文与社会科学的训练，一方面为学生提供反思自己全部教育轨迹的机会，引导学生充分思考个性养成与文明，社会发展的关系；另一方面培养独立思考上述问题的意志力和知识手段。本项目将提供学生充分的实地研究机会，令学生在更广阔的学科基础上习得胜任未来职业的技能。本项目的教学基本目标是，学生既能够深入把握教育理论的核心问题，还能够在田野中培养出面对现实的实践能力。让学生能在独立而深入的理论思考与体认社会事实的复杂性之间获得求知的快乐。</p>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li>
+	<h2><strong>二、培养方案</strong></h2>
+	</li>
+	<li>教育与文明发展&rdquo;项目的同学共需完成总计25学分的课程。</li>
+</ul>
+
+<ul>
+	<li>
+	<h3>（一）项目核心课程要求</h3>
+	</li>
+</ul>
+
+<p>选修本项目的同学将完成3门为&ldquo;教育与文明发展&rdquo;特设的专业基础课程（共11学分），从两门实践课程中至少选一门（1学分），共计12学分。这5门课程都是专为本项目设计的全新课程，并且由来自不同院系、深受北大学生喜爱的一流学者讲授，体现了本项目的旨趣和知识要求。</p>
+
+<table align="center" border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td>
+			<p><strong>课程号</strong></p>
+			</td>
+			<td>
+			<p><strong>课程名称</strong></p>
+			</td>
+			<td>
+			<p><strong>周学时</strong></p>
+			</td>
+			<td>
+			<p><strong>学分</strong></p>
+			</td>
+			<td>
+			<p><strong>开课学期</strong></p>
+			</td>
+			<td>
+			<p><strong>任课教师</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>新开课</p>
+			</td>
+			<td style="height:21px">
+			<p>教育基础理论（上、下）</p>
+			</td>
+			<td style="height:21px">
+			<p>2+2</p>
+			</td>
+			<td style="height:21px">
+			<p>2+2</p>
+			</td>
+			<td style="height:21px">
+			<p>秋/春季</p>
+			</td>
+			<td style="height:21px">
+			<p>周飞舟、李猛、刘云杉、王利平、孙飞宇</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>新开课</p>
+			</td>
+			<td style="height:21px">
+			<p>教育史专题（上、下）</p>
+			</td>
+			<td style="height:21px">
+			<p>2+2</p>
+			</td>
+			<td style="height:21px">
+			<p>2+2</p>
+			</td>
+			<td style="height:21px">
+			<p>秋/春季</p>
+			</td>
+			<td style="height:21px">
+			<p>渠敬东、陆胤、沈文钦、田耕</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>新开课</p>
+			</td>
+			<td>
+			<p>当代教育专题研究</p>
+			</td>
+			<td>
+			<p>3</p>
+			</td>
+			<td>
+			<p>3</p>
+			</td>
+			<td>
+			<p>秋季</p>
+			</td>
+			<td>
+			<p>刘云杉、林小英</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>新开课</p>
+			</td>
+			<td>
+			<p>田野研究与教育实习</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+			<td>
+			<p>1</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>新开课</p>
+			</td>
+			<td>
+			<p>专题读书与独立研究</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+			<td>
+			<p>1</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>田野实践和理论读书报告是项目专设两个专业训练环节，目的在于丰富北大同学对教育的理论思考能力和经验感受力，鼓励同学们关注教育的议题，培养同学们动手找材料的兴趣，也训练同学们深入理解教育的社会历史文化情境。两个训练课程可以二选一，对田野有兴趣的同学在参与项目的第四学期，可以进行有关教育实践的田野调研，在此基础上写作考察报告（1学分）；有志于理论探索的同学，可以在项目第四学期选择相关主题与老师进行独立研究课，并写作读书报告（1学分）。</p>
+
+<p style="margin-left:21.0pt">课程简介：</p>
+
+<p style="margin-left:21.0pt">教育基础理论（上、下）：通过教育思想文本的比较阅读，思考中西方文明中教育观念的差异；关注教育学基本原理，从理论角度对教学方法、学生成长、课堂教学等方面进行探究，发现教育实践背后的理论渊源。</p>
+
+<p style="margin-left:21.0pt">教育史专题（上、下）：采用史论结合的方式，从近代教育革命、中国传统书院制度的变革和西方自由教育三方面来比较中西方近代教育思想与制度的变迁，探究教育史与教育思想的变化之间的关系。</p>
+
+<p style="margin-left:21.0pt">当代教育专题研究：从当代教育改革和教育政策的核心议题出发，讨论社会变迁背景下中国教育发展的现状与问题。</p>
+
+<p style="margin-left:21.0pt">田野研究与教育实习：有志于进行经验研究的同学，可以通过案例教学、课堂讨论、小组项目、中小学实习、实践观察与反思等多种方式，在导师的指导下进行田野调查和独立研究。</p>
+
+<p style="margin-left:21.0pt">专题读书与独立研究：有志于理论研究的同学在导师的指导下进行专题读书，并进行独立研究。</p>
+
+<p style="margin-left:21.0pt">&nbsp;</p>
+
+<ul>
+	<li>
+	<h3>（二）跨学科课程要求</h3>
+	</li>
+</ul>
+
+<p>参加&ldquo;教育与文明发展&rdquo;项目的同学需要在项目指定的选课范围内完成不低于13学分的项目选修课。目前列入选课范围的课程包括：</p>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td>
+			<p><strong>课程号</strong></p>
+			</td>
+			<td>
+			<p><strong>课程名称</strong></p>
+			</td>
+			<td>
+			<p><strong>周学时</strong></p>
+			</td>
+			<td>
+			<p><strong>学分</strong></p>
+			</td>
+			<td>
+			<p><strong>开课院系</strong></p>
+			</td>
+			<td>
+			<p><strong>开课学期</strong></p>
+			</td>
+			<td>
+			<p><strong>任课教师</strong></p>
+			</td>
+			<td>
+			<p><strong>备注</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>03130120</p>
+			</td>
+			<td style="height:21px">
+			<p>社会统计学</p>
+			</td>
+			<td style="height:21px">
+			<p>4</p>
+			</td>
+			<td style="height:21px">
+			<p>4</p>
+			</td>
+			<td style="height:21px">
+			<p>社会学系</p>
+			</td>
+			<td style="height:21px">
+			<p>秋季</p>
+			</td>
+			<td style="height:21px">
+			<p>张春泥</p>
+			</td>
+			<td style="height:21px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>06710402</p>
+			</td>
+			<td style="height:21px">
+			<p>质的研究方法</p>
+			</td>
+			<td style="height:21px">
+			<p>3</p>
+			</td>
+			<td style="height:21px">
+			<p>3</p>
+			</td>
+			<td style="height:21px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:21px">
+			<p>秋季</p>
+			</td>
+			<td style="height:21px">
+			<p>林小英</p>
+			</td>
+			<td style="height:21px">
+			<p>本研合开</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>06711520</p>
+			</td>
+			<td style="height:21px">
+			<p>教育导论</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:21px">
+			<p>秋/春季</p>
+			</td>
+			<td style="height:21px">
+			<p>刘云杉、林小英</p>
+			</td>
+			<td style="height:21px">
+			<p>本研合开</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>新开课</p>
+			</td>
+			<td style="height:21px">
+			<p>课程与教学导论</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:21px">
+			<p>春季/秋季</p>
+			</td>
+			<td style="height:21px">
+			<p>卢晓东、郑蕾</p>
+			</td>
+			<td style="height:21px">
+			<p>本研合开</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>新开课</p>
+			</td>
+			<td style="height:21px">
+			<p>中世纪欧洲的大学与社会</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>历史学系</p>
+			</td>
+			<td style="height:21px">
+			<p>春季/秋季</p>
+			</td>
+			<td style="height:21px">
+			<p>彭小瑜</p>
+			</td>
+			<td style="height:21px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>06711650</p>
+			</td>
+			<td style="height:21px">
+			<p>民族国家与现代教育</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:21px">
+			<p>春季</p>
+			</td>
+			<td style="height:21px">
+			<p>王利平</p>
+			</td>
+			<td style="height:21px">
+			<p>本研合开</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>02133430</p>
+			</td>
+			<td style="height:21px">
+			<p>美国大学史文献选读</p>
+			</td>
+			<td style="height:21px">
+			<p>3</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>历史学系</p>
+			</td>
+			<td style="height:21px">
+			<p>春季</p>
+			</td>
+			<td style="height:21px">
+			<p>牛可</p>
+			</td>
+			<td style="height:21px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:21px">
+			<p>02330142</p>
+			</td>
+			<td style="height:21px">
+			<p>伦理学导论</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>2</p>
+			</td>
+			<td style="height:21px">
+			<p>哲学系</p>
+			</td>
+			<td style="height:21px">
+			<p>春季</p>
+			</td>
+			<td style="height:21px">
+			<p>陈斯一</p>
+			</td>
+			<td style="height:21px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li>
+	<h3>（三）导师制度</h3>
+	</li>
+</ul>
+
+<p>学生加入项目后，本项目的教学指导委员会将考虑学生的意愿，为每位学生指定一位指导教师，指导课程选修。同时每学期对全体学生安排导师，帮助学生分阶段进行阅读、写作与讨论的学术训练。在完成基础阶段的课程学习后，根据学生的具体要求，为每位学生设计研究计划和实践计划。学生如希望设计个性化的培养方案，可以由本项目的教学指导委员会协助联系其他院系的教师组成指导小组，进行综合指导。</p>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li>
+	<h2><strong>三、项目管理</strong></h2>
+	</li>
+</ul>
+
+<p>（一）选修&ldquo;教育与文明发展&rdquo;项目的学生，其原所在院系学籍不变。教育学院和社会学系共同设立项目的教学指导委员会，教学办公室设在教育学院。</p>
+
+<p>（二）毕业出路</p>
+
+<p>项目鼓励和指导同学进一步攻读硕士学位。项目同学可以申请在教育学院或其他相关院系攻读硕士研究生。也适合到政府机关、教育企事业单位、社会组织及其他相关领域就业。</p>
+
+<p>（三）退出机制</p>
+
+<p>在修读&ldquo;教育与文明发展&rdquo;项目期间，在结束调研报告考察与综合考试前，同学可以向项目教学指导委员会提出申请，退出项目，已经完成的学分按北京大学现有本科培养方案，根据各院系具体规定，转变为相应的选修课学分。如未能通过调研报告考察或综合考试，视为自动退出。</p>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li>
+	<h2><strong>四、招生范围和报名程序</strong></h2>
+	</li>
+</ul>
+
+<p>本项目计划面向北京大学校本部全日制本科生开放招生。项目初期暂开放社会科学学部、人文学部和经济与管理学部下属院系及元培学院学生申请。项目计划每年招收30名学生。每年春季学期进行报名，并组织面试，经考核通过后录取。当学期就读本科一年级、二年级的学生可以申请，五年制专业或延期毕业的学生可放宽至本科三年级。在完成学分要求，并通过本项目的教学指导委员会审核通过后，学生将被授予项目结业证书。</p>
+
+<p>&nbsp;</p>
+
+<p>项目的第一届申请即将开始，申请报名的2019级和2020级本科学生，请填写《教育与文明发展项目报名表》（<a href="/userfiles/upload/ckeditor/202104221319007856.doc">点击下载</a>），并附本科已修课程成绩单（电子成绩单），电子材料发送至教育与文明发展项目办公室邮箱： <a href="mailto:gjy_ec@pku.edu.cn">gjy_ec@pku.edu.cn</a> 。注意：凡提交申请材料成功者，均会在一周内收到邮件确认。请5月8日前发送申请但未收到确认邮件的同学，务必重新发送申请邮件以确认提交成功。</p>
+
+<p>2021年本项目申请报名截止时间为2021年5月29日17：00（北京时间）。</p>
+
+<p>咨询电话：67251402</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: right;">北京大学教育学院</p>
+
+<p style="text-align: right;">北京大学社会学系</p>
+
+<p style="text-align: right;">2021年4月21日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=379">2020-2021学年第2学期本科生中期退课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=379">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=377">北京大学2021年本科双学位招生通知</a></p>
+                            <a class="cur" href="notice_details.php?id=377">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

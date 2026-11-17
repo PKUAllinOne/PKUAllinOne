@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>世界课堂《全球创新产品的设计原理与团队实践》 2017秋季公选课程 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D116">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">世界课堂《全球创新产品的设计原理与团队实践》 2017秋季公选课程</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>世界课堂《全球创新产品的设计原理与团队实践》 2017秋季公选课程</h1>
+                    <span>2017-06-30</span>
+                    <p style="text-align:center">世界课堂《全球创新产品的设计原理与团队实践》</p>
+
+<p style="text-align:center">2017秋季公选课程</p>
+
+<p>【课程简介】</p>
+
+<p>世界课堂项目(iPodia)是由美国南加州大学大卫帕克主席、北京大学特聘教授卢志扬创立，多个国家（包括中、美、韩、印、德、澳、希腊、巴西、卡塔尔、以色列、墨西哥等）合作参与的，由北大教务部、教务长办公室指导，计算中心负责技术支持，并由北京大学信息科学技术学院张海霞教授负责执行的前沿课程项目。</p>
+
+<p>从2009年项目创立至今，越来越多的世界知名高校逐渐参与到世界课堂项目中。世界课堂课程将在世界上不同国家和地区的大学，利用技术同步进行。现代互联网技术平台把不同地点的教室相互连接起来。教室之间的宽频网络连接可以让远程教室的声音和影像即时投射到现场大屏幕上，支持异地教室之间的即时互动。同时，身处在不同教室中的学生们也需要直接的相连，使他们能在手提电脑上随时与小组中的异地同学进行视频会议、直接交流学习。世界课堂在&ldquo;异地同窗，教学互长&rdquo;出发点下，旨在创造一个北大和来自不同学校的国际学生，可以在课堂内外直接互动、相互启迪的学习环境。</p>
+
+<p>2017年，北京大学秋季的世界课堂课程全球创新产品设计和团队实践，课程编号：04833110，上课时间从9月15日开始，每周五3-4节（10：10am-12：00am）。本课程本研合上，学习结果纳入学生的全校任选课学分，成绩计入成绩单和GPA计算。</p>
+
+<p style="text-align:center"><img alt="" src="http://dean.pku.edu.cn/notice/kindeditor/attached/201706301498782385601.jpg" style="height:267px; width:400px" /></p>
+
+<p style="text-align:center">卢教授在课上</p>
+
+<h1>【项目特色】</h1>
+
+<p style="margin-left:21pt">s&nbsp;&nbsp;&nbsp;异地同窗：&nbsp;以互联网为基础架构，世界课堂为北大学子与各国优秀学子提供一个互动切磋、思维激荡、教学互长的&ldquo;零距离学习&rdquo;环境。这种强调超越校界、跨越洲际、穿越时空、放眼全球的无界性，能够使最好的教育和学习资源充分地惠及中国和世界各国好学的学生。</p>
+
+<p style="margin-left:21pt">s&nbsp;&nbsp;&nbsp;反转课堂：&nbsp;&ldquo;以学生为主体、老师为主导&rdquo;的反转式互动教学模式中，学生课前预习，并基于彼此多元文化背景，在课程论坛上进行初步沟通探讨；课上老师针对学生产生争鸣的问题，从不同角度激发学生的灵活思维，学生互相分享丰富的学习知识和应用情景，异地实时充分交流讨论，从相互的思维激荡中教学互长，从而收获灵活的思维方式和面对未知的能力。</p>
+
+<p style="margin-left:21pt">s&nbsp;&nbsp;&nbsp;跨国实践：&nbsp;来自不同文化背景的学生不仅仅是在课堂上进行异地交流，为了获得跨文化的深度洞悉，世界课堂项目也尽可能为各校学生提供同地相聚的、亲历多元文化的跨国实践交流机会，以企业参访、学生创意分享等形式，进行深度的文化交流，去体验社会文化之间的差异，利用多元文化刺激创新思维，真正促进全球不同文化之间的互融多赢、和谐互信。本学期课程结束后，有机会赴美国洛杉矶参访，详情后叙。</p>
+
+<p>&nbsp;</p>
+
+<p>【课程计划】</p>
+
+<p>本学期，ipodia全球其他参与学校为：美国南加州大学（University of Southern California）、墨西哥国立自治大学（National Autonomous University of Mexico）、卡塔尔大学（Qatar University）、以色列理工学院（Israel Institute of Technology）、巴西圣保罗大学（University of S&atilde;o Paulo）、德国亚琛工业大学（RWTH Aachen University）、希腊佩特雷大学（University of Patras）、澳大利亚新南威尔士大学（University of New South Wales）、韩国科学技术院（Korea Advanced Institute of Science and Technology）、清华大学（Tsinghua University）、台湾大学（National Taiwan University）、印度伯拉技术学院（Birla&nbsp;Institute&nbsp;of&nbsp;Technology&nbsp;and&nbsp;Science）。由于本届参与学校的广泛性，所以课程分为两个阶段进行，北京大学将参与第二个课程部分。</p>
+
+<p>&nbsp;</p>
+
+<p>另外，在课程结束后，将根据授课老师的安排，将安排一次洛杉矶参访出国交流活动。</p>
+
+<p>课程安排（供参考）：</p>
+
+<p style="margin-left: 80px;">WEEK 1.An overview of iPodia, the iPodia Pedagogy, and the iPodia Alliance</p>
+
+<p style="margin-left: 80px;">WEEK 2.&nbsp;&nbsp;&nbsp;What is technology innovation (the definition and characteristics of open technological innovation in competitive global market &ndash; the big picture)</p>
+
+<p style="margin-left: 80px;">WEEK 3.&nbsp;&nbsp;&nbsp;The dynamic interaction between technological innovation and market competition (S-curve as the constitutive law of competitions of technologies)</p>
+
+<p style="margin-left: 80px;">WEEK 4.&nbsp;&nbsp;&nbsp;The origin/progression of technology innovation&nbsp; (technology&nbsp;&agrave;&nbsp;functional requirement&nbsp;&agrave;&nbsp;dominate design&nbsp;&agrave;&nbsp;product performance&nbsp;&agrave;&nbsp;product costs)</p>
+
+<p style="margin-left: 80px;">WEEK 5.&nbsp;&nbsp;&nbsp;Standard battles to shape the dominant design of a new technology on market &ndash; Cross-the-Chasm and timing of entry (the first SIP on a S-curve)</p>
+
+<p style="margin-left: 80px;">WEEK 6.&nbsp;&nbsp;&nbsp;Company&rsquo;s competitive strategies in different market segments &ndash; the Segment-Zero Principle of competitions (the middle portion of a S-Curve)</p>
+
+<p style="margin-left: 80px;">WEEK 7.&nbsp;&nbsp;&nbsp;Modularization and commoditization of technology on a competitive market &ndash; out-sourcing and off-shoring (the second SIP on a S-curve)</p>
+
+<p style="margin-left: 80px;">WEEK 8.&nbsp;&nbsp;&nbsp;Blue-ocean innovation strategy for new breakthrough products &ndash; the Kano Model of Customer Satisfaction with some examples (disturb supply chains, new FRs, explore hidden resources, etc.)</p>
+
+<p style="margin-left: 80px;"><em>WEEK 9.&nbsp;&nbsp;&nbsp;&nbsp;</em><em>Cross-cultural Exercise I</em></p>
+
+<p style="margin-left: 80px;">WEEK 10.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Business practices and legal strategies to guard and protect your technology innovation results on competitive global markets</p>
+
+<p style="margin-left: 80px;">WEEK 11.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A breakthrough innovation example in the higher education industry &ndash; using iPodia to review all innovation principles learned in this course</p>
+
+<p style="margin-left: 80px;"><em>WEEK 12.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</em><em>Cross-cultural exercise II</em></p>
+
+<p style="margin-left: 80px;">WEEK 13.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A breakthrough innovation example in the higher education industry &ndash; using iPodia to review all innovation principles learned in this course</p>
+
+<p style="margin-left: 80px;">WEEK 14.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final Presentations of Project Results by Student Innovation Teams</p>
+
+<p style="margin-left: 80px;">&nbsp;</p>
+
+<p>考核方式：</p>
+
+<p style="margin-left:21pt">l.平时考勤（20%）</p>
+
+<p style="margin-left:21pt">2.课堂表现（20%）（包括发言次数，参与程度）</p>
+
+<p style="margin-left:21pt">3.平时作业（20%）（包括课前的自主预习和课后讨论版发言）</p>
+
+<p style="margin-left:21pt">4.Cross-cultural Exercise（20%）（需按课程要求按时完成两次团队项目）</p>
+
+<p style="margin-left:21pt">5.Final teams project（20%）（最后的成果展示课会有多位老师参与，给大家的团队作品提出意见并打分）</p>
+
+<p style="margin-left:21pt">&nbsp;</p>
+
+<p>【申请资格】</p>
+
+<p>（1）北京大学学生（本、研），对创新思维及创新理念有浓厚兴趣；</p>
+
+<p>（2）学习成绩优良，学科不限，需要优秀的英文听、说、读、写能力（该课程为全英文授课，使用的教材、课堂讲授、小组讨论、案例分析、成果展示等均采用英文）。</p>
+
+<p>（5）品行优良，有良好的团队协作能力和国际合作意识；有较强的时间观念与目标驱动意识，确保全程参与课程，并完成规定的课业要求，参加课程中的团队项目。&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>【申请材料】</p>
+
+<p>（1）申请表（请于文末下载，用英文填写）</p>
+
+<p>（2）英文个人简历</p>
+
+<p>&nbsp;</p>
+
+<p>【申请程序】</p>
+
+<p>（1）于2017年9月8日24：00前，发送上述材料至电子邮箱&nbsp;<a href="mailto:ipodia_pku@yeah.net">ipodia_pku@yeah.net</a>&nbsp;，邮件主题命名为&ldquo;2017世界课堂报名-姓名-院系-学号&rdquo;。</p>
+
+<p>（2）后续的选拔和录取安排，将以邮件的形式通知给报名的同学，请同学注意查收邮件。</p>
+
+<p>报名表见附件</p>
+
+<h2>附件下载:</h2>
+
+<ul>
+	<li>附件1&nbsp;<a href="/userfiles/upload/ckeditor/201804251443016316.doc">20170630_附件：2017秋季世界课堂招生申请表.doc &nbsp;&nbsp;(31.5K)</a></li>
+</ul>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=114">北京大学本科教改项目2017年补充立项通知</a></p>
+                            <a class="cur" href="notice_details.php?id=114">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=119">2017-2018学年第一学期本科生选课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=119">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>
