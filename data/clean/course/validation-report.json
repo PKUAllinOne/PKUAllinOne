@@ -1,0 +1,21 @@
+{
+  "materials": 1929,
+  "courses": 551,
+  "chunks": 1931,
+  "documents": 1929,
+  "schema_and_integrity": "passed",
+  "coverage": "not_evaluated",
+  "retrieval_quality": "not_evaluated",
+  "complete": false,
+  "publication": "review_draft",
+  "run_id": "15116d456cb74dbb84d72d2c3bd66c48",
+  "scan_round": 3,
+  "last_finished_scan_count": 1928,
+  "current_scan_count": 1929,
+  "coverage_difference": [
+    "plib:1315"
+  ],
+  "missing_course_id": 142,
+  "missing_description": 631,
+  "total_size_mb": 5.65
+}

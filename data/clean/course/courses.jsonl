@@ -1,0 +1,551 @@
+{"course_id": "04834040", "name": "人工智能引论", "source_course_url": "https://e.pkuhub.cn/course/04834040", "material_ids": ["plib:100", "plib:1021", "plib:1534", "plib:1906", "plib:2070", "plib:288", "plib:289", "plib:633", "plib:636", "plib:648", "plib:649"]}
+{"course_id": "00331910", "name": "理论力学", "source_course_url": "https://e.pkuhub.cn/course/00331910", "material_ids": ["plib:1000", "plib:1001", "plib:1056", "plib:1343", "plib:2123", "plib:2134", "plib:2139", "plib:2166", "plib:225", "plib:654", "plib:953", "plib:954", "plib:955", "plib:956", "plib:998", "plib:999"]}
+{"course_id": "00330700", "name": "常微分方程", "source_course_url": "https://e.pkuhub.cn/course/00330700", "material_ids": ["plib:1002", "plib:1069", "plib:1274", "plib:2004", "plib:2005", "plib:2017", "plib:2121", "plib:2163", "plib:2171", "plib:966", "plib:967"]}
+{"course_id": "04833820", "name": "电子线路分析与设计", "source_course_url": "https://e.pkuhub.cn/course/04833820", "material_ids": ["plib:1003", "plib:1006", "plib:1007", "plib:1098", "plib:210", "plib:968"]}
+{"course_id": "60730020", "name": "军事理论", "source_course_url": "https://e.pkuhub.cn/course/60730020", "material_ids": ["plib:1004", "plib:1024", "plib:1165", "plib:1194", "plib:1212", "plib:1632", "plib:1829", "plib:2081", "plib:420", "plib:452", "plib:630", "plib:674", "plib:940"]}
+{"course_id": "00332510", "name": "电路与电子学", "source_course_url": "https://e.pkuhub.cn/course/00332510", "material_ids": ["plib:1005"]}
+{"course_id": "04834920", "name": "计算机视觉导论", "source_course_url": "https://e.pkuhub.cn/course/04834920", "material_ids": ["plib:101", "plib:102", "plib:103", "plib:104", "plib:105", "plib:1515", "plib:295", "plib:824"]}
+{"course_id": "01034030", "name": "魅力化学", "source_course_url": "https://e.pkuhub.cn/course/01034030", "material_ids": ["plib:1010"]}
+{"course_id": null, "name": "科技前沿英语", "source_course_url": "https://e.pkuhub.cn/course/2018", "material_ids": ["plib:1011"]}
+{"course_id": "04031652", "name": "思想道德与法治", "source_course_url": "https://e.pkuhub.cn/course/04031652", "material_ids": ["plib:1013", "plib:1033", "plib:1243", "plib:1371", "plib:453", "plib:475", "plib:498", "plib:661", "plib:673", "plib:680", "plib:737", "plib:743", "plib:762"]}
+{"course_id": "02535790", "name": "政治经济学原理", "source_course_url": "https://e.pkuhub.cn/course/02535790", "material_ids": ["plib:1014", "plib:1589", "plib:611"]}
+{"course_id": "02535770", "name": "习近平经济思想概论（政治经济学下）", "source_course_url": "https://e.pkuhub.cn/course/02535770", "material_ids": ["plib:1015", "plib:1561", "plib:1825", "plib:1826", "plib:1827", "plib:803", "plib:821"]}
+{"course_id": null, "name": "讲座与宣讲", "source_course_url": "https://e.pkuhub.cn/course/1969", "material_ids": ["plib:1016", "plib:1017", "plib:610", "plib:830", "plib:831", "plib:832", "plib:833", "plib:848", "plib:894", "plib:895", "plib:896", "plib:897", "plib:898", "plib:899"]}
+{"course_id": "02533170", "name": "经济学原理 (Ⅱ)", "source_course_url": "https://e.pkuhub.cn/course/02533170", "material_ids": ["plib:1018", "plib:110", "plib:1606", "plib:1887"]}
+{"course_id": "00132330", "name": "偏微分方程", "source_course_url": "https://e.pkuhub.cn/course/00132330", "material_ids": ["plib:1019", "plib:1218", "plib:1219", "plib:1462", "plib:2045", "plib:775"]}
+{"course_id": "00132341", "name": "几何学", "source_course_url": "https://e.pkuhub.cn/course/00132341", "material_ids": ["plib:1022", "plib:1062", "plib:1320", "plib:1958", "plib:254", "plib:255", "plib:642", "plib:644", "plib:699", "plib:700", "plib:701", "plib:744"]}
+{"course_id": "04831410", "name": "计算概论（B）", "source_course_url": "https://e.pkuhub.cn/course/04831410", "material_ids": ["plib:1023", "plib:1038", "plib:120", "plib:1290", "plib:2140", "plib:57", "plib:733", "plib:738"]}
+{"course_id": "00331501", "name": "数学分析 (一)", "source_course_url": "https://e.pkuhub.cn/course/00331501", "material_ids": ["plib:1025", "plib:1026", "plib:1823", "plib:1851", "plib:1852", "plib:1975", "plib:2022", "plib:2052", "plib:2138"]}
+{"course_id": "00431132", "name": "普通物理 (I)", "source_course_url": "https://e.pkuhub.cn/course/00431132", "material_ids": ["plib:1027", "plib:1028", "plib:126", "plib:1455", "plib:1552", "plib:1553", "plib:1663", "plib:1978", "plib:1983", "plib:2051", "plib:226", "plib:471", "plib:489", "plib:490", "plib:574", "plib:638", "plib:641", "plib:653", "plib:681", "plib:682", "plib:683", "plib:765", "plib:776", "plib:782", "plib:944"]}
+{"course_id": "02034300", "name": "大学国文", "source_course_url": "https://e.pkuhub.cn/course/02034300", "material_ids": ["plib:1029", "plib:1137", "plib:1141", "plib:529", "plib:716", "plib:755"]}
+{"course_id": "04831420", "name": "数据结构与算法 (B)", "source_course_url": "https://e.pkuhub.cn/course/04831420", "material_ids": ["plib:1030", "plib:1031", "plib:121", "plib:1231", "plib:1496", "plib:1595", "plib:1774", "plib:1876", "plib:1917", "plib:483", "plib:556", "plib:599", "plib:655", "plib:656", "plib:657", "plib:723", "plib:942"]}
+{"course_id": "06232000", "name": "经济学原理", "source_course_url": "https://e.pkuhub.cn/course/06232000", "material_ids": ["plib:1032", "plib:122", "plib:1315", "plib:1636", "plib:1637", "plib:1638", "plib:2108", "plib:287", "plib:436", "plib:777"]}
+{"course_id": "00132370", "name": "实变函数", "source_course_url": "https://e.pkuhub.cn/course/00132370", "material_ids": ["plib:1034", "plib:1035", "plib:1045", "plib:1051", "plib:1293", "plib:1296", "plib:1466", "plib:2000", "plib:2074", "plib:2080", "plib:2096"]}
+{"course_id": "00131421", "name": "高等数学C (一)", "source_course_url": "https://e.pkuhub.cn/course/00131421", "material_ids": ["plib:1036", "plib:2162", "plib:396", "plib:397", "plib:398", "plib:399", "plib:400"]}
+{"course_id": "04833230", "name": "连接世界的通信", "source_course_url": "https://e.pkuhub.cn/course/04833230", "material_ids": ["plib:1037"]}
+{"course_id": "00333790", "name": "飞行器设计与动力", "source_course_url": "https://e.pkuhub.cn/course/00333790", "material_ids": ["plib:1040", "plib:2050"]}
+{"course_id": "00431133", "name": "普通物理 (II)", "source_course_url": "https://e.pkuhub.cn/course/00431133", "material_ids": ["plib:1041", "plib:1057", "plib:1122", "plib:1351", "plib:1358", "plib:1447", "plib:1448", "plib:2079", "plib:2119"]}
+{"course_id": "04835310", "name": "离散数学基础", "source_course_url": "https://e.pkuhub.cn/course/04835310", "material_ids": ["plib:1042", "plib:1061", "plib:1400", "plib:2068", "plib:2086", "plib:2110", "plib:773", "plib:774", "plib:92"]}
+{"course_id": "00132304", "name": "数学分析 (III)", "source_course_url": "https://e.pkuhub.cn/course/00132304", "material_ids": ["plib:1043", "plib:1047", "plib:1054", "plib:1138", "plib:1139", "plib:1183", "plib:1285", "plib:1334", "plib:1335", "plib:1372", "plib:1629", "plib:2130", "plib:2158", "plib:247", "plib:248", "plib:249", "plib:250", "plib:6", "plib:96"]}
+{"course_id": "00132301", "name": "数学分析（I）", "source_course_url": "https://e.pkuhub.cn/course/00132301", "material_ids": ["plib:1044", "plib:1162", "plib:1237", "plib:1287", "plib:2107", "plib:2127", "plib:2129", "plib:2137", "plib:2156", "plib:33", "plib:478", "plib:69", "plib:70", "plib:71", "plib:72", "plib:73", "plib:747", "plib:906"]}
+{"course_id": "00131460", "name": "线性代数 (B)", "source_course_url": "https://e.pkuhub.cn/course/00131460", "material_ids": ["plib:1046", "plib:1313", "plib:1395", "plib:2044", "plib:43", "plib:670"]}
+{"course_id": "01139630", "name": "生物化学", "source_course_url": "https://e.pkuhub.cn/course/01139630", "material_ids": ["plib:1048", "plib:1481", "plib:1482", "plib:1821", "plib:1822", "plib:2128"]}
+{"course_id": "00432001", "name": "理论物理基础 I", "source_course_url": "https://e.pkuhub.cn/course/00432001", "material_ids": ["plib:1049", "plib:1076", "plib:1282", "plib:1288", "plib:1305", "plib:1847", "plib:2141", "plib:901"]}
+{"course_id": "00132320", "name": "复变函数", "source_course_url": "https://e.pkuhub.cn/course/00132320", "material_ids": ["plib:1050", "plib:1394", "plib:1469", "plib:1569", "plib:1683", "plib:1751", "plib:1760", "plib:1761", "plib:1766", "plib:1819", "plib:1965", "plib:2075", "plib:741", "plib:753"]}
+{"course_id": "23200020", "name": "材料科学基础（上）", "source_course_url": "https://e.pkuhub.cn/course/23200020", "material_ids": ["plib:1052", "plib:1925", "plib:1926", "plib:2103", "plib:595"]}
+{"course_id": "00132321", "name": "高等代数（I）", "source_course_url": "https://e.pkuhub.cn/course/00132321", "material_ids": ["plib:1053", "plib:1163", "plib:1483", "plib:1524", "plib:1938", "plib:1939", "plib:1972", "plib:2100", "plib:2148", "plib:2157", "plib:34", "plib:449", "plib:484", "plib:74", "plib:75", "plib:76", "plib:77", "plib:84", "plib:908", "plib:989"]}
+{"course_id": "04830530", "name": "计算概论A（实验班）", "source_course_url": "https://e.pkuhub.cn/course/04830530", "material_ids": ["plib:1055", "plib:1182", "plib:1303", "plib:2071", "plib:2073", "plib:852"]}
+{"course_id": "04835760", "name": "集成电路器件原理与实践（实验班）（I）", "source_course_url": "https://e.pkuhub.cn/course/04835760", "material_ids": ["plib:1058", "plib:1692"]}
+{"course_id": "00130161", "name": "拓扑学", "source_course_url": "https://e.pkuhub.cn/course/00130161", "material_ids": ["plib:1059", "plib:1349", "plib:750"]}
+{"course_id": "04834200", "name": "编译原理", "source_course_url": "https://e.pkuhub.cn/course/04834200", "material_ids": ["plib:106", "plib:107", "plib:212", "plib:38", "plib:53"]}
+{"course_id": "04830140", "name": "计算机组织与体系结构", "source_course_url": "https://e.pkuhub.cn/course/04830140", "material_ids": ["plib:1060", "plib:109", "plib:1307", "plib:1308", "plib:1309", "plib:1310", "plib:1311", "plib:280", "plib:631", "plib:688", "plib:689", "plib:698", "plib:718", "plib:847"]}
+{"course_id": "23200036", "name": "现代材料分析与原理", "source_course_url": "https://e.pkuhub.cn/course/23200036", "material_ids": ["plib:1063", "plib:1247", "plib:1248", "plib:1954", "plib:1961"]}
+{"course_id": "00132511", "name": "高等数学A（一）", "source_course_url": "https://e.pkuhub.cn/course/00132511", "material_ids": ["plib:1064", "plib:1239", "plib:1990", "plib:465", "plib:467", "plib:85"]}
+{"course_id": "00131300", "name": "概率论", "source_course_url": "https://e.pkuhub.cn/course/00131300", "material_ids": ["plib:1065", "plib:1143", "plib:1144", "plib:1301", "plib:1330", "plib:1355", "plib:1359", "plib:1517", "plib:1645", "plib:1904", "plib:751"]}
+{"course_id": "02530140", "name": "计量经济学", "source_course_url": "https://e.pkuhub.cn/course/02530140", "material_ids": ["plib:1066", "plib:1079", "plib:1113", "plib:1177", "plib:1189"]}
+{"course_id": "00132310", "name": "微分几何", "source_course_url": "https://e.pkuhub.cn/course/00132310", "material_ids": ["plib:1067", "plib:1324"]}
+{"course_id": "00132380", "name": "概率统计 (B)", "source_course_url": "https://e.pkuhub.cn/course/00132380", "material_ids": ["plib:1068", "plib:1171", "plib:1185", "plib:1186", "plib:1195", "plib:1196", "plib:1197", "plib:1198", "plib:1199", "plib:1200", "plib:1201", "plib:1203", "plib:1204", "plib:1205", "plib:1206", "plib:1207", "plib:1208", "plib:1209", "plib:1210", "plib:1216", "plib:1454", "plib:1538", "plib:1539", "plib:1616", "plib:1877", "plib:1891", "plib:2165", "plib:223", "plib:783", "plib:843"]}
+{"course_id": "00130201", "name": "高等数学 (B) (一)", "source_course_url": "https://e.pkuhub.cn/course/00130201", "material_ids": ["plib:1070", "plib:1192", "plib:1378", "plib:2124", "plib:2149", "plib:42", "plib:463", "plib:51", "plib:858"]}
+{"course_id": "01630121", "name": "认知心理学", "source_course_url": "https://e.pkuhub.cn/course/01630121", "material_ids": ["plib:1071", "plib:1264", "plib:1271", "plib:1816", "plib:1817", "plib:272", "plib:273"]}
+{"course_id": "00132611", "name": "线性代数A (I)", "source_course_url": "https://e.pkuhub.cn/course/00132611", "material_ids": ["plib:1073", "plib:2049", "plib:2072"]}
+{"course_id": "00135450", "name": "抽象代数", "source_course_url": "https://e.pkuhub.cn/course/00135450", "material_ids": ["plib:1074", "plib:1077", "plib:1078", "plib:1109", "plib:1228", "plib:1252", "plib:1276", "plib:1316", "plib:1317", "plib:2078", "plib:2111", "plib:2115"]}
+{"course_id": "00432110", "name": "数学物理方法", "source_course_url": "https://e.pkuhub.cn/course/00432110", "material_ids": ["plib:1075", "plib:1789", "plib:1790", "plib:2142", "plib:667"]}
+{"course_id": "04831750", "name": "程序设计实习", "source_course_url": "https://e.pkuhub.cn/course/04831750", "material_ids": ["plib:108", "plib:1391", "plib:1407", "plib:1884", "plib:1885", "plib:245", "plib:650", "plib:719", "plib:840"]}
+{"course_id": "00137971", "name": "代数学（实验班）I", "source_course_url": "https://e.pkuhub.cn/course/00137971", "material_ids": ["plib:1080", "plib:1312", "plib:2084"]}
+{"course_id": "04835430", "name": "信息学中的概率统计", "source_course_url": "https://e.pkuhub.cn/course/04835430", "material_ids": ["plib:1082", "plib:1215", "plib:1327", "plib:1525", "plib:1763", "plib:1974", "plib:1986", "plib:2010", "plib:36", "plib:477", "plib:55", "plib:622", "plib:766", "plib:771", "plib:818"]}
+{"course_id": "00430191", "name": "大气科学导论", "source_course_url": "https://e.pkuhub.cn/course/00430191", "material_ids": ["plib:1083"]}
+{"course_id": "00332760", "name": "飞行力学与控制", "source_course_url": "https://e.pkuhub.cn/course/00332760", "material_ids": ["plib:1086"]}
+{"course_id": "01630101", "name": "生理心理学", "source_course_url": "https://e.pkuhub.cn/course/01630101", "material_ids": ["plib:1087", "plib:1844"]}
+{"course_id": "00331960", "name": "工程热力学", "source_course_url": "https://e.pkuhub.cn/course/00331960", "material_ids": ["plib:1088", "plib:1883"]}
+{"course_id": "04831770", "name": "微电子与电路基础", "source_course_url": "https://e.pkuhub.cn/course/04831770", "material_ids": ["plib:1089"]}
+{"course_id": "04833040", "name": "计算机系统导论", "source_course_url": "https://e.pkuhub.cn/course/04833040", "material_ids": ["plib:1090", "plib:1107", "plib:1114", "plib:1120", "plib:1166", "plib:1167", "plib:1353", "plib:1367", "plib:2172", "plib:2173", "plib:54", "plib:89", "plib:951", "plib:952", "plib:996"]}
+{"course_id": "00431165", "name": "近代物理", "source_course_url": "https://e.pkuhub.cn/course/00431165", "material_ids": ["plib:1091", "plib:1392", "plib:1609", "plib:2018", "plib:503", "plib:948"]}
+{"course_id": "02532090", "name": "保险精算", "source_course_url": "https://e.pkuhub.cn/course/02532090", "material_ids": ["plib:1092", "plib:1100"]}
+{"course_id": "00437180", "name": "普通物理实验（1）", "source_course_url": "https://e.pkuhub.cn/course/00437180", "material_ids": ["plib:1094", "plib:1130", "plib:1408", "plib:1415", "plib:1738", "plib:1791"]}
+{"course_id": "00432140", "name": "电动力学 (A)", "source_course_url": "https://e.pkuhub.cn/course/00432140", "material_ids": ["plib:1095", "plib:1096", "plib:1783", "plib:1784", "plib:665", "plib:770"]}
+{"course_id": "04833370", "name": "信息科学中的物理学（上）", "source_course_url": "https://e.pkuhub.cn/course/04833370", "material_ids": ["plib:1097", "plib:1164", "plib:1172", "plib:1188", "plib:1459", "plib:2093", "plib:2147"]}
+{"course_id": "00132363", "name": "数学分析 III (实验班)", "source_course_url": "https://e.pkuhub.cn/course/00132363", "material_ids": ["plib:1099", "plib:1292"]}
+{"course_id": null, "name": "古今数学思想", "source_course_url": "https://e.pkuhub.cn/course/1204", "material_ids": ["plib:11"]}
+{"course_id": "01630051", "name": "心理统计(1)", "source_course_url": "https://e.pkuhub.cn/course/01630051", "material_ids": ["plib:1101", "plib:1262", "plib:1265", "plib:1651"]}
+{"course_id": "04830050", "name": "数据结构与算法 (A)", "source_course_url": "https://e.pkuhub.cn/course/04830050", "material_ids": ["plib:1102", "plib:1402", "plib:2", "plib:2064", "plib:2077", "plib:2146", "plib:717", "plib:91"]}
+{"course_id": "06239155", "name": "中国金融改革", "source_course_url": "https://e.pkuhub.cn/course/06239155", "material_ids": ["plib:1103", "plib:1173"]}
+{"course_id": "06234900", "name": "中国经济专题", "source_course_url": "https://e.pkuhub.cn/course/06234900", "material_ids": ["plib:1104", "plib:1490", "plib:1491", "plib:1493", "plib:1550", "plib:1551", "plib:1555", "plib:1639", "plib:1668", "plib:812"]}
+{"course_id": null, "name": "全校课表", "source_course_url": "https://e.pkuhub.cn/course/1913", "material_ids": ["plib:1105", "plib:1423", "plib:1833", "plib:459", "plib:469"]}
+{"course_id": "00130550", "name": "数值代数", "source_course_url": "https://e.pkuhub.cn/course/00130550", "material_ids": ["plib:1106"]}
+{"course_id": null, "name": "自然辩证法概论", "source_course_url": "https://e.pkuhub.cn/course/2046", "material_ids": ["plib:1108"]}
+{"course_id": "04834210", "name": "计算机网络", "source_course_url": "https://e.pkuhub.cn/course/04834210", "material_ids": ["plib:111", "plib:112", "plib:1352", "plib:1398", "plib:1422", "plib:1868", "plib:1869", "plib:2040", "plib:2117", "plib:39", "plib:720"]}
+{"course_id": "04130160", "name": "体适能", "source_course_url": "https://e.pkuhub.cn/course/04130160", "material_ids": ["plib:1110"]}
+{"course_id": "00137913", "name": "机器学习数学导引", "source_course_url": "https://e.pkuhub.cn/course/00137913", "material_ids": ["plib:1111", "plib:2105"]}
+{"course_id": "04834870", "name": "Rust程序设计", "source_course_url": "https://e.pkuhub.cn/course/04834870", "material_ids": ["plib:1112", "plib:1427", "plib:1428"]}
+{"course_id": "00332190", "name": "物理化学", "source_course_url": "https://e.pkuhub.cn/course/00332190", "material_ids": ["plib:1115"]}
+{"course_id": "23200010", "name": "材料物理", "source_course_url": "https://e.pkuhub.cn/course/23200010", "material_ids": ["plib:1116", "plib:804"]}
+{"course_id": "02430140", "name": "中华人民共和国对外关系", "source_course_url": "https://e.pkuhub.cn/course/02430140", "material_ids": ["plib:1117"]}
+{"course_id": "04830080", "name": "代数结构与组合数学", "source_course_url": "https://e.pkuhub.cn/course/04830080", "material_ids": ["plib:1118", "plib:823"]}
+{"course_id": "01233170", "name": "地震概论", "source_course_url": "https://e.pkuhub.cn/course/01233170", "material_ids": ["plib:1119", "plib:1158", "plib:1229", "plib:1404", "plib:1585", "plib:1617", "plib:1732", "plib:1741", "plib:1970", "plib:1971", "plib:198", "plib:285", "plib:518", "plib:609", "plib:945"]}
+{"course_id": "01630220", "name": "生理心理实验", "source_course_url": "https://e.pkuhub.cn/course/01630220", "material_ids": ["plib:1121"]}
+{"course_id": "06235060", "name": "财务会计", "source_course_url": "https://e.pkuhub.cn/course/06235060", "material_ids": ["plib:1123", "plib:1413", "plib:1414", "plib:1865", "plib:1866", "plib:1867", "plib:205"]}
+{"course_id": "03632605", "name": "公共初级德语", "source_course_url": "https://e.pkuhub.cn/course/03632605", "material_ids": ["plib:1124", "plib:507"]}
+{"course_id": "02031540", "name": "中国古代文化", "source_course_url": "https://e.pkuhub.cn/course/02031540", "material_ids": ["plib:1125"]}
+{"course_id": "04835000", "name": "可视计算与交互概论", "source_course_url": "https://e.pkuhub.cn/course/04835000", "material_ids": ["plib:1126", "plib:1128", "plib:1314", "plib:2067", "plib:2069", "plib:2174", "plib:997"]}
+{"course_id": "00431740", "name": "可再生能源与低碳社会", "source_course_url": "https://e.pkuhub.cn/course/00431740", "material_ids": ["plib:1127"]}
+{"course_id": "01130871", "name": "人类的性、生育与健康", "source_course_url": "https://e.pkuhub.cn/course/01130871", "material_ids": ["plib:1129"]}
+{"course_id": "04834520", "name": "强化学习", "source_course_url": "https://e.pkuhub.cn/course/04834520", "material_ids": ["plib:113", "plib:1328", "plib:213"]}
+{"course_id": "01630079", "name": "心理学导论", "source_course_url": "https://e.pkuhub.cn/course/01630079", "material_ids": ["plib:1131", "plib:1306", "plib:1996"]}
+{"course_id": "02534060", "name": "货币银行学", "source_course_url": "https://e.pkuhub.cn/course/02534060", "material_ids": ["plib:1132", "plib:1300", "plib:1377", "plib:2114"]}
+{"course_id": "02832110", "name": "微观经济学", "source_course_url": "https://e.pkuhub.cn/course/02832110", "material_ids": ["plib:1133", "plib:1147", "plib:421", "plib:542", "plib:817"]}
+{"course_id": "06239085", "name": "中级微观经济学", "source_course_url": "https://e.pkuhub.cn/course/06239085", "material_ids": ["plib:1134", "plib:1680", "plib:183", "plib:184", "plib:185", "plib:1888", "plib:563", "plib:800", "plib:801", "plib:825", "plib:826", "plib:827", "plib:828", "plib:829"]}
+{"course_id": "00437190", "name": "普通物理实验（2）", "source_course_url": "https://e.pkuhub.cn/course/00437190", "material_ids": ["plib:1136", "plib:1409", "plib:1608", "plib:1895", "plib:1916"]}
+{"course_id": "04830220", "name": "数据库概论", "source_course_url": "https://e.pkuhub.cn/course/04830220", "material_ids": ["plib:114", "plib:115", "plib:116", "plib:117", "plib:118", "plib:1854", "plib:807", "plib:811"]}
+{"course_id": null, "name": "世界的语言", "source_course_url": "https://e.pkuhub.cn/course/2052", "material_ids": ["plib:1140"]}
+{"course_id": null, "name": "基督教文明史", "source_course_url": "https://e.pkuhub.cn/course/2053", "material_ids": ["plib:1142"]}
+{"course_id": "00431141", "name": "力学", "source_course_url": "https://e.pkuhub.cn/course/00431141", "material_ids": ["plib:1145", "plib:1289", "plib:1396", "plib:1397", "plib:1579", "plib:2048", "plib:2159", "plib:426", "plib:427", "plib:428", "plib:429", "plib:430", "plib:431", "plib:432", "plib:433", "plib:434", "plib:435", "plib:443", "plib:470", "plib:757", "plib:853"]}
+{"course_id": "04031762", "name": "习近平新时代中国特色社会主义思想概论", "source_course_url": "https://e.pkuhub.cn/course/04031762", "material_ids": ["plib:1146", "plib:1566", "plib:1747", "plib:1748", "plib:1756", "plib:1809", "plib:1830", "plib:1831", "plib:1874", "plib:324", "plib:329", "plib:457", "plib:474", "plib:494", "plib:592", "plib:677"]}
+{"course_id": "00133010", "name": "测度论", "source_course_url": "https://e.pkuhub.cn/course/00133010", "material_ids": ["plib:1150", "plib:1151", "plib:694"]}
+{"course_id": "00132350", "name": "泛函分析", "source_course_url": "https://e.pkuhub.cn/course/00132350", "material_ids": ["plib:1154", "plib:1523", "plib:1654", "plib:1656", "plib:2097", "plib:685", "plib:686", "plib:693", "plib:748"]}
+{"course_id": "02500011", "name": "高级微观经济学（二）", "source_course_url": "https://e.pkuhub.cn/course/02500011", "material_ids": ["plib:1155", "plib:1156", "plib:1744"]}
+{"course_id": "00110010", "name": "同调论", "source_course_url": "https://e.pkuhub.cn/course/00110010", "material_ids": ["plib:1157"]}
+{"course_id": null, "name": "浪漫主义时代的欧洲音乐", "source_course_url": "https://e.pkuhub.cn/course/2056", "material_ids": ["plib:1159"]}
+{"course_id": "00135460", "name": "数理统计", "source_course_url": "https://e.pkuhub.cn/course/00135460", "material_ids": ["plib:1160", "plib:1373", "plib:1389", "plib:1390", "plib:1563", "plib:1574", "plib:1811", "plib:1992", "plib:2085", "plib:251", "plib:252", "plib:253", "plib:297", "plib:857"]}
+{"course_id": "04334017", "name": "美索不达米亚艺术与文明", "source_course_url": "https://e.pkuhub.cn/course/04334017", "material_ids": ["plib:1161", "plib:965"]}
+{"course_id": "04835010", "name": "多模态学习", "source_course_url": "https://e.pkuhub.cn/course/04835010", "material_ids": ["plib:1168"]}
+{"course_id": "01130370", "name": "生理学", "source_course_url": "https://e.pkuhub.cn/course/01130370", "material_ids": ["plib:1169", "plib:1174", "plib:1175", "plib:1176", "plib:1238", "plib:1284", "plib:1449", "plib:1797"]}
+{"course_id": null, "name": "两岸关系与一国两制", "source_course_url": "https://e.pkuhub.cn/course/2058", "material_ids": ["plib:1170"]}
+{"course_id": null, "name": "工具与杂项", "source_course_url": "https://e.pkuhub.cn/course/1991", "material_ids": ["plib:1178", "plib:1989", "plib:334", "plib:409", "plib:910"]}
+{"course_id": "02535250", "name": "外国经济史", "source_course_url": "https://e.pkuhub.cn/course/02535250", "material_ids": ["plib:1179", "plib:1180", "plib:1485"]}
+{"course_id": "04031751", "name": "形势与政策", "source_course_url": "https://e.pkuhub.cn/course/04031751", "material_ids": ["plib:1181"]}
+{"course_id": "23200039", "name": "材料化学", "source_course_url": "https://e.pkuhub.cn/course/23200039", "material_ids": ["plib:1187"]}
+{"course_id": "02532600", "name": "经济学原理", "source_course_url": "https://e.pkuhub.cn/course/02532600", "material_ids": ["plib:119"]}
+{"course_id": "01603011", "name": "心理测量", "source_course_url": "https://e.pkuhub.cn/course/01603011", "material_ids": ["plib:1190", "plib:1263", "plib:1587", "plib:1588", "plib:270"]}
+{"course_id": null, "name": "呼吸系统", "source_course_url": "https://e.pkuhub.cn/course/2062", "material_ids": ["plib:1191"]}
+{"course_id": "03230020", "name": "政治学原理", "source_course_url": "https://e.pkuhub.cn/course/03230020", "material_ids": ["plib:1193", "plib:1381", "plib:229"]}
+{"course_id": "04834840", "name": "模拟集成电路与系统", "source_course_url": "https://e.pkuhub.cn/course/04834840", "material_ids": ["plib:1214", "plib:146", "plib:158", "plib:2007", "plib:2008"]}
+{"course_id": "01233410", "name": "宇航技术基础", "source_course_url": "https://e.pkuhub.cn/course/01233410", "material_ids": ["plib:1217"]}
+{"course_id": "01630600", "name": "组织管理心理学", "source_course_url": "https://e.pkuhub.cn/course/01630600", "material_ids": ["plib:1220", "plib:1222", "plib:275", "plib:915"]}
+{"course_id": "01230202", "name": "地球科学概论（地球物理与空间物理）", "source_course_url": "https://e.pkuhub.cn/course/01230202", "material_ids": ["plib:1221", "plib:756"]}
+{"course_id": "04031741", "name": "马克思主义基本原理", "source_course_url": "https://e.pkuhub.cn/course/04031741", "material_ids": ["plib:1223", "plib:1294", "plib:1575", "plib:1743", "plib:1767", "plib:1768", "plib:565"]}
+{"course_id": null, "name": "血液系统", "source_course_url": "https://e.pkuhub.cn/course/2065", "material_ids": ["plib:1224"]}
+{"course_id": "04031731", "name": "毛泽东思想和中国特色社会主义理论体系概论", "source_course_url": "https://e.pkuhub.cn/course/04031731", "material_ids": ["plib:1225", "plib:1697", "plib:1717", "plib:1718", "plib:1719", "plib:1720", "plib:1759", "plib:1772", "plib:566", "plib:767", "plib:768", "plib:990"]}
+{"course_id": "23200002", "name": "材料科学基础（下）", "source_course_url": "https://e.pkuhub.cn/course/23200002", "material_ids": ["plib:1226"]}
+{"course_id": "01130760", "name": "生物统计学", "source_course_url": "https://e.pkuhub.cn/course/01130760", "material_ids": ["plib:1227", "plib:1698"]}
+{"course_id": "00331540", "name": "弹性力学", "source_course_url": "https://e.pkuhub.cn/course/00331540", "material_ids": ["plib:1230", "plib:934"]}
+{"course_id": "01233580", "name": "地球介质力学基础", "source_course_url": "https://e.pkuhub.cn/course/01233580", "material_ids": ["plib:1232", "plib:1235", "plib:1236"]}
+{"course_id": null, "name": "地球物理信号处理", "source_course_url": "https://e.pkuhub.cn/course/2068", "material_ids": ["plib:1233", "plib:1234"]}
+{"course_id": "02833720", "name": "计量经济学", "source_course_url": "https://e.pkuhub.cn/course/02833720", "material_ids": ["plib:124", "plib:125", "plib:1365", "plib:1366"]}
+{"course_id": "89230029", "name": "天然药物化学", "source_course_url": "https://e.pkuhub.cn/course/89230029", "material_ids": ["plib:1240", "plib:1241"]}
+{"course_id": "00132371", "name": "高等代数I（实验班）", "source_course_url": "https://e.pkuhub.cn/course/00132371", "material_ids": ["plib:1242", "plib:2090", "plib:476", "plib:78"]}
+{"course_id": "00102534", "name": "代数几何 I", "source_course_url": "https://e.pkuhub.cn/course/00102534", "material_ids": ["plib:1244"]}
+{"course_id": "01231030", "name": "古生物学", "source_course_url": "https://e.pkuhub.cn/course/01231030", "material_ids": ["plib:1245", "plib:569"]}
+{"course_id": null, "name": "药剂学", "source_course_url": "https://e.pkuhub.cn/course/2072", "material_ids": ["plib:1249"]}
+{"course_id": "89230101", "name": "药理学", "source_course_url": "https://e.pkuhub.cn/course/89230101", "material_ids": ["plib:1250", "plib:1255"]}
+{"course_id": null, "name": "药物化学实验", "source_course_url": "https://e.pkuhub.cn/course/2074", "material_ids": ["plib:1251"]}
+{"course_id": "89230131", "name": "生药学", "source_course_url": "https://e.pkuhub.cn/course/89230131", "material_ids": ["plib:1253", "plib:1254"]}
+{"course_id": "89330018", "name": "药物毒理学", "source_course_url": "https://e.pkuhub.cn/course/89330018", "material_ids": ["plib:1256"]}
+{"course_id": null, "name": "生物无机化学", "source_course_url": "https://e.pkuhub.cn/course/2077", "material_ids": ["plib:1257"]}
+{"course_id": "00112720", "name": "数论1", "source_course_url": "https://e.pkuhub.cn/course/00112720", "material_ids": ["plib:1258", "plib:1497"]}
+{"course_id": "02030032", "name": "中国古代文学史 (二)", "source_course_url": "https://e.pkuhub.cn/course/02030032", "material_ids": ["plib:1259"]}
+{"course_id": "04835332", "name": "集成电路制造技术", "source_course_url": "https://e.pkuhub.cn/course/04835332", "material_ids": ["plib:1260"]}
+{"course_id": "01630060", "name": "发展心理学", "source_course_url": "https://e.pkuhub.cn/course/01630060", "material_ids": ["plib:1266", "plib:1337", "plib:1666", "plib:1889"]}
+{"course_id": "04834472", "name": "人工智能与计算思维", "source_course_url": "https://e.pkuhub.cn/course/04834472", "material_ids": ["plib:1267"]}
+{"course_id": "04830090", "name": "数理逻辑", "source_course_url": "https://e.pkuhub.cn/course/04830090", "material_ids": ["plib:1268", "plib:1344"]}
+{"course_id": "01130200", "name": "遗传学", "source_course_url": "https://e.pkuhub.cn/course/01130200", "material_ids": ["plib:1269"]}
+{"course_id": "03835544", "name": "学术英语写作", "source_course_url": "https://e.pkuhub.cn/course/03835544", "material_ids": ["plib:127"]}
+{"course_id": "01231947", "name": "行星物质科学(一)", "source_course_url": "https://e.pkuhub.cn/course/01231947", "material_ids": ["plib:1270", "plib:583"]}
+{"course_id": "02031521", "name": "汉语史(上)", "source_course_url": "https://e.pkuhub.cn/course/02031521", "material_ids": ["plib:1272", "plib:1281", "plib:861"]}
+{"course_id": "02033090", "name": "中文工具书", "source_course_url": "https://e.pkuhub.cn/course/02033090", "material_ids": ["plib:1273", "plib:1706"]}
+{"course_id": "00331510", "name": "数学分析（三）", "source_course_url": "https://e.pkuhub.cn/course/00331510", "material_ids": ["plib:1275", "plib:1278", "plib:2169"]}
+{"course_id": null, "name": "伊斯兰教与现代世界", "source_course_url": "https://e.pkuhub.cn/course/2084", "material_ids": ["plib:1277", "plib:1280"]}
+{"course_id": "01630034", "name": "实验心理学", "source_course_url": "https://e.pkuhub.cn/course/01630034", "material_ids": ["plib:1279", "plib:634", "plib:635", "plib:660"]}
+{"course_id": "04834630", "name": "Python程序设计与数据科学导论", "source_course_url": "https://e.pkuhub.cn/course/04834630", "material_ids": ["plib:128", "plib:647"]}
+{"course_id": "01603333", "name": "实验心理学实验", "source_course_url": "https://e.pkuhub.cn/course/01603333", "material_ids": ["plib:1283"]}
+{"course_id": "01630900", "name": "普通心理学", "source_course_url": "https://e.pkuhub.cn/course/01630900", "material_ids": ["plib:1286", "plib:1346", "plib:1664", "plib:264", "plib:265", "plib:266"]}
+{"course_id": "23200035", "name": "材料计算科学与工程", "source_course_url": "https://e.pkuhub.cn/course/23200035", "material_ids": ["plib:1291", "plib:1297"]}
+{"course_id": "04632036", "name": "机器学习", "source_course_url": "https://e.pkuhub.cn/course/04632036", "material_ids": ["plib:1295", "plib:1360", "plib:1456", "plib:497"]}
+{"course_id": "02033450", "name": "古代典籍概要", "source_course_url": "https://e.pkuhub.cn/course/02033450", "material_ids": ["plib:1298"]}
+{"course_id": null, "name": "消化系统", "source_course_url": "https://e.pkuhub.cn/course/2087", "material_ids": ["plib:1299"]}
+{"course_id": "04830041", "name": "计算概论A", "source_course_url": "https://e.pkuhub.cn/course/04830041", "material_ids": ["plib:130"]}
+{"course_id": "04833400", "name": "离散数学与结构（I）", "source_course_url": "https://e.pkuhub.cn/course/04833400", "material_ids": ["plib:1302", "plib:1918", "plib:1919", "plib:290", "plib:851", "plib:973", "plib:985", "plib:986"]}
+{"course_id": "00131422", "name": "高等数学C (二)", "source_course_url": "https://e.pkuhub.cn/course/00131422", "material_ids": ["plib:1304", "plib:1498", "plib:1544"]}
+{"course_id": "04834960", "name": "计算系统建模、分析与优化", "source_course_url": "https://e.pkuhub.cn/course/04834960", "material_ids": ["plib:131", "plib:1554"]}
+{"course_id": "02533570", "name": "公司金融", "source_course_url": "https://e.pkuhub.cn/course/02533570", "material_ids": ["plib:1318"]}
+{"course_id": "02030070", "name": "语言学概论", "source_course_url": "https://e.pkuhub.cn/course/02030070", "material_ids": ["plib:1319"]}
+{"course_id": "12732010", "name": "环境科学", "source_course_url": "https://e.pkuhub.cn/course/12732010", "material_ids": ["plib:1321"]}
+{"course_id": "12732040", "name": "环境监测", "source_course_url": "https://e.pkuhub.cn/course/12732040", "material_ids": ["plib:1322", "plib:1323"]}
+{"course_id": "04830870", "name": "热力学与统计物理 （B）", "source_course_url": "https://e.pkuhub.cn/course/04830870", "material_ids": ["plib:1325", "plib:1326", "plib:1441", "plib:2176"]}
+{"course_id": "04833300", "name": "算法设计与分析（实验班）", "source_course_url": "https://e.pkuhub.cn/course/04833300", "material_ids": ["plib:1329", "plib:1658", "plib:320"]}
+{"course_id": "02330030", "name": "逻辑导论", "source_course_url": "https://e.pkuhub.cn/course/02330030", "material_ids": ["plib:133", "plib:1480"]}
+{"course_id": "02832120", "name": "宏观经济学", "source_course_url": "https://e.pkuhub.cn/course/02832120", "material_ids": ["plib:1331", "plib:314", "plib:549"]}
+{"course_id": null, "name": "公司财务管理", "source_course_url": "https://e.pkuhub.cn/course/1907", "material_ids": ["plib:1332", "plib:417", "plib:444", "plib:445", "plib:446"]}
+{"course_id": "02832640", "name": "营销学", "source_course_url": "https://e.pkuhub.cn/course/02832640", "material_ids": ["plib:1333", "plib:199", "plib:2013", "plib:298", "plib:418", "plib:419"]}
+{"course_id": "02532240", "name": "金融经济学导论", "source_course_url": "https://e.pkuhub.cn/course/02532240", "material_ids": ["plib:1336", "plib:1834"]}
+{"course_id": "02132081", "name": "世界史通论", "source_course_url": "https://e.pkuhub.cn/course/02132081", "material_ids": ["plib:1338", "plib:1339", "plib:1340", "plib:1704", "plib:1912"]}
+{"course_id": "00110400", "name": "随机分析", "source_course_url": "https://e.pkuhub.cn/course/00110400", "material_ids": ["plib:1341"]}
+{"course_id": "02132030", "name": "中国现代史", "source_course_url": "https://e.pkuhub.cn/course/02132030", "material_ids": ["plib:1342"]}
+{"course_id": "06239165", "name": "行为经济学", "source_course_url": "https://e.pkuhub.cn/course/06239165", "material_ids": ["plib:1347"]}
+{"course_id": "00132612", "name": "线性代数A (II)", "source_course_url": "https://e.pkuhub.cn/course/00132612", "material_ids": ["plib:135", "plib:1571", "plib:1857", "plib:841"]}
+{"course_id": null, "name": "中医药基础", "source_course_url": "https://e.pkuhub.cn/course/2097", "material_ids": ["plib:1350", "plib:1968", "plib:1969"]}
+{"course_id": "04833420", "name": "机器学习", "source_course_url": "https://e.pkuhub.cn/course/04833420", "material_ids": ["plib:1354", "plib:286", "plib:820"]}
+{"course_id": "06239040", "name": "宏观经济与健康", "source_course_url": "https://e.pkuhub.cn/course/06239040", "material_ids": ["plib:1356", "plib:99"]}
+{"course_id": "02834420", "name": "证券投资学", "source_course_url": "https://e.pkuhub.cn/course/02834420", "material_ids": ["plib:1361", "plib:1362", "plib:1363"]}
+{"course_id": "02838470", "name": "管理科学", "source_course_url": "https://e.pkuhub.cn/course/02838470", "material_ids": ["plib:1368", "plib:1369"]}
+{"course_id": "06239084", "name": "中级宏观经济学", "source_course_url": "https://e.pkuhub.cn/course/06239084", "material_ids": ["plib:1370", "plib:1518", "plib:1572", "plib:1642", "plib:1643", "plib:186", "plib:187", "plib:1901", "plib:1948", "plib:2032", "plib:2082", "plib:2109", "plib:2120", "plib:293", "plib:294", "plib:582"]}
+{"course_id": "22530003", "name": "AI中的数学", "source_course_url": "https://e.pkuhub.cn/course/22530003", "material_ids": ["plib:1374"]}
+{"course_id": "03033750", "name": "信息架构设计与实践", "source_course_url": "https://e.pkuhub.cn/course/03033750", "material_ids": ["plib:1375"]}
+{"course_id": null, "name": "机器人动力学与控制", "source_course_url": "https://e.pkuhub.cn/course/2103", "material_ids": ["plib:1376"]}
+{"course_id": "00130202", "name": "高等数学 (B) (二)", "source_course_url": "https://e.pkuhub.cn/course/00130202", "material_ids": ["plib:1379", "plib:1543", "plib:179", "plib:1950", "plib:222", "plib:302", "plib:331", "plib:422", "plib:523", "plib:652", "plib:726", "plib:842"]}
+{"course_id": "04031661", "name": "中国近现代史纲要", "source_course_url": "https://e.pkuhub.cn/course/04031661", "material_ids": ["plib:1380", "plib:1749", "plib:454", "plib:600", "plib:676", "plib:764", "plib:943"]}
+{"course_id": null, "name": "战略管理学", "source_course_url": "https://e.pkuhub.cn/course/2104", "material_ids": ["plib:1382"]}
+{"course_id": "00334420", "name": "工程优化设计", "source_course_url": "https://e.pkuhub.cn/course/00334420", "material_ids": ["plib:1383"]}
+{"course_id": "04834690", "name": "半导体物理", "source_course_url": "https://e.pkuhub.cn/course/04834690", "material_ids": ["plib:1384", "plib:160", "plib:161", "plib:162", "plib:163", "plib:164", "plib:165", "plib:166", "plib:167", "plib:168", "plib:169", "plib:170", "plib:171", "plib:172", "plib:173", "plib:174", "plib:175", "plib:176", "plib:177", "plib:178", "plib:2043", "plib:969"]}
+{"course_id": "00334230", "name": "数字电子技术", "source_course_url": "https://e.pkuhub.cn/course/00334230", "material_ids": ["plib:1385", "plib:1386"]}
+{"course_id": "00332690", "name": "机械设计基础", "source_course_url": "https://e.pkuhub.cn/course/00332690", "material_ids": ["plib:1387"]}
+{"course_id": "04835390", "name": "生成模型基础", "source_course_url": "https://e.pkuhub.cn/course/04835390", "material_ids": ["plib:1388"]}
+{"course_id": "00331800", "name": "高等动力学", "source_course_url": "https://e.pkuhub.cn/course/00331800", "material_ids": ["plib:1393", "plib:1557", "plib:1558", "plib:1620", "plib:1626", "plib:992"]}
+{"course_id": "04830410", "name": "信息安全引论", "source_course_url": "https://e.pkuhub.cn/course/04830410", "material_ids": ["plib:1399", "plib:214"]}
+{"course_id": "04834220", "name": "软件工程", "source_course_url": "https://e.pkuhub.cn/course/04834220", "material_ids": ["plib:1401", "plib:510", "plib:511"]}
+{"course_id": "03033500", "name": "运筹学基础", "source_course_url": "https://e.pkuhub.cn/course/03033500", "material_ids": ["plib:1403"]}
+{"course_id": null, "name": "转专业与选拔考试", "source_course_url": "https://e.pkuhub.cn/course/1911", "material_ids": ["plib:1405", "plib:441", "plib:939", "plib:950"]}
+{"course_id": "06239086", "name": "计量经济学", "source_course_url": "https://e.pkuhub.cn/course/06239086", "material_ids": ["plib:1406", "plib:1416", "plib:1417", "plib:180", "plib:181", "plib:512", "plib:513", "plib:575"]}
+{"course_id": "00331770", "name": "线性代数与几何", "source_course_url": "https://e.pkuhub.cn/course/00331770", "material_ids": ["plib:1410", "plib:1976", "plib:2021", "plib:2122"]}
+{"course_id": "06239108", "name": "卫生经济学", "source_course_url": "https://e.pkuhub.cn/course/06239108", "material_ids": ["plib:1411"]}
+{"course_id": "04835030", "name": "计算机视觉", "source_course_url": "https://e.pkuhub.cn/course/04835030", "material_ids": ["plib:1418"]}
+{"course_id": null, "name": "升学与求职", "source_course_url": "https://e.pkuhub.cn/course/1995", "material_ids": ["plib:1419", "plib:1570", "plib:1598", "plib:1600", "plib:1921", "plib:935", "plib:936"]}
+{"course_id": "00136950", "name": "概率统计（B）", "source_course_url": "https://e.pkuhub.cn/course/00136950", "material_ids": ["plib:1421", "plib:1905"]}
+{"course_id": "02432472", "name": "习近平外交思想研究", "source_course_url": "https://e.pkuhub.cn/course/02432472", "material_ids": ["plib:1424"]}
+{"course_id": "04835050", "name": "人工智能中的编程", "source_course_url": "https://e.pkuhub.cn/course/04835050", "material_ids": ["plib:1425", "plib:1426", "plib:2028"]}
+{"course_id": null, "name": "党课（初党与高党）", "source_course_url": "https://e.pkuhub.cn/course/1932", "material_ids": ["plib:1429", "plib:1443", "plib:1467", "plib:1468", "plib:1573", "plib:2025", "plib:2037", "plib:283", "plib:545"]}
+{"course_id": "04030091", "name": "马克思主义哲学（上）", "source_course_url": "https://e.pkuhub.cn/course/04030091", "material_ids": ["plib:1430"]}
+{"course_id": "00132340", "name": "常微分方程", "source_course_url": "https://e.pkuhub.cn/course/00132340", "material_ids": ["plib:1431", "plib:1460", "plib:1464", "plib:1500", "plib:1504", "plib:1559", "plib:1641", "plib:1644", "plib:1647", "plib:1682", "plib:1966", "plib:742", "plib:752", "plib:789"]}
+{"course_id": "03230790", "name": "西方政治思想史", "source_course_url": "https://e.pkuhub.cn/course/03230790", "material_ids": ["plib:1432", "plib:1433", "plib:1434", "plib:1474", "plib:1475", "plib:1618", "plib:902"]}
+{"course_id": "06239145", "name": "投资研究：从理论到实践", "source_course_url": "https://e.pkuhub.cn/course/06239145", "material_ids": ["plib:1435"]}
+{"course_id": "06236010", "name": "财务报表分析", "source_course_url": "https://e.pkuhub.cn/course/06236010", "material_ids": ["plib:1436", "plib:1437", "plib:1438", "plib:1439", "plib:1440", "plib:1444", "plib:1479"]}
+{"course_id": "00333610", "name": "实验室安全与防护", "source_course_url": "https://e.pkuhub.cn/course/00333610", "material_ids": ["plib:1442"]}
+{"course_id": null, "name": "投资学", "source_course_url": "https://e.pkuhub.cn/course/2120", "material_ids": ["plib:1445"]}
+{"course_id": "01139381", "name": "普通生物学", "source_course_url": "https://e.pkuhub.cn/course/01139381", "material_ids": ["plib:1446", "plib:1625"]}
+{"course_id": "00132512", "name": "高等数学A（二）", "source_course_url": "https://e.pkuhub.cn/course/00132512", "material_ids": ["plib:1450", "plib:1528", "plib:1541", "plib:1549", "plib:1849", "plib:1886", "plib:1991", "plib:437", "plib:466", "plib:515", "plib:516", "plib:522", "plib:632", "plib:735", "plib:86"]}
+{"course_id": "02930153", "name": "刑法分论", "source_course_url": "https://e.pkuhub.cn/course/02930153", "material_ids": ["plib:1451"]}
+{"course_id": "00330050", "name": "计算方法", "source_course_url": "https://e.pkuhub.cn/course/00330050", "material_ids": ["plib:1452", "plib:1908", "plib:2131", "plib:2132", "plib:2133", "plib:805", "plib:806"]}
+{"course_id": "00330760", "name": "工程数学", "source_course_url": "https://e.pkuhub.cn/course/00330760", "material_ids": ["plib:1453", "plib:1946", "plib:2003", "plib:2102", "plib:2104", "plib:671", "plib:672", "plib:814"]}
+{"course_id": "00137960", "name": "统计思维", "source_course_url": "https://e.pkuhub.cn/course/00137960", "material_ids": ["plib:1457", "plib:1458", "plib:1530", "plib:1650", "plib:1721", "plib:1758", "plib:1775", "plib:786", "plib:787"]}
+{"course_id": "00112630", "name": "高等概率论", "source_course_url": "https://e.pkuhub.cn/course/00112630", "material_ids": ["plib:1461", "plib:2033", "plib:2054", "plib:2055", "plib:2056", "plib:2060"]}
+{"course_id": "00137110", "name": "应用随机分析", "source_course_url": "https://e.pkuhub.cn/course/00137110", "material_ids": ["plib:1463"]}
+{"course_id": null, "name": "现代概率方法", "source_course_url": "https://e.pkuhub.cn/course/2123", "material_ids": ["plib:1465"]}
+{"course_id": "04834800", "name": "电子线路分析", "source_course_url": "https://e.pkuhub.cn/course/04834800", "material_ids": ["plib:147"]}
+{"course_id": "04834700", "name": "集成电路原理与设计", "source_course_url": "https://e.pkuhub.cn/course/04834700", "material_ids": ["plib:1471", "plib:521", "plib:531"]}
+{"course_id": "00334330", "name": "信号与系统", "source_course_url": "https://e.pkuhub.cn/course/00334330", "material_ids": ["plib:1472", "plib:219", "plib:220", "plib:221"]}
+{"course_id": "23200018", "name": "工程实训B", "source_course_url": "https://e.pkuhub.cn/course/23200018", "material_ids": ["plib:1473"]}
+{"course_id": "04835230", "name": "人工智能基础", "source_course_url": "https://e.pkuhub.cn/course/04835230", "material_ids": ["plib:1476", "plib:1634", "plib:1962", "plib:282", "plib:52", "plib:645", "plib:646"]}
+{"course_id": null, "name": "学科竞赛", "source_course_url": "https://e.pkuhub.cn/course/2125", "material_ids": ["plib:1477"]}
+{"course_id": "00136780", "name": "概率论（实验班）", "source_course_url": "https://e.pkuhub.cn/course/00136780", "material_ids": ["plib:1478"]}
+{"course_id": "04830670", "name": "信号与系统", "source_course_url": "https://e.pkuhub.cn/course/04830670", "material_ids": ["plib:148", "plib:2151", "plib:983", "plib:984"]}
+{"course_id": "00330071", "name": "材料力学 B", "source_course_url": "https://e.pkuhub.cn/course/00330071", "material_ids": ["plib:1484", "plib:1489", "plib:1516", "plib:1715", "plib:1731", "plib:1733", "plib:1734", "plib:1742", "plib:227", "plib:732"]}
+{"course_id": "04830281", "name": "算法设计与分析", "source_course_url": "https://e.pkuhub.cn/course/04830281", "material_ids": ["plib:1486", "plib:1487", "plib:1488", "plib:1655", "plib:1657", "plib:1985", "plib:2042", "plib:32", "plib:90", "plib:926"]}
+{"course_id": "02834720", "name": "概率统计", "source_course_url": "https://e.pkuhub.cn/course/02834720", "material_ids": ["plib:149", "plib:1540", "plib:1694", "plib:296", "plib:460", "plib:461", "plib:462", "plib:550"]}
+{"course_id": "03835890", "name": "汉英翻译理论与实践", "source_course_url": "https://e.pkuhub.cn/course/03835890", "material_ids": ["plib:1492", "plib:1622", "plib:1737", "plib:2112", "plib:2113", "plib:933"]}
+{"course_id": "00134331", "name": "金融数学概览", "source_course_url": "https://e.pkuhub.cn/course/00134331", "material_ids": ["plib:1494", "plib:206"]}
+{"course_id": "02530070", "name": "宏观经济学", "source_course_url": "https://e.pkuhub.cn/course/02530070", "material_ids": ["plib:1495", "plib:2135", "plib:2136"]}
+{"course_id": null, "name": "全球视野下的中国工业与经济发展", "source_course_url": "https://e.pkuhub.cn/course/1576", "material_ids": ["plib:150", "plib:151", "plib:152", "plib:153", "plib:154", "plib:155", "plib:156", "plib:157"]}
+{"course_id": "03130340", "name": "宗教社会学", "source_course_url": "https://e.pkuhub.cn/course/03130340", "material_ids": ["plib:1501"]}
+{"course_id": "03132110", "name": "论证性论文写作", "source_course_url": "https://e.pkuhub.cn/course/03132110", "material_ids": ["plib:1502"]}
+{"course_id": "01034900", "name": "分析化学（B）", "source_course_url": "https://e.pkuhub.cn/course/01034900", "material_ids": ["plib:1505", "plib:1506", "plib:1507"]}
+{"course_id": null, "name": "有机化学（一）", "source_course_url": "https://e.pkuhub.cn/course/2129", "material_ids": ["plib:1508", "plib:1509"]}
+{"course_id": "00330070", "name": "材料力学", "source_course_url": "https://e.pkuhub.cn/course/00330070", "material_ids": ["plib:1510", "plib:1511", "plib:1512", "plib:1513", "plib:1699", "plib:1708", "plib:1709", "plib:1710", "plib:1711", "plib:1712", "plib:1713", "plib:1714", "plib:1769"]}
+{"course_id": "00132382", "name": "几何学II(实验班)", "source_course_url": "https://e.pkuhub.cn/course/00132382", "material_ids": ["plib:1519", "plib:1521", "plib:1755", "plib:1813", "plib:1815", "plib:1899", "plib:1932", "plib:697"]}
+{"course_id": "02330053", "name": "西方哲学（下）", "source_course_url": "https://e.pkuhub.cn/course/02330053", "material_ids": ["plib:1522"]}
+{"course_id": "00137972", "name": "代数学（实验班）II", "source_course_url": "https://e.pkuhub.cn/course/00137972", "material_ids": ["plib:1526", "plib:1527", "plib:1576", "plib:1745"]}
+{"course_id": "00132372", "name": "高等代数II（实验班）", "source_course_url": "https://e.pkuhub.cn/course/00132372", "material_ids": ["plib:1529", "plib:456", "plib:83"]}
+{"course_id": "00102924", "name": "纤维丛与示性类", "source_course_url": "https://e.pkuhub.cn/course/00102924", "material_ids": ["plib:1531", "plib:734"]}
+{"course_id": "00132323", "name": "高等代数 (II )", "source_course_url": "https://e.pkuhub.cn/course/00132323", "material_ids": ["plib:1532", "plib:1548", "plib:1586", "plib:1635", "plib:1690", "plib:1703", "plib:1933", "plib:1937", "plib:1940", "plib:1941", "plib:425", "plib:450", "plib:451", "plib:485", "plib:625", "plib:643", "plib:695", "plib:696", "plib:79", "plib:80", "plib:81", "plib:82", "plib:909"]}
+{"course_id": "00131480", "name": "概率统计 （A）", "source_course_url": "https://e.pkuhub.cn/course/00131480", "material_ids": ["plib:1533"]}
+{"course_id": "00136870", "name": "群与表示", "source_course_url": "https://e.pkuhub.cn/course/00136870", "material_ids": ["plib:1535", "plib:1951", "plib:1988", "plib:749", "plib:761"]}
+{"course_id": "00431143", "name": "电磁学", "source_course_url": "https://e.pkuhub.cn/course/00431143", "material_ids": ["plib:1536", "plib:1556", "plib:1777", "plib:1778", "plib:1792", "plib:2023", "plib:788"]}
+{"course_id": "01139375", "name": "生物信息学", "source_course_url": "https://e.pkuhub.cn/course/01139375", "material_ids": ["plib:1537"]}
+{"course_id": "08402105", "name": "细胞分子生物学中的物理化学", "source_course_url": "https://e.pkuhub.cn/course/08402105", "material_ids": ["plib:1542", "plib:1805"]}
+{"course_id": "00132302", "name": "数学分析（II）", "source_course_url": "https://e.pkuhub.cn/course/00132302", "material_ids": ["plib:1545", "plib:1546", "plib:1607", "plib:1633", "plib:1689", "plib:1934", "plib:1936", "plib:424", "plib:448", "plib:479", "plib:480", "plib:60", "plib:61", "plib:62", "plib:63", "plib:64", "plib:822", "plib:87", "plib:88", "plib:907", "plib:946"]}
+{"course_id": "04834260", "name": "操作系统", "source_course_url": "https://e.pkuhub.cn/course/04834260", "material_ids": ["plib:1547", "plib:2039", "plib:2066", "plib:2098", "plib:2099", "plib:215", "plib:37", "plib:713"]}
+{"course_id": "00112650", "name": "随机过程论", "source_course_url": "https://e.pkuhub.cn/course/00112650", "material_ids": ["plib:1560", "plib:1896", "plib:2034"]}
+{"course_id": "00331900", "name": "概率与数理统计", "source_course_url": "https://e.pkuhub.cn/course/00331900", "material_ids": ["plib:1562", "plib:1564", "plib:1684", "plib:1693", "plib:1696", "plib:2053", "plib:2089", "plib:2125"]}
+{"course_id": "04835080", "name": "多智能体基础", "source_course_url": "https://e.pkuhub.cn/course/04835080", "material_ids": ["plib:1565", "plib:1964", "plib:922", "plib:929"]}
+{"course_id": "02431420", "name": "俄罗斯政治与外交", "source_course_url": "https://e.pkuhub.cn/course/02431420", "material_ids": ["plib:1567"]}
+{"course_id": "03835967", "name": "医学英语", "source_course_url": "https://e.pkuhub.cn/course/03835967", "material_ids": ["plib:1568", "plib:1935"]}
+{"course_id": "04834020", "name": "具身智能导论", "source_course_url": "https://e.pkuhub.cn/course/04834020", "material_ids": ["plib:1577", "plib:1963", "plib:56"]}
+{"course_id": "89230142", "name": "生物分子与生物分析技术", "source_course_url": "https://e.pkuhub.cn/course/89230142", "material_ids": ["plib:1578"]}
+{"course_id": null, "name": "实验动物学", "source_course_url": "https://e.pkuhub.cn/course/2140", "material_ids": ["plib:1580", "plib:1581", "plib:1582", "plib:1583"]}
+{"course_id": null, "name": "药用拉丁文", "source_course_url": "https://e.pkuhub.cn/course/2141", "material_ids": ["plib:1584", "plib:1601"]}
+{"course_id": "02030130", "name": "汉语音韵学", "source_course_url": "https://e.pkuhub.cn/course/02030130", "material_ids": ["plib:1590"]}
+{"course_id": "00331502", "name": "数学分析 (二)", "source_course_url": "https://e.pkuhub.cn/course/00331502", "material_ids": ["plib:1591", "plib:1592", "plib:1762", "plib:1765", "plib:1979", "plib:1981", "plib:230", "plib:231", "plib:232", "plib:233", "plib:234", "plib:235", "plib:236", "plib:237", "plib:238", "plib:547", "plib:736", "plib:739"]}
+{"course_id": "01034530", "name": "中级有机化学", "source_course_url": "https://e.pkuhub.cn/course/01034530", "material_ids": ["plib:1593"]}
+{"course_id": "00133090", "name": "应用随机过程", "source_course_url": "https://e.pkuhub.cn/course/00133090", "material_ids": ["plib:1594", "plib:1670", "plib:1672", "plib:1681", "plib:2059", "plib:2161", "plib:442"]}
+{"course_id": "04030003", "name": "科学社会主义", "source_course_url": "https://e.pkuhub.cn/course/04030003", "material_ids": ["plib:1596", "plib:1691"]}
+{"course_id": "04130090", "name": "篮球", "source_course_url": "https://e.pkuhub.cn/course/04130090", "material_ids": ["plib:1597"]}
+{"course_id": "01233571", "name": "太阳系中的科学", "source_course_url": "https://e.pkuhub.cn/course/01233571", "material_ids": ["plib:1599"]}
+{"course_id": null, "name": "细胞与分子生物学", "source_course_url": "https://e.pkuhub.cn/course/2146", "material_ids": ["plib:1602", "plib:1603", "plib:1604", "plib:1605"]}
+{"course_id": "89230055", "name": "仪器分析", "source_course_url": "https://e.pkuhub.cn/course/89230055", "material_ids": ["plib:1610"]}
+{"course_id": "00334500", "name": "并行程序设计", "source_course_url": "https://e.pkuhub.cn/course/00334500", "material_ids": ["plib:1611"]}
+{"course_id": "02535320", "name": "应用时间序列分析", "source_course_url": "https://e.pkuhub.cn/course/02535320", "material_ids": ["plib:1612"]}
+{"course_id": "03530370", "name": "东南亚文化", "source_course_url": "https://e.pkuhub.cn/course/03530370", "material_ids": ["plib:1613"]}
+{"course_id": "00100893", "name": "多复变函数论选讲", "source_course_url": "https://e.pkuhub.cn/course/00100893", "material_ids": ["plib:1614"]}
+{"course_id": "03131960", "name": "身份政治", "source_course_url": "https://e.pkuhub.cn/course/03131960", "material_ids": ["plib:1615"]}
+{"course_id": "02332214", "name": "西方政治思想（中世纪）", "source_course_url": "https://e.pkuhub.cn/course/02332214", "material_ids": ["plib:1619"]}
+{"course_id": "01231660", "name": "地球化学", "source_course_url": "https://e.pkuhub.cn/course/01231660", "material_ids": ["plib:1621", "plib:1671", "plib:182", "plib:567"]}
+{"course_id": "00130410", "name": "常微分方程定性理论", "source_course_url": "https://e.pkuhub.cn/course/00130410", "material_ids": ["plib:1623", "plib:1624", "plib:2036"]}
+{"course_id": "00430171", "name": "人类生存发展与核科学", "source_course_url": "https://e.pkuhub.cn/course/00430171", "material_ids": ["plib:1627", "plib:596", "plib:597", "plib:598"]}
+{"course_id": "04831210", "name": "信息论", "source_course_url": "https://e.pkuhub.cn/course/04831210", "material_ids": ["plib:1628", "plib:1677", "plib:1679", "plib:1688", "plib:1861", "plib:2116", "plib:41", "plib:658"]}
+{"course_id": "06239170", "name": "人工智能管理学", "source_course_url": "https://e.pkuhub.cn/course/06239170", "material_ids": ["plib:1630"]}
+{"course_id": "02430150", "name": "中国政治概论", "source_course_url": "https://e.pkuhub.cn/course/02430150", "material_ids": ["plib:1631", "plib:201", "plib:204", "plib:493", "plib:558", "plib:978"]}
+{"course_id": null, "name": "国际经济", "source_course_url": "https://e.pkuhub.cn/course/E2800160", "material_ids": ["plib:1646"]}
+{"course_id": "02839440", "name": "机器学习与人工智能", "source_course_url": "https://e.pkuhub.cn/course/02839440", "material_ids": ["plib:1648", "plib:256", "plib:257", "plib:258", "plib:305"]}
+{"course_id": "00432249", "name": "流体力学", "source_course_url": "https://e.pkuhub.cn/course/00432249", "material_ids": ["plib:1652"]}
+{"course_id": "02030040", "name": "中国现代文学史", "source_course_url": "https://e.pkuhub.cn/course/02030040", "material_ids": ["plib:1653", "plib:1881", "plib:1882", "plib:1913", "plib:865"]}
+{"course_id": "00334441", "name": "计算固体力学I", "source_course_url": "https://e.pkuhub.cn/course/00334441", "material_ids": ["plib:1660", "plib:1661", "plib:1662"]}
+{"course_id": "06239171", "name": "习近平经济思想概论", "source_course_url": "https://e.pkuhub.cn/course/06239171", "material_ids": ["plib:1667", "plib:1752"]}
+{"course_id": "02130011", "name": "中国古代史 (上)", "source_course_url": "https://e.pkuhub.cn/course/02130011", "material_ids": ["plib:1673"]}
+{"course_id": "04834490", "name": "操作系统（实验班）", "source_course_url": "https://e.pkuhub.cn/course/04834490", "material_ids": ["plib:1676", "plib:1678", "plib:1994", "plib:1995", "plib:819"]}
+{"course_id": "00137170", "name": "机器学习基础", "source_course_url": "https://e.pkuhub.cn/course/00137170", "material_ids": ["plib:1685"]}
+{"course_id": "00332300", "name": "工程流体力学", "source_course_url": "https://e.pkuhub.cn/course/00332300", "material_ids": ["plib:1686", "plib:1735", "plib:1736"]}
+{"course_id": "01231943", "name": "地球与行星构造", "source_course_url": "https://e.pkuhub.cn/course/01231943", "material_ids": ["plib:1687", "plib:568", "plib:584", "plib:590", "plib:639"]}
+{"course_id": "00136890", "name": "基础代数几何", "source_course_url": "https://e.pkuhub.cn/course/00136890", "material_ids": ["plib:1695", "plib:728"]}
+{"course_id": "04833410", "name": "凸分析与优化方法", "source_course_url": "https://e.pkuhub.cn/course/04833410", "material_ids": ["plib:1700", "plib:1923"]}
+{"course_id": "04835130", "name": "软件科学基础", "source_course_url": "https://e.pkuhub.cn/course/04835130", "material_ids": ["plib:1701"]}
+{"course_id": "23200033", "name": "材料工程基础", "source_course_url": "https://e.pkuhub.cn/course/23200033", "material_ids": ["plib:1702"]}
+{"course_id": "02133651", "name": "拉丁美洲史", "source_course_url": "https://e.pkuhub.cn/course/02133651", "material_ids": ["plib:1705"]}
+{"course_id": "01630020", "name": "CNS解剖", "source_course_url": "https://e.pkuhub.cn/course/01630020", "material_ids": ["plib:1707", "plib:1722", "plib:268"]}
+{"course_id": "00332281", "name": "流体力学(上)", "source_course_url": "https://e.pkuhub.cn/course/00332281", "material_ids": ["plib:1716"]}
+{"course_id": "01630708", "name": "心理统计（2）", "source_course_url": "https://e.pkuhub.cn/course/01630708", "material_ids": ["plib:1723", "plib:202", "plib:216", "plib:410"]}
+{"course_id": "04835480", "name": "大规模语言模型与自然语言生成", "source_course_url": "https://e.pkuhub.cn/course/04835480", "material_ids": ["plib:1724"]}
+{"course_id": "03130020", "name": "国外社会学学说（下）", "source_course_url": "https://e.pkuhub.cn/course/03130020", "material_ids": ["plib:1725", "plib:1838", "plib:754"]}
+{"course_id": "01231948", "name": "行星物质科学(二)", "source_course_url": "https://e.pkuhub.cn/course/01231948", "material_ids": ["plib:1726"]}
+{"course_id": "00130190", "name": "微分流形", "source_course_url": "https://e.pkuhub.cn/course/00130190", "material_ids": ["plib:1727"]}
+{"course_id": "01232060", "name": "天体生物学", "source_course_url": "https://e.pkuhub.cn/course/01232060", "material_ids": ["plib:1728"]}
+{"course_id": "01231820", "name": "地球生物学概论", "source_course_url": "https://e.pkuhub.cn/course/01231820", "material_ids": ["plib:1729"]}
+{"course_id": "01232000", "name": "变质作用导论", "source_course_url": "https://e.pkuhub.cn/course/01232000", "material_ids": ["plib:1730"]}
+{"course_id": "01231944", "name": "行星表面过程", "source_course_url": "https://e.pkuhub.cn/course/01231944", "material_ids": ["plib:1739", "plib:711", "plib:725", "plib:729", "plib:730"]}
+{"course_id": "02130102", "name": "中国历史文选(下)", "source_course_url": "https://e.pkuhub.cn/course/02130102", "material_ids": ["plib:1746"]}
+{"course_id": "01139580", "name": "发育生物学", "source_course_url": "https://e.pkuhub.cn/course/01139580", "material_ids": ["plib:1750"]}
+{"course_id": "04030042", "name": "中苏关系史", "source_course_url": "https://e.pkuhub.cn/course/04030042", "material_ids": ["plib:1753"]}
+{"course_id": "00331901", "name": "概率论", "source_course_url": "https://e.pkuhub.cn/course/00331901", "material_ids": ["plib:1754"]}
+{"course_id": "02806120", "name": "随机分析与应用", "source_course_url": "https://e.pkuhub.cn/course/02806120", "material_ids": ["plib:1757", "plib:1862", "plib:808", "plib:809", "plib:810"]}
+{"course_id": "00332241", "name": "数学物理方法(上)", "source_course_url": "https://e.pkuhub.cn/course/00332241", "material_ids": ["plib:1770"]}
+{"course_id": "06239125", "name": "真实世界的经济学", "source_course_url": "https://e.pkuhub.cn/course/06239125", "material_ids": ["plib:1771", "plib:1773"]}
+{"course_id": "04834770", "name": "数值分析", "source_course_url": "https://e.pkuhub.cn/course/04834770", "material_ids": ["plib:1776", "plib:2035", "plib:859"]}
+{"course_id": "00431172", "name": "光学", "source_course_url": "https://e.pkuhub.cn/course/00431172", "material_ids": ["plib:1779", "plib:1780", "plib:464", "plib:666", "plib:947"]}
+{"course_id": "00431142", "name": "热学", "source_course_url": "https://e.pkuhub.cn/course/00431142", "material_ids": ["plib:1781", "plib:1782", "plib:2024"]}
+{"course_id": "00432150", "name": "量子力学 (A)", "source_course_url": "https://e.pkuhub.cn/course/00432150", "material_ids": ["plib:1785", "plib:1786", "plib:1843", "plib:1850"]}
+{"course_id": "00431650", "name": "平衡态统计物理", "source_course_url": "https://e.pkuhub.cn/course/00431650", "material_ids": ["plib:1787", "plib:1788", "plib:415", "plib:957"]}
+{"course_id": "00430011", "name": "计算物理学（A）", "source_course_url": "https://e.pkuhub.cn/course/00430011", "material_ids": ["plib:1793"]}
+{"course_id": "00430132", "name": "现代电子电路基础及实验 (一)", "source_course_url": "https://e.pkuhub.cn/course/00430132", "material_ids": ["plib:1794"]}
+{"course_id": "01138540", "name": "分子生物学", "source_course_url": "https://e.pkuhub.cn/course/01138540", "material_ids": ["plib:1795", "plib:1796", "plib:1892"]}
+{"course_id": "01130780", "name": "生物进化论", "source_course_url": "https://e.pkuhub.cn/course/01130780", "material_ids": ["plib:1798"]}
+{"course_id": "01139600", "name": "微生物学", "source_course_url": "https://e.pkuhub.cn/course/01139600", "material_ids": ["plib:1799"]}
+{"course_id": "01130151", "name": "细胞生物学", "source_course_url": "https://e.pkuhub.cn/course/01130151", "material_ids": ["plib:1800", "plib:591"]}
+{"course_id": "01130201", "name": "遗传学（B）", "source_course_url": "https://e.pkuhub.cn/course/01130201", "material_ids": ["plib:1801", "plib:1802", "plib:1997"]}
+{"course_id": "01131040", "name": "植物生物学", "source_course_url": "https://e.pkuhub.cn/course/01131040", "material_ids": ["plib:1803"]}
+{"course_id": "00410644", "name": "非线性物理专题", "source_course_url": "https://e.pkuhub.cn/course/00410644", "material_ids": ["plib:1804"]}
+{"course_id": "30300951", "name": "系统与计算神经科学", "source_course_url": "https://e.pkuhub.cn/course/30300951", "material_ids": ["plib:1806"]}
+{"course_id": "00433327", "name": "近代物理实验 (I)", "source_course_url": "https://e.pkuhub.cn/course/00433327", "material_ids": ["plib:1807", "plib:1808"]}
+{"course_id": null, "name": "精神病学", "source_course_url": "https://e.pkuhub.cn/course/2164", "material_ids": ["plib:1812"]}
+{"course_id": "00136020", "name": "组合数学", "source_course_url": "https://e.pkuhub.cn/course/00136020", "material_ids": ["plib:1814"]}
+{"course_id": "04332710", "name": "西方美术史", "source_course_url": "https://e.pkuhub.cn/course/04332710", "material_ids": ["plib:1818"]}
+{"course_id": "04130100", "name": "排球", "source_course_url": "https://e.pkuhub.cn/course/04130100", "material_ids": ["plib:1820"]}
+{"course_id": "01032630", "name": "物理化学 (B)", "source_course_url": "https://e.pkuhub.cn/course/01032630", "material_ids": ["plib:1824", "plib:587"]}
+{"course_id": "03536991", "name": "印度研究专题", "source_course_url": "https://e.pkuhub.cn/course/03536991", "material_ids": ["plib:1828"]}
+{"course_id": "02030031", "name": "中国古代文学史 (一)", "source_course_url": "https://e.pkuhub.cn/course/02030031", "material_ids": ["plib:1832", "plib:1879", "plib:1880"]}
+{"course_id": "02431761", "name": "国际政治思想史", "source_course_url": "https://e.pkuhub.cn/course/02431761", "material_ids": ["plib:1835"]}
+{"course_id": "00332460", "name": "连续介质力学基础", "source_course_url": "https://e.pkuhub.cn/course/00332460", "material_ids": ["plib:1836"]}
+{"course_id": "03835260", "name": "英语名著与电影", "source_course_url": "https://e.pkuhub.cn/course/03835260", "material_ids": ["plib:1837", "plib:675", "plib:727", "plib:931"]}
+{"course_id": "02532250", "name": "数理经济学", "source_course_url": "https://e.pkuhub.cn/course/02532250", "material_ids": ["plib:1839", "plib:1840", "plib:1841", "plib:1842"]}
+{"course_id": "00432297", "name": "实验物理中的统计方法", "source_course_url": "https://e.pkuhub.cn/course/00432297", "material_ids": ["plib:1845", "plib:1993"]}
+{"course_id": "03835551", "name": "高级英语听说", "source_course_url": "https://e.pkuhub.cn/course/03835551", "material_ids": ["plib:1846"]}
+{"course_id": "00432108", "name": "数学物理方法 (上)", "source_course_url": "https://e.pkuhub.cn/course/00432108", "material_ids": ["plib:1848", "plib:2150"]}
+{"course_id": "03835987", "name": "英美短篇小说文本分析与鉴赏", "source_course_url": "https://e.pkuhub.cn/course/03835987", "material_ids": ["plib:1853"]}
+{"course_id": "03633611", "name": "公共西班牙语（一）", "source_course_url": "https://e.pkuhub.cn/course/03633611", "material_ids": ["plib:1855"]}
+{"course_id": null, "name": "内分泌系统", "source_course_url": "https://e.pkuhub.cn/course/2166", "material_ids": ["plib:1856"]}
+{"course_id": "00133110", "name": "应用回归分析", "source_course_url": "https://e.pkuhub.cn/course/00133110", "material_ids": ["plib:1858"]}
+{"course_id": "01630090", "name": "变态心理学", "source_course_url": "https://e.pkuhub.cn/course/01630090", "material_ids": ["plib:1859", "plib:1864", "plib:276"]}
+{"course_id": "02839070", "name": "量化营销模型", "source_course_url": "https://e.pkuhub.cn/course/02839070", "material_ids": ["plib:1860"]}
+{"course_id": "01630047", "name": "社会心理学", "source_course_url": "https://e.pkuhub.cn/course/01630047", "material_ids": ["plib:1863", "plib:269", "plib:870"]}
+{"course_id": "06239098", "name": "国际贸易", "source_course_url": "https://e.pkuhub.cn/course/06239098", "material_ids": ["plib:1870", "plib:291", "plib:580"]}
+{"course_id": "03532266", "name": "公共中级日语", "source_course_url": "https://e.pkuhub.cn/course/03532266", "material_ids": ["plib:1871"]}
+{"course_id": "01235240", "name": "地理信息系统原理", "source_course_url": "https://e.pkuhub.cn/course/01235240", "material_ids": ["plib:1872"]}
+{"course_id": "04832240", "name": "并行与分布式计算导论", "source_course_url": "https://e.pkuhub.cn/course/04832240", "material_ids": ["plib:1873", "plib:792", "plib:816"]}
+{"course_id": "00331880", "name": "高等代数", "source_course_url": "https://e.pkuhub.cn/course/00331880", "material_ids": ["plib:1878", "plib:1977", "plib:1982", "plib:217", "plib:218", "plib:605", "plib:740"]}
+{"course_id": "04833440", "name": "计算理论导论", "source_course_url": "https://e.pkuhub.cn/course/04833440", "material_ids": ["plib:1890", "plib:1907", "plib:692", "plib:849", "plib:98"]}
+{"course_id": "02230890", "name": "外国建筑史", "source_course_url": "https://e.pkuhub.cn/course/02230890", "material_ids": ["plib:1893", "plib:1894"]}
+{"course_id": "02530060", "name": "微观经济学", "source_course_url": "https://e.pkuhub.cn/course/02530060", "material_ids": ["plib:1897"]}
+{"course_id": "02534520", "name": "财政学", "source_course_url": "https://e.pkuhub.cn/course/02534520", "material_ids": ["plib:1898"]}
+{"course_id": "03232080", "name": "日本经济", "source_course_url": "https://e.pkuhub.cn/course/03232080", "material_ids": ["plib:1900", "plib:903", "plib:904"]}
+{"course_id": "06239167", "name": "数理经济学", "source_course_url": "https://e.pkuhub.cn/course/06239167", "material_ids": ["plib:1902", "plib:1922", "plib:58", "plib:585"]}
+{"course_id": "06239137", "name": "博弈论", "source_course_url": "https://e.pkuhub.cn/course/06239137", "material_ids": ["plib:1903", "plib:95"]}
+{"course_id": null, "name": "科学思维与日常生活", "source_course_url": "https://e.pkuhub.cn/course/2170", "material_ids": ["plib:1909"]}
+{"course_id": "02133641", "name": "欧洲史", "source_course_url": "https://e.pkuhub.cn/course/02133641", "material_ids": ["plib:1914"]}
+{"course_id": null, "name": "泌尿系统", "source_course_url": "https://e.pkuhub.cn/course/2171", "material_ids": ["plib:1915"]}
+{"course_id": null, "name": "马克思主义基本原理", "source_course_url": "https://e.pkuhub.cn/course/1866", "material_ids": ["plib:192", "plib:194"]}
+{"course_id": "06239115", "name": "公共财政学", "source_course_url": "https://e.pkuhub.cn/course/06239115", "material_ids": ["plib:1924"]}
+{"course_id": "03033770", "name": "信息存储与检索", "source_course_url": "https://e.pkuhub.cn/course/03033770", "material_ids": ["plib:1927"]}
+{"course_id": "03033550", "name": "人机交互与用户体验", "source_course_url": "https://e.pkuhub.cn/course/03033550", "material_ids": ["plib:1928"]}
+{"course_id": "03030010", "name": "图书馆学概论", "source_course_url": "https://e.pkuhub.cn/course/03030010", "material_ids": ["plib:1929"]}
+{"course_id": "03033850", "name": "应用量化分析", "source_course_url": "https://e.pkuhub.cn/course/03033850", "material_ids": ["plib:1930"]}
+{"course_id": "30340107", "name": "听觉文化与世界文明", "source_course_url": "https://e.pkuhub.cn/course/30340107", "material_ids": ["plib:1931", "plib:263"]}
+{"course_id": "03100130", "name": "国外社会学学说（上）", "source_course_url": "https://e.pkuhub.cn/course/03100130", "material_ids": ["plib:1942"]}
+{"course_id": "30300976", "name": "遗传学（英文）", "source_course_url": "https://e.pkuhub.cn/course/30300976", "material_ids": ["plib:1943"]}
+{"course_id": "01138526", "name": "冷冻电镜三维重构技术", "source_course_url": "https://e.pkuhub.cn/course/01138526", "material_ids": ["plib:1944"]}
+{"course_id": "00334260", "name": "机器人学概论", "source_course_url": "https://e.pkuhub.cn/course/00334260", "material_ids": ["plib:1945"]}
+{"course_id": "02433200", "name": "伊斯兰与世界政治", "source_course_url": "https://e.pkuhub.cn/course/02433200", "material_ids": ["plib:1947", "plib:1949"]}
+{"course_id": null, "name": "习近平新时代中国特色社会主义思想概论", "source_course_url": "https://e.pkuhub.cn/course/1867", "material_ids": ["plib:195"]}
+{"course_id": null, "name": "药物分析", "source_course_url": "https://e.pkuhub.cn/course/2175", "material_ids": ["plib:1952"]}
+{"course_id": "89230047", "name": "药物化学", "source_course_url": "https://e.pkuhub.cn/course/89230047", "material_ids": ["plib:1953"]}
+{"course_id": "04834680", "name": "微纳机电系统", "source_course_url": "https://e.pkuhub.cn/course/04834680", "material_ids": ["plib:1955"]}
+{"course_id": "03631990", "name": "速成法语（零起点）", "source_course_url": "https://e.pkuhub.cn/course/03631990", "material_ids": ["plib:1956", "plib:911", "plib:916"]}
+{"course_id": null, "name": "波谱解析", "source_course_url": "https://e.pkuhub.cn/course/1928", "material_ids": ["plib:1957", "plib:1959", "plib:1960", "plib:1967"]}
+{"course_id": "04835060", "name": "人工智能中的数学", "source_course_url": "https://e.pkuhub.cn/course/04835060", "material_ids": ["plib:196", "plib:197", "plib:2065", "plib:2076", "plib:2094"]}
+{"course_id": "02335200", "name": "庄子哲学", "source_course_url": "https://e.pkuhub.cn/course/02335200", "material_ids": ["plib:1973"]}
+{"course_id": "04835240", "name": "软件设计实践", "source_course_url": "https://e.pkuhub.cn/course/04835240", "material_ids": ["plib:1980", "plib:2029", "plib:482", "plib:687", "plib:714"]}
+{"course_id": "02431910", "name": "国际关系与东亚安全", "source_course_url": "https://e.pkuhub.cn/course/02431910", "material_ids": ["plib:1984"]}
+{"course_id": "00132361", "name": "数学分析I(实验班)", "source_course_url": "https://e.pkuhub.cn/course/00132361", "material_ids": ["plib:1987", "plib:2019", "plib:67", "plib:68", "plib:745", "plib:746"]}
+{"course_id": null, "name": "临床综合技能（二）", "source_course_url": "https://e.pkuhub.cn/course/2184", "material_ids": ["plib:1998", "plib:1999"]}
+{"course_id": "02333371", "name": "政治哲学", "source_course_url": "https://e.pkuhub.cn/course/02333371", "material_ids": ["plib:200", "plib:2126"]}
+{"course_id": "02432150", "name": "美国政治与公共政策", "source_course_url": "https://e.pkuhub.cn/course/02432150", "material_ids": ["plib:2001"]}
+{"course_id": "04031000", "name": "社会发展理论", "source_course_url": "https://e.pkuhub.cn/course/04031000", "material_ids": ["plib:2002", "plib:439"]}
+{"course_id": "00137975", "name": "音乐与数学", "source_course_url": "https://e.pkuhub.cn/course/00137975", "material_ids": ["plib:2006", "plib:262", "plib:481", "plib:514", "plib:905"]}
+{"course_id": "02132650", "name": "苏联史专题", "source_course_url": "https://e.pkuhub.cn/course/02132650", "material_ids": ["plib:2009"]}
+{"course_id": "00539410", "name": "太空探索", "source_course_url": "https://e.pkuhub.cn/course/00539410", "material_ids": ["plib:2011", "plib:607"]}
+{"course_id": "03532021", "name": "基础日语 (一)", "source_course_url": "https://e.pkuhub.cn/course/03532021", "material_ids": ["plib:2012"]}
+{"course_id": "02838500", "name": "组织与管理", "source_course_url": "https://e.pkuhub.cn/course/02838500", "material_ids": ["plib:2014", "plib:306", "plib:551"]}
+{"course_id": "02839400", "name": "营销研究方法", "source_course_url": "https://e.pkuhub.cn/course/02839400", "material_ids": ["plib:2015", "plib:2016"]}
+{"course_id": "00132362", "name": "数学分析II(实验班)", "source_course_url": "https://e.pkuhub.cn/course/00132362", "material_ids": ["plib:2020", "plib:626", "plib:65", "plib:66", "plib:815"]}
+{"course_id": "04835120", "name": "自然语言处理基础", "source_course_url": "https://e.pkuhub.cn/course/04835120", "material_ids": ["plib:2026", "plib:918"]}
+{"course_id": "04835200", "name": "几何计算前沿", "source_course_url": "https://e.pkuhub.cn/course/04835200", "material_ids": ["plib:2027"]}
+{"course_id": "02430091", "name": "国际关系史（上）", "source_course_url": "https://e.pkuhub.cn/course/02430091", "material_ids": ["plib:203", "plib:330", "plib:491", "plib:559", "plib:562"]}
+{"course_id": "01630752", "name": "决策的认知神经计算", "source_course_url": "https://e.pkuhub.cn/course/01630752", "material_ids": ["plib:2030"]}
+{"course_id": "01630712", "name": "运动控制研究专题", "source_course_url": "https://e.pkuhub.cn/course/01630712", "material_ids": ["plib:2031"]}
+{"course_id": null, "name": "力学b", "source_course_url": "https://e.pkuhub.cn/course/7725", "material_ids": ["plib:2038"]}
+{"course_id": "00130630", "name": "最优化方法", "source_course_url": "https://e.pkuhub.cn/course/00130630", "material_ids": ["plib:2041"]}
+{"course_id": null, "name": "风湿病学", "source_course_url": "https://e.pkuhub.cn/course/2197", "material_ids": ["plib:2046", "plib:2047"]}
+{"course_id": "02133181", "name": "基础古希腊语（1）", "source_course_url": "https://e.pkuhub.cn/course/02133181", "material_ids": ["plib:2057"]}
+{"course_id": "03835978", "name": "美国英语语音与听说词汇", "source_course_url": "https://e.pkuhub.cn/course/03835978", "material_ids": ["plib:2058"]}
+{"course_id": "00102892", "name": "统计学习", "source_course_url": "https://e.pkuhub.cn/course/00102892", "material_ids": ["plib:2061"]}
+{"course_id": "04834660", "name": "电路、信号与系统", "source_course_url": "https://e.pkuhub.cn/course/04834660", "material_ids": ["plib:2062", "plib:2063", "plib:2087", "plib:2153"]}
+{"course_id": "04832640", "name": "数学物理方法", "source_course_url": "https://e.pkuhub.cn/course/04832640", "material_ids": ["plib:207", "plib:982"]}
+{"course_id": "06239101", "name": "货币银行学", "source_course_url": "https://e.pkuhub.cn/course/06239101", "material_ids": ["plib:208"]}
+{"course_id": "00130730", "name": "数理逻辑", "source_course_url": "https://e.pkuhub.cn/course/00130730", "material_ids": ["plib:2083"]}
+{"course_id": "01630757", "name": "认知心理学", "source_course_url": "https://e.pkuhub.cn/course/01630757", "material_ids": ["plib:2088"]}
+{"course_id": "01139380", "name": "普通生物学(B)", "source_course_url": "https://e.pkuhub.cn/course/01139380", "material_ids": ["plib:209", "plib:769"]}
+{"course_id": "04830260", "name": "理论计算机科学基础", "source_course_url": "https://e.pkuhub.cn/course/04830260", "material_ids": ["plib:2091", "plib:2092"]}
+{"course_id": "00132381", "name": "几何学I(实验班)", "source_course_url": "https://e.pkuhub.cn/course/00132381", "material_ids": ["plib:2095", "plib:2118"]}
+{"course_id": "04830290", "name": "面向对象技术引论", "source_course_url": "https://e.pkuhub.cn/course/04830290", "material_ids": ["plib:2101"]}
+{"course_id": null, "name": "同调论与示性类", "source_course_url": "https://e.pkuhub.cn/course/7724", "material_ids": ["plib:2106"]}
+{"course_id": "00432199", "name": "理论力学(B)", "source_course_url": "https://e.pkuhub.cn/course/00432199", "material_ids": ["plib:211", "plib:651"]}
+{"course_id": null, "name": "近现代物理导论（上）", "source_course_url": "https://e.pkuhub.cn/course/7727", "material_ids": ["plib:2143", "plib:2144", "plib:2145"]}
+{"course_id": "00432109", "name": "数学物理方法 (下)", "source_course_url": "https://e.pkuhub.cn/course/00432109", "material_ids": ["plib:2152"]}
+{"course_id": "00432247", "name": "大气物理学基础", "source_course_url": "https://e.pkuhub.cn/course/00432247", "material_ids": ["plib:2154", "plib:2155"]}
+{"course_id": "04831300", "name": "图像处理", "source_course_url": "https://e.pkuhub.cn/course/04831300", "material_ids": ["plib:2160"]}
+{"course_id": "06239147", "name": "中级微观经济学（荣誉课）", "source_course_url": "https://e.pkuhub.cn/course/06239147", "material_ids": ["plib:2164"]}
+{"course_id": "00137290", "name": "高维概率论", "source_course_url": "https://e.pkuhub.cn/course/00137290", "material_ids": ["plib:2167", "plib:2168"]}
+{"course_id": "01030810", "name": "有机化学 (B)", "source_course_url": "https://e.pkuhub.cn/course/01030810", "material_ids": ["plib:2170", "plib:588"]}
+{"course_id": "04835400", "name": "自然语言处理", "source_course_url": "https://e.pkuhub.cn/course/04835400", "material_ids": ["plib:2175"]}
+{"course_id": "01034880", "name": "普通化学（B）", "source_course_url": "https://e.pkuhub.cn/course/01034880", "material_ids": ["plib:228", "plib:438", "plib:779"]}
+{"course_id": "00333900", "name": "热力学与统计力学导论", "source_course_url": "https://e.pkuhub.cn/course/00333900", "material_ids": ["plib:239", "plib:240"]}
+{"course_id": "02430010", "name": "国际政治概论", "source_course_url": "https://e.pkuhub.cn/course/02430010", "material_ids": ["plib:241", "plib:242", "plib:243", "plib:492", "plib:557"]}
+{"course_id": null, "name": "英语精读（三）", "source_course_url": "https://e.pkuhub.cn/course/1879", "material_ids": ["plib:244"]}
+{"course_id": null, "name": "趣味语言学", "source_course_url": "https://e.pkuhub.cn/course/1880", "material_ids": ["plib:246"]}
+{"course_id": null, "name": "实用英语：从听说到演讲", "source_course_url": "https://e.pkuhub.cn/course/1884", "material_ids": ["plib:259"]}
+{"course_id": "03531047", "name": "公共意大利语（一）", "source_course_url": "https://e.pkuhub.cn/course/03531047", "material_ids": ["plib:260"]}
+{"course_id": "03835780", "name": "批判性思维与学术写作", "source_course_url": "https://e.pkuhub.cn/course/03835780", "material_ids": ["plib:261"]}
+{"course_id": "01630735", "name": "生理学", "source_course_url": "https://e.pkuhub.cn/course/01630735", "material_ids": ["plib:267"]}
+{"course_id": "01630610", "name": "心理学研究方法-Matlab", "source_course_url": "https://e.pkuhub.cn/course/01630610", "material_ids": ["plib:271", "plib:447"]}
+{"course_id": "01630570", "name": "感觉与知觉", "source_course_url": "https://e.pkuhub.cn/course/01630570", "material_ids": ["plib:274"]}
+{"course_id": "01635010", "name": "大学生健康教育", "source_course_url": "https://e.pkuhub.cn/course/01635010", "material_ids": ["plib:277"]}
+{"course_id": "01630748", "name": "学生心理健康", "source_course_url": "https://e.pkuhub.cn/course/01630748", "material_ids": ["plib:278", "plib:440"]}
+{"course_id": "12634140", "name": "经济地理学", "source_course_url": "https://e.pkuhub.cn/course/12634140", "material_ids": ["plib:279"]}
+{"course_id": null, "name": "微分流形与拓扑（实验班）", "source_course_url": "https://e.pkuhub.cn/course/1889", "material_ids": ["plib:281"]}
+{"course_id": "06239139", "name": "量化金融专题", "source_course_url": "https://e.pkuhub.cn/course/06239139", "material_ids": ["plib:284", "plib:938", "plib:949"]}
+{"course_id": "30301089", "name": "Matlab与科学计算", "source_course_url": "https://e.pkuhub.cn/course/30301089", "material_ids": ["plib:292"]}
+{"course_id": "02839410", "name": "运筹优化与最优决策", "source_course_url": "https://e.pkuhub.cn/course/02839410", "material_ids": ["plib:299", "plib:300", "plib:301"]}
+{"course_id": "02830140", "name": "社会心理学", "source_course_url": "https://e.pkuhub.cn/course/02830140", "material_ids": ["plib:303", "plib:304", "plib:423", "plib:834", "plib:835"]}
+{"course_id": "02812980", "name": "商务时间序列分析", "source_course_url": "https://e.pkuhub.cn/course/02812980", "material_ids": ["plib:308"]}
+{"course_id": "02837170", "name": "策略与博弈", "source_course_url": "https://e.pkuhub.cn/course/02837170", "material_ids": ["plib:309", "plib:310", "plib:311", "plib:312", "plib:313"]}
+{"course_id": "02831520", "name": "会计学", "source_course_url": "https://e.pkuhub.cn/course/02831520", "material_ids": ["plib:315", "plib:316", "plib:317", "plib:318"]}
+{"course_id": "03033400", "name": "信息资源管理基础", "source_course_url": "https://e.pkuhub.cn/course/03033400", "material_ids": ["plib:322", "plib:541"]}
+{"course_id": "03033740", "name": "信息行为导论", "source_course_url": "https://e.pkuhub.cn/course/03033740", "material_ids": ["plib:323"]}
+{"course_id": "04130550", "name": "国际象棋", "source_course_url": "https://e.pkuhub.cn/course/04130550", "material_ids": ["plib:393", "plib:543"]}
+{"course_id": "00130310", "name": "线性代数 (C)", "source_course_url": "https://e.pkuhub.cn/course/00130310", "material_ids": ["plib:401", "plib:402", "plib:403", "plib:404", "plib:405", "plib:406", "plib:407", "plib:408"]}
+{"course_id": "02812930", "name": "数据科学的Python基础", "source_course_url": "https://e.pkuhub.cn/course/02812930", "material_ids": ["plib:416"]}
+{"course_id": null, "name": "外语考试（四六级与托福）", "source_course_url": "https://e.pkuhub.cn/course/1912", "material_ids": ["plib:458", "plib:473", "plib:797"]}
+{"course_id": "00410340", "name": "高等量子力学", "source_course_url": "https://e.pkuhub.cn/course/00410340", "material_ids": ["plib:468"]}
+{"course_id": null, "name": "高层次芯片设计", "source_course_url": "https://e.pkuhub.cn/course/1921", "material_ids": ["plib:495", "plib:496"]}
+{"course_id": "02430092", "name": "国际关系史（下）", "source_course_url": "https://e.pkuhub.cn/course/02430092", "material_ids": ["plib:499", "plib:846"]}
+{"course_id": "04833790", "name": "电子学基础实验", "source_course_url": "https://e.pkuhub.cn/course/04833790", "material_ids": ["plib:500", "plib:501", "plib:502"]}
+{"course_id": "04834610", "name": "数字电路与系统设计", "source_course_url": "https://e.pkuhub.cn/course/04834610", "material_ids": ["plib:504", "plib:505", "plib:508", "plib:509", "plib:520"]}
+{"course_id": "02831110", "name": "经济学", "source_course_url": "https://e.pkuhub.cn/course/02831110", "material_ids": ["plib:540"]}
+{"course_id": "04834670", "name": "集成电路器件", "source_course_url": "https://e.pkuhub.cn/course/04834670", "material_ids": ["plib:554", "plib:555", "plib:913"]}
+{"course_id": "04834470", "name": "计算概论（C）", "source_course_url": "https://e.pkuhub.cn/course/04834470", "material_ids": ["plib:560", "plib:987"]}
+{"course_id": "02430041", "name": "政治学原理", "source_course_url": "https://e.pkuhub.cn/course/02430041", "material_ids": ["plib:561"]}
+{"course_id": "01231860", "name": "海洋环境和动力学", "source_course_url": "https://e.pkuhub.cn/course/01231860", "material_ids": ["plib:570", "plib:571", "plib:572"]}
+{"course_id": "06239156", "name": "社会与经济网络导论", "source_course_url": "https://e.pkuhub.cn/course/06239156", "material_ids": ["plib:573"]}
+{"course_id": "03632606", "name": "公共中级德语", "source_course_url": "https://e.pkuhub.cn/course/03632606", "material_ids": ["plib:576", "plib:593", "plib:781"]}
+{"course_id": "02834020", "name": "金融学概论", "source_course_url": "https://e.pkuhub.cn/course/02834020", "material_ids": ["plib:578", "plib:579", "plib:613", "plib:614", "plib:615", "plib:616", "plib:618", "plib:619", "plib:620", "plib:621", "plib:627", "plib:836", "plib:93"]}
+{"course_id": "02930905", "name": "犯罪通论", "source_course_url": "https://e.pkuhub.cn/course/02930905", "material_ids": ["plib:581"]}
+{"course_id": "01231882", "name": "地球系统演化", "source_course_url": "https://e.pkuhub.cn/course/01231882", "material_ids": ["plib:589", "plib:772", "plib:780"]}
+{"course_id": "04830100", "name": "数字逻辑设计", "source_course_url": "https://e.pkuhub.cn/course/04830100", "material_ids": ["plib:59", "plib:845"]}
+{"course_id": "00133050", "name": "应用多元统计分析", "source_course_url": "https://e.pkuhub.cn/course/00133050", "material_ids": ["plib:602"]}
+{"course_id": "02333210", "name": "先秦哲学", "source_course_url": "https://e.pkuhub.cn/course/02333210", "material_ids": ["plib:606"]}
+{"course_id": null, "name": "生殖系统（基础医学专业）", "source_course_url": "https://e.pkuhub.cn/course/1946", "material_ids": ["plib:623"]}
+{"course_id": null, "name": "病原免疫（二）（基础医学专业）", "source_course_url": "https://e.pkuhub.cn/course/1947", "material_ids": ["plib:624"]}
+{"course_id": "04834230", "name": "软件测试导论", "source_course_url": "https://e.pkuhub.cn/course/04834230", "material_ids": ["plib:640", "plib:690"]}
+{"course_id": "00432211", "name": "理论力学", "source_course_url": "https://e.pkuhub.cn/course/00432211", "material_ids": ["plib:662", "plib:663", "plib:664", "plib:669"]}
+{"course_id": "00431648", "name": "统计力学", "source_course_url": "https://e.pkuhub.cn/course/00431648", "material_ids": ["plib:668"]}
+{"course_id": null, "name": "学术英语阅读", "source_course_url": "https://e.pkuhub.cn/course/183", "material_ids": ["plib:678", "plib:679"]}
+{"course_id": "04831200", "name": "随机过程引论", "source_course_url": "https://e.pkuhub.cn/course/04831200", "material_ids": ["plib:7"]}
+{"course_id": "00131280", "name": "证券投资学", "source_course_url": "https://e.pkuhub.cn/course/00131280", "material_ids": ["plib:702", "plib:703", "plib:704", "plib:705", "plib:706", "plib:707", "plib:708", "plib:709", "plib:710"]}
+{"course_id": "04130060", "name": "羽毛球", "source_course_url": "https://e.pkuhub.cn/course/04130060", "material_ids": ["plib:712"]}
+{"course_id": "03232480", "name": "博弈论", "source_course_url": "https://e.pkuhub.cn/course/03232480", "material_ids": ["plib:715"]}
+{"course_id": "02839510", "name": "科学思维与实践论", "source_course_url": "https://e.pkuhub.cn/course/02839510", "material_ids": ["plib:731"]}
+{"course_id": "00136880", "name": "数论基础", "source_course_url": "https://e.pkuhub.cn/course/00136880", "material_ids": ["plib:758"]}
+{"course_id": "00113040", "name": "代数专题课程", "source_course_url": "https://e.pkuhub.cn/course/00113040", "material_ids": ["plib:759", "plib:760"]}
+{"course_id": "02330051", "name": "西方哲学（上）", "source_course_url": "https://e.pkuhub.cn/course/02330051", "material_ids": ["plib:784", "plib:785"]}
+{"course_id": "02839460", "name": "金融中的数学方法", "source_course_url": "https://e.pkuhub.cn/course/02839460", "material_ids": ["plib:793", "plib:794", "plib:795", "plib:796"]}
+{"course_id": "23200007", "name": "材料科学与工程专业英语", "source_course_url": "https://e.pkuhub.cn/course/23200007", "material_ids": ["plib:798"]}
+{"course_id": "00111770", "name": "代数几何II", "source_course_url": "https://e.pkuhub.cn/course/00111770", "material_ids": ["plib:802"]}
+{"course_id": "23200008", "name": "有机材料和器件", "source_course_url": "https://e.pkuhub.cn/course/23200008", "material_ids": ["plib:813"]}
+{"course_id": "00112610", "name": "同调代数", "source_course_url": "https://e.pkuhub.cn/course/00112610", "material_ids": ["plib:837"]}
+{"course_id": "00112710", "name": "二阶椭圆型方程", "source_course_url": "https://e.pkuhub.cn/course/00112710", "material_ids": ["plib:838", "plib:839"]}
+{"course_id": "02430931", "name": "国际组织与国际法", "source_course_url": "https://e.pkuhub.cn/course/02430931", "material_ids": ["plib:844"]}
+{"course_id": "00137990", "name": "应用随机过程(实验班)", "source_course_url": "https://e.pkuhub.cn/course/00137990", "material_ids": ["plib:850"]}
+{"course_id": "00110860", "name": "并行计算 II", "source_course_url": "https://e.pkuhub.cn/course/00110860", "material_ids": ["plib:854"]}
+{"course_id": "02034432", "name": "古代汉语（下）", "source_course_url": "https://e.pkuhub.cn/course/02034432", "material_ids": ["plib:855"]}
+{"course_id": "01034551", "name": "中级物理化学", "source_course_url": "https://e.pkuhub.cn/course/01034551", "material_ids": ["plib:856"]}
+{"course_id": "02030120", "name": "汉语方言学", "source_course_url": "https://e.pkuhub.cn/course/02030120", "material_ids": ["plib:860"]}
+{"course_id": null, "name": "美国结构语言学", "source_course_url": "https://e.pkuhub.cn/course/1979", "material_ids": ["plib:862"]}
+{"course_id": "02030330", "name": "民俗学", "source_course_url": "https://e.pkuhub.cn/course/02030330", "material_ids": ["plib:863"]}
+{"course_id": "02030260", "name": "训诂学", "source_course_url": "https://e.pkuhub.cn/course/02030260", "material_ids": ["plib:864"]}
+{"course_id": "02030012", "name": "现代汉语 (下)", "source_course_url": "https://e.pkuhub.cn/course/02030012", "material_ids": ["plib:871"]}
+{"course_id": null, "name": "毛泽东思想与中国特色社会主义思想体系概论", "source_course_url": "https://e.pkuhub.cn/course/1982", "material_ids": ["plib:872"]}
+{"course_id": "89130043", "name": "生理学", "source_course_url": "https://e.pkuhub.cn/course/89130043", "material_ids": ["plib:873", "plib:878"]}
+{"course_id": "02130012", "name": "中国古代史 (下)", "source_course_url": "https://e.pkuhub.cn/course/02130012", "material_ids": ["plib:882"]}
+{"course_id": "02030021", "name": "古代汉语 (上)", "source_course_url": "https://e.pkuhub.cn/course/02030021", "material_ids": ["plib:883"]}
+{"course_id": null, "name": "生理学（C轨）", "source_course_url": "https://e.pkuhub.cn/course/1984", "material_ids": ["plib:884"]}
+{"course_id": "02030034", "name": "中国古代文学史 (四)", "source_course_url": "https://e.pkuhub.cn/course/02030034", "material_ids": ["plib:885"]}
+{"course_id": "04833870", "name": "集成电路器件导论", "source_course_url": "https://e.pkuhub.cn/course/04833870", "material_ids": ["plib:886"]}
+{"course_id": null, "name": "组织学与胚胎学", "source_course_url": "https://e.pkuhub.cn/course/1987", "material_ids": ["plib:887"]}
+{"course_id": null, "name": "生物化学", "source_course_url": "https://e.pkuhub.cn/course/1988", "material_ids": ["plib:888"]}
+{"course_id": "04834480", "name": "计算机网络（实验班）", "source_course_url": "https://e.pkuhub.cn/course/04834480", "material_ids": ["plib:889"]}
+{"course_id": "02930010", "name": "法理学", "source_course_url": "https://e.pkuhub.cn/course/02930010", "material_ids": ["plib:890", "plib:891", "plib:892", "plib:893"]}
+{"course_id": "00433331", "name": "简明量子力学", "source_course_url": "https://e.pkuhub.cn/course/00433331", "material_ids": ["plib:914", "plib:972"]}
+{"course_id": null, "name": "大模型基础与对齐", "source_course_url": "https://e.pkuhub.cn/course/890", "material_ids": ["plib:919", "plib:920", "plib:921"]}
+{"course_id": "06239148", "name": "计量经济学（荣誉课）", "source_course_url": "https://e.pkuhub.cn/course/06239148", "material_ids": ["plib:923", "plib:927", "plib:930"]}
+{"course_id": "03835460", "name": "英美戏剧和电影", "source_course_url": "https://e.pkuhub.cn/course/03835460", "material_ids": ["plib:924", "plib:925"]}
+{"course_id": "01430020", "name": "地史中的生命", "source_course_url": "https://e.pkuhub.cn/course/01430020", "material_ids": ["plib:932"]}
+{"course_id": "04835640", "name": "深度学习中的高效计算方法", "source_course_url": "https://e.pkuhub.cn/course/04835640", "material_ids": ["plib:937"]}
+{"course_id": "04834100", "name": "信息科学中的数学", "source_course_url": "https://e.pkuhub.cn/course/04834100", "material_ids": ["plib:94"]}
+{"course_id": "01231941", "name": "行星地球科学", "source_course_url": "https://e.pkuhub.cn/course/01231941", "material_ids": ["plib:941"]}
+{"course_id": "01630142", "name": "认知神经科学（B）", "source_course_url": "https://e.pkuhub.cn/course/01630142", "material_ids": ["plib:958", "plib:959"]}
+{"course_id": "01339320", "name": "中国历史地理", "source_course_url": "https://e.pkuhub.cn/course/01339320", "material_ids": ["plib:960"]}
+{"course_id": null, "name": "内科学", "source_course_url": "https://e.pkuhub.cn/course/2003", "material_ids": ["plib:962"]}
+{"course_id": null, "name": "神经病学", "source_course_url": "https://e.pkuhub.cn/course/2004", "material_ids": ["plib:963"]}
+{"course_id": "03835520", "name": "英美文学概况", "source_course_url": "https://e.pkuhub.cn/course/03835520", "material_ids": ["plib:97"]}
+{"course_id": "04832440", "name": "光学", "source_course_url": "https://e.pkuhub.cn/course/04832440", "material_ids": ["plib:970"]}
+{"course_id": null, "name": "神经系统", "source_course_url": "https://e.pkuhub.cn/course/2008", "material_ids": ["plib:971"]}
+{"course_id": "01536830", "name": "生态学与环境变化", "source_course_url": "https://e.pkuhub.cn/course/01536830", "material_ids": ["plib:976", "plib:977"]}
+{"course_id": null, "name": "心血管系统", "source_course_url": "https://e.pkuhub.cn/course/2096", "material_ids": ["plib:980"]}
+{"course_id": null, "name": "人体形态与功能调节（一）", "source_course_url": "https://e.pkuhub.cn/course/2011", "material_ids": ["plib:981"]}
+{"course_id": "23200037", "name": "有机化学B（上）", "source_course_url": "https://e.pkuhub.cn/course/23200037", "material_ids": ["plib:988", "plib:993", "plib:994", "plib:995"]}
+{"course_id": "02431930", "name": "中苏关系及其对中国社会发展的影响", "source_course_url": "https://e.pkuhub.cn/course/02431930", "material_ids": ["plib:991"]}
