@@ -22,6 +22,14 @@ def doc_id(url):
     return "jiaowu-web-" + hashlib.sha256(url.encode()).hexdigest()[:16]
 
 
+def jsonl_line(row):
+    """Escape Unicode line boundaries for existing splitlines-based consumers."""
+    text = json.dumps(row, ensure_ascii=False)
+    for char in ("\u0085", "\u2028", "\u2029"):
+        text = text.replace(char, f"\\u{ord(char):04x}")
+    return text + "\n"
+
+
 def pieces(text, limit=650, overlap=70):
     """Bound long passages; preserve every character and overlap at split boundaries."""
     text = text.strip()
@@ -146,7 +154,7 @@ def build(checkpoint, output):
     for name, rows in (("documents", documents), ("chunks", chunks)):
         path = output / f"{name}.jsonl"
         tmp = path.with_suffix(".tmp")
-        tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+        tmp.write_text("".join(jsonl_line(r) for r in rows), "utf-8")
         tmp.replace(path)
     (output / "quality-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), "utf-8")
     def preview_text(doc):

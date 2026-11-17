@@ -9,7 +9,7 @@ import pytest
 
 from crawler.jiaowu import sync
 from crawler.jiaowu.site import canonical, discover
-from pipeline.jiaowu.corpus import build, extract_record, make_chunks, pieces
+from pipeline.jiaowu.corpus import build, extract_record, jsonl_line, make_chunks, pieces
 from pipeline.jiaowu.extract import attachment_sections
 
 
@@ -17,6 +17,16 @@ def record(path, url="https://dean.pku.edu.cn/web/notice_details.php?id=770", ki
     return {"url": url, "kind": kind, "status": "success", "saved_path": str(path),
             "content_hash": "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest(),
             "fetched_at": "2026-11-18T00:00:00+08:00", "title": "Sample", "parents": []}
+
+
+def test_unicode_line_boundaries_survive_existing_rag_reader(tmp_path):
+    from server.retrieval.ingest import _read_jsonl
+
+    rows = [{"content": "第一段\u0085第二段\u2028第三段\u2029第四段\n末段"},
+            {"content": "下一份资料"}]
+    path = tmp_path / "documents.jsonl"
+    path.write_text("".join(jsonl_line(row) for row in rows), encoding="utf-8")
+    assert _read_jsonl(path) == rows
 
 
 @pytest.mark.parametrize("href", ["https://evil.example/a.pdf", "/web/iaaa_login.php",
