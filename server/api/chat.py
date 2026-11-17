@@ -18,6 +18,9 @@ logger = logging.getLogger("server.api.chat")
 
 _TITLE_MAX = 40
 
+# 契约④ §2 的 ReAct 过程事件：原样转发即可，旧前端不认识事件名会直接忽略，兼容不受影响。
+PROCESS_KINDS = ("thinking", "tool_call", "tool_result")
+
 
 def ensure_citation_ids(sources: list) -> list:
     items: list = []
@@ -113,6 +116,8 @@ async def sse_chat_stream(
                 return
             if kind == "status" and isinstance(payload, dict):
                 yield format_sse("status", payload)
+            elif kind in PROCESS_KINDS and isinstance(payload, dict):
+                yield format_sse(kind, payload)
             elif kind == "token" and isinstance(payload, dict):
                 text = payload.get("text")
                 if isinstance(text, str):
