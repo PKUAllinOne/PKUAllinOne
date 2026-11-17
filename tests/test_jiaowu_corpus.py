@@ -292,3 +292,20 @@ def test_download_saves_exact_bytes_and_rejects_truncation(monkeypatch, tmp_path
     monkeypatch.setattr(sync, "build_opener", lambda *a: Mock(open=Mock(return_value=truncated)))
     with pytest.raises(ValueError, match="incomplete response"):
         sync.fetch(response.url, tmp_path, 100)
+
+
+def test_xls_multiple_sheets_use_their_own_rows(monkeypatch, tmp_path):
+    import xlrd
+    p = tmp_path / "two-sheets.bin"
+    p.write_bytes(bytes.fromhex("D0CF11E0A1B11AE1") + b"fixture")
+    first = Mock(name="first")
+    first.name, first.nrows = "专业", 2
+    first.row_values.side_effect = lambda i: [["001", "数学"], ["002", "物理"]][i]
+    second = Mock(name="second")
+    second.name, second.nrows = "备注", 1
+    second.row_values.side_effect = lambda i: [["核对年级"]][i]
+    monkeypatch.setattr(xlrd, "open_workbook", lambda **kw: Mock(sheets=lambda: [first, second]))
+    sections, extra = attachment_sections(p)
+    assert extra["format"] == "xls"
+    assert [s["text"] for s in sections] == ["001 | 数学", "002 | 物理", "核对年级"]
+    assert [s["heading"] for s in sections] == ["专业", "专业", "备注"]

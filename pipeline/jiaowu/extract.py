@@ -106,7 +106,10 @@ def attachment_sections(path):
             metadata = {"format": "pdf", "page_count": len(pdf), "low_text_pages": empty,
                         "extraction": "pymupdf text; complex tables and scans require review"}
         return sections, metadata
-    if is_zipfile(path):
+    is_ole = raw.startswith(bytes.fromhex("D0CF11E0A1B11AE1"))
+    # OLE Word/Excel files may contain embedded theme ZIPs; do not mistake the
+    # embedded archive for an OOXML document.
+    if not is_ole and is_zipfile(path):
         with ZipFile(path) as archive:
             if sum(i.file_size for i in archive.infolist()) > 300_000_000:
                 raise ValueError("expanded archive too large")
@@ -135,13 +138,13 @@ def attachment_sections(path):
                     finally:
                         workbook.close()
         raise ValueError("unsupported ZIP archive")
-    if raw.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
+    if is_ole:
         import xlrd
         try:
             workbook = xlrd.open_workbook(file_contents=raw)
         except xlrd.XLRDError as exc:
             raise ValueError("legacy DOC/OLE not parsed; original retained") from exc
-        return sheet_sections([(s.name, (s.row_values(i) for i in range(s.nrows)))
+        return sheet_sections([(s.name, [s.row_values(i) for i in range(s.nrows)])
                                for s in workbook.sheets()]), {"format": "xls"}
     raise ValueError("unsupported attachment format; original retained")
 
