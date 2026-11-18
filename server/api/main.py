@@ -5,7 +5,10 @@
     uv run uvicorn server.api.main:app --port 8000    # 打开 http://127.0.0.1:8000
 """
 
+import asyncio
 import logging
+import threading
+import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -19,8 +22,10 @@ from pydantic import BaseModel, Field, field_validator
 from core.config import app_env, assert_runtime_config, is_shared_env
 from core.db import connect as db_connect
 from core.db import init_schema, psycopg
+from server.api import sessions_repo
+from server.api.auth_passwords import PASSWORD_MESSAGE
 from server.api.auth_routes import router as auth_router
-from server.api.chat import prepare_chat, sse_chat_stream
+from server.api.chat import prepare_chat, replay_turn, request_timeout, sse_chat_stream
 from server.api.deps import RequireUser
 from server.api.errors import ApiHTTPError
 from server.api.rate_limit import CHAT_RATE_LIMITER
@@ -34,7 +39,7 @@ async def lifespan(app: FastAPI):
     # 启动期 fail-fast：共享环境（staging/production）缺 key 或指着开发库时拒绝启动，
     # 而不是带着坏配置静默跑（core/config.assert_runtime_config）。
     assert_runtime_config()
-    _init_schema_or_degrade()
+    await asyncio.to_thread(_init_schema_or_degrade)
     logger.info("startup ok APP_ENV=%s", app_env())
     yield
 
@@ -50,8 +55,8 @@ def _init_schema_or_degrade() -> None:
             conn.commit()
     except (OSError, ValueError, TimeoutError, psycopg.Error) as exc:
         if is_shared_env():
-            raise RuntimeError(f"启动配置不合法（APP_ENV={app_env()}）：数据库建表失败 {exc}") from exc
-        logger.warning("schema init skipped（%s）：%s", app_env(), exc)
+            raise RuntimeError(f"启动配置不合法（APP_ENV={app_env()}）：数据库建表失败") from exc
+        logger.warning("schema init skipped（%s）：%s", app_env(), type(exc).__name__)
 
 
 app = FastAPI(title="PKUAllinOne Demo", lifespan=lifespan)
@@ -63,9 +68,9 @@ WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1)
-    session_id: str | None = None
-    client_request_id: str | None = None
+    message: str = Field(min_length=1, max_length=20000)
+    session_id: str | None = Field(default=None, max_length=64)
+    client_request_id: str | None = Field(default=None, max_length=128)
 
     @field_validator("message")
     @classmethod
@@ -100,15 +105,23 @@ def _validation_message(exc: RequestValidationError) -> str:
         if loc and loc[-1] == "message":
             return "请输入有效的问题内容"
         if loc and loc[-1] == "password":
-            return "密码至少 8 位"
+            return PASSWORD_MESSAGE
         if loc and loc[-1] == "account":
-            return "请输入账号"
+            return "账号须为 1 至 64 字符"
     return "请求参数无效"
 
 
 @app.exception_handler(ApiHTTPError)
 async def api_http_error_handler(request: Request, exc: ApiHTTPError) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content=exc.as_body())
+
+
+@app.exception_handler(psycopg.Error)
+@app.exception_handler(OSError)
+async def storage_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    error = ApiHTTPError(503, "storage_unavailable", "存储暂不可用", retryable=True,
+                         request_id=_new_request_id())
+    return JSONResponse(status_code=503, content=error.as_body())
 
 
 @app.exception_handler(RequestValidationError)
@@ -170,17 +183,54 @@ async def chat(req: ChatRequest, request: Request, user: RequireUser):
             },
         )
 
+    deadline = time.monotonic() + request_timeout()
+    abandoned = threading.Event()
+    abandonment_handled = threading.Event()
+
+    def cancel_prepared(turn):
+        try:
+            sessions_repo.finish_turn(turn.id, status="cancelled", content="", sources=[],
+                                      error={"code": "cancelled", "message": "准备请求已终止",
+                                             "retryable": False})
+        except Exception:  # noqa: BLE001 准备取消的存储异常不回显连接信息
+            logger.warning("准备取消持久化失败，需租约核查 request_id=%s", request_id)
+        finally:
+            abandonment_handled.set()
+
+    def prepare():
+        turn = prepare_chat(user.id, req.session_id, req.message, req.client_request_id)
+        if abandoned.is_set() and turn.status == "running":
+            cancel_prepared(turn)
+        return turn
+
+    preparation = asyncio.create_task(asyncio.to_thread(prepare))
     try:
-        session_id, history = prepare_chat(user.id, req.session_id, req.message)
+        turn = await asyncio.wait_for(asyncio.shield(preparation),
+                                     timeout=max(0.001, deadline - time.monotonic()))
+    except (asyncio.CancelledError, TimeoutError) as exc:
+        abandoned.set()
+
+        def abandon_done(task):
+            # 处理 worker 刚返回、取消标志尚未被它观察到的边界。
+            if task.cancelled() or task.exception() is not None:
+                return
+            prepared = task.result()
+            if prepared.status == "running" and not abandonment_handled.is_set():
+                asyncio.create_task(asyncio.to_thread(cancel_prepared, prepared))
+        preparation.add_done_callback(abandon_done)
+        if isinstance(exc, asyncio.CancelledError):
+            raise
+        raise ApiHTTPError(504, "request_timeout", "准备请求已超时", request_id=request_id) from exc
     except ApiHTTPError as exc:
         if not exc.request_id:
             exc.request_id = request_id
         raise
 
-    return StreamingResponse(
-        sse_chat_stream(req.message, session_id, request_id, request, history),
-        media_type="text/event-stream",
-    )
+    stream = (replay_turn(turn, request_id) if turn.status != "running" else
+              sse_chat_stream(req.message, turn.session_id, request_id, request, turn.history,
+                              turn_id=turn.id, message_id=turn.assistant_message_id,
+                              deadline=deadline))
+    return StreamingResponse(stream, media_type="text/event-stream")
 
 
 @app.get("/test/hello")
