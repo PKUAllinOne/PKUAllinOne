@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import type { Conversation } from '../types'
-import { IconCap, IconPlus, IconSearch, IconSide, IconUser } from './icons'
+import { IconCap, IconLogout, IconPlus, IconSearch, IconSide, IconUser } from './icons'
 
 interface Props {
   conversations: Conversation[]
   currentId: string | null
   busy: boolean
+  account: string
   onSelect: (id: string) => void
   onNew: () => void
-  onDelete: (id: string) => void
+  onLogout: () => void
   onClose: () => void
 }
 
-export default function Sidebar({ conversations, currentId, busy, onSelect, onNew, onDelete, onClose }: Props) {
+export default function Sidebar({ conversations, currentId, busy, account, onSelect, onNew, onLogout, onClose }: Props) {
   const [keyword, setKeyword] = useState('')
   const list = conversations.filter((c) => !keyword.trim() || c.title.includes(keyword.trim()))
 
@@ -90,17 +91,6 @@ export default function Sidebar({ conversations, currentId, busy, onSelect, onNe
                 <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${c.id === currentId ? 'bg-maroon' : 'bg-[#c7c1bd]'}`} />
                 <span className="overflow-hidden text-ellipsis whitespace-nowrap">{c.title}</span>
               </button>
-              <button
-                title="删除"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onDelete(c.id)
-                }}
-                disabled={busy}
-                className="mr-1.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg text-[15px] leading-none text-ink-3 opacity-0 transition-colors hover:bg-maroon-soft hover:text-maroon focus:opacity-100 disabled:cursor-not-allowed group-hover:opacity-100"
-              >
-                ×
-              </button>
             </div>
           ))
         )}
@@ -111,10 +101,17 @@ export default function Sidebar({ conversations, currentId, busy, onSelect, onNe
         <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#e2dedb] text-[12px] font-semibold text-[#625a56]">
           <IconUser className="h-4 w-4" />
         </span>
-        <span className="min-w-0">
-          <span className="block text-[13px] font-medium text-ink">演示用户</span>
-          <span className="mt-0.5 block text-[10.5px] text-ink-3">会话保存在本机</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-medium text-ink">{account}</span>
+          <span className="mt-0.5 block text-[10.5px] text-ink-3">会话已安全保存</span>
         </span>
+        <button
+          onClick={onLogout}
+          title="退出登录"
+          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-white hover:text-maroon"
+        >
+          <IconLogout className="h-4 w-4" />
+        </button>
       </div>
     </aside>
   )
