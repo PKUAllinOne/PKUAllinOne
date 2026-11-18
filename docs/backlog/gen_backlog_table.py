@@ -242,7 +242,7 @@ group(
             "课程域负责人",
             "—",
             [
-                "PR #19 已合：551 门课程记录 + 1929 条 Plib 资料元数据",
+                "PR #19 已合：551 组 Plib 课程资源分组（非完整课程目录）+ 1929 条 Plib 资料元数据",
                 "只索引元数据（标题/课程/院系/类型/学期/上传者/下载量/更新时间/原站链接）",
                 "不下载正文、不入库正文，access_required=true 显式标注",
                 "pipeline/plib 构建与校验脚本齐备，含目录差异记录",
@@ -339,7 +339,7 @@ group(
             "课程域负责人",
             "BL-D-01",
             [
-                "已完成：按 course.schema.json 产出 551 门 CourseRecord，schema 与完整性校验通过",
+                "已完成：产出 551 组 Plib 课程资源分组（course_catalog.jsonl，metadata_only）；不满足 CourseRecord 契约（缺学期/教师/学分），正式课程记录待交付",
                 "已完成：semester 明确，不混学期",
                 "待办：142 条缺 course_id、631 条缺课程简介（validation-report 记录）",
                 "待办：抽 20 条与官网核对课号/课名/教师/学分",
