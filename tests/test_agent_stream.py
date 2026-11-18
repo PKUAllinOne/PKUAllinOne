@@ -1,4 +1,4 @@
-"""P0：stream_reply 不经 FastAPI 的事件契约（检索/生成打桩，不连外部服务）。"""
+"""P0：stream_reply 不经 FastAPI 的事件契约（检索、工具决策、生成各自打桩，不连外部服务）。"""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import pytest
 
 from server.agent.stream import stream_reply
 
-_ALLOWED_TYPES = frozenset({"status", "token", "sources", "error"})
+_ALLOWED_TYPES = frozenset({"status", "thinking", "tool_call", "tool_result", "token",
+                            "sources", "error"})
 _DEMO_QUESTION = "补退选怎么操作？"
 _URL = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
 
@@ -28,9 +29,18 @@ def _fake_stream(messages):
     yield from ["补退选分两个阶段[1]。"]
 
 
+def _fake_planner(messages, tools):
+    """查一轮就够：第一轮点 search，看到工具返回后收口去生成。"""
+    if any(message.get("role") == "tool" for message in messages):
+        return {"content": "", "tool_calls": []}
+    return {"content": "", "tool_calls": [{"id": "tc_1", "name": "search",
+                                          "args": {"query": _DEMO_QUESTION}}]}
+
+
 @pytest.fixture(autouse=True)
 def _stub_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("server.agent.graph.search", _fake_search)
+    monkeypatch.setattr("server.agent.tools.search", _fake_search)
+    monkeypatch.setattr("server.agent.graph.chat_tools", _fake_planner)
     monkeypatch.setattr("server.agent.graph.chat_stream", _fake_stream)
 
 
@@ -40,11 +50,9 @@ def test_stream_reply_event_contract() -> None:
 
     assert types <= _ALLOWED_TYPES
     assert "done" not in types
-    assert events[0] == {
-        "type": "status",
-        "step": "retrieving",
-        "message": "正在查找相关资料",
-    }
+    assert events[0]["type"] == "status"  # 图里第一个事件一定是进度
+    assert {"type": "status", "step": "retrieving",
+            "message": "正在查找相关资料"} in events
 
     statuses = [e for e in events if e.get("type") == "status"]
     assert any(e.get("step") == "generating" for e in statuses)
