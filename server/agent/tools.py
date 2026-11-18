@@ -158,6 +158,23 @@ def _run_query_table(args, *, deadline=None, stop=None):
                        [_row_material(kind, result["record_type"], row) for row in rows])
 
 
+_SNIPPET_FIELDS = (("name", "课程"), ("course_name", "课程"), ("department", "院系"), ("type", "类型"),
+                   ("semester", "学期"), ("teacher", "教师"), ("credits", "学分"),
+                   ("material_count", "资料数"))
+
+
+def _row_snippet(row, fallback):
+    """来源卡片用可读摘要；字段缺失时不补造，全缺才退回原始 JSON 截断。"""
+    parts, seen = [], set()
+    for key, label in _SNIPPET_FIELDS:
+        value = row.get(key)
+        if value in (None, "", []) or label in seen:
+            continue
+        seen.add(label)
+        parts.append(f"{label}：{value}")
+    return "；".join(parts)[:180] if parts else fallback[:180]
+
+
 def _row_material(kind, record_type, row):
     """每行引用真实来源，不能将不同课程或来源性质挂到一个代表链接上。"""
     url = row["source_url"]
@@ -167,7 +184,7 @@ def _row_material(kind, record_type, row):
     access_required = bool(row.get("access_required", True))
     text = json.dumps(row, ensure_ascii=False, sort_keys=True)
     title = row.get("title") or row.get("name") or "课程记录"
-    return {"citation_id": "", "title": title, "url": url, "snippet": text[:180],
+    return {"citation_id": "", "title": title, "url": url, "snippet": _row_snippet(row, text),
             "source_type": source_type, "published_at": row.get("published_at"),
             "access_required": access_required,
             "doc_id": f"{kind}-{record_type}-{hashlib.sha256(identity.encode()).hexdigest()[:20]}",

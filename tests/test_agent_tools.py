@@ -301,3 +301,14 @@ def test_explicit_offline_index_groups_every_fixture_material():
     assert len(OFFLINE_INDEX.groups) == 4
     assert len(OFFLINE_INDEX.materials) == 6
     assert len(OFFLINE_INDEX.group_of_material) == len(OFFLINE_INDEX.materials)
+
+
+def test_row_snippet_is_readable_and_never_invents_fields() -> None:
+    from server.agent.tools import _row_snippet
+
+    row = {"name": "多复变函数论选讲", "department": "数学科学学院", "material_count": 1,
+           "teacher": None}
+    text = _row_snippet(row, "fallback")
+    assert text == "课程：多复变函数论选讲；院系：数学科学学院；资料数：1"
+    assert "教师" not in text
+    assert _row_snippet({}, "fallback-json") == "fallback-json"
