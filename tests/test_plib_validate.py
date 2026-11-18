@@ -46,3 +46,46 @@ def test_delivery_tampering_rejected(delivery, problem):
     path.write_text("".join(json.dumps(row, ensure_ascii=False)+"\n" for row in rows), "utf-8")
     with pytest.raises(ValueError):
         validate(folder, root)
+
+
+@pytest.mark.parametrize("problem", ["source", "course-id", "name", "department", "orphan", "missing", "duplicate"])
+def test_catalog_tampering_rejected_against_real_snapshot(delivery, problem):
+    from jsonschema import ValidationError
+    root, folder = delivery
+    path = folder / "course_catalog.jsonl"
+    catalog = [json.loads(line) for line in path.read_text("utf-8").splitlines()]
+    row = catalog[0]
+    if problem == "source":
+        row["source_url"] = "https://e.pkuhub.cn/course/99999999"
+    elif problem == "course-id":
+        row["course_id"] = "99999999"
+    elif problem == "name":
+        row["name"] = "猜测的课程"
+    elif problem == "department":
+        row["department"] = "猜测的院系"
+    elif problem == "orphan":
+        row["material_ids"] = ["plib:404"]
+    elif problem == "missing":
+        row["material_ids"] = []
+    else:
+        catalog.append(row)
+    path.write_text("".join(json.dumps(r) + "\n" for r in catalog), "utf-8")
+    with pytest.raises((ValueError, ValidationError)):
+        validate(folder, root)
+
+
+def test_material_extra_body_rejected(delivery):
+    root, folder = delivery
+    path = folder / "materials.jsonl"
+    row = json.loads(path.read_text("utf-8"))
+    row["extra"]["body"] = "文件正文不能进入目录"
+    path.write_text(json.dumps(row) + "\n", "utf-8")
+    with pytest.raises(ValueError, match="non-metadata"):
+        validate(folder, root)
+
+
+def test_validation_reports_zero_offerings_when_file_absent(delivery):
+    root, folder = delivery
+    report = validate(folder, root)
+    assert report["course_catalog"] == 1
+    assert report["course_offerings"] == 0

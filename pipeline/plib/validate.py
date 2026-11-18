@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from pipeline.plib.build import build_course_catalog
+
 
 def read_rows(path):
     return [json.loads(line) for line in Path(path).read_text("utf-8").splitlines() if line.strip()]
@@ -37,6 +39,7 @@ def validate(folder, root=None):
             raise ValueError("chunk references missing document")
         grouped[chunk["doc_id"]].append(chunk)
     snapshot_cache = {}
+    raw_materials = {}
     associated = set()
     for doc_id, doc in documents.items():
         mid = doc["extra"]["material_id"]
@@ -61,6 +64,22 @@ def validate(folder, root=None):
         raw = snapshot_cache[path].get(mid)
         if raw is None or raw["title"] != doc["title"] or raw["source_url"] != doc["source_url"]:
             raise ValueError("raw snapshot missing or inconsistent")
+        raw_materials[mid] = raw
+        allowed_extra = {"provider", "description", "checked_at", "source_updated_at",
+                         "content_hash", "index_status", "metadata_only", "knowledge_access",
+                         "visibility", "deleted", "restricted", "status"}
+        if set(material["extra"]) - allowed_extra:
+            raise ValueError("material extra contains non-metadata fields")
+        for key, value in material["extra"].items():
+            valid = type(value) is bool if key in {"metadata_only", "deleted", "restricted"} else (
+                value is None or isinstance(value, str))
+            if not valid:
+                raise ValueError("material extra contains nested non-metadata fields")
+        if material["extra"].get("description", "") != raw.get("description", ""):
+            raise ValueError("material introduction differs from metadata snapshot")
+        for key in ("course_id", "course_name", "department", "title", "uploader"):
+            if material.get(key) != raw.get(key):
+                raise ValueError(f"material {key} differs from metadata snapshot")
         expected = "\n".join(f"{label}：{raw[key]}" for label, key in (
             ("课程", "course_name"), ("资料标题", "title"), ("类型", "type"),
             ("学期", "semester"), ("资料介绍", "description")) if raw.get(key))
@@ -75,7 +94,33 @@ def validate(folder, root=None):
             raise ValueError("chunk loses title/course/material association")
         if "".join(c["text"][len(prefix):] for c in chunks) != doc["content"]:
             raise ValueError("chunks lose or duplicate document text")
+    catalog = read_rows(folder / "course_catalog.jsonl")
+    schema = json.loads((Path(__file__).resolve().parents[2] / "contracts" /
+                         "course-catalog.schema.json").read_text("utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    linked = set()
+    for row in catalog:
+        validator.validate(row)
+        for mid in row["material_ids"]:
+            if mid not in materials or mid in linked:
+                raise ValueError("catalog material association is missing or duplicated")
+            linked.add(mid)
+    if linked != set(materials):
+        raise ValueError("catalog does not cover every material")
+    expected_catalog = build_course_catalog(raw_materials.values())
+    if sorted(catalog, key=lambda r: r["catalog_id"]) != expected_catalog:
+        raise ValueError("catalog differs from real metadata provenance")
+    offering_path = folder / "course_offerings.jsonl"
+    offerings = read_rows(offering_path) if offering_path.exists() else []
+    offering_schema = json.loads((Path(__file__).resolve().parents[2] / "contracts" /
+                                  "course.schema.json").read_text("utf-8"))
+    offering_validator = Draft202012Validator(offering_schema, format_checker=FormatChecker())
+    for row in offerings:
+        offering_validator.validate(row)
+    if len({(r["course_id"], r["semester"]) for r in offerings}) != len(offerings):
+        raise ValueError("duplicate course offering")
     return {"materials": len(materials), "documents": len(documents),
+            "course_catalog": len(catalog), "course_offerings": len(offerings),
             "chunks": len(tables["chunks"]), "schema_and_integrity": "passed",
             "coverage": "not_evaluated", "retrieval_quality": "not_evaluated"}
 

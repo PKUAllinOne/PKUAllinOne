@@ -234,3 +234,39 @@ def test_each_domain_has_ten_sample_questions() -> None:
         # 至少两题拒答，用来测"该拒答时有没有乱答"
         refusals = [i for i in items if i["expected_behavior"] == "refusal"]
         assert len(refusals) >= 2, f"{domain} 域至少要有 2 道拒答题"
+
+
+def test_course_schema_uses_standard_draft_and_optional_provenance():
+    assert COURSE_VALIDATOR.schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    Draft202012Validator.check_schema(COURSE_VALIDATOR.schema)
+    row = {"course_id": "00132321", "semester": "2025-2026学年第一学期", "name": "高等代数（I）",
+           "source_url": "https://example.org/course/00132321", "updated_at": NOW, "extra": {}}
+    COURSE_VALIDATOR.validate(row)
+    COURSE_VALIDATOR.validate(row | {"source_type": "official", "access_required": False, "published_at": None})
+    with pytest.raises(ValidationError):
+        COURSE_VALIDATOR.validate(row | {"source_type": "unknown"})
+
+
+def test_course_catalog_separate_schema_and_unknown_offering_facts_rejected():
+    schema = json.loads((CONTRACTS_DIR / "course-catalog.schema.json").read_text("utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    row = {"catalog_id": "plib:url-abc", "course_id": None, "name": "讲座合集", "department": None,
+           "source_url": "https://example.org/course/internal", "updated_at": NOW,
+           "material_ids": ["plib:1"], "source_type": "community", "access_required": True, "extra": {}}
+    validator.validate(row)
+    for changes in ({"semester": "2025秋"}, {"teachers": ["猜测教师"]}, {"credits": 3},
+                    {"material_ids": ["plib:1", "plib:1"]}, {"source_type": "personal"}):
+        with pytest.raises(ValidationError):
+            validator.validate(row | changes)
+    with pytest.raises(ValidationError):
+        COURSE_VALIDATOR.validate(row)
+
+
+def test_real_course_catalog_contract_links_all_materials_and_is_not_timetable():
+    from pipeline.plib.validate import validate
+    folder = ROOT / "data" / "clean" / "course"
+    report = validate(folder)
+    assert report["course_catalog"] == 551
+    assert report["materials"] == 1929
+    assert report["course_offerings"] == 0

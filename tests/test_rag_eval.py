@@ -93,9 +93,10 @@ def test_behavior_questions_do_not_inflate_retrieval_accuracy(monkeypatch):
     assert run.summarize([row])["stages"]["hits"]["target"]["hit"] is None
     table = run.evaluate_question(question(required_tools=["query_table"]), {},
                                   3, RetrievalSettings())
-    assert table["status"] == "skipped"
+    assert table["status"] == "incomplete"
+    assert table["reason"] == "missing_table_queries"
     multi = question(history=[{"role": "user", "content": "退课"}])
-    assert run.evaluate_question(multi, {}, 3, RetrievalSettings())["status"] == "skipped"
+    assert run.evaluate_question(multi, {}, 3, RetrievalSettings())["status"] == "incomplete"
     assert run.evaluate_question(multi, {"query": "完整退课问题"}, 3,
                                  RetrievalSettings())["status"] == "ok"
 
