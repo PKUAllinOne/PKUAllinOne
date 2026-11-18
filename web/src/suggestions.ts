@@ -32,8 +32,8 @@ export const SUGGESTIONS: Suggestion[] = [
     description: '按院系与课程名称精准筛选课程资料条目',
   },
   {
-    category: '边界演示',
+    category: '开课查询',
     question: '数学分析（I）这门课有几学分，每周什么时候上课、是谁教的？',
-    description: '当目录缺少学分、课表与教师字段时，查看助手如何诚实拒答',
+    description: '查询正式开课表的学分、授课教师、时间安排与资料目录',
   },
 ]
