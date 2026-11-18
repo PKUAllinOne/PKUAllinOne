@@ -1,4 +1,4 @@
-"""生成《PKUAllinOne 阶段一项目甘特图》HTML（飞书甘特图风格，可横向滑动）。
+"""生成《PKUAllinOne 第三阶段项目甘特图》HTML（飞书甘特图风格，可横向滑动）。
 
 用法：
     uv run python docs/gantt/gen_gantt_html.py
@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 START = date(2026, 9, 28)
-END = date(2026, 11, 12)
+END = date(2026, 11, 19)
 
 # 纵轴顺序（自上而下）
 PEOPLE = [
@@ -46,13 +46,26 @@ TASKS = [
     ("后端实现", date(2026, 11, 6), date(2026, 11, 9), ["后端"]),
     ("清洗入库召回", date(2026, 11, 9), date(2026, 11, 11), ["张璟怡", "董钰"]),
     ("前端实现", date(2026, 11, 9), date(2026, 11, 11), ["前端"]),
-    ("连调", date(2026, 11, 11), date(2026, 11, 12), ["项目管理"]),
+    ("阶段二连调", date(2026, 11, 11), date(2026, 11, 12), ["项目管理"]),
+    ("第三阶段内容与分工", date(2026, 11, 13), date(2026, 11, 15), ["郭林科"]),
+    ("教务数据完善", date(2026, 11, 16), date(2026, 11, 18), ["董钰"]),
+    ("课程数据补齐", date(2026, 11, 16), date(2026, 11, 18), ["张璟怡"]),
+    ("检索与评测完善", date(2026, 11, 16), date(2026, 11, 18), ["金馨煜"]),
+    ("Agent ReAct 升级", date(2026, 11, 16), date(2026, 11, 18), ["李文静"]),
+    ("后端账号与会话", date(2026, 11, 16), date(2026, 11, 18), ["潘宇辉"]),
+    ("前端登录与历史", date(2026, 11, 16), date(2026, 11, 18), ["胡睿凡"]),
+    ("展示材料与进度整理", date(2026, 11, 16), date(2026, 11, 18), ["郭林科"]),
+    ("第三阶段联调", date(2026, 11, 19), date(2026, 11, 19), ["郭林科"]),
+    ("课堂展示", date(2026, 11, 19), date(2026, 11, 19), ["潘宇辉"]),
 ]
 
 MILESTONES = [
     (date(2026, 10, 8), "课堂展示"),
     (date(2026, 10, 9), "领取分工"),
     (date(2026, 11, 6), "一阶段实现启动"),
+    (date(2026, 11, 13), "第三阶段启动"),
+    (date(2026, 11, 15), "分工定稿"),
+    (date(2026, 11, 19), "课堂展示"),
 ]
 
 TEMPLATE = """<!DOCTYPE html>
@@ -60,7 +73,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PKUAllinOne 阶段一项目甘特图</title>
+<title>PKUAllinOne 第三阶段项目甘特图</title>
 <style>
   :root {
     --blue: #3370ff;
@@ -227,7 +240,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="page">
   <div class="tabbar">
-    <div class="tab">PKUAllinOne 阶段一计划</div>
+    <div class="tab">PKUAllinOne 第三阶段计划</div>
     <div class="tab on">甘特图</div>
     <div class="tab plus">+</div>
   </div>

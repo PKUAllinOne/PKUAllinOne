@@ -12,6 +12,8 @@
 
 给 AI 编程助手看的组规（红线、领地划分）在 [AGENTS.md](AGENTS.md)。
 
+**成员与 GitHub 账号对照**：见 [docs/roles/00-总览.md](docs/roles/00-总览.md) §七（Issue 指派和 PR review 用）。
+
 **对接后端 HTTP**：先读 [docs/api/对外接口-Phase1.md](docs/api/对外接口-Phase1.md)（本期已实现 / 未实现一览），字段权威见 [`contracts/openapi.yaml`](contracts/openapi.yaml)，联调示例见 [docs/roles/后端服务-联调指南.md](docs/roles/后端服务-联调指南.md)。
 
 **前端开发与接口调用**：启动方式、SSE 事件、来源字段和组件职责见 [web/README.md](web/README.md)。
