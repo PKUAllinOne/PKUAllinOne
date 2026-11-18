@@ -3,26 +3,31 @@
 import hashlib
 import logging
 import re
+from contextvars import ContextVar
 from time import perf_counter
 
+from core import budget
 from core.db import connect, psycopg, vec_str
-from core.embeddings import EmbeddingError, embed_texts
+from core.embeddings import EmbeddingError, embed_texts, last_backend_info
 from server.retrieval.rerank import rerank
 from server.retrieval.settings import RetrievalSettings
 from server.retrieval.types import RetrievalError, SearchHit
 from server.retrieval.validation import validate_search
 
 logger = logging.getLogger(__name__)
+_CONTROLS = ContextVar("retrieval_controls", default=None)
 
 
-def search(query: str, top_k: int = 3, filters: dict | None = None) -> list[SearchHit]:
+def search(query: str, top_k: int = 3, filters: dict | None = None, *,
+           deadline=None, stop=None, status_callback=None) -> list[SearchHit]:
     """默认 official；社区资料须显式指定 source_type=community。
 
     仅检索共享且无需额外权限的资料；空结果不表示生成模型必须作答/拒答。
     """
     start = perf_counter()
     try:
-        hits = search_with_trace(query, top_k, filters)["hits"]
+        hits = search_with_trace(query, top_k, filters, deadline=deadline, stop=stop,
+                                 status_callback=status_callback)["hits"]
     except RetrievalError as exc:
         logger.warning("retrieval_failed code=%s duration_ms=%.1f", exc.code,
                        (perf_counter() - start) * 1000)
@@ -59,9 +64,24 @@ def fuse(dense: list[SearchHit], keyword: list[SearchHit], rrf_k: int) -> list[S
             for cid in sorted(hits, key=lambda cid: (-scores[cid], cid))]
 
 
-def search_with_trace(query: str, top_k: int = 3, filters: dict | None = None,
-                      *, settings: RetrievalSettings | None = None) -> dict:
-    """同一条真实检索链路的中间排名，供离线评测；不增加 SearchHit 字段。"""
+def search_with_trace(query: str, top_k: int = 3, filters: dict | None = None, *,
+                      settings: RetrievalSettings | None = None, deadline=None,
+                      stop=None, status_callback=None) -> dict:
+    """中间排名与实际后端可追溯；控制参数不改变原有位置参数签名。"""
+    controls = {"deadline": deadline, "stop": stop}
+    token = _CONTROLS.set(controls if deadline is not None or stop is not None else {})
+    try:
+        budget.check(**controls)
+        return _search_trace(query, top_k, filters, settings, status_callback)
+    except InterruptedError as exc:
+        raise RetrievalError("cancelled", "检索已取消") from exc
+    except TimeoutError as exc:
+        raise RetrievalError("timeout", "检索超时", True) from exc
+    finally:
+        _CONTROLS.reset(token)
+
+
+def _search_trace(query, top_k, filters, settings, status_callback):
     values = validate_search(query, top_k, filters)
     settings = settings or RetrievalSettings.from_env()
     count = max(settings.candidate_k, top_k)
@@ -69,6 +89,7 @@ def search_with_trace(query: str, top_k: int = 3, filters: dict | None = None,
     dense = _search_pgvector(query, count, values)
     dense_ms = (perf_counter() - start) * 1000
     start = perf_counter()
+    budget.check(**(_CONTROLS.get() or {}))
     keyword = _search_keywords(query, count, values) if settings.mode == "hybrid" else []
     keyword_ms = (perf_counter() - start) * 1000
     merged = fuse(dense, keyword, settings.rrf_k) if settings.mode == "hybrid" else dense
@@ -78,7 +99,12 @@ def search_with_trace(query: str, top_k: int = 3, filters: dict | None = None,
              "before": candidates[:top_k], "hits": [],
              "timings_ms": {"dense": dense_ms, "keyword": keyword_ms}}
     try:
-        trace["hits"] = rerank(query, candidates, settings)[:top_k]
+        budget.check(**(_CONTROLS.get() or {}))
+        if status_callback and settings.backend() != "none":
+            status_callback("reranking", "正在重排候选资料")
+        trace["hits"] = rerank(query, candidates, settings, **(_CONTROLS.get() or {}))[:top_k]
+        budget.check(**(_CONTROLS.get() or {}))
+        trace["backend"] = {"rerank": settings.backend(), "embedding": last_backend_info()}
     except RetrievalError as exc:
         exc.trace = trace  # 评测保留故障前真实召回；对外仍抛同一种错误。
         raise
@@ -102,8 +128,10 @@ def _query_rows(query: str, top_k: int, filters: dict, *, keyword: bool) -> list
     conditions = [
         "COALESCE(d.extra->>'deleted', 'false') = 'false'",
         "COALESCE(d.extra->>'restricted', 'false') = 'false'",
-        ("COALESCE(d.extra->>'access_required', CASE WHEN d.source_type = 'community' "
-         "THEN 'true' ELSE 'false' END) = 'false'"),
+        ("COALESCE(d.extra->>'knowledge_access', CASE WHEN "
+         "COALESCE(d.extra->>'access_required', CASE WHEN d.source_type = 'community' "
+         "THEN 'true' ELSE 'false' END) = 'false' THEN 'public' ELSE 'restricted' END) = 'public'"),
+        "COALESCE(d.extra->>'index_status', 'observed') NOT IN ('deleted', 'restricted', 'missing')",
     ]
     if not keyword:
         conditions.append("c.embedding IS NOT NULL")
@@ -129,7 +157,9 @@ def _query_rows(query: str, top_k: int, filters: dict, *, keyword: bool) -> list
     sql = """
         SELECT c.chunk_id, c.doc_id, c.text, c.heading, c.section_path,
                d.title, d.source_url, d.domain, d.department, d.category,
-               d.source_type, d.published_at, d.fetched_at, false AS access_required,
+               d.source_type, d.published_at, d.fetched_at,
+               COALESCE(d.extra->>'access_required', CASE WHEN d.source_type = 'community'
+                 THEN 'true' ELSE 'false' END)::boolean AS access_required,
                """ + score + """ AS score
         FROM chunks c JOIN documents d USING (doc_id)
         WHERE """ + " AND ".join(conditions) + """
@@ -138,8 +168,11 @@ def _query_rows(query: str, top_k: int, filters: dict, *, keyword: bool) -> list
     """
     try:
         extra = ({"terms": keyword_terms(query)} if keyword
-                 else {"q": vec_str(embed_texts([query])[0])})
-        with connect() as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+                 else {"q": vec_str(embed_texts([query], **(_CONTROLS.get() or {}))[0])})
+        controls = (_CONTROLS.get() or {})
+        budget.check(**controls)
+        connection = connect(deadline=controls["deadline"]) if controls.get("deadline") else connect()
+        with connection as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
             cur.execute(sql, {**filters, **extra, "k": top_k})
             rows = cur.fetchall()
     except EmbeddingError as exc:

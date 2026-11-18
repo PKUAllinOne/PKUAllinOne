@@ -57,8 +57,9 @@ def assert_runtime_config() -> None:
         problems.append("缺少 DEEPSEEK_API_KEY")
     if not os.getenv("SILICONFLOW_API_KEY", "").strip():
         problems.append("缺少 SILICONFLOW_API_KEY")
-    if not os.getenv("JWT_SECRET", "").strip():
-        problems.append("缺少 JWT_SECRET")
+    jwt_problem = _jwt_problem(os.getenv("JWT_SECRET", "").strip())
+    if jwt_problem:
+        problems.append(jwt_problem)
     name = target_db_name()
     if not name:
         problems.append("缺少 DATABASE_URL")
@@ -68,13 +69,28 @@ def assert_runtime_config() -> None:
         raise RuntimeError(f"启动配置不合法（APP_ENV={env}）：" + "；".join(problems))
 
 
+def _jwt_problem(secret: str) -> str | None:
+    if not secret:
+        return "缺少 JWT_SECRET"
+    placeholders = ("change-me", "changeme", "change_me", "replace", "placeholder", "dev-only",
+                    "your-", "your_", "test-jwt", "test-only", "example", "default",
+                    "changethis", "示例", "请填写")
+    if len(secret.encode("utf-8")) < 32 or len(set(secret)) < 8 or any(
+        marker in secret.lower() for marker in placeholders
+    ):
+        return "JWT_SECRET 须为至少 32 字节的强随机值，禁止使用占位值"
+    return None
+
+
 def jwt_secret() -> str:
-    """HS256 签名密钥；共享环境由 assert_runtime_config 强制要求，dev 可走模板占位。"""
+    """共享环境拒绝弱密钥/占位；校验错误绝不回显密钥。"""
     secret = os.getenv("JWT_SECRET", "").strip()
+    if is_shared_env():
+        problem = _jwt_problem(secret)
+        if problem:
+            raise RuntimeError(f"启动配置不合法（APP_ENV={app_env()}）：{problem}")
     if secret:
         return secret
-    if is_shared_env():
-        raise RuntimeError(f"启动配置不合法（APP_ENV={app_env()}）：缺少 JWT_SECRET")
     # 仅本地/CI 默认：切勿用于共享环境（≥32 字节以满足 HS256 建议）
     return "dev-only-jwt-secret-change-me-32b!!"
 

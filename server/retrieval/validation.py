@@ -42,7 +42,8 @@ def validate_search(query: str, top_k: int, filters: dict | None) -> dict:
         raise RetrievalError("invalid_filter", "包含不支持的过滤字段")
     if any(not isinstance(v, str) or not v.strip() for v in values.values()):
         raise RetrievalError("invalid_filter", "过滤值必须为非空字符串")
-    values.setdefault("source_type", "official")
+    # course 默认查学生资料元数据；调用方显式 official 时仍只查官方课程资料。
+    values.setdefault("source_type", "community" if values.get("domain") == "course" else "official")
     if values["source_type"] not in {"official", "community"}:
         raise RetrievalError("invalid_filter", "共享检索只支持 official / community")
     after = parse_time(values["published_after"]) if "published_after" in values else None
@@ -84,5 +85,19 @@ def normalize_document(document: dict) -> dict:
         value = result["extra"].setdefault(name, default)
         if type(value) is not bool:
             raise RetrievalError("invalid_input", f"extra.{name} 必须为布尔值")
+    extra = result["extra"]
+    knowledge_access = extra.get("knowledge_access")
+    if knowledge_access is None:
+        # 仅迁移已审阅的 Plib 目录/介绍。原站仍需登录，不将受限正文公开化。
+        is_plib_metadata = (result["domain"] == "course"
+                            and result["source_type"] == "community"
+                            and urlparse(result["source_url"]).hostname == "e.pkuhub.cn"
+                            and extra.get("metadata_only") is True)
+        extra["knowledge_access"] = ("public" if is_plib_metadata or not extra["access_required"]
+                                     else "restricted")
+    elif knowledge_access not in {"public", "restricted", "personal"}:
+        raise RetrievalError("invalid_input", "extra.knowledge_access 无效")
+    if extra.get("metadata_only") is not None and type(extra["metadata_only"]) is not bool:
+        raise RetrievalError("invalid_input", "extra.metadata_only 必须为布尔值")
     result.setdefault("published_at", None)
     return result

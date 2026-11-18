@@ -152,12 +152,17 @@ def load_clean_data(root: Path = CLEAN_DIR) -> tuple[list[dict], list[dict]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=CLEAN_DIR)
+    parser.add_argument("--structured-only", action="store_true",
+                        help="仅导入课程目录/资料元数据/已有开课记录，不调用 embedding")
+    parser.add_argument("--with-structured", action="store_true",
+                        help="同时预校验并导入课程结构化元数据")
+    parser.add_argument("--validate-only", action="store_true", help="只做本地校验，不连接模型或数据库")
     parser.add_argument(
         "--force", action="store_true",
         help="共享环境（staging/production）写库前必须显式确认：ingest 是事务内替换文档全部 chunks 的破坏性写入",
     )
     args = parser.parse_args()
-    if is_shared_env() and not args.force:
+    if is_shared_env() and not args.force and not args.validate_only:
         print(json.dumps({
             "code": "confirm_required",
             "message": f"当前 APP_ENV={app_env()} 是共享环境；"
@@ -166,7 +171,26 @@ def main() -> None:
         }, ensure_ascii=False))
         raise SystemExit(2)
     try:
-        report = ingest(*load_clean_data(args.data_dir))
+        structured = None
+        if args.structured_only or args.with_structured:
+            from server.retrieval.table import ingest_structured_data, load_structured_data
+            structured = load_structured_data(args.data_dir)
+        data = None if args.structured_only else load_clean_data(args.data_dir)
+        if data is not None:
+            _prepare(*data)  # 任一输入不合格时，避免先写结构化表再失败。
+        if args.validate_only:
+            print(json.dumps({"validation": "passed", "database_written": False,
+                              "model_called": False,
+                              "documents": len(data[0]) if data else 0,
+                              "chunks": len(data[1]) if data else 0,
+                              "structured_counts": [len(rows) for rows in structured] if structured else []},
+                             ensure_ascii=False))
+            return
+        if structured is not None:
+            print(json.dumps({"structured": ingest_structured_data(*structured).to_dict()}, ensure_ascii=False))
+        if args.structured_only:
+            return
+        report = ingest(*data)
     except RetrievalError as exc:
         print(json.dumps({"code": exc.code, "message": exc.message,
                           "retryable": exc.retryable}, ensure_ascii=False))
