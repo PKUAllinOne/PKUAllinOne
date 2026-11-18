@@ -41,6 +41,7 @@ def test_process_events_reach_the_sse_layer(monkeypatch):
 def test_unknown_event_still_becomes_an_error(monkeypatch):
     """白名单是加宽不是拆掉：不认识的形状照样按 internal_error 收口。"""
     assert [kind for kind, _ in collect(monkeypatch, [{"type": "mystery"}])] == ["error"]
+    assert [kind for kind, _ in collect(monkeypatch, [("mystery", {})])] == ["error"]
 
 
 # ---------- 真正给浏览器的那一层（chat 现需 Bearer） ----------
@@ -98,3 +99,23 @@ def test_sse_body_carries_process_events(sse_client):
         assert name in body
     assert "未知事件" not in body
     assert body.index("event: tool_result") < body.index("event: token")
+
+
+def test_deadline_and_stop_forwarded_and_nested_close(monkeypatch):
+    from threading import Event
+    from time import monotonic
+    stop = Event()
+    deadline = monotonic() + 1
+    captured, closed = {}, []
+    def stream(message, history, request_id, user_context=None, *, deadline=None, stop=None):
+        captured.update(deadline=deadline, stop=stop)
+        try:
+            yield {"type": "token", "text": "t"}
+        finally:
+            closed.append(True)
+    monkeypatch.setattr("server.api.agent_events.stream_reply", stream)
+    gen = iter_agent_events("问题", [], "r", deadline=deadline, stop=stop)
+    assert next(gen) == ("token", {"text": "t"})
+    gen.close()
+    assert captured == {"deadline": deadline, "stop": stop}
+    assert closed == [True]

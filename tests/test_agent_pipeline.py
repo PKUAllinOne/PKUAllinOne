@@ -14,8 +14,9 @@ from server.agent import graph as agent_graph
 from server.agent.errors import AgentError
 from server.agent.graph import MAX_TOOL_CALLS, resolve, run_agent
 from server.agent.prompts import PROMPT_VERSION, build_messages, render_context
-from server.agent.sources import assign_citations, group_by_source, to_sources
+from server.agent.sources import MAX_SOURCES, assign_citations, group_by_source, to_sources
 from server.agent.stream import classify, stream_reply
+from server.agent.tools import ToolOutcome
 from server.retrieval.types import RetrievalError
 
 URL_A = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
@@ -46,7 +47,7 @@ def material(citation_id, url, text="正文", **extra):
 def planned(*steps):
     """按脚本给出 ReAct 的工具决策，用完之后一律"够了，别查了"。"""
 
-    def _fake(messages, tools):
+    def _fake(messages, tools, *, deadline=None, stop=None):
         remaining = [step for step in steps]
         used = sum(1 for m in messages if m.get("role") == "tool")
         step = remaining[used] if used < len(remaining) else {"content": "", "tool_calls": []}
@@ -70,18 +71,26 @@ OFFICIAL_HITS = [make_hit("a1", URL_A, "第一阶段候补抽签"), make_hit("a2
 def stub_search(monkeypatch):
     calls = []
 
-    def fake_search(query, top_k=3, filters=None):
-        calls.append((query, filters))
-        return list(OFFICIAL_HITS)
+    def fake_tool(name, args, request_id="", *, deadline=None, stop=None, status_callback=None):
+        assert name == "search" and callable(status_callback)
+        calls.append((args["query"], args.get("domain")))
+        status_callback("reranking", "正在重排候选资料")
+        return ToolOutcome(True, "查到 2 份资料", 2,
+                           materials=group_by_source(list(OFFICIAL_HITS)))
 
-    monkeypatch.setattr("server.agent.tools.search", fake_search)
+    monkeypatch.setattr("server.agent.graph.run_tool", fake_tool)
     return calls
 
 
 @pytest.fixture
 def answering(monkeypatch):
-    def fake_stream(messages):
-        yield from ["选课分三个阶段[1]，退课见通知[2]。"]
+    def fake_stream(messages, *, deadline=None, stop=None):
+        if "【资料2" in messages[0]["content"]:
+            yield "选课分三个阶段[1]，退课见通知[2]。"
+        elif "【资料1" in messages[0]["content"]:
+            yield "资料见[1]。"
+        else:
+            yield "知识库里没有相关资料。"
 
     monkeypatch.setattr("server.agent.graph.chat_stream", fake_stream)
     return fake_stream
@@ -137,13 +146,21 @@ def test_assign_citations_merges_repeat_hits_across_tool_calls():
     assert merged[0]["chunk_id"] == "a1"  # 追溯 ID 取第一条命中，不拼接成假 ID
 
 
-def test_assign_citations_caps_materials_for_one_answer():
-    batches = [[material(str(index), f"https://dean.pku.edu.cn/n?id={index}")] for index in range(1, 10)]
+@pytest.mark.parametrize("count", [30, 31])
+def test_assign_citations_caps_materials_for_one_answer(count):
+    batches = [[material(str(index - start + 1), f"https://dean.pku.edu.cn/n?id={index}")
+                for index in range(start, min(start + 10, count + 1))]
+               for start in range(1, count + 1, 10)]
 
     merged = assign_citations(batches)
 
-    assert len(merged) == 6  # 拼进 prompt 的资料有上限，回答长度可控
-    assert [m["citation_id"] for m in merged] == [str(i) for i in range(1, 7)]
+    assert MAX_SOURCES == 30 and len(merged) == 30
+    assert [m["citation_id"] for m in merged] == [str(i) for i in range(1, 31)]
+    assert [m["url"] for m in merged] == [f"https://dean.pku.edu.cn/n?id={i}" for i in range(1, 31)]
+    assert [m["citation_id"] for batch in batches for m in batch] == [
+        str(index % 10 + 1) for index in range(count)]
+    with pytest.raises(AgentError, match="无效资料引用"):
+        to_sources(merged, "不该有第31份资料[31]。")
 
 
 def test_community_materials_keep_markers_for_frontend():
@@ -178,7 +195,7 @@ def test_copied_links_count_as_cited():
 
 
 def test_resolve_skipped_without_history(monkeypatch):
-    def boom(messages):
+    def boom(messages, *, deadline=None, stop=None):
         raise AssertionError("无历史时不该多花一次模型调用")
 
     monkeypatch.setattr("server.agent.graph.chat", boom)
@@ -188,7 +205,7 @@ def test_resolve_skipped_without_history(monkeypatch):
 def test_resolve_carries_context_and_emits_thinking(monkeypatch, emitted):
     seen = []
 
-    def fake_chat(messages):
+    def fake_chat(messages, *, deadline=None, stop=None):
         seen.append(messages[0]["content"])
         return "补退选第二阶段的截止时间是什么？"
 
@@ -198,12 +215,11 @@ def test_resolve_carries_context_and_emits_thinking(monkeypatch, emitted):
              "history": [{"role": "user", "content": "补退选怎么操作？"}]}
     assert resolve(state)["question"] == "补退选第二阶段的截止时间是什么？"
     assert "补退选怎么操作？" in seen[0]  # 历史进的是补全 prompt
-    assert ("event", {"kind": "thinking",
-                      "text": "结合上文，这一轮问的是：补退选第二阶段的截止时间是什么？"}) in emitted
+    assert not [e for e in emitted if e[0] == "event" and e[1].get("kind") == "thinking"]
 
 
 def test_resolve_failure_falls_back_to_original_question(monkeypatch, emitted):
-    def broken(messages):
+    def broken(messages, *, deadline=None, stop=None):
         raise LLMError("model_unavailable", "回答生成失败，请重试", True)
 
     monkeypatch.setattr("server.agent.graph.chat", broken)
@@ -221,6 +237,13 @@ def test_agent_selects_query_table_for_catalog_question(monkeypatch, answering):
          "tool_calls": [{"id": "tc_1", "name": "query_table",
                          "args": {"kind": "material", "conditions": {"name": "高等代数"}}}]}))
 
+    def fake_tool(name, args, request_id="", *, deadline=None, stop=None, status_callback=None):
+        assert name == "query_table"
+        return ToolOutcome(True, "找到 1 份资料", 1, materials=[material(
+            "1", "https://e.pkuhub.cn/material/77", source_type="community",
+            label="学生分享资料", access_required=True)])
+
+    monkeypatch.setattr(agent_graph, "run_tool", fake_tool)
     result = run_agent("高等代数（I）有哪些往年卷？")
 
     assert result["tool_calls"] == 1
@@ -250,10 +273,53 @@ def test_tool_calls_are_bounded(monkeypatch, stub_search, answering):
     assert len(stub_search) == MAX_TOOL_CALLS
 
 
+def test_three_table_calls_keep_all_thirty_sources(monkeypatch):
+    """三轮各十条目录依据全部进 prompt，后两轮引用不能被旧上限截断。"""
+    rows = [{"material_id": f"plib:{index}", "title": f"往年卷 {index}",
+             "course_name": "高等代数", "source_url": f"https://e.pkuhub.cn/material/{index}",
+             "source_type": "community", "access_required": True,
+             "published_at": "2026-11-01"} for index in range(1, 31)]
+    calls = []
+
+    def fake_table(kind, conditions, limit=20, sort=None, user_context=None, *,
+                   deadline=None, stop=None):
+        assert kind == "material" and limit == 10
+        assert deadline is not None
+        calls.append(conditions["keyword"])
+        start = (len(calls) - 1) * 10
+        return {"rows": rows[start:start + 10], "columns": ["material_id", "title", "source_url"],
+                "total": 10, "kind": kind, "record_type": "material", "matched": True,
+                "metadata_table": True, "course_name": "高等代数", "course_id": None,
+                "course_url": None}
+
+    def generate(messages, *, deadline=None, stop=None):
+        for index, row in enumerate(rows, start=1):
+            assert f"【资料{index}·学生分享资料】" in messages[0]["content"]
+            assert row["title"] in messages[0]["content"]
+            assert row["source_url"] in messages[0]["content"]
+        yield "目录依据：" + "".join(f"[{index}]" for index in range(1, 31))
+
+    monkeypatch.setattr("server.agent.tools.query_table", fake_table)
+    monkeypatch.setattr(agent_graph, "chat_tools", planned(*(
+        {"tool_calls": [{"id": f"tc_{index}", "name": "query_table", "args": {
+            "kind": "material", "conditions": {"keyword": f"第{index}组"}, "limit": 10}}]}
+        for index in range(1, 4))))
+    monkeypatch.setattr(agent_graph, "chat_stream", generate)
+
+    result = run_agent("高等代数有哪些往年卷？")
+
+    assert result["tool_calls"] == MAX_TOOL_CALLS == 3
+    assert calls == ["第1组", "第2组", "第3组"]
+    assert [s["citation_id"] for s in result["sources"]] == [str(i) for i in range(1, 31)]
+    assert [s["url"] for s in result["sources"]] == [row["source_url"] for row in rows]
+    assert all(s["source_type"] == "community" and s["access_required"] is True
+               and s["published_at"] == "2026-11-01" and s["doc_id"] for s in result["sources"])
+
+
 def test_second_round_sees_previous_tool_observation(monkeypatch, stub_search, answering):
     seen = []
 
-    def planner(messages, tools):
+    def planner(messages, tools, *, deadline=None, stop=None):
         seen.append([message.get("role") for message in messages])
         if len(seen) == 1:
             return {"content": "先查一次", "tool_calls": [search_call("补退选")]}
@@ -266,12 +332,8 @@ def test_second_round_sees_previous_tool_observation(monkeypatch, stub_search, a
     assert seen[1][-2:] == ["assistant", "tool"]  # 第二轮看得到第一轮的检索返回
 
 
-def test_repeated_hit_becomes_one_citation(monkeypatch, answering):
+def test_repeated_hit_becomes_one_citation(monkeypatch, answering, stub_search):
     """两轮检索命中同一篇通知：正文引用编号仍是 [1]，sources 不重复。"""
-    def fake_search(query, top_k=3, filters=None):
-        return list(OFFICIAL_HITS)
-
-    monkeypatch.setattr("server.agent.tools.search", fake_search)
     monkeypatch.setattr("server.agent.graph.chat_tools", planned(
         {"tool_calls": [search_call("补退选怎么操作", "tc_1")]},
         {"tool_calls": [search_call("中期退课时间", "tc_2")]},
@@ -311,7 +373,7 @@ def test_prompt_guards_link_only_and_undated_material():
 
 def test_prompt_version_is_stated_for_eval_comparison():
     """同批题前后对照要靠版本号认版本（契约⑤ §4、BL-A-04）。"""
-    assert PROMPT_VERSION == "v4-cite"
+    assert PROMPT_VERSION == "v5-deadline-cite"
 
 
 def test_prompt_requires_numbers_not_just_links():
@@ -351,9 +413,12 @@ def test_stream_reply_emits_process_events(monkeypatch, stub_search, answering):
 
     assert kinds[0] == "status" and events[0]["step"] == "thinking"
     assert "done" not in kinds and "error" not in kinds  # done 归 API 层（契约④）
-    assert kinds.index("tool_call") < kinds.index("tool_result") < kinds.index("token")
+    reranking = {"type": "status", "step": "reranking", "message": "正在重排候选资料"}
+    assert events.count(reranking) == 1
+    assert (kinds.index("tool_call") < events.index(reranking)
+            < kinds.index("tool_result") < kinds.index("token"))
     assert kinds[-1] == "sources"
-    assert {"type": "thinking", "text": "先查教务部的选课通知"} in events
+    assert {"type": "thinking", "text": "查找相关资料"} in events
 
     call = next(event for event in events if event["type"] == "tool_call")
     result = next(event for event in events if event["type"] == "tool_result")
@@ -370,7 +435,7 @@ def test_final_round_narration_is_not_a_process_event(monkeypatch, stub_search, 
         {"content": "选课分三个阶段：第一阶段候补抽签……（提前写的整段答案）", "tool_calls": []}))
     events = list(stream_reply("补退选怎么操作？", [], "r-6"))
 
-    assert {"type": "thinking", "text": "先查一次"} in events
+    assert {"type": "thinking", "text": "查找相关资料"} in events
     assert not [e for e in events if e["type"] == "thinking" and "候补抽签" in e["text"]]
 
 
@@ -381,7 +446,7 @@ def test_stream_reply_status_steps_match_contract_enum(monkeypatch, stub_search,
              if event["type"] == "status"}
 
     assert steps <= {"thinking", "retrieving", "reranking", "querying", "generating"}
-    assert steps == {"thinking", "retrieving", "generating"}
+    assert steps == {"thinking", "retrieving", "reranking", "generating"}
 
 
 def test_stream_reply_payloads_carry_sources_and_tokens(monkeypatch, stub_search, answering):
@@ -415,10 +480,10 @@ def test_classify_separates_retrieval_model_and_bug(exc, code, retryable):
 
 
 def test_stream_reply_reports_retrieval_failure(monkeypatch, answering):
-    def broken(query, top_k=3, filters=None):
+    def broken(name, args, request_id="", *, deadline=None, stop=None, status_callback=None):
         raise RetrievalError("unavailable", "检索数据库暂不可用", True)
 
-    monkeypatch.setattr("server.agent.tools.search", broken)
+    monkeypatch.setattr("server.agent.graph.run_tool", broken)
     monkeypatch.setattr("server.agent.graph.chat_tools", planned(
         {"tool_calls": [search_call("补退选怎么操作？")]}))
     events = list(stream_reply("补退选怎么操作？", [], "r-4"))
@@ -429,7 +494,7 @@ def test_stream_reply_reports_retrieval_failure(monkeypatch, answering):
 
 
 def test_stream_reply_reports_model_failure(monkeypatch, stub_search):
-    def broken(messages, tools):
+    def broken(messages, tools, *, deadline=None, stop=None):
         raise LLMError("model_unavailable", "回答生成失败，请重试", True)
 
     monkeypatch.setattr("server.agent.graph.chat_tools", broken)
@@ -442,15 +507,14 @@ def test_time_budget_ends_the_loop(monkeypatch, stub_search, answering):
     """超预算后不再规划第二轮：宁可少查一次，也不能把 SSE 挂在那里。"""
     calls = []
 
-    def planner(messages, tools):
+    def planner(messages, tools, *, deadline=None, stop=None):
         calls.append(len(messages))
         return {"content": "再查一次", "tool_calls": [search_call("补退选", f"tc_{len(calls)}")]}
 
     monkeypatch.setattr("server.agent.graph.chat_tools", planner)
     expired = monotonic() - 1
 
-    state = agent_graph.graph.invoke({"question": "补退选怎么操作？", "history": [],
-                                      "deadline": expired})
-
-    assert state["tool_calls"] == 1 and len(calls) == 1
-    assert answering  # 生成照常发生，回答用的是已查到的资料
+    with pytest.raises(AgentError, match="超时"):
+        agent_graph.graph.invoke({"question": "补退选怎么操作？", "history": [],
+                                  "deadline": expired})
+    assert calls == [] and stub_search == []

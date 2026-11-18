@@ -1,23 +1,60 @@
 """工具面（契约③）：注册描述、精确查询与参数错误语义。
 
-`query_table` 读仓库内的课程域产物（AGENTS.md 红线 #4 保证 clone 下来就有），
-`search` 一律打桩——测试不连数据库、不调真 API。
+`query_table` 使用显式构造的纯 Index，`search` 一律打桩。
+测试不连数据库、不调真 API，也不把仓库 JSONL 当在线数据。
 """
+
+import json
+from hashlib import sha256
 
 import pytest
 
+from pipeline.plib.build import build_course_catalog
 from server.agent.tools import (
     MAX_TABLE_ROWS,
     TOOL_NAMES,
     TOOL_SPECS,
-    _query_table,
-    load_catalog,
     run_tool,
 )
+from server.retrieval.table import Index
 from server.retrieval.types import RetrievalError
 
 URL_A = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
-COURSE_WITH_MATERIALS = "00132321"  # 高等代数（I），Plib 收录 20 条
+COURSE_WITH_MATERIALS = "00132321"
+
+
+def offline_index():
+    raw, materials = [], []
+    entries = [("1", COURSE_WITH_MATERIALS, "高等代数（I）", "试卷"),
+               ("2", COURSE_WITH_MATERIALS, "高等代数（I）", "试卷"),
+               ("3", COURSE_WITH_MATERIALS, "高等代数（I）", "笔记"),
+               ("4", "00132322", "高等代数（II）", "试卷"),
+               ("5", "00331910", "理论力学", "试卷"),
+               ("6", None, "讲座与宣讲", "笔记")]
+    for mid, course_id, name, kind in entries:
+        row = {"material_id": "plib:" + mid, "course_id": course_id, "course_name": name,
+               "title": name + kind, "department": "测试院系", "type": kind,
+               "semester": "2025-2026学年第一学期", "downloads": int(mid),
+               "source_url": "https://e.pkuhub.cn/material/" + mid,
+               "source_course_url": "https://e.pkuhub.cn/course/" + (course_id or "1969"),
+               "updated_at": "2026-11-17T00:00:00Z"}
+        raw.append(row)
+        materials.append({key: value for key, value in row.items() if key != "source_course_url"} |
+                         {"source_type": "community", "access_required": True,
+                          "extra": {"provider": "plib", "metadata_only": True,
+                                    "knowledge_access": "public", "description": "资料介绍"}})
+    return Index(build_course_catalog(raw), materials)
+
+
+OFFLINE_INDEX = offline_index()
+_query_table = OFFLINE_INDEX.query_table
+
+
+@pytest.fixture(autouse=True)
+def offline_table_tools(monkeypatch):
+    # 主代理迁移前后的两个绑定点都只接纯过滤，不触发任何在线读库。
+    monkeypatch.setattr("server.agent.tools.query_table", OFFLINE_INDEX.query_table, raising=False)
+    monkeypatch.setattr("server.agent.tools._query_table", OFFLINE_INDEX.query_table, raising=False)
 
 
 def spec(name):
@@ -101,7 +138,8 @@ def test_bad_arguments_become_tool_error_for_the_model_to_fix(monkeypatch):
     monkeypatch.setattr("server.agent.tools.search", unused)
     assert run_tool("search", {"query": "  "}).ok is False
     assert run_tool("query_table", {"kind": "phone"}).ok is False
-    assert run_tool("query_table", {"kind": "course", "conditions": {"teacher": "张三"}}).ok is False
+    empty_offering = run_tool("query_table", {"kind": "course", "conditions": {"teacher": "张三"}})
+    assert empty_offering.ok and empty_offering.count == 0
 
 
 def test_filters_at_the_wrong_level_are_rejected_not_ignored():
@@ -118,7 +156,7 @@ def test_filters_at_the_wrong_level_are_rejected_not_ignored():
 # ---------- query_table：课程与资料目录 ----------
 
 
-def test_material_catalog_queries_the_delivered_plib_data():
+def test_material_catalog_queries_explicit_offline_metadata():
     result = _query_table("material", {"course_id": COURSE_WITH_MATERIALS}, limit=5)
 
     assert result["kind"] == "material" and result["total"] > 0
@@ -132,7 +170,8 @@ def test_catalog_never_returns_material_body():
     columns = _query_table("material", {"name": "理论力学"})["columns"]
 
     assert set(columns) == {"course_id", "course_name", "title", "type", "semester",
-                            "downloads", "source_url"}
+                            "downloads", "source_url", "material_id", "department",
+                            "source_type", "access_required", "updated_at"}
     assert "content" not in columns and "text" not in columns
 
 
@@ -168,17 +207,29 @@ def test_unknown_kind_and_unknown_condition_are_parameter_errors():
     assert condition_error.value.code == "invalid_filter"  # 精确查询不降级成语义检索
 
 
-def test_query_table_result_becomes_one_citable_source():
-    outcome = run_tool("query_table", {"kind": "material",
-                                      "conditions": {"course_id": COURSE_WITH_MATERIALS}})
-    source = outcome.materials[0]
+@pytest.mark.parametrize("conditions,expected_ids", [
+    ({"course_id": COURSE_WITH_MATERIALS}, {"plib:1", "plib:2", "plib:3"}),
+    ({"name": "高等代数（I）", "type": "试卷"}, {"plib:1", "plib:2"}),
+    ({"name": "代数"}, {"plib:1", "plib:2", "plib:3", "plib:4"}),
+])
+def test_query_table_rows_become_independent_citable_sources(conditions, expected_ids):
+    rows = _query_table("material", conditions, limit=MAX_TABLE_ROWS)["rows"]
+    outcome = run_tool("query_table", {"kind": "material", "conditions": conditions})
 
-    assert outcome.ok and outcome.count <= MAX_TABLE_ROWS
-    assert (source["source_type"], source["access_required"]) == ("community", True)
-    assert source["url"] == f"https://e.pkuhub.cn/course/{COURSE_WITH_MATERIALS}"
-    assert source["chunk_id"] is None  # 目录条目不是 chunk，靠 doc_id + 条件追溯
-    assert "需登录" in source["text"] and "自行鉴别" in source["text"]
-    assert "e.pkuhub.cn/material/" in source["text"]  # 每条资料带原站链接
+    assert outcome.ok and 0 < outcome.count <= MAX_TABLE_ROWS
+    assert outcome.count == len(rows) == len(outcome.materials)
+    assert {row["material_id"] for row in rows} == expected_ids
+    assert len({source["doc_id"] for source in outcome.materials}) == len(rows)
+    for source, row in zip(outcome.materials, rows):
+        identity = sha256(row["material_id"].encode()).hexdigest()[:20]
+        assert source["doc_id"] == f"material-material-{identity}"
+        assert source["url"] == row["source_url"]
+        assert source["title"] == row["title"]
+        assert (source["source_type"], source["access_required"]) == (
+            row["source_type"], row["access_required"]) == ("community", True)
+        assert source["chunk_id"] is None
+        assert "需登录" in source["text"] and "自行鉴别" in source["text"]
+        assert json.loads(source["text"].splitlines()[-1]) == row
 
 
 def test_course_query_lists_indexed_courses_only():
@@ -193,7 +244,7 @@ def test_courses_without_an_8_digit_id_are_still_queryable():
     """Plib 有 67 组没有课程号（讲座合集、全校课表之类），按名称也要查得到、链得回。"""
     row = _query_table("course", {"name": "讲座与宣讲"})["rows"][0]
 
-    assert row["course_id"] == "" and row["material_count"] > 0
+    assert row["course_id"] is None and row["material_count"] > 0
     assert row["source_url"] == "https://e.pkuhub.cn/course/1969"
     assert row["department"]  # 院系从组内资料补齐，不是只有有课程号的课才有院系
 
@@ -214,29 +265,39 @@ def test_full_course_name_does_not_pull_in_other_numbers():
     assert len({row["course_name"] for row in fuzzy["rows"]}) > 1
 
 
-def test_source_label_follows_the_matched_course_not_the_first_row():
-    """真实事故：按 updated 排序后第一行是 II 实验班，引用被挂到了另一门课上。"""
-    outcome = run_tool("query_table", {"kind": "material",
-                                       "conditions": {"name": "高等代数（I）", "type": "试卷"}})
+def test_source_identity_is_stable_across_exact_and_fuzzy_queries():
+    """同一资料的引用身份不受查询条件和跨课程排序影响。"""
+    exact = run_tool("query_table", {"kind": "material",
+                                    "conditions": {"name": "高等代数（I）", "type": "试卷"}})
+    fuzzy = run_tool("query_table", {"kind": "material", "conditions": {"name": "代数"}})
+    fuzzy_sources = {source["url"]: source for source in fuzzy.materials}
 
-    assert outcome.materials[0]["url"] == f"https://e.pkuhub.cn/course/{COURSE_WITH_MATERIALS}"
-    assert outcome.materials[0]["title"].startswith("《高等代数（I）》")
-    assert outcome.materials[0]["doc_id"] == f"plib-catalog-{COURSE_WITH_MATERIALS}"
-    assert "门课" not in outcome.materials[0]["title"]  # 精确命中不写成「等 N 门课」
+    assert exact.count == 2
+    for source in exact.materials:
+        row = json.loads(source["text"].splitlines()[-1])
+        assert row["course_id"] == COURSE_WITH_MATERIALS
+        assert row["course_name"] == "高等代数（I）" and row["type"] == "试卷"
+        assert source == fuzzy_sources[source["url"]]
 
 
-def test_fuzzy_catalog_says_it_spanned_several_courses():
+def test_fuzzy_catalog_keeps_each_course_actual_material_source():
     outcome = run_tool("query_table", {"kind": "material", "conditions": {"name": "代数"}})
 
-    assert "跨" in outcome.summary and "course_name" in outcome.summary
-    assert "门课" in outcome.materials[0]["title"]  # 标题承认这不是单门课的目录
+    assert outcome.ok and outcome.count == 4
+    assert "跨 2 门" in outcome.summary and "course_name" in outcome.summary
+    sources = {json.loads(source["text"].splitlines()[-1])["material_id"]: source
+               for source in outcome.materials}
+    assert set(sources) == {"plib:1", "plib:2", "plib:3", "plib:4"}
+    for mid, source in sources.items():
+        row = json.loads(source["text"].splitlines()[-1])
+        course_id, name = (("00132322", "高等代数（II）") if mid == "plib:4"
+                           else (COURSE_WITH_MATERIALS, "高等代数（I）"))
+        assert (row["course_id"], row["course_name"]) == (course_id, name)
+        assert source["url"] == f"https://e.pkuhub.cn/material/{mid.split(':')[1]}"
+        assert source["title"] == row["title"]  # 不伪造跨课程的代表标题
 
 
-def test_catalog_loads_once_and_groups_every_material():
-    first = load_catalog()
-
-    assert first is load_catalog()
-    assert len(first.groups) == 551  # 课程分组全部进索引，包括没有课程号的那些
-    assert len(first.materials) == 1929
-    # 每份资料都归到一个分组下，否则目录查询会漏条目
-    assert len(first.group_of_material) == len(first.materials)
+def test_explicit_offline_index_groups_every_fixture_material():
+    assert len(OFFLINE_INDEX.groups) == 4
+    assert len(OFFLINE_INDEX.materials) == 6
+    assert len(OFFLINE_INDEX.group_of_material) == len(OFFLINE_INDEX.materials)

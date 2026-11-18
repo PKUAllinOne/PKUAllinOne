@@ -1,14 +1,7 @@
-"""LangGraph 智能体循环：resolve → plan ⇄ act → generate → format。
+"""LangGraph 循环：resolve → plan ⇄ act → generate → format。
 
-`plan`（想）和 `act`（调工具）之间是有条件边：资料不够就换问法或换工具再查，够了就直接
-生成——这就是本阶段从固定流水线升级成 ReAct 的地方（docs/roles/分工-Agent与提示词 §当前阶段）。
-
-循环上限是结构性的：工具调用次数与总时间预算双卡（契约③ §5「设置最大次数和总超时」），
-到点就带着已查到的资料去生成，不会无界检索。检索/模型故障不在循环里降级，
-统一由 stream_reply 变成契约④ 的 error 事件。
-
-依赖方向（AGENTS.md 红线 #3）：agent → retrieval → core。resolve / format 无副作用，
-模型与工具都在本模块命名空间上打桩，便于脱离 Web 服务单测（§完成标准）。
+工具循环有次数和期限预算，整请求期限覆盖上下文补全、规划、生成和引用校验。
+同步工具依赖其剩余 timeout 与协作 stop，不能承诺立即杀死正在执行的同步调用。
 """
 
 from __future__ import annotations
@@ -17,43 +10,64 @@ import json
 import logging
 from datetime import datetime, timedelta, timezone
 from time import monotonic
-from typing import TypedDict
+from typing import Any, TypedDict
 
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 
 from core.config import env_float
-from core.llm import chat, chat_stream, chat_tools
+from core.llm import LLMError, chat, chat_stream, chat_tools
+from server.agent.errors import AgentError, check_request
 from server.agent.prompts import build_messages, plan_messages, resolve_messages
 from server.agent.sources import assign_citations, to_sources
 from server.agent.tools import MAX_TOOL_CALLS, TOOL_SPECS, run_tool
 
 logger = logging.getLogger("server.agent.graph")
-
-DEFAULT_LOOP_TIMEOUT = 25.0  # 一次请求里工具循环的总预算，可用 AGENT_LOOP_TIMEOUT 覆盖
+DEFAULT_LOOP_TIMEOUT = 25.0
+DEFAULT_REQUEST_TIMEOUT = 60.0
 
 
 class State(TypedDict, total=False):
-    question: str  # 被上下文补全后的问题
+    question: str
     history: list
-    request_id: str  # 只用于日志串联（契约④ §1）
-    messages: list  # 工具循环的对话（含 assistant 的 tool_calls 与 tool 的返回）
-    evidence: list  # list[list[dict]]，每次工具调用攒一批资料
-    pending: list  # 本轮待执行的工具调用
+    request_id: str
+    messages: list
+    evidence: list
+    pending: list
     tool_calls: int
-    deadline: float
+    deadline: float  # 工具循环的 monotonic 绝对期限
+    request_deadline: float  # 整请求绝对期限
+    stop: Any
     materials: list
     answer: str
     sources: list
 
 
 def loop_timeout() -> float:
-    """调用时读环境变量，测试和部署都能不改代码调整。"""
     return env_float("AGENT_LOOP_TIMEOUT", DEFAULT_LOOP_TIMEOUT)
 
 
+def initial_state(question, history=None, request_id="", *, deadline=None, stop=None) -> State:
+    now = monotonic()
+    request_deadline = deadline if deadline is not None else now + env_float(
+        "AGENT_REQUEST_TIMEOUT", DEFAULT_REQUEST_TIMEOUT)
+    return {"question": question, "history": history or [], "request_id": request_id,
+            "deadline": min(now + loop_timeout(), request_deadline),
+            "request_deadline": request_deadline, "stop": stop}
+
+
+def _controls(state: State, *, loop=False) -> dict:
+    deadline = state.get("request_deadline", state.get("deadline"))
+    if loop and state.get("deadline") is not None:
+        deadline = min(deadline, state["deadline"]) if deadline is not None else state["deadline"]
+    return {"deadline": deadline, "stop": state.get("stop")}
+
+
+def _check(state: State, *, loop=False) -> None:
+    check_request(**_controls(state, loop=loop))
+
+
 def _emit(**event) -> None:
-    """把内部事件写进 LangGraph 的 custom 流，由 stream_reply 转成契约④ 事件。"""
     get_stream_writer()(("event", event))
 
 
@@ -62,37 +76,42 @@ def _today() -> str:
 
 
 def resolve(state: State) -> dict:
-    """多轮上下文：指代消解 + 沿用上文确定的课程/学期，换话题时不硬继承。"""
+    """多轮补全失败可回退，但超时和取消不能吞掉。"""
+    _check(state)
     question, history = state["question"], state.get("history")
     if not history:
         return {"question": question}
-
     _emit(kind="status", step="thinking", message="正在理解问题")
     try:
-        resolved = chat(resolve_messages(question, history)).strip() or question
-    except Exception:  # 补全只是加分项，不能因为它把整条问答搞挂
-        logger.warning("context resolve failed, fall back to original question", exc_info=True)
+        resolved = chat(resolve_messages(question, history), **_controls(state)).strip() or question
+        _check(state)
+    except Exception as exc:
+        _check(state)
+        if isinstance(exc, AgentError) or isinstance(exc, LLMError) and exc.code in (
+                "timeout", "cancelled"):
+            raise
+        logger.warning("context resolve failed: %s", type(exc).__name__)
         return {"question": question}
-    if resolved != question:
-        _emit(kind="thinking", text=f"结合上文，这一轮问的是：{resolved}")
     return {"question": resolved}
 
 
 def plan(state: State) -> dict:
-    """想一步：说一句要查什么，并决定调哪个工具；不再调工具就送去生成。"""
-    _emit(kind="status", step="thinking", message="正在规划检索")
+    """先检查预算再问模型，assistant 仅保留确实会执行的 tool_calls。"""
+    _check(state)
     messages = state.get("messages") or plan_messages(
         state["question"], state.get("history"), _today(), MAX_TOOL_CALLS)
     budget = MAX_TOOL_CALLS - state.get("tool_calls", 0)
-    decision = chat_tools(messages, TOOL_SPECS)
-    calls = decision["tool_calls"][:budget] if budget > 0 else []
-
-    narration = decision["content"].strip()
-    if narration and calls:
-        # 只有紧跟工具调用的那句才算行动计划；收口那句往往是模型提前写的答案，
-        # 发出去会和 generate 的正文重复，正文由 generate 流式给。
-        _emit(kind="thinking", text=narration)
-    assistant: dict = {"role": "assistant", "content": decision["content"]}
+    if budget <= 0 or monotonic() >= state.get("deadline", float("inf")):
+        return {"messages": messages, "pending": []}
+    _emit(kind="status", step="thinking", message="正在规划检索")
+    decision = chat_tools(messages, TOOL_SPECS, **_controls(state, loop=True))
+    _check(state, loop=True)
+    calls = decision["tool_calls"][:budget]
+    if calls:
+        # 不透传模型的隐式推理或长句，只输出由实际工具决定的短行动计划。
+        action = "查询课程资料目录" if all(c["name"] == "query_table" for c in calls) else "查找相关资料"
+        _emit(kind="thinking", text=action)
+    assistant: dict = {"role": "assistant", "content": ""}
     if calls:
         assistant["tool_calls"] = [
             {"id": call["id"], "type": "function",
@@ -104,57 +123,95 @@ def plan(state: State) -> dict:
 
 
 def act(state: State) -> dict:
-    """执行模型选的工具：成对发 tool_call / tool_result，明细留在 evidence 不进 SSE。"""
+    """每次工具调用前后检查；没有执行的调用从 assistant 消息中移除。"""
+    _check(state)
     messages, evidence = list(state["messages"]), list(state.get("evidence") or [])
     tool_calls = state.get("tool_calls", 0)
-
+    executed = set()
     for call in state.get("pending") or []:
+        _check(state)
+        if tool_calls >= MAX_TOOL_CALLS or monotonic() >= state.get("deadline", float("inf")):
+            break
         _emit(kind="status",
               step="querying" if call["name"] == "query_table" else "retrieving",
               message="正在查询课程资料目录" if call["name"] == "query_table" else "正在查找相关资料")
+        _check(state, loop=True)
         _emit(kind="tool_call", tool_call_id=call["id"], name=call["name"], args=call["args"])
-        outcome = run_tool(call["name"], call["args"], state.get("request_id", ""))
+        outcome = run_tool(call["name"], call["args"], state.get("request_id", ""),
+                           **_controls(state, loop=True),
+                           status_callback=lambda step, message: _emit(kind="status", step=step, message=message))
+        _check(state, loop=True)
         tool_calls += 1
+        executed.add(call["id"])
         _emit(kind="tool_result", tool_call_id=call["id"], ok=outcome.ok,
               summary=outcome.summary, count=outcome.count)
         if outcome.materials:
             evidence.append(outcome.materials)
+        observation = outcome.as_observation()
+        # snippet 只用于来源卡片；规划需要真实证据和日期，不以 80 字摘要代替原文。
+        for material in outcome.materials:
+            observation += (f"\n\n来源：{material['title']}\n链接：{material['url']}"
+                            f"\n性质：{material.get('source_type', 'community')}"
+                            f"\n发布时间：{material.get('published_at') or '未知'}"
+                            f"\n需登录：{bool(material.get('access_required', False))}"
+                            f"\n证据：{material['text']}")
         messages.append({"role": "tool", "tool_call_id": call["id"], "name": call["name"],
-                         "content": outcome.as_observation()})
-        if monotonic() > state.get("deadline", float("inf")):
-            logger.info("tool loop time budget exhausted after %d calls", tool_calls)
+                         "content": observation})
+    # 不留下没有 tool 返回的 assistant tool_calls，即使节点直接执行时预算已用尽。
+    for index in range(len(messages) - 1, -1, -1):
+        if messages[index].get("role") == "assistant" and messages[index].get("tool_calls"):
+            assistant = dict(messages[index])
+            calls = [call for call in assistant["tool_calls"] if call["id"] in executed]
+            if calls:
+                assistant["tool_calls"] = calls
+            else:
+                assistant.pop("tool_calls")
+            messages[index] = assistant
             break
-
     return {"messages": messages, "evidence": evidence, "tool_calls": tool_calls, "pending": []}
 
 
 def route_after_plan(state: State) -> str:
+    _check(state)
     return "act" if state.get("pending") else "generate"
 
 
 def route_after_act(state: State) -> str:
-    out_of_time = monotonic() > state.get("deadline", float("inf"))
-    if out_of_time or state.get("tool_calls", 0) >= MAX_TOOL_CALLS:
+    _check(state)
+    if monotonic() >= state.get("deadline", float("inf")) or state.get("tool_calls", 0) >= MAX_TOOL_CALLS:
         return "generate"
     return "plan"
 
 
 def generate(state: State) -> dict:
-    """拼资料并流式生成：编号在这里定一次，正文 [N] 与 sources 同源（契约④ §3）。"""
+    """总期限覆盖每段 token；退出（含取消）必须关闭模型迭代器。"""
+    _check(state)
     writer = get_stream_writer()
     materials = assign_citations(state.get("evidence") or [])
     messages = build_messages(state["question"], materials, state.get("history"))
     _emit(kind="status", step="generating", message="正在组织回答")
     tokens = []
-    for token in chat_stream(messages):
-        tokens.append(token)
-        writer(("token", token))
+    stream = chat_stream(messages, **_controls(state))
+    try:
+        _check(state)
+        for token in stream:
+            _check(state)
+            tokens.append(token)
+            writer(("token", token))
+        _check(state)
+    finally:
+        close = getattr(stream, "close", None)
+        if close is not None:
+            close()
     return {"answer": "".join(tokens), "materials": materials}
 
 
 def format_node(state: State) -> dict:
-    """只交实际被引用的资料。"""
-    return {"sources": to_sources(state.get("materials", []), state.get("answer", ""))}
+    """校验后再发布来源；非法引用不能静默修补已发出的正文。"""
+    _check(state)
+    sources = to_sources(state.get("materials", []), state.get("answer", ""))
+    _check(state)
+    return {"sources": sources}
 
 
 def build_graph():
@@ -176,9 +233,16 @@ def build_graph():
 graph = build_graph()
 
 
-def run_agent(question: str, history: list | None = None) -> dict:
-    """非流式入口：给单测与评测脚本用，一次拿到回答、来源和工具调用次数。"""
-    state = graph.invoke({"question": question, "history": history or [],
-                          "deadline": monotonic() + loop_timeout()})
+def run_agent(question: str, history: list | None = None, *, deadline=None, stop=None) -> dict:
+    """与流式入口共用图；可选 deadline 是 monotonic 绝对时刻。"""
+    inputs = initial_state(question, history, deadline=deadline, stop=stop)
+    _check(inputs)
+    try:
+        state = graph.invoke(inputs)
+    except LLMError as exc:
+        if exc.code in ("timeout", "cancelled"):
+            raise AgentError("internal_error", exc.message, exc.retryable) from None
+        raise
+    _check(state)
     return {"answer": state.get("answer", ""), "sources": state.get("sources", []),
             "tool_calls": state.get("tool_calls", 0)}
