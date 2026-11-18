@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2019年加拿大阿尔伯塔大学本科生实习奖学金遴选通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D172">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2019年加拿大阿尔伯塔大学本科生实习奖学金遴选通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2019年加拿大阿尔伯塔大学本科生实习奖学金遴选通知</h1>
+                    <span>2018-09-06</span>
+                    <p>根据国家留学基金管理委员会（以下简称国家留学基金委）与加拿大阿尔伯塔大学（以下简称阿大）关于本科生实习的合作协议，2019年国家留学基金委将选派30名优秀在读本科生赴该校开展科研课题实习（<a href="http://www.csc.edu.cn/article/1318">CSC官网通知请点击</a>）。</p>
+
+<p>&nbsp;</p>
+
+<p>一、人选基本条件</p>
+
+<p>（一）具有中国国籍，不具有国外永久居留权，热爱社会主义祖国，具有良好的政治素质，无违法违纪记录，有学成回国为祖国建设服务的事业心和责任感。身心健康。</p>
+
+<p>（二）品学兼优，学习成绩平均分不低于85分（百分制）或平均学分绩点不低于3.5分（四分制）；热心参加社会实践和公益活动。</p>
+
+<p>（三）申请时年满十八周岁（2000年9月19日以前出生），2018年9月份后为&ldquo;双一流&rdquo;建设高校全日制在读四年制本科的二、三年级学生，或五年制本科的二、三、四年级学生。</p>
+
+<p>（四）外语水平符合以下条件之一：</p>
+
+<p>1．英语或法语专业在读本科生；</p>
+
+<p>2．曾在同一语种国家留学一学年（8-12个月）以上；</p>
+
+<p>3．参加&ldquo;全国外语水平考试&rdquo;（WSK）并达到合格标准；</p>
+
+<p>4．曾在教育部指定出国留学培训部参加相关语种培训并获得结业证书（英语为高级班，法语为中级班）；</p>
+
+<p>5．参加雅思（学术类）、托福考试，达到雅思6.5分，托福95分。参加法语水平考试，达到欧洲统一语言参考框架（CECRL）的B2级；</p>
+
+<p>6．通过阿大组织的面试、考试等方式达到其语言要求（应由加方导师单独出具证明）。</p>
+
+<p>申报时若外语水平未达标，须于派出前达到外语水平要求。</p>
+
+<p>（五）暂不受理以下人员的申请：</p>
+
+<p>1．已获得国家公派留学资格且在有效期内；</p>
+
+<p>2．已申报国家公派出国留学项目尚未公布录取结果；</p>
+
+<p>3．曾获得国家公派留学资格，未经国家留学基金委批准擅自放弃且时间在5年以内，或经国家留学基金委批准放弃且时间在2年以内；</p>
+
+<p>4．曾享受国家留学基金资助出国留学。</p>
+
+<p>&nbsp;</p>
+
+<p>二、选派专业、实习期限及内容</p>
+
+<p>（一）选派专业无学科限制。</p>
+
+<p>（二）实习期限为3个月。实习内容主要包括：</p>
+
+<p>1．跟随导师进行相关科研课题实习；</p>
+
+<p>2．参加跨文化交流等方面的研讨会；</p>
+
+<p>3．以报告会形式展示研究成果；</p>
+
+<p>4．与来自其他国家的学生开展交流活动。</p>
+
+<p>&nbsp;</p>
+
+<p>三、资助方式</p>
+
+<p>国家留学基金负担留学人员3个月的奖学金（1500加元/月）和一次往返国际旅费、签证申请费；阿大负担留学人员使用图书馆、电脑及科研设施的费用，并提供相关后勤保障。</p>
+
+<p>&nbsp;</p>
+
+<p>四、选拔办法及时间安排</p>
+
+<p>（一）申请人于加拿大当地时间2018年9月19日13时前登录阿大官网（<a href="https://www.ualberta.ca/admissions-programs/visiting-student-and-internship-programs/research-internships">点击请进</a>）完成网上申请（项目清单请<a href="/userfiles/upload/ckeditor/201809060934018646.xlsx">点击下载</a>）。加方咨询电子信箱：intern@ualberta.ca。</p>
+
+<p>（二）申请人于2018年9月14日-9月19日期间登录国家公派留学信息管理平台进行网上报名（<a href="http://apply.csc.edu.cn">点击请进</a>），按照《申请材料及说明》（<a href="http://www.csc.edu.cn/attached/file/20180830/20180830095007_4389.pdf">点击请进</a>）准备申请材料并在线提交。</p>
+
+<p>网上报名时&ldquo;可利用合作渠道名称&rdquo;选择&ldquo;与加拿大阿尔伯塔大学本科生实习合作奖学金&rdquo;，&ldquo;计划留学单位&rdquo;选择阿尔伯塔大学，&ldquo;受理机构名称&rdquo;选择现就读院校。国外导师信息按照向阿大申请的第一志愿填写。</p>
+
+<p>（三）申请人于2018年9月20-21日下午17点前将《申请材料及说明》中学生要准备的纸质材料交至新太阳学生中心309。包括：</p>
+
+<p>A、《国家留学基金管理委员会出国留学申请表》，请在申请表第一页粘贴申请人近期彩色照片（一寸免冠、光纸正面）。</p>
+
+<p>B、《单位推荐意见表》</p>
+
+<p>C、有效身份证复印件</p>
+
+<p>D、中英文成绩单（自本科一年级起，在新太阳106开具）</p>
+
+<p>E、外语水平证明</p>
+
+<p>&nbsp;</p>
+
+<p>五、评审与录取</p>
+
+<p>国家留学基金委将对各高校推荐人选进行审核后确定候选人名单并提交阿大，由阿大评估申报材料并匹配对应专业导师及课题。被录取人员计划自2019年6-7月期间派出。</p>
+
+<p>留学人员按期回国后，再次申请国家公派出国攻读更高层次学位或进行联合培养时，不受回国后满五年方可再次申请国家公派出国留学的限制。</p>
+
+<p>&nbsp;</p>
+
+<p>六、其他事项</p>
+
+<p>&nbsp;&nbsp;&nbsp; 1.&nbsp;本项目与&ldquo;2019年加拿大Mitacs本科生实习合作奖学金项目&rdquo;不得同时申请。</p>
+
+<p>&nbsp;&nbsp;&nbsp; 2.&nbsp;申请学生需关注电子邮箱内关于项目选派后续工作的通知，保持手机通讯畅通。</p>
+
+<p>&nbsp;&nbsp;&nbsp; 3.&nbsp;申请过程中如有相关问题，欢迎通过jxt@pku.edu.cn或电话62765483咨询。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">教务部</p>
+
+<p style="text-align:right">2017年9月6日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=174">“走近日企•感受日本”中国大学生访日活动报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=174">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=171">2019年加拿大Mitacs本科生实习合作奖学金项目遴选通知</a></p>
+                            <a class="cur" href="notice_details.php?id=171">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

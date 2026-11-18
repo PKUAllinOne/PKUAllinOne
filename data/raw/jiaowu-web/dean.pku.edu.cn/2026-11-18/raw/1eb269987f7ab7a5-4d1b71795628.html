@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学学生资助工作指南 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D74">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学学生资助工作指南</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学学生资助工作指南</h1>
+                    <h2 style="text-align:center"><strong>一、国家助学贷款</strong></h2>
+
+<h3><strong>（一）高校国家助学贷款</strong></h3>
+
+<p>高校国家助学贷款是帮助高校家庭经济困难学生支付在校学习期间所需的学费和住宿费的银行贷款。国家助学贷款是信用贷款，学生不需要办理贷款担保或抵押，但需要承诺按期还款，并承担相关法律责任。国家助学贷款的主要规定如下：</p>
+
+<p><strong>1.申请条件</strong></p>
+
+<p>普通高等学校本专科生（含高职生）、第二学士学位学生和研究生，具备以下条件可以申请国家助学贷款：</p>
+
+<p>①家庭经济困难；</p>
+
+<p>②具有中华人民共和国国籍，年满16周岁的需持有中华人民共和国居民身份证；</p>
+
+<p>③具有完全民事行为能力（未成年人申请国家助学贷款须由其法定监护人书面同意）；</p>
+
+<p>④诚实守信，遵纪守法，无违法违纪行为；</p>
+
+<p>⑤学习努力，能够正常完成学业。</p>
+
+<p><strong>2.申请材料</strong></p>
+
+<p>学生新学年开学后通过学校向银行提出贷款申请。需要提供以下材料：</p>
+
+<p>①国家助学贷款申请书；</p>
+
+<p>②本人学生证和居民身份证复印件（未成年人提供法定监护人的有效身份证明和书面同意申请贷款的证明）；</p>
+
+<p>③父母的身份证和户口本复印件</p>
+
+<p>④家庭经济情况调查表原件（本人留存联）</p>
+
+<p><strong>3.申请金额</strong></p>
+
+<p>原则上本科生每人每学年最高不超过8000元，以实际学宿费为准。</p>
+
+<p><strong>4.贷款审批</strong></p>
+
+<p>学校学生资助等部门负责对学生提交的国家助学贷款申请进行资格审查，并核查学生提交材料的真实性和完整性；银行负责最终审批学生的贷款申请。</p>
+
+<p><strong>5.贷款发放</strong></p>
+
+<p>国家助学贷款实行一次申请、一次授信、分期发放的方式，即学生可以与银行一次签订多个学年的贷款合同，但银行要分年发放。一个学年内的学费、住宿费贷款，银行一次性发放。</p>
+
+<p><strong>6.贷款利息</strong></p>
+
+<p>国家助学贷款利率执行中国人民银行同期公布的同档次基准利率。贷款学生在校学习期间的国家助学贷款利息全部由财政补贴，毕业后的利息由贷款学生本人全额支付。</p>
+
+<p><strong>7.还款期限</strong></p>
+
+<p>学生根据个人毕业后的就业和收入情况，在毕业后的3年内选择开始偿还本金的时间，13年内还清贷款本息。</p>
+
+<p><strong>8.违约后果</strong></p>
+
+<p>①国家助学贷款的借款学生如未按照与经办银行签订的还款协议约定的期限、数额偿还贷款，经办银行将对其违约还款金额计收罚息；</p>
+
+<p>②经办银行将违约情况录入中国人民银行的个人信用信息基础数据库，供全国各金融机构依法查询。对恶意拖欠贷款的违约借款人采取限制措施，不予提供住房贷款、汽车贷款等金融服务；</p>
+
+<p>③对于连续拖欠还款行为严重的借款人，有关行政管理部门和银行将通过新闻媒体和网络等信息渠道公布其姓名、公民身份号码、毕业学校及具体违约行为等信息；</p>
+
+<p>④严重违约的贷款人还将承担相关法律责任。</p>
+
+<p><strong>高校国家助学贷款申请流程</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242049087309.png" style="height:558px; width:497px" /></strong></p>
+
+<h3><strong>（二）生源地信用助学贷款</strong></h3>
+
+<p>生源地信用助学贷款是指国家开发银行等金融机构向符合条件的家庭经济困难的普通高校新生和在校生（以下简称学生）发放的，学生和家长（或其他法定监护人）向学生入学前户籍所在县（市、区）的学生资助管理中心或金融机构申请办理的，帮助家庭经济困难学生支付在校学习期间所需的学费、住宿费的助学贷款。生源地信用助学贷款为信用贷款，不需要担保或抵押，学生和家长（或其他法定监护人）为共同借款人，共同承担还款责任。</p>
+
+<p>生源地信用助学贷款按年度申请、审批和发放。学生在新学期开始前，向家庭所在县(市、区)的学生资助管理中心提出贷款申请（有的地区直接到相关金融机构申请）。县级学生资助管理中心负责对学生提交的申请进行资格初审。学生到校报到后提交生源地贷款回执，学校协助金融机构负责审批并发放贷款。</p>
+
+<p><strong>生源地信用助学贷款申请流程</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242049597391.png" style="height:547px; width:338px" /></strong></p>
+
+<p style="text-align:center">&nbsp;</p>
+
+<h2 style="text-align:center"><strong>二、家庭经济情况申报和助学金申请</strong></h2>
+
+<p><strong>学生家庭</strong><strong>经济情况</strong><strong>申报</strong><strong>、助学金申请</strong><strong>查询</strong><strong>流程</strong><strong>:</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242050477192.png" style="height:464px; width:523px" /></strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>申请</strong><strong>助学金</strong><strong>所需材料</strong></p>
+
+<p>①北京大学家庭经济情况调查表</p>
+
+<p>②家庭经济情况相关证明材料</p>
+
+<p>③高等学校家庭经济困难学生认定表</p>
+
+<p>④助学金申请表</p>
+
+<p>⑤捐赠方要求的其他材料</p>
+
+<p>⑥受助感谢信等材料</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>三、勤工助学</strong></h2>
+
+<p><strong>勤工助学的申请流程</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242051525047.png" style="height:491px; width:424px" /></strong></p>
+
+<p><strong>（一）</strong><strong>对不同年级同学参与勤工助学的建议</strong></p>
+
+<p style="margin-left:5.0500pt">1.大学一年级：不鼓励学生从事校外勤工助学，但可适当参加校内勤工助学，每周不超过4小时。</p>
+
+<p style="margin-left:5.0500pt">2.大学二年级：适当参加校内、外勤工助学，每周不超过8小时。</p>
+
+<p style="margin-left:4.4000pt">3.大学三、四年级：积极鼓励学生参加校内、外勤工助学；指导学生在参加勤工助学时，充分考虑岗位性质与所学专业及职业发展意向之间的关联性；有条件的学生可酌情参与一定的有偿科研工作；每周不超过12小时。</p>
+
+<p style="margin-left:4.0000pt">4.硕士、博士研究生：积极鼓励硕士、博士研究生参加各类勤工助学活动，特别是与专业有关的有偿科研工作，每周不超过两个工作日。</p>
+
+<p style="margin-left: 4pt;"><strong>（二）勤工</strong><strong>助学</strong><strong>岗位</strong></p>
+
+<p>目前，学校提供家教、学生礼仪队、教室协管员、图书馆学生助理员、校园参观引导员等多种勤工助学岗位；除此以外，学校各学院（系、所、中心）和各职能部门也会设立相应的办公室学生助理岗位。这些岗位大都面向全校学生开放，所有学有余力的同学均可申请。</p>
+
+<p>学生礼仪队服务于学校各种会议、颁奖典礼、晚会等大型活动，参与其中可以开拓眼界，锻炼气质，展现北大学生青春靓丽、活泼向上的精神风貌。教师协管员和图书馆学生助理员是学生资助中心分别联合教师教学发展中心和北大图书馆设立的勤工助学岗位，通过在教学楼和图书馆承担后勤保障和图书借阅等服务，锻炼动手能力和服务意识。校园参观引导员在五一、十一及寒暑假等时间为来北大参观的游客提供校园知名景点引导和讲解服务，助力校园秩序管理的同时，锻炼语言表达和组织管理能力。种类众多的办公室学生助理岗位更满足了不同学生在辅助专业学习、锻炼实践技能和学习办公室文化等方面的需要，是重要的第二课堂。</p>
+
+<p><strong>（三）勤工助学报酬</strong></p>
+
+<p>参照国家有关规定，校内勤工助学岗位薪酬一般为10-30元/时。校外勤工助学岗位（家教、企业实习）薪酬为用人单位（个人）与学生签订劳动合同/勤工助学协议时商议决定。</p>
+
+<p><strong>（四）勤工助学管理</strong></p>
+
+<p>1.院（系、所、中心）可向学生资助中心推荐勤工助学学生。学生资助中心在提供或推荐岗位时，对院（系、所、中心）推荐的同学予优先考虑。</p>
+
+<p>2.校内外用人单位均提供岗前和技能培训，帮助学生快速适应工作。</p>
+
+<p>3.学生资助中心对勤工助学岗位进行定期考核和不定期抽查，确保勤工助学工作顺利进行。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>四、基层就业补偿代偿</strong></h2>
+
+<p>自愿到中西部地区和艰苦边远地区县以下基层单位工作、服务期达到3年以上（含3年）的学生，享受学费补偿和贷款代偿资助。</p>
+
+<p><strong>（一）申请资格</strong></p>
+
+<p>1.拥护中国共产党的领导，热爱祖国，遵守宪法和法律；在校期间遵守学校各项规章制度，诚实守信，道德品质良好，学习成绩合格；2.到中西部地区和艰苦边远地区的基层单位就业，且服务期在3年以上（含3年）的2017年应届毕业生，定向、委培以及在校学习期间已享受免除学费政策的学生除外。</p>
+
+<p><strong>（二）地点要求</strong></p>
+
+<p>西部地区包括西藏、内蒙古、广西、重庆、四川、贵州、云南、陕西、甘肃、青海、宁夏、新疆等12个省（自治区、直辖市）。中部地区包括河北、山西、吉林、黑龙江、安徽、江西、河南、湖北、湖南、海南等10个省。艰苦边远地区指：除上述地区外，国务院规定的艰苦边远地区。</p>
+
+<p>基层单位：1.中西部地区和艰苦边远地区县以下机关、企事业单位，包括乡（镇）政府机关、农村中小学、国有农（牧、林）场、农业技术推广站、畜牧兽医站、乡镇卫生院、计划生育服务站、乡镇文化站等；2.工作现场地处中西部地区和艰苦边远地区县以下的气象、地震、地质、水电施工、煤炭、石油、航海、核工业等中央单位艰苦行业生产第一线；3.西藏自治区除拉萨市市区（城关区）外均纳入补偿代偿范围。</p>
+
+<p><strong>基层</strong><strong>就业补偿代偿</strong><strong>工作</strong><strong>流程</strong><strong>:</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242053106513.png" style="height:499px; width:563px" /></strong></p>
+
+<p><strong>基层</strong><strong>就业补偿代偿申请流程</strong><strong>:</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242054014343.png" style="height:306px; width:470px" /></strong></p>
+
+<p><strong>基层</strong><strong>就业补偿代偿</strong><strong>申请材料</strong></p>
+
+<p>纸质版材料一式两份：</p>
+
+<p>1.《学费和国家助学贷款代偿资助申请表》；</p>
+
+<p>2.就业协议复印件；</p>
+
+<p>3.就业证明材料；</p>
+
+<p>4.二次分配证明（选调生等需要二次定岗的情况需提交）。</p>
+
+<p>电子版材料：</p>
+
+<p>1.《学费和国家助学贷款代偿资助申请表》；</p>
+
+<p>2.《学费补偿贷款代偿汇总表》。</p>
+
+<p><strong>在职在岗确认流程:</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242054349523.png" style="height:222px; width:390px" /></strong></p>
+
+<p><strong>在职在岗确认提交材料</strong></p>
+
+<p>纸质版材料一式两份：1.《赴基层就业补偿代偿在职在岗情况表》；2.银行卡正面复印件（请在复印件上签名、写上手机号码、日期并写明&ldquo;基层就业补偿代偿所用&rdquo;）；3.如果属于正常调动、提拔、工作换岗，需提交调动函等证明材料。</p>
+
+<p>电子版材料：1.赴基层就业补偿代偿在职在岗情况表；2.赴基层就业补偿代偿在职在岗信息表。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>五、服义务兵役补偿代偿</strong></h2>
+
+<p>国家对应征入伍服义务兵役的高校学生，在入伍时对其在校期间缴纳的学费实行一次性补偿或获得的国家助学贷款（包括高校国家助学贷款和生源地信用助学贷款）实行代偿；应征入伍服义务兵役前正在高等学校就读的学生（含按国家招生规定录取的高等学校新生），服役期间按国家有关规定保留学籍或入学资格、退役后自愿复学或入学的，国家实行学费减免。</p>
+
+<p><strong>服义务兵役补偿代偿</strong><strong>申请流程:</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242055128269.png" style="height:440px; width:449px" /></strong></p>
+
+<p><strong>服义务兵役补偿代偿申请材料</strong></p>
+
+<p>一式两份纸质版材料包括：1.&ldquo;入伍通知书&rdquo;复印件；2.《高校学生应征入伍学费补偿国家助学贷款代偿申请表》；3.银行卡正面复印件（请在复印件上签名、写上手机号码、日期并写明&ldquo;服义务兵役补偿代偿所用&rdquo;）；4.国家助学贷款借款合同复印件和本人签字的一次性偿还贷款计划书。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>六、直招士官补偿代偿</strong></h2>
+
+<p>国家对直接招收为士官的高等学校学生施行国家资助，入伍时对其在校期间缴纳的学费实行一次性补偿或获得的国家助学贷款实行代偿。</p>
+
+<p>具体流程参见服义务兵役补偿代偿流程。</p>
+
+<p><strong>直招士官补偿代偿申请材料</strong></p>
+
+<p>1.<a href="http://www.moe.edu.cn/jyb_xxgk/moe_1777/moe_1779/201512/W020151202614186502466.xls">直接招收为士官的高校学生学费补偿国家助学贷款代偿申请表</a>；</p>
+
+<p>2.入伍通知书复印件；</p>
+
+<p>3.银行卡正面复印件（请在复印件上签名、写上手机号码、日期并写明&ldquo;服义务兵役补偿代偿所用&rdquo;）；</p>
+
+<p>4.国家助学贷款借款合同复印件和本人签字的一次性偿还贷款计划书。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>七、临时困难补助</strong></h2>
+
+<p><strong>临时困难补助的申请流程:</strong></p>
+
+<p style="text-align:center"><img alt="" src="/userfiles/upload/ckeditor/201804242056027748.png" style="height:295px; width:323px" /></p>
+
+<p><strong>临时困难补助工作基本内容：</strong></p>
+
+<p>凡符合下列条件之一者，可以申请临时困难补助：&nbsp;</p>
+
+<p>1.学生本人罹患重大疾病或遭受严重意外伤害；&nbsp;</p>
+
+<p>2.学生家庭遭受严重自然灾害造成重大经济损失；&nbsp;</p>
+
+<p>3.学生直系亲属因重大疾病病故或遭受意外伤害过世；&nbsp;</p>
+
+<p>4.其他造成学生经济困难的突发事件。</p>
+
+<p>临时困难补助依据学生困难程度给予不同额度资助，分为1000元、2000元和3000元三档。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>八、学生服务总队</strong></h2>
+
+<p>学生服务总队由来自全校各院系的2000余名受过各种资助或热心公益的学生组成，在学生资助中心指导下坚持自我教育、自我管理和自我服务原则，践行&ldquo;真情回报社会，塑造精彩人生&rdquo;的宗旨。成立十六年来，学生服务总队在校内外积极开展公益服务、能力建设和温暖家园活动，包括敬老爱老、山区支教、善行一百、欧莱雅义卖、优才拓展、国际公益论坛、新年公益晚会等。值得一提的是，由于在公益服务方面的突出表现，2011年学生服务总队获得全校通令嘉奖。学生服务总队已经成为受助学生奉献回报、提升能力、全面成才的重要平台。</p>
+
+<h2>&nbsp;</h2>
+
+<p><span style="color:#FF0000">注：指南中政策如遇调整，以最新政策为准。</span></p>
+
+<p><span style="color:#FF0000">其他资助项目政策及流程请关注中心网站，或邮件、电话、现场咨询。</span></p>
+
+<h2>&nbsp;</h2>
+
+<p><strong>附录：北京大学学生资助中心简介</strong></p>
+
+<p>2005年底，北京大学在全国高校范围内率先成立学生资助中心，以专门机构、专职人员、专业背景、专项经费，搭建平台直接面向家庭经济困难学生服务。在北京大学多元丰富的学生资助资金投入体系下，学生资助中心建立和完善了科学规范的制度，在多层次、高素质、专业背景的团队共同努力下，确保将学生资助资金及时、准确、安全、有效地提供给家庭经济困难学生，做到&ldquo;应助尽助&rdquo;。中心以&ldquo;精准资助&rdquo;为引领，形成了以助学金、助学贷款、勤工助学、补偿代偿、补助补贴等为主的&ldquo;经济资助&rdquo;体系，和以&ldquo;燕园领航&rdquo;&ldquo;燕园携手&rdquo;&ldquo;优才拓展&rdquo;等计划为主的&ldquo;非经济支持&rdquo;平台。通过&ldquo;经济资助+非经济支持&rdquo;模式，加快构建世界一流水平的学生资助机构。2010年，教育部授予北京大学&ldquo;全国高等学校学生资助工作先进单位&rdquo;荣誉称号。自从开展中央部属高校学生资助工作绩效考评起，北京大学学生资助工作综合排名蝉联第一。&nbsp;</p>
+
+<p style="text-align:center"><img src="file:///C:\Users\ADMINI~1\AppData\Local\Temp\ksohtml\wps7140.tmp.png" style="height:40px; width:1px" /><img src="file:///C:\Users\ADMINI~1\AppData\Local\Temp\ksohtml\wps7153.tmp.png" style="height:22px; width:1px" /><strong>图</strong><strong>：</strong><strong>学生资助中心组织机构图</strong></p>
+
+<p style="text-align:center"><strong><img alt="" src="/userfiles/upload/ckeditor/201804242057155455.png" style="height:146px; width:418px" /></strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>学生资助中心主要联系方式:</strong></p>
+
+<p>咨询热线电话：400-650-7191</p>
+
+<p>学生资助中心咨询邮箱：<a href="mailto:xszzzx@pku.edu.cn"><u>xszzzx@pku.edu.cn</u></a></p>
+
+<p>学生资助监督邮箱：gzzjd@pku.edu.cn</p>
+
+<p>中心网址： www.sfao.pku.edu.cn</p>
+
+<p>中心办公地址：北京大学新太阳学生中心101、102室</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=29">北京大学本科学生学生证及校徽管理和使用规定</a></p>
+                            <a class="cur" href="rules_info.php?id=29">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=35">北京大学公共教室使用管理办法</a></p>
+                            <a class="cur" href="rules_info.php?id=35">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

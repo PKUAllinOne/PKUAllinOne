@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>国家留学基金委剑桥奖学金申请通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D659">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">国家留学基金委剑桥奖学金申请通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>国家留学基金委剑桥奖学金申请通知</h1>
+                    <span>2025-02-28</span>
+                    <p>各位同学：</p>
+
+<p>近日国家留学基金委发布剑桥奖学金项目的申请通知，原文如下。请各位同学关注! 如已符合通知所要求的条件并有意申请，请先联系教务部，沟通说明情况。联系方式：010-62751435&nbsp; 黄老师。</p>
+
+<p>即日起至3月25日，申请人将所有申请材料压缩打包发送至:huangyiyan@pku.edu.cn,《国家留学基金管理委员会出国留学申请表》及其附表《单位推荐意见表》除外。</p>
+
+<p>通知原文链接如下：https://www.csc.edu.cn/article/3666</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">北京大学教务部</p>
+
+<p style="text-align:right">2025年2月28日</p>
+
+<h1>国家留学基金委剑桥奖学金</h1>
+
+<p>发布时间：2025年02月25日 来源：国家留学网&nbsp;</p>
+
+<p><strong>一、项目简介</strong></p>
+
+<p>根据国家留学基金管理委员会与英国剑桥大学剑桥英联邦、欧洲与国际基金会（CambridgeCommonwealth, European and International Trust，以下简称剑桥基金会）签署的谅解备忘录，双方每年共同资助我国优秀人员赴该校攻读博士或硕士学位。</p>
+
+<p><strong>二、协议内容</strong></p>
+
+<p><strong>1.</strong><strong>协议名额</strong></p>
+
+<p>赴国外攻读博士学位研究生：30人/年</p>
+
+<p>赴国外攻读硕士学位研究生：10人/年</p>
+
+<p><strong>2.</strong><strong>选派类别及资助期限</strong></p>
+
+<p>赴国外攻读博士学位研究生：36个月,硕博连读申请人最长可为48个月</p>
+
+<p>赴国外攻读硕士学位研究生：不超过12个月</p>
+
+<p><strong>3.</strong><strong>选派学科、专业领域</strong></p>
+
+<p>赴国外攻读博士学位研究生：剑桥大学开设博士课程的任何专业</p>
+
+<p>赴国外攻读硕士学位研究生：剑桥大学除工商管理硕士(MBA)和金融硕士(MFin)以外的任何专业</p>
+
+<p><strong>4.</strong><strong>资助内容</strong></p>
+
+<p>全部费用由国家留学基金和剑桥基金会平均分担，包括:学费、奖学金生本人的生活费、中国至英国间一次往返经济舱国际旅费。</p>
+
+<p>如博士阶段学习期限需超过3年，可另申请相当于一个学期（3个月）的生活费补助。是否提供这一额外生活费补助，将由国家留学基金委与剑桥基金会共同确定。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>三、申请条件</strong></p>
+
+<p>1. 申请人应符合<a href="https://www.csc.edu.cn/article/3409">《2025年国家留学基金资助出国留学人员选派指南》</a>中规定的申请条件。</p>
+
+<p>2.类别条件</p>
+
+<p><strong>（</strong><strong>1</strong><strong>）拟赴国外攻读博士学位人员：</strong></p>
+
+<p>①申请人应符合<a href="https://www.csc.edu.cn/article/3445">《2025年国家建设高水平大学公派研究生项目指南》</a>中规定的申请条件。</p>
+
+<p>②根据剑桥大学规定，申请时已在剑桥大学开始博士阶段学习人员，不可申请本奖学金。</p>
+
+<p><strong>（</strong><strong>2</strong><strong>）拟赴国外攻读硕士学位人员：</strong></p>
+
+<p>①申请时应为国内高校或科研机构优秀应届本科毕业生，或已具有学士学位的国内企业、事业单位、行政机关、科研机构的工作人员。</p>
+
+<p>②申请时年龄不超过45岁（1979年1月1日以后出生）</p>
+
+<p>③不接受现在国外学习/工作人员的申请，不接受已获得硕士/博士学位人员的申请。</p>
+
+<p>3.申请人须已达到剑桥大学对相关学术能力与外语水平的入学要求，并已获得剑桥大学正式入学通知。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>四、申请办法</strong></p>
+
+<p><strong>1.</strong><strong>申请准备</strong></p>
+
+<p>2025年3月10日前，申请人应按照项目要求对外联系，向剑桥大学提交申请并取得无条件录取通知书。具体要求、程序及截止日期以外方公布的信息为准。对外联系时，拟赴国外攻读博士学位人员请注明申请&ldquo;CSC Cambridge Scholarship&rdquo;；拟赴国外攻读硕士学位人员请注明申请&ldquo;CSC Cambridge MastersScholarship&rdquo;。</p>
+
+<p><strong>2.</strong><strong>申请时间及方式</strong></p>
+
+<p>所有申请人须于2025年3月10日0时至4月1日14时之间登录国家公派留学管理信息平台（https://sa.csc.edu.cn/student）完成网上申请并上传相关材料，申报项目名称请选择<strong>&ldquo;</strong><strong>国外合作项目</strong><strong>&rdquo;</strong>，可利用合作渠道名称请选择<strong>&ldquo;</strong><strong>国家留学基金委剑桥奖学金</strong><strong>&rdquo;</strong>。申请材料及要求详见附件《国家留学基金委剑桥奖学金申请材料及说明》。有关国别注意事项请关注中外合作奖学金项目信息专栏&ldquo;欧亚地区有关国家申请、派出注意事项&rdquo;（https://www.csc.edu.cn/chuguo/s/3196）。</p>
+
+<p>国家留学基金委委托以下单位（以下简称受理单位）负责申请受理工作：有关高校负责受理本校人员（学生及在职人员）的申请；在外留学人员的申请委托现就读院校或科研机构所在国我驻外使（领）馆教育处（组）负责受理；其他人员的申请由有关国家留学基金申请受理单位负责受理（<a href="https://www.csc.edu.cn/article/3450">详见受理单位一览表</a>）。国家留学基金委不直接受理个人申请。</p>
+
+<p>推选单位需对申请人的政治思想、师德师风/品行学风等严格把关，并在申请表主表单位推荐意见栏中对上述表现做出评价。</p>
+
+<p><strong>3.</strong><strong>审核受理</strong></p>
+
+<p>受理单位应按照本指南开展资格审核和材料审核工作，于2025年4月12日前通过信息平台提交公函、初选名单及申请人电子材料至国家留学基金委，无需向国家留学基金委提交书面材料。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>五、评审、录取办法</strong></p>
+
+<p>按照<a href="https://www.csc.edu.cn/article/3445">《2025年国家建设高水平大学公派研究生项目指南》</a>及本指南执行。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>六、对外联系及派出</strong></p>
+
+<p>被录取人员请自行对外联系入学报到等事宜，派出时间一般为当年9月，具体时间以校方录取通知为准。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>七、联系方式</strong></p>
+
+<p>联系电话：010-66093934/3936</p>
+
+<p>E-mail: ouyafei1@csc.edu.cn</p>
+
+<p>地 &nbsp;址：北京市西城区车公庄大街9号A3楼13层（邮编：100044）</p>
+
+<p>&nbsp;</p>
+
+<p>附件：<u>1.</u><u><a href="https://www.csc.edu.cn/article/3667" target="_blank">申请及选派程序</a></u></p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<u>2<a href="https://www.csc.edu.cn/article/3668" target="_blank">.</a></u><u><a href="https://www.csc.edu.cn/article/3668" target="_blank">申请人应提交的材料及说明</a></u></p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<u>3.</u><a href="https://www.csc.edu.cn/article/3449" target="_blank">攻读博士学位研究生类别面向在国外留学人员选拔的实施国别</a></p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<u>4.</u><a href="https://www.csc.edu.cn/article/3450" target="_blank"><u>受</u>理单位及联系方式</a></p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=660">24-25学年春季学期双学位及结业生课程学费缴纳的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=660">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=658">2025 年全国大学生英语竞赛北京赛区北京大学初赛通知</a></p>
+                            <a class="cur" href="notice_details.php?id=658">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

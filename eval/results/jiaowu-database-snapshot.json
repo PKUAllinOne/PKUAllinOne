@@ -1,0 +1,276 @@
+{
+  "created_at": "2026-11-17T19:58:40.336098+00:00",
+  "scope": "isolated local database; bounded full-document sample",
+  "database_rows": [
+    {
+      "doc_id": "jiaowu-web-163405a1ec88b796",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=522",
+      "content_hash": "bb5476f1bb78991325d6933c81ead09864331e9f97f1a39ef7e77ab1eba641ef",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-2c37f6ef777dfa41",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "content_hash": "ab6097001d6cadb7fd2299464285d57d003ce371200c53b290aa86afed22a827",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-3583aba3aee5e01e",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=429",
+      "content_hash": "f728397c84352f6855257a6ee62b31e0d81ea3c2ff96e90428d1c937996e7e86",
+      "chunks": 10,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-3aba2c7087bbd305",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=562",
+      "content_hash": "e154c4c33baca9da9a5be111b80d10ece881ac853b84ad1c5a73cac8cc7be5e3",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-700162d983aa9afb",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=703",
+      "content_hash": "0513467df8cf60bc3e9fcc984a6233297802bcebbebff98c253a22dd9b4e2398",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-77347b5c4b3ed90d",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=590",
+      "content_hash": "5ef6bc0c9e4a500c3e43a19f985d7c44869620825f5fcde9c21d60734d22e498",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-79b6eda19f8365d2",
+      "source_url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=15",
+      "content_hash": "8302adc8b068c103143e5197f88b619524a85706d2e06e02801fae86dce6c8fd",
+      "chunks": 4,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-8ab72dcf1307f72a",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=447",
+      "content_hash": "4ccf3e6495c2bd4707330caf74b4e74493fef870474a83061d008a68e8338e1e",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-920f29e557178f60",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=496",
+      "content_hash": "1a843cd3f9f417b7fef97972ee37f6c8fd90e85e966213eebb71cb756444cdcf",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-9b315c8842afc31d",
+      "source_url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=225",
+      "content_hash": "cf7f3004345039d135183bba83920f3f7819e90f8c4c2e872d61b52527d9c630",
+      "chunks": 437,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-acd35683df71381f",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=731",
+      "content_hash": "39ecd705726fece37f3c052579132eac9a115a1fc9e9e12ac7e9b26ec8cd8c1e",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-c108c390d84691bf",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=664",
+      "content_hash": "5c66e41b200cf2b4889ea6c860e672a204f8cd8afde0605c30f78d1553ffe18f",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-cd84e76a6e2017a2",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=379",
+      "content_hash": "70991988be00bf85e626b3890e8ef4084dc323e1b1aa37c4ca2e3b822a11dd3c",
+      "chunks": 8,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-e8267d7b28e31ea0",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=469",
+      "content_hash": "c5bf3de2cb3fdcf32a095cf0eab1da9e3b953603cda31b0379bef2a22fd2d1bd",
+      "chunks": 1,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-eab10acf0de98a7d",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=638",
+      "content_hash": "19c7d75a4ce31c0a66ce1c121094eb7d44a1c28f82cef992c7f2d875e44e87c5",
+      "chunks": 2,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    },
+    {
+      "doc_id": "jiaowu-web-ed434f9206786997",
+      "source_url": "https://dean.pku.edu.cn/web/rules_info.php?id=17",
+      "content_hash": "a66157a275cb652d075f07737bcf136c52132f832e032f0e37872517d849b7b1",
+      "chunks": 4,
+      "min_dimensions": 1024,
+      "max_dimensions": 1024
+    }
+  ],
+  "sample_manifest": {
+    "scope": "bounded full-document integration sample; NOT full-corpus quality score",
+    "documents": 16,
+    "chunks": 484,
+    "distractor_documents": 12,
+    "max_chunks": 600,
+    "source_corpus_sha256": {
+      "documents.jsonl": "a9cac5a9280dee475068ca23203d493247e96fe9d72276a144370ca4469c4c80",
+      "chunks.jsonl": "9bd27b0133ffbde5eec57ee7dc1d09c0e5301ac0cf60253c655367f041a6de55"
+    },
+    "sample_sha256": {
+      "documents.jsonl": "0a1eabd43c7655fcb0d1d6d564477dab00acaed1ef7026f7819e47e8f6447a17",
+      "chunks.jsonl": "95aaa418f2c25e20b048c80f5dd23a4292f0ac95e8f4f5cc269756738c3f965b",
+      "questions.jsonl": "bbec75af68685f2bf0ac22097296921362a2148967518f1b6ed9a0180bb6b6c7"
+    },
+    "sources": [
+      {
+        "doc_id": "jiaowu-web-79b6eda19f8365d2",
+        "source_url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=15",
+        "content_hash": "sha256:8302adc8b068c103143e5197f88b619524a85706d2e06e02801fae86dce6c8fd",
+        "chunks": 4
+      },
+      {
+        "doc_id": "jiaowu-web-2c37f6ef777dfa41",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+        "content_hash": "sha256:ab6097001d6cadb7fd2299464285d57d003ce371200c53b290aa86afed22a827",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-ed434f9206786997",
+        "source_url": "https://dean.pku.edu.cn/web/rules_info.php?id=17",
+        "content_hash": "sha256:a66157a275cb652d075f07737bcf136c52132f832e032f0e37872517d849b7b1",
+        "chunks": 4
+      },
+      {
+        "doc_id": "jiaowu-web-9b315c8842afc31d",
+        "source_url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=225",
+        "content_hash": "sha256:cf7f3004345039d135183bba83920f3f7819e90f8c4c2e872d61b52527d9c630",
+        "chunks": 437
+      },
+      {
+        "doc_id": "jiaowu-web-acd35683df71381f",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=731",
+        "content_hash": "sha256:39ecd705726fece37f3c052579132eac9a115a1fc9e9e12ac7e9b26ec8cd8c1e",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-700162d983aa9afb",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=703",
+        "content_hash": "sha256:0513467df8cf60bc3e9fcc984a6233297802bcebbebff98c253a22dd9b4e2398",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-c108c390d84691bf",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=664",
+        "content_hash": "sha256:5c66e41b200cf2b4889ea6c860e672a204f8cd8afde0605c30f78d1553ffe18f",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-eab10acf0de98a7d",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=638",
+        "content_hash": "sha256:19c7d75a4ce31c0a66ce1c121094eb7d44a1c28f82cef992c7f2d875e44e87c5",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-77347b5c4b3ed90d",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=590",
+        "content_hash": "sha256:5ef6bc0c9e4a500c3e43a19f985d7c44869620825f5fcde9c21d60734d22e498",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-3aba2c7087bbd305",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=562",
+        "content_hash": "sha256:e154c4c33baca9da9a5be111b80d10ece881ac853b84ad1c5a73cac8cc7be5e3",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-163405a1ec88b796",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=522",
+        "content_hash": "sha256:bb5476f1bb78991325d6933c81ead09864331e9f97f1a39ef7e77ab1eba641ef",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-920f29e557178f60",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=496",
+        "content_hash": "sha256:1a843cd3f9f417b7fef97972ee37f6c8fd90e85e966213eebb71cb756444cdcf",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-e8267d7b28e31ea0",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=469",
+        "content_hash": "sha256:c5bf3de2cb3fdcf32a095cf0eab1da9e3b953603cda31b0379bef2a22fd2d1bd",
+        "chunks": 1
+      },
+      {
+        "doc_id": "jiaowu-web-8ab72dcf1307f72a",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=447",
+        "content_hash": "sha256:4ccf3e6495c2bd4707330caf74b4e74493fef870474a83061d008a68e8338e1e",
+        "chunks": 2
+      },
+      {
+        "doc_id": "jiaowu-web-3583aba3aee5e01e",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=429",
+        "content_hash": "sha256:f728397c84352f6855257a6ee62b31e0d81ea3c2ff96e90428d1c937996e7e86",
+        "chunks": 10
+      },
+      {
+        "doc_id": "jiaowu-web-cd84e76a6e2017a2",
+        "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=379",
+        "content_hash": "sha256:70991988be00bf85e626b3890e8ef4084dc323e1b1aa37c4ca2e3b822a11dd3c",
+        "chunks": 8
+      }
+    ]
+  },
+  "ingest": {
+    "document_count": 16,
+    "input_chunk_count": 484,
+    "chunk_count": 484,
+    "succeeded": 16,
+    "skipped": 0,
+    "failed": 0,
+    "failures": [],
+    "chunking": {
+      "mode": "supplied",
+      "configurations": [
+        {
+          "overlap_chars": 70,
+          "strategy": "section_length_v2",
+          "target_chars": 650
+        }
+      ]
+    },
+    "embedding_model": "BAAI/bge-m3",
+    "ingested_at": "2026-11-17T19:51:47.423096+00:00"
+  },
+  "final_package_sample_verified": {
+    "all_sample_content_hashes_and_chunks_match": true,
+    "files": {
+      "documents.jsonl": "c37ac0708ee02721caa357952de9f4baf08cc171fe1da28c15ec6857627a58c7",
+      "chunks.jsonl": "282894bbe4b9db019acb25b0c4e1ee1a42e4766e90f7827dab963815c50c6309"
+    }
+  }
+}

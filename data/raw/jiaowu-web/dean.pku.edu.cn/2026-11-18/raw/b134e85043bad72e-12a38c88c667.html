@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北大通识教育核心课程简介 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D160">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北大通识教育核心课程简介</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北大通识教育核心课程简介</h1>
+                    <h1 style="text-align: center;"><strong>北京大学通识教育核心课程简介</strong></h1>
+
+<p>&nbsp;&ldquo;通识教育核心课程&rdquo;将通识教育理念贯穿在专业知识的传授中，透过对专业知识的学习和思考来提升学生的人生境界和思想品质，培养学生健全的人格和公民意识，使学生掌握阅读思考能力、反思创新能力和沟通表达能力，培养&ldquo;懂中国、懂世界、懂自我、懂社会&rdquo;的卓越人才。建设有人类文明及其传统、现代社会及其问题和人文、自然与方法三大系列。</p>
+
+<h2 style="text-align: center;"><strong>系列一：人类文明及其传统</strong></h2>
+
+<p>目的是让学生理解人类在思考人类永恒问题过程中如何形成不同的思考方式，以及由此形成的文化和文明传统。因此，课程需要具有潜在的比较视野，让学生充分理解人类文明的丰富性和多样性，思考人类面临的普遍问题以及各种文明思考问题的特殊性，提升文明对话的意识和能力，并面向未来思考全球化时代文明的发展方向，以及如何推动中国文明传统的现代性转化。</p>
+
+<h2 style="text-align: center;"><strong>系列二：现代社会及其问题</strong></h2>
+
+<p>目的是使学生理解身处其中的现代社会，反思现代社会面临的问题，具备批判性思维的方法，把握未来社会的发展走向，建构美好的未来社会。该系列课程需要从不同的专业视角切入，以问题为导向把握现代社会，帮助学生思考这些专业知识的由来及其解决现代社会问题的方法，以及这种学科和方法自身的问题与局限，鼓励学生将知识传承与对现代问题的思考批判有机结合起来，激发学生对交叉学科的兴趣和既定专业知识的批判和创新，推动知识的更新和发展，从而构想更加美好的未来社会。</p>
+
+<h2 style="text-align: center;"><strong>系列三：人文、自然与方法</strong></h2>
+
+<p>目的是围绕涉及人类心灵情感和自然认知中共同性的问题，激发学生好奇心、想象力和鉴赏力，培养学生认知自然和宇宙的能力、健全的情感意识以及自我控制和塑造能力。</p>
+
+<p>&nbsp;</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:587px">
+	<tbody>
+		<tr>
+			<td colspan="6" style="width:587px">
+			<p style="text-align: center;">北京大学通识核心课</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:55px">
+			<p>课程系列</p>
+			</td>
+			<td style="width:57px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:209px">
+			<p><strong>课程名称</strong></p>
+			</td>
+			<td style="width:95px">
+			<p><strong>开课院系</strong></p>
+			</td>
+			<td style="width:170px">
+			<p><strong>教师</strong></p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="23" style="width:55px">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p><strong>系</strong></p>
+
+			<p><strong>列</strong></p>
+
+			<p><strong>一</strong></p>
+
+			<p><strong>/</strong></p>
+
+			<p><strong>人</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>文</strong></p>
+
+			<p><strong>明</strong></p>
+
+			<p><strong>及</strong></p>
+
+			<p><strong>其</strong></p>
+
+			<p><strong>传</strong></p>
+
+			<p><strong>统</strong></p>
+			</td>
+			<td rowspan="15" style="width:57px">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p><strong>经</strong></p>
+
+			<p><strong>典</strong></p>
+
+			<p><strong>阅</strong></p>
+
+			<p><strong>读</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>课</strong></p>
+
+			<p><strong>程</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>《四书》精读</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>杨立华</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>孔子与老子</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>王博</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>坛经</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>周学农</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>庄子哲学</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>郑开</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>国学经典讲论</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>吴国武</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>周易精读</p>
+			</td>
+			<td style="width:95px">
+			<p>马院</p>
+			</td>
+			<td style="width:170px">
+			<p>孙熙国</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>尼采《查拉图斯特拉如是说》</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>赵敦华</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>《资本论》选读</p>
+			</td>
+			<td style="width:95px">
+			<p>经济学院</p>
+			</td>
+			<td style="width:170px">
+			<p>方敏</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>文艺复兴经典名著选读</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>朱孝远</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>古希腊罗马历史经典著作阅读</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>张新刚</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>圣经释读</p>
+			</td>
+			<td style="width:95px">
+			<p>外国语学院</p>
+			</td>
+			<td style="width:170px">
+			<p>高峰枫</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国现代文学经典选讲</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>吴晓东</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>西方政治思想（古代）</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>李猛</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>西方政治思想（中世纪）</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>吴飞</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>西方政治思想（现代）</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>吴增定</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="8" style="width:57px">
+			<p><strong>文</strong></p>
+
+			<p><strong>明</strong></p>
+
+			<p><strong>传</strong></p>
+
+			<p><strong>统</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>课</strong></p>
+
+			<p><strong>程</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>考古学与古史重建</p>
+			</td>
+			<td style="width:95px">
+			<p>考古文博学院</p>
+			</td>
+			<td style="width:170px">
+			<p>孙庆伟</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国传统官僚政治制度</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>阎步克、 叶炜</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国古代史（上、下）</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>张帆、 叶炜</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国古代政治与文化</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>邓小南、 阎步克、 叶炜、 赵冬梅</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>佛教艺术和考古：南亚与中国</p>
+			</td>
+			<td style="width:95px">
+			<p>考古文博学院</p>
+			</td>
+			<td style="width:170px">
+			<p>李崇峰</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>美索不达米亚艺术与文明（文明的根基）</p>
+			</td>
+			<td style="width:95px">
+			<p>艺术学院</p>
+			</td>
+			<td style="width:170px">
+			<p>贾妍</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>西方哲学史：古代与中世纪</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>先刚</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>德语名家中国著述选读</p>
+			</td>
+			<td style="width:95px">
+			<p>外国语学院</p>
+			</td>
+			<td style="width:170px">
+			<p>罗炜</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="12" style="width:55px">
+			<p><strong>系</strong></p>
+
+			<p><strong>列</strong></p>
+
+			<p><strong>二</strong></p>
+
+			<p><strong>/</strong></p>
+
+			<p><strong>现</strong></p>
+
+			<p><strong>代</strong></p>
+
+			<p><strong>社</strong></p>
+
+			<p><strong>会</strong></p>
+
+			<p><strong>及</strong></p>
+
+			<p><strong>其</strong></p>
+
+			<p><strong>问</strong></p>
+
+			<p><strong>题</strong></p>
+			</td>
+			<td rowspan="4" style="width:57px">
+			<p><strong>社</strong></p>
+
+			<p><strong>会</strong></p>
+
+			<p><strong>问</strong></p>
+
+			<p><strong>题</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>西方现代社会思想</p>
+			</td>
+			<td style="width:95px">
+			<p>社会学系</p>
+			</td>
+			<td style="width:170px">
+			<p>渠敬东</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国社会：结构与变迁</p>
+			</td>
+			<td style="width:95px">
+			<p>社会学系</p>
+			</td>
+			<td style="width:170px">
+			<p>周飞舟</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>影片精读</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>戴锦华</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>影像与社会</p>
+			</td>
+			<td style="width:95px">
+			<p>新闻传播学院</p>
+			</td>
+			<td style="width:170px">
+			<p>吴靖</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="4" style="width:57px">
+			<p><strong>政</strong></p>
+
+			<p><strong>治</strong></p>
+
+			<p><strong>问</strong></p>
+
+			<p><strong>题</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>现代中国的建立：制度、思潮与人物</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>干春松</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>伊斯兰教与现代世界</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>昝涛</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国当代法律与社会</p>
+			</td>
+			<td style="width:95px">
+			<p>法学院</p>
+			</td>
+			<td style="width:170px">
+			<p>彭錞</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>公法与思想史</p>
+			</td>
+			<td style="width:95px">
+			<p>法学院</p>
+			</td>
+			<td style="width:170px">
+			<p>章永乐</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="4" style="width:57px">
+			<p><strong>经</strong></p>
+
+			<p><strong>济</strong></p>
+
+			<p><strong>问</strong></p>
+
+			<p><strong>题</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>经济学原理</p>
+			</td>
+			<td style="width:95px">
+			<p>国发院</p>
+			</td>
+			<td style="width:170px">
+			<p>张维迎</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国经济改革与发展</p>
+			</td>
+			<td style="width:95px">
+			<p>国发院</p>
+			</td>
+			<td style="width:170px">
+			<p>姚洋</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>全球视野下的中国工业与经济发展</p>
+			</td>
+			<td style="width:95px">
+			<p>政管学院</p>
+			</td>
+			<td style="width:170px">
+			<p>路风</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>明清经济与社会</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>郭润涛</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="22" style="width:55px">
+			<p>&nbsp;</p>
+
+			<p><strong>系</strong></p>
+
+			<p><strong>列</strong></p>
+
+			<p><strong>三</strong></p>
+
+			<p><strong>/</strong></p>
+
+			<p><strong>人</strong></p>
+
+			<p><strong>文</strong></p>
+
+			<p><strong>、</strong></p>
+
+			<p><strong>自</strong></p>
+
+			<p><strong>然</strong></p>
+
+			<p><strong>与</strong></p>
+
+			<p><strong>方</strong></p>
+
+			<p><strong>法</strong></p>
+			</td>
+			<td rowspan="7" style="width:57px">
+			<p>&nbsp;</p>
+
+			<p><strong>人</strong></p>
+
+			<p><strong>文</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>课</strong></p>
+
+			<p><strong>程</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>大学国文</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>漆永祥等</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>古代小说名著导读</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>刘勇强、 潘建国、 李鹏飞</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>唐宋诗词名篇精读（一）</p>
+			</td>
+			<td style="width:95px">
+			<p>中文系</p>
+			</td>
+			<td style="width:170px">
+			<p>张鸣</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>西方美术史</p>
+			</td>
+			<td style="width:95px">
+			<p>艺术学院</p>
+			</td>
+			<td style="width:170px">
+			<p>丁宁</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>艺术史</p>
+			</td>
+			<td style="width:95px">
+			<p>历史学系</p>
+			</td>
+			<td style="width:170px">
+			<p>朱青生</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>文学人文经典(近现代)</p>
+			</td>
+			<td style="width:95px">
+			<p>元培学院</p>
+			</td>
+			<td style="width:170px">
+			<p>张旭东</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>欧洲文学选读</p>
+			</td>
+			<td style="width:95px">
+			<p>外国语学院</p>
+			</td>
+			<td style="width:170px">
+			<p>Tom Rendall</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="11" style="width:57px">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p><strong>自</strong></p>
+
+			<p><strong>然</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>课</strong></p>
+
+			<p><strong>程</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>音乐与数学</p>
+			</td>
+			<td style="width:95px">
+			<p>数学学院</p>
+			</td>
+			<td style="width:170px">
+			<p>王杰</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>气候变化</p>
+			</td>
+			<td style="width:95px">
+			<p>物理学院</p>
+			</td>
+			<td style="width:170px">
+			<p>闻新宇</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>演示物理学</p>
+			</td>
+			<td style="width:95px">
+			<p>物理学院</p>
+			</td>
+			<td style="width:170px">
+			<p>穆良柱、李湘庆</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>普通心理学</p>
+			</td>
+			<td style="width:95px">
+			<p>心理学院</p>
+			</td>
+			<td style="width:170px">
+			<p>方方等</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>实验心理学</p>
+			</td>
+			<td style="width:95px">
+			<p>心理学院</p>
+			</td>
+			<td style="width:170px">
+			<p>吴艳红</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>化学与社会</p>
+			</td>
+			<td style="width:95px">
+			<p>化学学院</p>
+			</td>
+			<td style="width:170px">
+			<p>卞江</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>生物进化论</p>
+			</td>
+			<td style="width:95px">
+			<p>生命学院</p>
+			</td>
+			<td style="width:170px">
+			<p>顾红雅</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>地球与人类文明</p>
+			</td>
+			<td style="width:95px">
+			<p>地空学院</p>
+			</td>
+			<td style="width:170px">
+			<p>陈斌</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>地球与空间</p>
+			</td>
+			<td style="width:95px">
+			<p>地空学院</p>
+			</td>
+			<td style="width:170px">
+			<p>宗秋刚、郭召杰</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>中国历史地理</p>
+			</td>
+			<td style="width:95px">
+			<p>城环学院</p>
+			</td>
+			<td style="width:170px">
+			<p>韩茂莉</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>世界文化地理</p>
+			</td>
+			<td style="width:95px">
+			<p>城环学院</p>
+			</td>
+			<td style="width:170px">
+			<p>邓辉</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="4" style="width:57px">
+			<p><strong>方</strong></p>
+
+			<p><strong>法</strong></p>
+
+			<p><strong>类</strong></p>
+
+			<p><strong>课</strong></p>
+
+			<p><strong>程</strong></p>
+			</td>
+			<td style="width:209px">
+			<p>普通统计学</p>
+			</td>
+			<td style="width:95px">
+			<p>数学学院</p>
+			</td>
+			<td style="width:170px">
+			<p>耿直、艾明要</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>逻辑导论</p>
+			</td>
+			<td style="width:95px">
+			<p>哲学系</p>
+			</td>
+			<td style="width:170px">
+			<p>陈波</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>批判性思维</p>
+
+			<p>（上、中、下）</p>
+			</td>
+			<td style="width:95px">
+			<p>生命学院</p>
+			</td>
+			<td style="width:170px">
+			<p>李沉简</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:209px">
+			<p>社会调查方法</p>
+			</td>
+			<td style="width:95px">
+			<p>社会学系</p>
+			</td>
+			<td style="width:170px">
+			<p>王迪</p>
+			</td>
+			<td>
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left:39.6pt">&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=161">北京大学本科联合培养项目设置管理规定</a></p>
+                            <a class="cur" href="rules_info.php?id=161">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=159">关于本科生科研经费使用范围的说明</a></p>
+                            <a class="cur" href="rules_info.php?id=159">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

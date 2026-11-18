@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>信息科学技术学院智能科学与技术专业双学位2019年招生简章 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D224">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">信息科学技术学院智能科学与技术专业双学位2019年招生简章</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>信息科学技术学院智能科学与技术专业双学位2019年招生简章</h1>
+                    <span>2019-04-24</span>
+                    <p>经北京大学教务部批准，信息科学技术学院开设<strong>&ldquo;智能科学与技术&rdquo;专业双学位。</strong>现将2019年申请报名、课程安排以及教学管理的相关情况公布如下：</p>
+
+<p>一．申请报名</p>
+
+<p>1.报名资格：</p>
+
+<p>（1）品德良好，遵纪守法。</p>
+
+<p>（2）先修课程：已修过《高等数学B》（不少于两学期）和《线性代数B》，或者已修过《数学分析》（不少于两学期）和《高等代数》。已修过《计算概论A或B》，且《计算概论B》成绩&ge;80分；如修过《数据结构与算法（B）》，成绩&ge;80分。</p>
+
+<p>（3）2019年只接收2017级、2018级在校本科学生。</p>
+
+<p>（4）没有不及格课程且平均学分绩点&ge;3.0。</p>
+
+<p>（5）信息科学技术学院计算机科学技术系的各专业不能修读，元培学院和数学学院&ldquo;数据科学与大数据技术专业&rdquo;学生不能修读。</p>
+
+<p>2.报名办法:</p>
+
+<p>（1）报名时间: 2019年4月23日至5月6日交纸质报名材料。</p>
+
+<p>（2）报名材料：</p>
+
+<ul style="list-style-type:circle">
+	<li>登录校内信息门户，提交报名申请并打印申请表；</li>
+	<li>本学期选课表一份（登录校内信息门户，打印个人课表，不需盖章）。</li>
+</ul>
+
+<p style="margin-left:.05pt">（3）报名地点：北京大学理科1号楼1118室，电话：62755414（董老师）。</p>
+
+<p>&nbsp;</p>
+
+<p style="margin-left:.05pt">二. 录取事项：</p>
+
+<p>1.计划录取&le;10人。</p>
+
+<p>2.录取原则：按照申请人已修先修课程门次和成绩择优录取，数学和计算机相关课程成绩优秀者优先考虑。</p>
+
+<p style="margin-left:.05pt">3.拟录取公示：信息科学技术学院网站<a href="http://eecs.pku.edu.cn">http://eecs.pku.edu.cn/</a>-教务通知</p>
+
+<p style="margin-left:.05pt">4.录取查询: 9月初登陆个人校内信息门户 <a href="http://portal.pku.edu.cn/">http://portal.pku.edu.cn</a>查询教务部终审结果，或在信息科学技术学院教务办公室（理科1号楼1118）外橱窗内查看。</p>
+
+<p>&nbsp;</p>
+
+<p>三. 教学计划要求</p>
+
+<p>1．双学位专业教学计划</p>
+
+<p>&nbsp;&nbsp; <strong>总学分：43</strong><strong>学分，其中：</strong></p>
+
+<h3>1．必修课程：31学分</h3>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:800px">
+	<tbody>
+		<tr>
+			<td style="width:7.58%">
+			<p>序号</p>
+			</td>
+			<td style="width:13.0%">
+			<p>课程号</p>
+			</td>
+			<td style="width:41.12%">
+			<p><strong>课程</strong></p>
+			</td>
+			<td style="width:10.7%">
+			<p><strong>周学时</strong></p>
+			</td>
+			<td style="width:9.16%">
+			<p><strong>学分</strong></p>
+			</td>
+			<td style="width:18.44%">
+			<p><strong>开课学期</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>1</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04830250</p>
+			</td>
+			<td style="width:41.12%">
+			<p>人工智能引论</p>
+			</td>
+			<td style="width:10.7%">
+			<p>2</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>一下</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>2</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04834041</p>
+			</td>
+			<td style="width:41.12%">
+			<p>人工智能引论实践课</p>
+			</td>
+			<td style="width:10.7%">
+			<p>2</p>
+			</td>
+			<td style="width:9.16%">
+			<p>0</p>
+			</td>
+			<td style="width:18.44%">
+			<p>一下</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>3</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04831750</p>
+			</td>
+			<td style="width:41.12%">
+			<p>程序设计实习</p>
+			</td>
+			<td style="width:10.7%">
+			<p>4</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>一下</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>4</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04831320</p>
+			</td>
+			<td style="width:41.12%">
+			<p>脑与认知科学</p>
+			</td>
+			<td style="width:10.7%">
+			<p>2</p>
+			</td>
+			<td style="width:9.16%">
+			<p>2</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二上</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>5</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04830050</p>
+			</td>
+			<td style="width:41.12%">
+			<p>数据结构与算法A</p>
+			</td>
+			<td style="width:10.7%">
+			<p>4</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二上</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>6</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04831220</p>
+			</td>
+			<td style="width:41.12%">
+			<p>智能科学技术导论</p>
+			</td>
+			<td style="width:10.7%">
+			<p>2</p>
+			</td>
+			<td style="width:9.16%">
+			<p>1</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二上</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>7</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04832362</p>
+			</td>
+			<td style="width:41.12%">
+			<p>计算机系统导论及研讨班</p>
+			</td>
+			<td style="width:10.7%">
+			<p>6</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3＋2</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二上</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>8</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04830070</p>
+			</td>
+			<td style="width:41.12%">
+			<p>集合论与图论</p>
+			</td>
+			<td style="width:10.7%">
+			<p>3</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二上</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>9</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04830281</p>
+			</td>
+			<td style="width:41.12%">
+			<p>算法设计与分析及研讨班</p>
+			</td>
+			<td style="width:10.7%">
+			<p>6</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3＋2</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二下</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>10</p>
+			</td>
+			<td style="width:13.0%">
+			<p>00131480</p>
+			</td>
+			<td style="width:41.12%">
+			<p>概率统计A</p>
+			</td>
+			<td style="width:10.7%">
+			<p>3</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>二下</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:7.58%">
+			<p>11</p>
+			</td>
+			<td style="width:13.0%">
+			<p>04830670</p>
+			</td>
+			<td style="width:41.12%">
+			<p>信号与系统</p>
+			</td>
+			<td style="width:10.7%">
+			<p>3</p>
+			</td>
+			<td style="width:9.16%">
+			<p>3</p>
+			</td>
+			<td style="width:18.44%">
+			<p>三上</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="6" style="width:100.0%">
+			<p>注意：主修课程中包括《概率统计A》的学生，可以用以下规定的限选课程或选修课程替代。</p>
+
+			<p>《人工智能概论》(04830250)可替代《人工智能引论》和《人工智能引论实践课》两门课</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<h3>2．选修课程：12学分</h3>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:800px">
+	<tbody>
+		<tr>
+			<td style="width:46px">
+			<p>序号</p>
+			</td>
+			<td style="width:84px">
+			<p style="margin-left:1.2pt">课程编号</p>
+			</td>
+			<td style="width:175px">
+			<p>课程名称</p>
+			</td>
+			<td style="width:60px">
+			<p>周学时</p>
+			</td>
+			<td style="width:60px">
+			<p>学分</p>
+			</td>
+			<td style="width:114px">
+			<p>开课学期</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">1</p>
+			</td>
+			<td style="width:84px">
+			<p style="margin-left:1.2pt">04831730</p>
+			</td>
+			<td style="width:175px">
+			<p style="margin-left:1.2pt">机器学习概论</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; &nbsp;3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">2</p>
+			</td>
+			<td style="width:84px">
+			<p>00130280</p>
+			</td>
+			<td style="width:175px">
+			<p>计算方法B</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp;3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">3</p>
+			</td>
+			<td style="width:84px">
+			<p>04831210</p>
+			</td>
+			<td style="width:175px">
+			<p>信息论</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp;2</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; 2</p>
+			</td>
+			<td style="width:114px">
+			<p>春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:1.2pt">4</p>
+			</td>
+			<td style="width:84px">
+			<p>04830270</p>
+			</td>
+			<td style="width:175px">
+			<p>程序设计语言概论</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp;2</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 2</p>
+			</td>
+			<td style="width:114px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp;春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">5</p>
+			</td>
+			<td style="width:84px">
+			<p>04831290</p>
+			</td>
+			<td style="width:175px">
+			<p>模式识别导论</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp;3</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp;3</p>
+			</td>
+			<td style="width:114px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">6</p>
+			</td>
+			<td style="width:84px">
+			<p>04831280</p>
+			</td>
+			<td style="width:175px">
+			<p>可视化与可视计算概论</p>
+			</td>
+			<td style="width:60px">
+			<p>2</p>
+			</td>
+			<td style="width:60px">
+			<p>2</p>
+			</td>
+			<td style="width:114px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">7</p>
+			</td>
+			<td style="width:84px">
+			<p>04830220</p>
+			</td>
+			<td style="width:175px">
+			<p>数据库概论</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">8</p>
+			</td>
+			<td style="width:84px">
+			<p>04831670</p>
+			</td>
+			<td style="width:175px">
+			<p>计算机网络与Web技术</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">9</p>
+			</td>
+			<td style="width:84px">
+			<p>04831400</p>
+			</td>
+			<td style="width:175px">
+			<p>生物信息处理</p>
+			</td>
+			<td style="width:60px">
+			<p>2</p>
+			</td>
+			<td style="width:60px">
+			<p>2</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">10</p>
+			</td>
+			<td style="width:84px">
+			<p>04831361</p>
+			</td>
+			<td style="width:175px">
+			<p>机器感知实验&nbsp; &nbsp;&nbsp;</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 4</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp; 2</p>
+			</td>
+			<td style="width:114px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">11</p>
+			</td>
+			<td style="width:84px">
+			<p>04831200</p>
+			</td>
+			<td style="width:175px">
+			<p>随机过程引论</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp;2</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 2</p>
+			</td>
+			<td style="width:114px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">12</p>
+			</td>
+			<td style="width:84px">
+			<p>04831230</p>
+			</td>
+			<td style="width:175px">
+			<p>自动控制理论&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; 2</p>
+			</td>
+			<td style="width:60px">
+			<p>2</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">13</p>
+			</td>
+			<td style="width:84px">
+			<p>04832220</p>
+			</td>
+			<td style="width:175px">
+			<p>智能机器人概论</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp; 2</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp;2</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">14</p>
+			</td>
+			<td style="width:84px">
+			<p>04831300</p>
+			</td>
+			<td style="width:175px">
+			<p>图像处理</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; &nbsp;3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">15</p>
+			</td>
+			<td style="width:84px">
+			<p>04831270</p>
+			</td>
+			<td style="width:175px">
+			<p>智能信息系统</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; 3</p>
+			</td>
+			<td style="width:60px">
+			<p>3</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">16</p>
+			</td>
+			<td style="width:84px">
+			<p>04831250</p>
+			</td>
+			<td style="width:175px">
+			<p>机器智能实验</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 4</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 2&nbsp;&nbsp;</p>
+			</td>
+			<td style="width:114px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp;秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">17</p>
+			</td>
+			<td style="width:84px">
+			<p>04833410</p>
+			</td>
+			<td style="width:175px">
+			<p>凸分析与优化方法</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; 3</p>
+			</td>
+			<td style="width:60px">
+			<p style="margin-left:-6.7pt">&nbsp; &nbsp; &nbsp;3</p>
+			</td>
+			<td style="width:114px">
+			<p>&nbsp; 春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:46px">
+			<p style="margin-left:2.1pt">18</p>
+			</td>
+			<td style="width:84px">
+			<p style="margin-left:1.2pt">04831370</p>
+			</td>
+			<td style="width:175px">
+			<p style="margin-left:1.2pt">数据仓库与数据挖掘</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; 2</p>
+			</td>
+			<td style="width:60px">
+			<p>&nbsp; &nbsp;2</p>
+			</td>
+			<td style="width:114px">
+			<p>秋季</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp; 修满43学分可获得双学位证书。</p>
+
+<p>&nbsp;</p>
+
+<p>2. 如在主修专业已修过的同名课程不要在双学位课程中重复选，可从上表&ldquo;智能科学与技术&rdquo;选修课程中选择。</p>
+
+<p>&nbsp;</p>
+
+<p>3．教学计划如有变动以新的教学计划为准。</p>
+
+<p>&nbsp;</p>
+
+<p>四.选课与缴费</p>
+
+<p>1. 已被录取双学位专业的学生，应按规定的时间选课、上课。每学期按教务部通知时间在校园缴费平台上交费。</p>
+
+<p>&nbsp;</p>
+
+<p>2. 收费标准：每学分150元，每学期按选课学分数一次交清，中途退课或终止双学位学习，所交学费不予退还。</p>
+
+<p>&nbsp;</p>
+
+<p>五. 毕业与学位授予</p>
+
+<p>按照2017年1月13日北京大学校长办公会讨论通过的《北京大学本科生修读双学位专业管理办法》执行。</p>
+
+<p>&nbsp;</p>
+
+<p>附件：<a href="/userfiles/upload/ckeditor/201904240131251434.docx">2019年智能科学与技术辅双培养方案</a></p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">信息科学技术学院</p>
+
+<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2019年4月</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=225">关于社会学系人类学专业招收转专业学生的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=225">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=222">关于“五一”及校庆期间网上申请成绩单业务的说明</a></p>
+                            <a class="cur" href="notice_details.php?id=222">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

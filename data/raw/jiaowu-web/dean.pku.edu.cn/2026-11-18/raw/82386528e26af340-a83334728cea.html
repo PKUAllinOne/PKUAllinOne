@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学关于开展“小班课教学”试点工作的若干意见 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D40">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学关于开展“小班课教学”试点工作的若干意见</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学关于开展“小班课教学”试点工作的若干意见</h1>
+                    <p><strong>北京大学关于开展&ldquo;小班课教学&rdquo;试点工作的若干意见</strong></p>
+
+<p><strong>（试行）</strong></p>
+
+<p>&nbsp;</p>
+
+<p>大班授课与小班研讨相结合的&ldquo;小班课教学&rdquo;模式是世界一流大学教学实践中广泛采用、行之有效的一种重要教学组织形式，有利于充分调动&ldquo;教师-学生&rdquo;双主体作用，激发学生学习的主动性、创造性和内在潜力，在提高教育教学质量和培养创新人才过程中发挥着重要作用。</p>
+
+<p>&nbsp;</p>
+
+<p>为贯彻落实2012年教育部全面提高高等教育质量工作会议重要精神，根据北京大学2012年本科教育发展战略研讨会和北京大学2012年教学工作会讨论意见，学校决定，自2012年秋季学期正式启动&ldquo;小班课教学&rdquo;试点工作，现提出以下若干意见：</p>
+
+<p>&nbsp;</p>
+
+<p>一、&ldquo;小班课教学&rdquo;是北京大学进一步深化本科教育教学改革、不断改进教学方法和学习方法、在充分论证、调研和讨论的基础上针对提高人才培养质量提出的又一新的实践探索。这一教学方式注重深度学习体验和开放式探索，旨在进一步激发学生的学习兴趣、求知动力与探索精神，培养和提升学生自主学习、批判分析、创新思考、交流表达和团队合作等能力，全面提升学生的学术素养和综合能力。</p>
+
+<p>&nbsp;</p>
+
+<p>二、北京大学学科优势突出，师资力量雄厚，有责任、有义务为每位学生提供最优质的本科教育。&ldquo;小班课教学&rdquo;立足于大力推进和有效激励北京大学优秀教师群体更多地直接参与和承担本科教学与人才培养工作，通过提供教师与学生更多面对面交流互动的机会，倡导一对一、个性化的学业指导，以期达到言传身教、加深情感、教学相长、育人成才的目的。</p>
+
+<p>&nbsp;</p>
+
+<p>三、&ldquo;小班课教学&rdquo;试点工作充分尊重不同学科、不同院系、不同专业的教学基础、育人特色和人才培养实际。学校按照&ldquo;成熟一个院系、开展一个试点&rdquo;的原则，以点带面，摸索经验，逐步推广。各院系可根据各自教学计划与人才培养需求，自主选择是否参加以及何时参加试点工作。</p>
+
+<p>&nbsp;</p>
+
+<p>四、对于参加试点工作的院系，学校要求通过3年左右的实践探索，基本实现本院系每名本科生大学本科学习期间至少参加过2门&ldquo;小班课教学&rdquo;课程学习的目标。</p>
+
+<p>&nbsp;</p>
+
+<p>五、&ldquo;小班课教学&rdquo;讲授课程原则要求在低年级专业必修基础课程中遴选，主要采取大班授课（每周2-4学时）、小班研讨（每周2学时）和一对一答疑（教学团队各授课教师每周固定2小时答疑时间）相结合的课程教学模式。入选课程学分可在原大班授课学分基础上适当增加1至2个学分。</p>
+
+<p>&nbsp;</p>
+
+<p>六、&ldquo;小班课教学&rdquo;师资团队的组织建设对于课程教学质量具有决定性影响，参与试点的院系务必高度重视。基于试点课程采用大班授课与小班研讨相结合的教学方式，试点院系须按照小班规模原则上不超过15人的要求组织教学团队，并选派学术水平高、教学经验丰富的优秀教师，特别是院士、教学名师、长江学者、杰青基金获得者等知名教授学者担任课程主讲教师和小班研讨课授课教师。</p>
+
+<p>&nbsp;</p>
+
+<p>七、大班授课主讲教师作为教学团队主要负责人，要认真组织课程教学团队做好教学大纲、教学方案、课程实施细则等各项工作。研讨小班授课教师作为与学生近距离指导交流的负责人，要与大班主讲教师密切沟通、协调一致，共同致力于以北京大学最优秀的教学团队和最优质的教学资源为学生提供卓越包容、因材施教、充分尊重和关心每个学生个体的学习氛围和成长环境。</p>
+
+<p>&nbsp;</p>
+
+<p>八、教学实践中，大班授课与小班研讨在教学内容方面要有机配合、合理分解。大班授课教学内容可适度粗化，增加课程深度和挑战性，在保证教学大纲整体进度基础上，着重提出学科基础和前沿开放性课题，鼓励学生通过课后阅读、个体研究和团队合作寻找解答方式。教学团队要对小班研讨的教学内容、研讨方式、文献研读、作业布置等进行精心研究和设计。课程主讲教师和小班研讨授课教师每周须留出不少于2小时的答疑时间，对学生进行一对一的学业指导。</p>
+
+<p>&nbsp;</p>
+
+<p>九、在&ldquo;小班课教学&rdquo;中，要打破 &ldquo;教师一言堂&rdquo;和&ldquo;灌输式&rdquo;等教学方式，鼓励以与学生探讨为主的互动交流过程，强调启发式讲授、批判式讨论和探究性学习。在这一过程中，学生不只是知识的学习者，教师不只是知识的传授者，双方更是知识的共同探索者。</p>
+
+<p>&nbsp;</p>
+
+<p>十、为调动学生参与&ldquo;小班课教学&rdquo;的积极性和主动性，在组织方式上可将小班研讨课堂分成若干学习小组，每组主要采取学生讲解、相互提问和小组讨论等方式开展学习，授课教师在各组巡视，参与辅导，组织小班集体讨论并进行课堂总结。</p>
+
+<p>&nbsp;</p>
+
+<p>十一、扎实的文献资料研读、积极的课外研究和充分的课堂发言准备对于提高小班研讨课的质量至关重要。课程教学团队要高度重视对研讨教学环节的组织和对学生课外阅读研习的指导与督促，通过激励、考核等多种方式促进研讨课程教学达到实效。</p>
+
+<p>&nbsp;</p>
+
+<p>十二、&ldquo;小班课教学&rdquo;课程考核与成绩评定原则上采取&ldquo;大班授课期中与期末考试占总成绩50%，小班研讨课堂表现及学生课后参与答疑、阅读和作业等方面表现占总成绩50%&rdquo;的标准计算。</p>
+
+<p>&nbsp;</p>
+
+<p>十三、各院系确定参加&ldquo;小班课教学&rdquo;试点工作后，须在开课前6个月将&ldquo;小班课教学&rdquo;教学计划报至学校教务部，教务部审核后报主管校领导批准实施。</p>
+
+<p>&nbsp;</p>
+
+<p>十四、&ldquo;小班课教学&rdquo;试点工作需要学校相关部门和各院系的积极参与和大力支持。学校将另行制订有关政策文件和实施细则，有效加强激励机制和考核机制建设，确保对该项工作的重点支持和资源投入。</p>
+
+<p>&nbsp;</p>
+
+<p>十五、学校鼓励各院系根据&ldquo;小班课教学&rdquo;试点工作的精神，结合本单位专业建设与人才培养的特点，积极开展旨在提高学生研究性学习能力和加强师生相互交流与探讨的多样性小班教学模式的试验与实践，为学校逐步推进多类型和多模式的小班教学进行探索。学校也将为这样的探索与实践提供积极的支持。</p>
+
+<p>&nbsp;</p>
+
+<p>十六、学校希望通过&ldquo;小班课教学&rdquo;这一新的本科教学改革措施，进一步促进北京大学教学评估与评价体系、教学管理与服务体系、教师培养与晋升制度等方面的探索和建设，全面提升我校教育质量、教学管理和人才培养水平，在创建世界一流的本科教育体系过程中迈出坚实的一步。</p>
+
+<p>&nbsp;</p>
+
+<p>北京大学</p>
+
+<p>2012年6月13日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=4">北京大学本科核心课程建设指导意见</a></p>
+                            <a class="cur" href="rules_info.php?id=4">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=32">北京大学促进本科生研究型学习实施办法</a></p>
+                            <a class="cur" href="rules_info.php?id=32">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

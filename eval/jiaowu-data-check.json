@@ -1,0 +1,85 @@
+{
+  "created_at": "2026-11-17T20:15:32.012417+00:00",
+  "documents": 1290,
+  "chunks": 47459,
+  "questions": 11,
+  "anchors": [
+    {
+      "qid": "jww-0001",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "chunk_ids": [
+        "jiaowu-web-2c37f6ef777dfa41-c00001"
+      ]
+    },
+    {
+      "qid": "jww-0002",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "chunk_ids": [
+        "jiaowu-web-2c37f6ef777dfa41-c00001"
+      ]
+    },
+    {
+      "qid": "jww-0003",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "chunk_ids": [
+        "jiaowu-web-2c37f6ef777dfa41-c00001"
+      ]
+    },
+    {
+      "qid": "jww-0004",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "chunk_ids": [
+        "jiaowu-web-2c37f6ef777dfa41-c00002"
+      ]
+    },
+    {
+      "qid": "jww-0005",
+      "source_url": "https://dean.pku.edu.cn/web/rules_info.php?id=17",
+      "chunk_ids": [
+        "jiaowu-web-ed434f9206786997-c00002"
+      ]
+    },
+    {
+      "qid": "jww-0006",
+      "source_url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=15",
+      "chunk_ids": [
+        "jiaowu-web-79b6eda19f8365d2-c00002"
+      ]
+    },
+    {
+      "qid": "jww-0007",
+      "source_url": "https://dean.pku.edu.cn/web/rules_info.php?id=17",
+      "chunk_ids": [
+        "jiaowu-web-ed434f9206786997-c00002"
+      ]
+    },
+    {
+      "qid": "jww-0008",
+      "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+      "chunk_ids": [
+        "jiaowu-web-2c37f6ef777dfa41-c00001"
+      ]
+    },
+    {
+      "qid": "jww-0008",
+      "source_url": "https://dean.pku.edu.cn/web/rules_info.php?id=17",
+      "chunk_ids": [
+        "jiaowu-web-ed434f9206786997-c00003"
+      ]
+    },
+    {
+      "qid": "jww-0011",
+      "source_url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=225",
+      "chunk_ids": [
+        "jiaowu-web-9b315c8842afc31d-c00026"
+      ]
+    }
+  ],
+  "data_sha256": {
+    "documents.jsonl": "c37ac0708ee02721caa357952de9f4baf08cc171fe1da28c15ec6857627a58c7",
+    "chunks.jsonl": "282894bbe4b9db019acb25b0c4e1ee1a42e4766e90f7827dab963815c50c6309"
+  },
+  "database_ingest": "not_run",
+  "database_retrieval": "not_run",
+  "agent_answers": "not_run"
+}

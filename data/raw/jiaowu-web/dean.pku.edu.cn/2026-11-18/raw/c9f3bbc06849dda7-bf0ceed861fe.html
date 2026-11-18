@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>欢迎选修北大光华价值投资秋季课程 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D80">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">欢迎选修北大光华价值投资秋季课程</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>欢迎选修北大光华价值投资秋季课程</h1>
+                    <span>2017-09-07</span>
+                    <p style="text-align: center;"><strong>欢迎选修北大光华价值投资秋季课程</strong></p>
+
+<p>2017-2018学年度的《价值投资》课程将于2017年9月至12月举行。</p>
+
+<p>《价值投资》课程是由光华管理学院开设、喜马拉雅资本赞助支持、姜国华教授主持并对全校同学和投资界人士开放的创新型课程。除任课教师进行课堂讲授之外，本课程还将邀请国内外遵循价值投资理念的投资管理人代表进行主题讲座，并配合以与价值投资相关的经济、管理、产业和公司的分析与研讨。同时，选课学生需根据格雷厄姆等经典价值投资理念，结合价值投资中的重要理论或方法，完成对特定中国企业的价值投资分析与判断。</p>
+
+<p>在2015和2016年秋季的课程讲座中，喜马拉雅资本董事长李录先生、喜马拉雅资本合伙人常劲先生、高毅资产管理合伙企业董事长邱国鹭先生、中投公司债券与绝对收益投资部总监范华女士、中投公司股权策略投资部董事总经理高雪红女士、平安保险委托投资部总经理卢安平先生、光大控股首席投资官杨平先生、银华基金A股投资总监王华先生、UCLA Investment Company总裁与投资总监Srinivas Pulavarti先生、Aquamarine Fund管理人Guy Spier先生、Pabrai Investment Funds合伙人Mohnish Pabrai先生以及The Investment Fund for Foundations (TIFF)董事总经理&nbsp;Trevor Graham先生分别进行了精彩的主题演讲，得到了同学们及业界人士的广泛关注和一致好评。</p>
+
+<p style="text-align:center"><img alt="" src="http://dean.pku.edu.cn/notice/kindeditor/attached/201709071504754967420.jpg" style="height:369px; width:554px" /></p>
+
+<p style="text-align: center;">喜马拉雅资本董事长李录先生</p>
+
+<p style="text-align:center"><img alt="" src="http://dean.pku.edu.cn/notice/kindeditor/attached/201709071504755013659.jpg" style="height:343px; width:554px" /></p>
+
+<p style="text-align: center;">高毅资产管理合伙企业董事长邱国鹭先生</p>
+
+<p>此外，在2016年夏天的暑期课程中，哥伦比亚大学商学院著名教授Bruce Greenwald专程来华，为国内学员们带来了学习国际一流投资理论和实践的机会。除选课的本科生与研究生外，本次课程还专程向业界的投资人士和高校学者发出邀请，受邀学员来自兴业全球基金、银华基金、易方达基金、中银基金、弈慧投资、光大控股、中投公司、国寿资产、平安资管、兴业证券、中泰证券、招商银行、中华联合保险等金融机构，以及北京大学、清华大学、中央财经大学、西南财经大学、对外经贸大学等高等院校。</p>
+
+<p style="text-align:center"><img alt="" src="http://dean.pku.edu.cn/notice/kindeditor/attached/201709071504755041740.jpg" style="height:369px; width:554px" /></p>
+
+<p style="text-align: center;">哥伦比亚大学商学院Bruce Greenwald教授</p>
+
+<p>在往期的三次课程中，许多选课同学都收获颇丰，也涌现出部分优秀学员：</p>
+
+<p>林安霁，光华管理学院2012届硕士毕业生，先后任职于中金公司投资银行部和中信产业基金，2016年《价值投资》暑期课程学员。林先生完成课程后即赴美国哥伦比亚大学商学院深造，期间参加翻译Inside the Investments of Warren Buffett一书，带领团队夺得第十届Pershing Square Value Investing Challenge第一名，并在激烈选拔竞争中入选久负盛名的Value Investing Program。谈及2016年暑期价值投资课程，他回顾说：&ldquo;Greenwald教授鲜活地讲授了价值投资的原则、步骤和案例，不仅分享了他个人的投资得失，还展现了一位资深价值投资人的求知欲、判断力和好奇心。有幸聆听大师教诲、与业界翘楚的喜马拉雅资本常总讨教，是我的荣幸。&rdquo;</p>
+
+<p style="text-align:center"><img alt="" src="http://dean.pku.edu.cn/notice/kindeditor/attached/201709071504755100699.jpg" style="height:369px; width:554px" /></p>
+
+<p style="text-align: center;">光华管理学院校友林安霁先生</p>
+
+<p>2017年秋季的《价值投资》课程将于9月至12月举行，首次课程定于9月15日。除公开讲座外，本年度的课程还将包括价值投资理论与分析方法的介绍，以及案例分析的示例与指导等内容。本课程为证券投资方面的高级课程，适合对价值投资理念有浓厚兴趣，或有志于从事相关工作的同学选修。对于院内学生，本课程要求其已修过宏观经济学、公司财务和财务会计等课程，有一定的经济学、金融学和会计学基础。本课程同样欢迎跨学科选课，对于其他院系的选课学生，不做先修课程要求。</p>
+
+<p>本次课程将面向全校高年级本科生（三四年级）与研究生开放，有意选修且能保证充足投入时间的同学请于9月12日前将以下两份材料以附件形式发送给姜国华教授（gjiang@gsm.pku.edu.cn）并抄送课程助教（fanshuai03@pku.edu.cn）报名：</p>
+
+<ol style="list-style-type:lower-alpha">
+	<li>个人简历（中英文皆可）</li>
+	<li>对投资或资本市场的看法（不超过一页纸）</li>
+</ol>
+
+<p>邮件标题请以&ldquo;价值投资_姓名&rdquo;格式命名。通过选拔的同学将会在9月13日收到通知邮件及详细的课程信息。</p>
+
+<p>欢迎大家选修本期课程，期待与大家共赴价值投资之旅。</p>
+
+<p>关于北京大学光华管理学院本科研究生项目：</p>
+
+<p>北大光华本科研究生项目是光华管理学院的品牌项目，以高水平、精品化、国际化为核心特色。项目汇集了海内外最为优秀的年轻学子。在顶尖的师资力量、科学的培养计划、自由的学术氛围和全覆盖交流机会的国际化平台的基础上，光华管理学院本科研究生项目还在不断创新与进步，相继推行了&ldquo;大班授课、小班研讨&rdquo;、与学院其他项目资源整合等课程改革，鼓励学生追求更为开阔的求学视野与扎实的知识技能，真正实现&ldquo;创造管理知识、培养商界领袖、推动社会进步&rdquo;的社会使命。</p>
+
+<p style="text-align: right;">本科研究生项目供稿</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=75">全国大学英语四、六级考试报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=75">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=82">北京大学2018年春季学期港澳台交换项目（校级）申请通知</a></p>
+                            <a class="cur" href="notice_details.php?id=82">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

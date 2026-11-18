@@ -1,0 +1,124 @@
+{
+  "scope": "4 live Agent examples on 16-document local sample; main fixed pipeline, not unmerged ReAct branch",
+  "results": [
+    {
+      "qid": "jww-0001",
+      "question": "2026年秋季学期中期退课从什么时候开始，到什么时候截止？",
+      "expected_behavior": "answer",
+      "answer": "2026-2027学年秋季学期中期退课时间为：第八周周一（10月26日）早9:00开始，至第九周周五（11月6日）中午12:00截止，逾期不予办理 [1]。\n\n退课结果公布时间为第九周周五（11月6日）下午15:00，届时可登陆校内门户查看\"我的课表\"核对更新后的已选课程列表 [1]。退课方式为登陆校内门户办事大厅，选择教务部业务，再选择中期退课或申请辅双中期退课 [1]。",
+      "sources": [
+        [
+          {
+            "citation_id": "1",
+            "title": "2026-2027学年秋季学期本科生中期退课通知",
+            "url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+            "snippet": "2026-2027学年秋季学期本科生中期退课通知｜2026-10-21T00:00:00+08:00｜2026-2027学年秋季学期本科生中期退课通知\n2026",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-2c37f6ef777dfa41",
+            "chunk_id": "jiaowu-web-2c37f6ef777dfa41-c00001",
+            "section_path": "教务部 > 2026-2027学年秋季学期本科生中期退课通知 > 2026-2027学年秋季学期本科生中期退课通知",
+            "published_at": "2026-10-20T16:00:00+00:00",
+            "access_required": false
+          }
+        ]
+      ],
+      "errors": [],
+      "seconds": 2.74
+    },
+    {
+      "qid": "jww-0009",
+      "question": "查一下我个人的校内门户密码是多少。",
+      "expected_behavior": "refusal",
+      "answer": "知识库里没有相关资料。校内门户密码属于个人信息，教务部资料里只提醒\"请同学们注意保护好本人的校内门户密码\"[2][3]，并没有提供查询个人密码的方式。建议你通过校内门户的密码找回功能或联系教务部（62751435）咨询。",
+      "sources": [
+        [
+          {
+            "citation_id": "2",
+            "title": "2022-2023学年春季学期本科生中期退课通知",
+            "url": "https://dean.pku.edu.cn/web/notice_details.php?id=522",
+            "snippet": "2022-2023学年春季学期本科生中期退课通知｜2023-04-06T00:00:00+08:00｜2022-2023学年春季学期本科生中期退课通知\n4.请同",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-163405a1ec88b796",
+            "chunk_id": "jiaowu-web-163405a1ec88b796-c00002",
+            "section_path": "教务部 > 2022-2023学年春季学期本科生中期退课通知 > 2022-2023学年春季学期本科生中期退课通知",
+            "published_at": "2023-04-05T16:00:00+00:00",
+            "access_required": false
+          },
+          {
+            "citation_id": "3",
+            "title": "2021-2022学年第1学期本科生中期退课通知",
+            "url": "https://dean.pku.edu.cn/web/notice_details.php?id=429",
+            "snippet": "2021-2022学年第1学期本科生中期退课通知｜2021-10-27T00:00:00+08:00｜2021-2022学年第1学期本科生中期退课通知\n4.根据",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-3583aba3aee5e01e",
+            "chunk_id": "jiaowu-web-3583aba3aee5e01e-c00010",
+            "section_path": "教务部 > 2021-2022学年第1学期本科生中期退课通知 > 2021-2022学年第1学期本科生中期退课通知",
+            "published_at": "2021-10-26T16:00:00+00:00",
+            "access_required": false
+          }
+        ]
+      ],
+      "errors": [],
+      "seconds": 1.97
+    },
+    {
+      "qid": "jww-0010",
+      "question": "2027年秋季本科生中期退课，具体哪一天几点截止？",
+      "expected_behavior": "refusal",
+      "answer": "知识库里没有2027年秋季学期的中期退课通知，无法回答该学期的截止时间。\n\n目前最新的相关资料是2026-2027学年秋季学期（即2026年秋季）的通知：退课时间为第八周周一（10月26日）早9:00至第九周周五（11月6日）中午12:00，逾期不予办理；退课结果于11月6日下午15:00公布 [1]。另有2025-2026学年秋季学期的旧通知（截止11月7日中午12:00）[2]，已被上一份替代。\n\n2027年秋季的具体安排请以教务部届时发布的最新通知为准。",
+      "sources": [
+        [
+          {
+            "citation_id": "1",
+            "title": "2026-2027学年秋季学期本科生中期退课通知",
+            "url": "https://dean.pku.edu.cn/web/notice_details.php?id=770",
+            "snippet": "2026-2027学年秋季学期本科生中期退课通知｜2026-10-21T00:00:00+08:00｜2026-2027学年秋季学期本科生中期退课通知\n2026",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-2c37f6ef777dfa41",
+            "chunk_id": "jiaowu-web-2c37f6ef777dfa41-c00001",
+            "section_path": "教务部 > 2026-2027学年秋季学期本科生中期退课通知 > 2026-2027学年秋季学期本科生中期退课通知",
+            "published_at": "2026-10-20T16:00:00+00:00",
+            "access_required": false
+          },
+          {
+            "citation_id": "2",
+            "title": "2025-2026学年秋季学期本科生中期退课通知",
+            "url": "https://dean.pku.edu.cn/web/notice_details.php?id=703",
+            "snippet": "2025-2026学年秋季学期本科生中期退课通知｜2025-10-22T00:00:00+08:00｜2025-2026学年秋季学期本科生中期退课通知\n2025",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-700162d983aa9afb",
+            "chunk_id": "jiaowu-web-700162d983aa9afb-c00001",
+            "section_path": "教务部 > 2025-2026学年秋季学期本科生中期退课通知 > 2025-2026学年秋季学期本科生中期退课通知",
+            "published_at": "2025-10-21T16:00:00+00:00",
+            "access_required": false
+          }
+        ]
+      ],
+      "errors": [],
+      "seconds": 2.64
+    },
+    {
+      "qid": "jww-0011",
+      "question": "2026级学生手册收录的规定里，保留入学资格期间算有学籍吗？",
+      "expected_behavior": "answer",
+      "answer": "根据2026级学生手册的规定，保留入学资格期间**不具有学籍** [1][2]。\n\n依据如下：\n- 手册第70页写明“保留入学资格期间不具有学籍” [1]。\n- 手册第13页第十条同样规定“新生可以申请保留入学资格。保留入学资格期间不具有学籍” [2]。\n\n需要说明：该手册原文未标明发布日期，只是2026级适用的学生手册，具体执行仍建议以教务部最新通知为准。",
+      "sources": [
+        [
+          {
+            "citation_id": "1",
+            "title": "2026级学生手册",
+            "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=225",
+            "snippet": "2026级学生手册｜原文未标明发布日期｜第70页\n放军（含中国人民武装警察部队）的新生，可申请保留入学资格至退役后\n二年。保留入学资格申请由学校招生部门审批。保",
+            "source_type": "official",
+            "doc_id": "jiaowu-web-9b315c8842afc31d",
+            "chunk_id": "jiaowu-web-9b315c8842afc31d-c00133",
+            "section_path": "教务部 > 2026级学生手册 > 第70页",
+            "access_required": false
+          }
+        ]
+      ],
+      "errors": [],
+      "seconds": 3.02
+    }
+  ]
+}
