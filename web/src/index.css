@@ -45,6 +45,29 @@ body {
   background-size: 36px 36px;
 }
 
+.auth-brand-surface {
+  background-color: #4d0c10;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-position: center;
+  background-size: 42px 42px;
+}
+
+.auth-brand-surface::after {
+  position: absolute;
+  inset: auto -7rem -11rem auto;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  content: '';
+}
+
+.auth-form-enter {
+  animation: welcome-enter 0.36s ease-out both;
+}
+
 button,
 input,
 textarea {

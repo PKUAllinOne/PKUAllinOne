@@ -28,17 +28,29 @@ npm run build
 
 ## 后端接口
 
-前端当前只调用一个接口：
+前端调用账号、会话和聊天三组接口。除注册和登录外，请求统一携带：
 
 ```http
-POST /api/chat
-Content-Type: application/json
+Authorization: Bearer <access_token>
 ```
+
+| 接口 | 用途 |
+| --- | --- |
+| `POST /api/auth/register` | 创建本地账号 |
+| `POST /api/auth/login` | 登录并获取 Bearer Token |
+| `GET /api/me` | 校验登录态并恢复当前用户 |
+| `GET /api/sessions` | 获取当前用户的会话列表 |
+| `POST /api/sessions` | 创建新会话 |
+| `GET /api/sessions/{id}/messages` | 加载历史消息与来源 |
+| `POST /api/chat` | SSE 流式问答 |
+
+聊天请求示例：
 
 ```json
 {
-  "session_id": "demo",
-  "message": "补退选怎么操作？"
+  "session_id": "s-xxx",
+  "message": "补退选怎么操作？",
+  "client_request_id": "客户端生成的去重 ID"
 }
 ```
 
@@ -71,9 +83,13 @@ interface Source {
 
 | 路径 | 职责 |
 | --- | --- |
-| `src/App.tsx` | 会话状态、本地历史、请求中止、重试和页面布局 |
+| `src/App.tsx` | 鉴权、服务端会话、请求中止、重试和页面布局 |
 | `src/api/chat.ts` | `/api/chat` SSE 请求与事件解析 |
-| `src/components/Sidebar.tsx` | 新建会话、搜索、历史切换和删除 |
+| `src/api/auth.ts` | 登录、注册和当前用户接口 |
+| `src/api/sessions.ts` | 会话列表、新建会话和历史消息接口 |
+| `src/api/http.ts` | 统一 Bearer 请求与 ApiError 解析 |
+| `src/components/AuthPage.tsx` | 登录与注册页面 |
+| `src/components/Sidebar.tsx` | 新建会话、搜索、历史切换和退出登录 |
 | `src/components/Welcome.tsx` | 首页品牌区与推荐问题 |
 | `src/components/AgentTrace.tsx` | 思考、工具调用和工具结果的流式时间线 |
 | `src/components/MessageList.tsx` | 用户消息、流式回答、错误状态和来源卡片 |
@@ -82,12 +98,14 @@ interface Source {
 | `src/types.ts` | 前端使用的接口契约镜像类型 |
 | `src/index.css` | Tailwind 主题、全局样式和动效 |
 
-项目没有使用路由或全局状态库。会话历史暂存于浏览器 `localStorage`，键名为 `pku-baishitong-history-v1`。登录、服务端会话持久化和用户级历史属于后续接口，当前前端不会调用契约外端点。
+项目没有引入路由或全局状态库。`#/login` 与 `#/register` 使用浏览器 Hash 切换，账号 Token 暂存于 `localStorage` 的 `pku-baishitong-auth-v2`；会话、消息和来源以服务端为权威数据源。Token 失效时，前端自动清理登录态并返回登录页。
 
 ## 交互约定
 
 - `Enter` 发送，`Shift + Enter` 换行，中文输入法组合输入时不会误发送。
+- 未登录时进入登录/注册页，登录后恢复当前账号的会话历史。
 - 生成期间发送按钮切换为停止按钮，可中止当前 SSE 请求。
+- `thinking`、`tool_call`、`tool_result` 会展示为可收起的 ReAct 执行时间线。
 - 请求失败或主动停止后，可以针对最后一条用户问题重新生成。
 - 页面适配桌面和移动端；移动端侧栏以抽屉形式展开。
 - 动画遵循系统 `prefers-reduced-motion` 设置。

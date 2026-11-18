@@ -3,6 +3,7 @@ import type {
   Source,
   StreamHandlers,
 } from '../types'
+import { errorFromResponse } from './http'
 
 /**
  * POST /api/chat，消费契约④的 SSE 事件流：
@@ -11,17 +12,26 @@ import type {
  */
 export async function streamChat(
   question: string,
+  sessionId: string | null,
+  token: string,
   handlers: StreamHandlers,
   signal?: AbortSignal,
 ): Promise<void> {
   const res = await fetch('/api/chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ session_id: 'demo', message: question }),
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      session_id: sessionId,
+      message: question,
+      client_request_id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`,
+    }),
     signal,
   })
   if (!res.ok || !res.body) {
-    throw new Error(`HTTP ${res.status}`)
+    throw await errorFromResponse(res)
   }
 
   const reader = res.body.getReader()

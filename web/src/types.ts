@@ -10,6 +10,33 @@ export interface Source {
   access_required?: boolean
 }
 
+export interface User {
+  id: string
+  account: string
+}
+
+export interface AuthResponse {
+  access_token: string
+  token_type: 'bearer'
+  user: User
+}
+
+export interface SessionSummary {
+  id: string
+  title: string
+  created_at: string
+  updated_at: string
+}
+
+export interface ServerMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  sources: Source[]
+  status: 'completed' | 'failed' | 'cancelled'
+  created_at: string
+}
+
 export type Role = 'user' | 'bot'
 
 export interface Message {
@@ -27,6 +54,8 @@ export interface Conversation {
   id: string
   title: string
   messages: Message[]
+  loaded?: boolean
+  updatedAt?: string
 }
 
 export type AgentStep = 'thinking' | 'retrieving' | 'reranking' | 'querying' | 'generating'

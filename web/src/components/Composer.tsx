@@ -3,11 +3,12 @@ import { IconSend, IconShield, IconStop } from './icons'
 
 interface Props {
   busy: boolean
+  disabled?: boolean
   onSend: (text: string) => void
   onStop: () => void
 }
 
-export default function Composer({ busy, onSend, onStop }: Props) {
+export default function Composer({ busy, disabled = false, onSend, onStop }: Props) {
   const [value, setValue] = useState('')
   const taRef = useRef<HTMLTextAreaElement>(null)
 
@@ -21,7 +22,7 @@ export default function Composer({ busy, onSend, onStop }: Props) {
 
   const send = () => {
     const q = value.trim()
-    if (!q || busy) return
+    if (!q || busy || disabled) return
     onSend(q)
     setValue('')
   }
@@ -34,6 +35,7 @@ export default function Composer({ busy, onSend, onStop }: Props) {
           rows={1}
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          disabled={disabled}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault()
@@ -56,7 +58,7 @@ export default function Composer({ busy, onSend, onStop }: Props) {
           </span>
           <button
             onClick={busy ? onStop : send}
-            disabled={!busy && !value.trim()}
+            disabled={!busy && (disabled || !value.trim())}
             title={busy ? '停止生成' : '发送问题'}
             aria-label={busy ? '停止生成' : '发送问题'}
             className={`ml-auto flex h-10 w-10 items-center justify-center rounded-full text-white transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon disabled:cursor-not-allowed disabled:bg-[#d8d4d4] ${
