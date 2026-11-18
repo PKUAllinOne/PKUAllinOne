@@ -220,8 +220,9 @@ def backend_observation(trace, settings, *, observe_embedding=True):
         info = embedding_observation() if observe_embedding else None
     except (ImportError, RuntimeError, TypeError, ValueError):
         info = None
-    if isinstance(info, dict) and info.get("actual_backend") in {"api", "local"}:
-        result.update(actual_backend=info["actual_backend"], verification="observed",
+    observed = info.get("actual_backend", info.get("backend")) if isinstance(info, dict) else None
+    if observed in {"api", "local"}:
+        result.update(actual_backend=observed, verification="observed",
                       observation_source="core.embeddings.last_backend_info")
         model = info.get("model")
         if model in {"BAAI/bge-m3", "Pro/BAAI/bge-m3"}:
@@ -229,6 +230,8 @@ def backend_observation(trace, settings, *, observe_embedding=True):
     elif isinstance(trace.get("backend"), (str, dict)):
         info = trace["backend"]
         candidate = info if isinstance(info, str) else info.get("embedding")
+        if isinstance(candidate, dict):  # search 的 trace 里 embedding 是 last_backend_info() 字典
+            candidate = candidate.get("backend")
         if candidate in {"api", "local"}:
             result["trace_backend_unverified"] = candidate
     return result

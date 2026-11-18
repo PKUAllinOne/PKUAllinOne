@@ -23,7 +23,7 @@ from server.agent.sources import assign_citations, to_sources
 from server.agent.tools import MAX_TOOL_CALLS, TOOL_SPECS, run_tool
 
 logger = logging.getLogger("server.agent.graph")
-DEFAULT_LOOP_TIMEOUT = 25.0
+DEFAULT_LOOP_TIMEOUT = 40.0
 DEFAULT_REQUEST_TIMEOUT = 60.0
 
 

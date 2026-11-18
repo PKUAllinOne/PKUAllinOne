@@ -277,6 +277,10 @@ def test_backend_requested_not_actual_and_observation_sanitized(monkeypatch):
     info = run.backend_observation({}, settings)
     assert info["verification"] == "unverified" and info["actual_backend"] is None
     assert run.backend_observation({"backend": "local"}, settings)["trace_backend_unverified"] == "local"
+    nested = {"backend": {"rerank": "api", "embedding": {"backend": "api", "model": "BAAI/bge-m3"}}}
+    assert run.backend_observation(nested, settings)["trace_backend_unverified"] == "api"
+    monkeypatch.setattr(run, "embedding_observation", lambda: {"backend": "api", "model": "BAAI/bge-m3"})
+    assert run.backend_observation({}, settings)["actual_backend"] == "api"
     monkeypatch.setattr(run, "embedding_observation", lambda: {
         "actual_backend": "local", "model": "BAAI/bge-m3", "api_key": "SECRET", "path": "PRIVATE"})
     info = run.backend_observation({}, settings)
