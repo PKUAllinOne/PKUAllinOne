@@ -11,6 +11,8 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "python-dotenv>=1.0",
     "jsonschema>=4.23",
+    "bcrypt>=5.0.0",
+    "pyjwt>=2.8",
 ]
 
 [dependency-groups]
