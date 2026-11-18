@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>“马克思主义理论”本科项目招生通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D138">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">“马克思主义理论”本科项目招生通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>“马克思主义理论”本科项目招生通知</h1>
+                    <span>2018-05-04</span>
+                    <p style="text-align:center">&nbsp;</p>
+
+<h2 style="text-align:center">关于&ldquo;马克思主义理论&rdquo;项目</h2>
+
+<p>&ldquo;马克思主义理论&rdquo;本科学习证书项目致力于引导本科生对马克思主义的世界观和方法论、理论和实践、历史与现实进行整体性研究。该项目主要研究马克思主义理论体系的三个重要组成部分以及各部分间的内在联系，研究马克思主义的世界观前提、方法论基础、本质特征、发展历程、现实形态、理论和实践价值，研究马克思主义中国化的历程和中国化的马克思主义。</p>
+
+<h2 style="text-align:center">&ldquo;马克思主义理论&rdquo;项目培养目标</h2>
+
+<p>本项目面向对马克思主义理论研究感兴趣的本科生招生，计划采用导师制培养模式，贯通本硕博人才培养体系。培养目标是：</p>
+
+<ul>
+	<li>培养高素质专业理论人才</li>
+	<li>培养领导型复合型人才。</li>
+</ul>
+
+<h2 style="text-align:center">报名</h2>
+
+<p>报名条件：北京大学在读2017级本科生，没有不及格课程，学有余力者。</p>
+
+<p>报名时间：5月21日-6月22日，上午8:30-11:00，下午13:30-16:00</p>
+
+<p>报名地点：马克思主义学院本科教务办公室（理科5号楼308）</p>
+
+<p>报名材料：学生需填写《马克思主义理论项目报名表》（北大马院主页&ldquo;本科生工作&rdquo;&mdash;&mdash;&ldquo;马克思主义理论项目&rdquo;&mdash;&mdash;&ldquo;下载专区&rdquo;），并附本科已修课程成绩单（自助打印即可），电子材料发送至mybkxm@163.com，同时必须提交纸质材料至马克思主义学院本科教务办公室。</p>
+
+<h2 style="text-align:center">录取办法</h2>
+
+<p>录取：北京大学2017级本科生：30人/学年。如果报名人数超过定员，则以绩点排序录取。录取情况请在北京大学马克思主义学院网站&ldquo;本科生工作&rdquo;&mdash;&mdash;&ldquo;马克思主义理论项目&rdquo;&mdash;&mdash;&ldquo;项目通知&rdquo;查询。</p>
+
+<h2 style="text-align:center">教学管理</h2>
+
+<p><strong>1、课程设置：</strong>马克思主义理论专业项目采用学分制，共要求20个学分。项目包含&ldquo;核心课程&rdquo;和&ldquo;限选课程&rdquo;两类课程（如下列表），由本校相关研究领域教师开设，并聘请部分校外专家任教。学生在三年级结束时（特殊情况申请延期，经批准可以推迟到毕业前）修习&ldquo;核心课程&rdquo;至少12学分和&ldquo;限选课程&rdquo;至少8学分，方可在毕业时取得项目证书。</p>
+
+<p>核心课程（至少12学分）</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:723px">
+	<tbody>
+		<tr>
+			<td><strong>课程号 </strong></td>
+			<td><strong>课程名 </strong></td>
+			<td><strong>任课教师 </strong></td>
+			<td><strong>周学时 </strong></td>
+			<td><strong>学分 </strong></td>
+			<td><strong>开课学期 </strong></td>
+		</tr>
+		<tr>
+			<td>新开课</td>
+			<td>马克思主义理论导论*</td>
+			<td>孙熙国</td>
+			<td>3</td>
+			<td>3</td>
+			<td>大二春</td>
+		</tr>
+		<tr>
+			<td>04030002</td>
+			<td>政治经济学</td>
+			<td>孙蚌珠、王在全等</td>
+			<td>4</td>
+			<td>4</td>
+			<td>大二秋</td>
+		</tr>
+		<tr>
+			<td>04030003</td>
+			<td>科学社会主义</td>
+			<td>孙代尧、王成英等</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大二秋</td>
+		</tr>
+		<tr>
+			<td>04030004</td>
+			<td>中国化马克思主义</td>
+			<td>程美东</td>
+			<td>3</td>
+			<td>3</td>
+			<td>大二春</td>
+		</tr>
+		<tr>
+			<td>04030005</td>
+			<td>中国化马克思主义经典著作导读*</td>
+			<td>宇文利、张会峰等</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04030006</td>
+			<td>习近平新时代中国特色社会主义思想概论*</td>
+			<td>孙蚌珠、陈培永</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04030017</td>
+			<td>马克思主义发展史</td>
+			<td>刘军</td>
+			<td>3</td>
+			<td>3</td>
+			<td>大三春</td>
+		</tr>
+		<tr>
+			<td>04030008</td>
+			<td>中国近现代史重大问题研究</td>
+			<td>康沛竹、冯雅新等</td>
+			<td>3</td>
+			<td>3</td>
+			<td>大三春</td>
+		</tr>
+		<tr>
+			<td>04030009</td>
+			<td>马克思恩格斯经典著作导读（上）</td>
+			<td>魏波</td>
+			<td>4</td>
+			<td>4</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04030011</td>
+			<td>马克思恩格斯经典著作导读（下）</td>
+			<td>魏波</td>
+			<td>4</td>
+			<td>4</td>
+			<td>大三春</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>限选课程（至少8学分）</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:708px">
+	<tbody>
+		<tr>
+			<td><strong>课程号 </strong></td>
+			<td><strong>课程名 </strong></td>
+			<td><strong>任课教师 </strong></td>
+			<td><strong>周学时 </strong></td>
+			<td><strong>学分 </strong></td>
+			<td><strong>开课学期 </strong></td>
+		</tr>
+		<tr>
+			<td>04030101</td>
+			<td>列宁经典著作导读</td>
+			<td>李健</td>
+			<td>4</td>
+			<td>4</td>
+			<td>大二秋　</td>
+		</tr>
+		<tr>
+			<td>
+			<p>04030200</p>
+			</td>
+			<td>《资本论》导读</td>
+			<td>白雪秋</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大二秋　</td>
+		</tr>
+		<tr>
+			<td>04030300</td>
+			<td>当代资本主义</td>
+			<td>王文章</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大二秋　</td>
+		</tr>
+		<tr>
+			<td>04030400</td>
+			<td>国外马克思主义</td>
+			<td>郇庆红</td>
+			<td>3</td>
+			<td>3</td>
+			<td>大二春　</td>
+		</tr>
+		<tr>
+			<td>04030500</td>
+			<td>思想政治教育学</td>
+			<td>杨柳新</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大二春</td>
+		</tr>
+		<tr>
+			<td>04030600</td>
+			<td>中华民族伟大复兴的理论与实践*</td>
+			<td>王久高等</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大二春</td>
+		</tr>
+		<tr>
+			<td>
+			<p>04030700</p>
+			</td>
+			<td>中共党史党建</td>
+			<td>刘志光</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04030800</td>
+			<td>社会思潮与青年教育*</td>
+			<td>秦维红</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04030900</td>
+			<td>马克思主义前沿问题</td>
+			<td>林锋</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三秋</td>
+		</tr>
+		<tr>
+			<td>04031000</td>
+			<td>社会发展理论</td>
+			<td>孙代尧等</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三春</td>
+		</tr>
+		<tr>
+			<td>04031100</td>
+			<td>马克思主义党的学说和党建</td>
+			<td>王久高</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三春</td>
+		</tr>
+		<tr>
+			<td>04031211</td>
+			<td>马克思主义理论专业英语</td>
+			<td>宇文利、李旸</td>
+			<td>2</td>
+			<td>2</td>
+			<td>大三春</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>课程学分可置换全校公共必修政治课学分（单向），具体操作办法见&ldquo;学分置换&rdquo;。</p>
+
+<p><strong>2、学习期限</strong>：二年，特殊情况申请延期，经批准可以在三年内修完。</p>
+
+<p><strong>3、成绩管理</strong>：分以下2种情况</p>
+
+<ol>
+	<li>按时完成项目：学生在三年级结束时已修习&ldquo;核心课程&rdquo;（至少12学分）和&ldquo;限选课程&rdquo;（至少8学分），申请经批准可获得马院提供的保研支持，同时在毕业时领取项目证书。学生所修项目课程将作为公选课，其学分和成绩列入学生主修成绩库。</li>
+	<li>延期完成项目：学生因故预计无法在三年级结束时修完项目课程，可申请延期。学生需提交纸质版《马克思主义理论项目延期申请表》（下载地址：北大马院主页&ldquo;本科生工作&rdquo;&mdash;&mdash;&ldquo;马克思主义理论项目&rdquo;&mdash;&mdash;&ldquo;下载专区&rdquo;），于三年级春季学期上课第一周（办公时间）至马克思主义学院教务办公室办理延期手续。学生申请项目延期获批准并于毕业时完成项目要求，可凭毕业证书领取项目证书。学生所修项目课程将作为公选课，其学分和成绩列入学生主修成绩库。</li>
+</ol>
+
+<p><strong>4、终止项目</strong>：学生因故主动申请终止项目，或无故至大三学期结束未修完项目规定课程的情况，均视为终止学习，同时项目课程作为公选课，其学分和成绩列入学生主修成绩库。</p>
+
+<p><strong>5、学分置换</strong>：考虑到部分项目课程与全校公共必修政治课在主题和内容方面相近，<strong><u>项目内学生</u></strong>可申请参照如下列表进行&ldquo;学分置换&rdquo;，非本项目学生不予&ldquo;学分置换&rdquo;。</p>
+
+<p>&ldquo;学分置换&rdquo;采取单向认定的办法，即学生所修项目*课程的学分和成绩可置换对应全校公共必修政治课的学分和成绩，学生所修的全校公共必修政治课的学分和成绩<u>不可置换</u>为对应项目*课程的学分和成绩。同时，原置换学分的*课程不再列入项目所修，学生须选修其他项目课程，保证项目核心课程至少12学分，选修课程至少8学分，方认定为完成项目，在毕业时可取得项目证书。</p>
+
+<p>进行&ldquo;学分置换&rdquo;的学生需满足以下条件：</p>
+
+<ol>
+	<li>除可置换学分的*课程，学生已修习至少8学分的其他项目课程。</li>
+	<li>申请学分置换的学生需填写《马克思主义理论项目学分置换申请表》（下载地址：北大马院主页&ldquo;本科生工作&rdquo;&mdash;&mdash;&ldquo;马克思主义理论项目&rdquo;&mdash;&mdash;&ldquo;下载专区&rdquo;），经马克思主义学院本科教务认定合格并盖章后，方可至学籍所在院系的教务办公室办理。</li>
+</ol>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td>
+			<p><strong>全校公共必修政治课 </strong></p>
+			</td>
+			<td>
+			<p><strong>可置换学分的*课程 </strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>思想道德修养与法律基础（2学分）</p>
+			</td>
+			<td>
+			<p>社会思潮与青年教育*（2学分）</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>中国近现代史纲要（2学分）</p>
+			</td>
+			<td>
+			<p>中华民族伟大复兴的理论与实践*（2学分）</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>马克思主义基本原理概论（3学分）</p>
+			</td>
+			<td>
+			<p>马克思主义理论导论*（3学分）</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="2">
+			<p>毛泽东思想与中国特色社会主义理论体系概论（4学分）</p>
+
+			<p>（最终成绩为两门*课程的平均分）</p>
+			</td>
+			<td>
+			<p>中国化马克思主义经典著作导读*（2学分）</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>习近平新时代中国特色社会主义思想概论* （2学分）</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong>6、保研支持</strong>：马克思主义学院拟对三年级结束时完成&ldquo;马克思主义理论&rdquo;项目规定课程取得学分的本科生提供保研支持。推免阶段，针对已取得推免资格且有意向攻读马克思主义学院硕士学位（或硕博连读）的学生，马院作为接收单位将按议定比例，优先考虑接收其推免申请。</p>
+
+<p><strong>7、证书取得</strong>：申请马克思主义理论项目，并在规定期限内完成项目规定课程、取得学分的学生，可在毕业时，凭本科毕业证书至马克思主义学院领取项目证书。</p>
+
+<p>&nbsp;</p>
+
+<p><a href="/userfiles/upload/ckeditor/201805041417028481.xls" target="_blank">附件：项目表格_学生.xls</a></p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=140">浙江大学“杭州与中华文化”暑期学校报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=140">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=137">2018年本科生科研训练项目立项通知</a></p>
+                            <a class="cur" href="notice_details.php?id=137">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

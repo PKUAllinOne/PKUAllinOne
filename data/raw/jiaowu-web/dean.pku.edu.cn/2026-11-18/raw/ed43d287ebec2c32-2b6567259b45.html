@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>“立足燕园，放眼世界”——北大“多语种国际化卓越外语人才拔尖学生培养实验班项目”（日语、德语、朝鲜（韩国）语班招生简章） - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D448">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">“立足燕园，放眼世界”——北大“多语种国际化卓越外语人才拔尖学生培养实验班项目”（日语、德语、朝鲜（韩国）语班招生简章）</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>“立足燕园，放眼世界”——北大“多语种国际化卓越外语人才拔尖学生培养实验班项目”（日语、德语、朝鲜（韩国）语班招生简章）</h1>
+                    <span>2022-04-08</span>
+                    <p style="text-indent:0"><strong>项目背景</strong></p>
+
+<p>基于北京大学综合学科优势及研究水平，为国家培养既懂专业又精通外语的人才，是&ldquo;一带一路&rdquo;国家战略的需要，更是北京大学的使命担当。</p>
+
+<p>为贯彻落实教育部高教司&ldquo;关于加强高校公共外语教学改革工作的会议&rdquo;精神，深化公共外语教学改革，面向非外语专业学生开好第二、第三公共外语课程，培养&ldquo;一精多会&rdquo;和&ldquo;一专多能&rdquo;人才，根据北京大学综合性研究型大学具体情况，以培养高水平卓越人才为目标，以&ldquo;点面结合，公专并举&rdquo;的方式，在广泛开展多语种教学的基础上，有针对性地对专业拔尖人才试行专门外语强化培养，培养具有扎实专业基础，同时具有过硬外语水平的国际化人才。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>培养目标</strong></p>
+
+<p>&ldquo;培养引领未来的人&rdquo;是北京大学人才培养的总目标，复合型国际化人才培养无疑是其中一项重要工作。我们认为未来的国际化人才不仅需要具备非专业人员不能比拟的外语技能，包括口语交流和书面表达的能力等；而且更重要的是，借助于语言、文学、国别研究等方向的专业训练，能够完全进入外语的世界，完全进入外国文化的世界。与只具备本族语言和文化视界的人们不同，一个真正具备跨语言、跨文化的多重视界的人，可以较为自如地工作和生活在地球村的任何一个角落，为构建人类命运共同体贡献智慧。这样的&ldquo;国际化人才&rdquo;不仅能在相关专业之内出类拔萃，而且一旦进入国际化专业领域或国际组织，也将凭借自己受过的严格的、系统的、正规的理论知识和外语技能训练，迅速进入角色，成为各个领域的领军人物，占领相关领域国际话语主导权。为此， 北京大学制定&ldquo;一带一路&rdquo;公共外国语言与文化教育&rdquo;项目与&ldquo;多语种国际化人才&rdquo;拔尖学生培养实验班方案，依托北京大学综合性学科优势和北京大学外国语学院的教学与研究能力，对学生进行<strong>第二、第三外语的强化，</strong>同时巩固英语水平，力争达到母语水平，通过语言、历史、文化、外交等领域的课程学习和课外实践，为国家培养一批既具备出色的专业能力和管理能力、又具备良好的外语能力，能满足国际组织任职要求和国家&ldquo;一带一路&rdquo;倡议需要的&ldquo;一精多会&rdquo;和&ldquo;一专多能&rdquo;高素质、国际化、复合型人才。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>招生对象</strong></p>
+
+<p>北京大学各非外语专业本科低年级在读学生（主要是一年级学生，部分优秀的二年级学生）、第一外语英语水平达优秀（如北京大学英语入学分级C级(含)以上、或者国家六级考试600+，托福100+，雅思7+等），专业核心课成绩优异、学有余力的学生均可自愿报名，经项目组专家委员会审核后择优录取并经学校审核确认。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>培养方案</strong></p>
+
+<p>（学习期限2-3年，修满30学分）</p>
+
+<p>1. 完成16学分第二外语系列课程的学习，达到<strong>该语种专业四级水平</strong>（具体课程将参考<strong>德语、日语、朝鲜（韩国）语</strong><strong>三</strong>个专业现行课程体系另行安排）；</p>
+
+<p>2. 完成2学分英语加强课程的学习（如批判性思维与学术英语写作、英语演讲与辩论等）；</p>
+
+<p>3. 完成6学分<strong>历史、文化、外交</strong>等领域课程的学习；</p>
+
+<p>4. 完成2学分<strong>校内课外实践活动</strong>（如六场历史文化讲座+2篇3000字学习报告）;</p>
+
+<p>5. 完成2学分校外<strong>（海外）实践活动</strong>（如赴国内外国际组织实习或海外交流学习+5000字左右实践报告）;</p>
+
+<p>6. 完成2学分<strong>第三外语课程</strong>的学习。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>项目实验班课程范例展示&mdash;&mdash;</strong><strong>以</strong><strong>德语专业课程设置为例</strong></p>
+
+<p><strong>1. </strong><strong>核心课程</strong>（4学期，每学期6课时，4学分，共16学分）</p>
+
+<p><strong>走近德语国家之语言</strong></p>
+
+<p>通过学习德国原版引进教材，对德语语言形成比较系统性的认识，具备听说读写译的基本能力，为最终达到欧洲语言标准之中级德语水平打下坚实基础。</p>
+
+<p><strong>走进德语国家之文学</strong></p>
+
+<p>在拓展基础语言知识基础上，通过适宜的德语文学文本的阅读和学习，提高德语语言表达和运用能力，增进对德语国家文化审美和社会发展等方面的了解。</p>
+
+<p><strong>走遍德语国家之历史</strong></p>
+
+<p>在深化基础语言知识基础上，通过对适宜的德语历史文本的阅读和学习，提高德语语言表达和运用能力，增进对德语国家历史文化的形成特点、演进脉络和未来趋势等方面的了解。</p>
+
+<p><strong>走出德语国家之文化</strong></p>
+
+<p>在强化基础语言知识基础上，通过对适宜的德语国家社会文化文本的阅读和学习，了解德语国家社会文化的方方面面，把握德语国家社会文化发展走向，进而深刻理解全球视野下的德意志民族特性。</p>
+
+<p><strong>2. </strong><strong>文化政治与外交</strong>（共6学分）</p>
+
+<p><strong>德国文化史、德语国家国情、德国历史</strong></p>
+
+<p>涵盖德国基本国情，风土人情，文学艺术，地理历史。</p>
+
+<p><strong>3. </strong><strong>第三外语</strong>（共2学分）</p>
+
+<p>根据具体情况选学德国周边国家的国家语言，包括意大利语，扩展对与德国关系密切的国家和地区国家、社会与文化的了解。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>师资保障</strong></p>
+
+<ol>
+	<li>第二外语系列课程、英语加强课程及第三外语课程均由<strong>外国语学院中外师资开设，</strong>将为此实验班量身制订教学计划，突出语言的实践性，兼顾研究性。</li>
+	<li>语言、历史、文化、外交等相关课程由外语学院聘请院内外优质师资开设，将聘请具有实践工作经验的相关领域专家如外交官、经济专家、银行家、国际组织工作人员等联合任教。</li>
+	<li>讲座活动由外语学院利用学校共享资源提供，并将安排一定的讨论话题和讨论时间组织研讨活动。</li>
+	<li>校外（海外）实践活动由外语学院在学校教务部、国际合作部指导下开展，其中相应海外的实践活动主要在寒暑假进行，应不少于每年两周。</li>
+</ol>
+
+<p>北京大学将积极保障项目的顺利开展，设立专项经费，满足课程建设、外教聘任、校外导师聘任、校内外实践、项目管理等所需经费。同时积极鼓励优秀学生参与该项目的学习，对完成&ldquo;卓越外语人才项目&rdquo;，修满学分的同学<strong>颁发荣誉证书</strong>。项目依托单位北京大学外国语学院长期以来承担全校的第一外语必修课和第二、第三外语选修课的教学与研究，<strong>迄今已开设30多个语种的公共外语课程，</strong>为北京大学及北京市兄弟高校的研究社区提供了语言资源上的强有力支撑。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>招生计划</strong></p>
+
+<p>根据国际通用程度、国家人才需求程度以及北京大学现有基础，2022年<strong>聚焦德语、日语、朝鲜（韩国）语，每个语种招收一个班，每班招生10-15人，计划于2022年秋季学期开始运行。</strong></p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>报名方式</strong></p>
+
+<p>1. 报名时间：<strong>4月20日&mdash;4月21日</strong></p>
+
+<p>2. 报名材料：①申请表（<a href="/userfiles/upload/ckeditor/202204081341336194.doc">下载</a>）、②报名信息汇总表（<a href="/userfiles/upload/ckeditor/202204081341457861.xlsx">下载</a>）和③成绩单（规定日期之内发送到相关负责老师邮箱。邮件主题格式：卓越项目&mdash;报名语种&mdash;姓名）</p>
+
+<p>邵老师（日语）：电话62756338，电子邮箱：<a href="mailto:shaoxm@pku.edu.cn">shaoxm@pku.edu.cn</a></p>
+
+<p>李老师（德语）：电话62765012，电子邮箱：<a href="mailto:lily@pku.edu.cn">lily@pku.edu.cn</a></p>
+
+<p>李老师（朝鲜/韩国语）：电话62754090，电子邮箱：lihui612@pku.edu.cn</p>
+
+<p>&nbsp;</p>
+
+<p style="text-indent:0"><strong>温馨提示</strong></p>
+
+<p style="text-indent:0">&nbsp; 收到报名材料后，老师会回复邮件告知收到，若没收到反馈，请电话或邮件再次联系相关老师进行确认。录取信息将在外国语学院官网（sfl.pku.edu.cn）上公布。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">北京大学外国语学院</p>
+
+<p style="text-align:right">卓越外语人才项目组</p>
+
+<p style="text-align:right">2022年4月8日</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=449">北京大学2020-2021年本科教学改革项目结题情况公示</a></p>
+                            <a class="cur" href="notice_details.php?id=449">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=447">2021-2022春季学期中期退课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=447">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

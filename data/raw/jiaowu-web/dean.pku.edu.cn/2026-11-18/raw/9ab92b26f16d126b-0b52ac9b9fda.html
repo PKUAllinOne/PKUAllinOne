@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>国家发展研究院本科生2023年招生开放日报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D528">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">国家发展研究院本科生2023年招生开放日报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>国家发展研究院本科生2023年招生开放日报名通知</h1>
+                    <span>2023-04-18</span>
+                    <p>国家发展研究院经济学（国家发展方向）专业依托学院的雄厚师资，致力于贯彻以经济学为基础的博雅教育模式。国家发展研究院经济学（国家发展方向）专业将于2023年春季采取二次遴选的选拔方式面向2021级/2022级北京大学本科生进行招生。</p>
+
+<p>为了帮助同学们了解国发院在招生和培养等方面的政策，解答同学们对于转院系各方面的问题和疑惑，国家发展研究院特为对国发院本科项目感兴趣的学生准备了<strong>招生开放日活动</strong>：在一览承泽园古朴风光与现代设施之余，切身感受国发院浓厚的学习氛围和良好的学术环境，深入了解经济学（国家发展方向）专业本科项目。</p>
+
+<p>国发院<strong>周其仁、姚洋、雷晓燕</strong>等十余位知名教授与<strong>本科生学长学姐</strong>将就大家普遍关心的问题进行介绍讲解，包括学院培养方案、学生活动等，为同学们答疑解惑，帮助同学们更加全面地认识和了解未来在国发院的学习生活。</p>
+
+<p style="text-align:center"><span style="color:#FF8C00"><strong>活动时间</strong></span></p>
+
+<p style="text-align:center"><strong>4</strong><strong>月26日（周三）12:30-15:00</strong></p>
+
+<p style="text-align:center"><span style="color:#FF8C00"><strong>活动地点</strong></span></p>
+
+<p style="text-align:center"><strong>国家发展研究院承泽园院区</strong></p>
+
+<p style="text-align:center">地图导航&ldquo;北京大学国家发展研究院（承泽园）&rdquo;</p>
+
+<p><strong>活动日程</strong></p>
+
+<table align="center" border="1" cellpadding="0" cellspacing="0" style="height:195px; width:469px">
+	<tbody>
+		<tr>
+			<td>
+			<p><strong>时间</strong></p>
+			</td>
+			<td>
+			<p><strong>内容</strong></p>
+			</td>
+			<td>
+			<p><strong>地点</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>12:30-13:00</p>
+			</td>
+			<td>
+			<p>与学长学姐午餐</p>
+			</td>
+			<td>
+			<p>承泽园B1餐厅</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>13:00-13:20</p>
+			</td>
+			<td>
+			<p>参观承泽园</p>
+			</td>
+			<td>
+			<p>教学楼、古建等</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p>13:30-15:00</p>
+			</td>
+			<td>
+			<p>与教授交流</p>
+			</td>
+			<td>
+			<p>420多功能厅</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align: center;"><span style="color:#FF8C00"><strong>报名对象</strong></span></p>
+
+<p style="text-align: center;">有意向转院至国发院的2021、2022级本科生同学</p>
+
+<p style="text-align: center;"><strong>报名方式</strong> <a href="https://www.wjx.cn/vm/rz91KzR.aspx">https://www.wjx.cn/vm/rz91KzR.aspx</a></p>
+
+<p style="text-align: center;">&nbsp;</p>
+
+<p style="text-align: center;"><span style="color:#FF8C00"><strong>截止时间</strong></span></p>
+
+<p style="text-align: center;">4月24日（周一）下午16：00</p>
+
+<p style="text-align: center;">&nbsp;</p>
+
+<p style="text-align: center;"><span style="color:#FF8C00"><strong>报名福利</strong></span></p>
+
+<p style="text-align: center;">所有参与招生开放日活动的同学将获得国发院&ldquo;四季朗润&rdquo;精美明信片一套</p>
+
+<p style="text-align: center;">参与招生开放日并积极互动的同学有机会获得姚洋院长的签名赠书《经济学的意义》</p>
+
+<p style="text-align: center;">&nbsp;</p>
+
+<p style="text-align: center;"><span style="color:#FF8C00"><strong>2023年国家发展研究院招生开放日活动</strong></span></p>
+
+<p style="text-align: center;"><span style="color:#FF8C00"><strong>期待你的到来！</strong></span></p>
+
+<p>&nbsp;</p>
+
+<h3 style="text-align: center;"><strong>国发院本科项目简介</strong></h3>
+
+<p><strong>培养宗旨：</strong></p>
+
+<p style="margin-left:21.0pt">推行以经济学为基础的社会科学&ldquo;博雅教育&rdquo;，培养学生在实践中利用批判性思维去分析和看待问题。除课程学习，学院注重本科学生的阅读能力、写作能力、实践能力、科研能力和国际视野的培养。</p>
+
+<p><strong>项目特色：</strong></p>
+
+<p style="margin-left:21.0pt"><strong>博雅人才培养：</strong>立足经济学研究，课程体系涵盖政治学、管理学、社会学、教育学等，扩展多学科视野。</p>
+
+<p style="margin-left:21.0pt"><strong>国际交流：</strong></p>
+
+<ul style="list-style-type:circle">
+	<li>设立&ldquo;国发院本科生国际交换专项资助&rdquo;，鼓励并资助学生参与国际交换、参加国际会议、开展学术交流。</li>
+</ul>
+
+<p style="margin-left:42.0pt">&mdash;&mdash;国际交换资助标准：</p>
+
+<p style="margin-left:42.0pt">（1）一次往返国际旅费（经济舱）</p>
+
+<p style="margin-left:42.0pt">（2）签证费</p>
+
+<p style="margin-left:42.0pt">（3）生活补助（以美国为例）： 1600-1700美元/月。资助标准参照国家公派留学人员奖学金资助标准，根据国家、地区确定具体金额。</p>
+
+<p style="margin-left:42.0pt">（4）如学生参加的项目需自付学费，学院承担60%的学费。</p>
+
+<p style="margin-left:21.0pt">&nbsp;</p>
+
+<ul style="list-style-type:circle">
+	<li>通过&ldquo;承泽未来学者计划&rdquo;，为应届毕业生提供海外助研机会及资助。</li>
+</ul>
+
+<p style="margin-left:21.0pt">&mdash;&mdash;助研机会（以2023年为例）：</p>
+
+<table border="0" cellpadding="0" cellspacing="0" style="width:567px">
+	<tbody>
+		<tr>
+			<td style="height:1px; width:567px">
+			<p><strong>Hosting institution</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:1px; width:567px">
+			<p>Harvard T.H. Chan School of Public Health</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:1px; width:567px">
+			<p>Kellogg MEDS and Dept. of Economics, Northwestern University</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:1px; width:567px">
+			<p>Yale University， Department of Health Policy and Management; Department of Economics</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left:21.0pt">&mdash;&mdash;资助范围及标准：</p>
+
+<p style="margin-left:21.0pt">（1）&nbsp; 生活补助（以美国为例）： 1600-1700美元/月。资助标准参照国家公派留学人员奖学金资助标准，根据国家、地区确定具体金额，不超过12个月。</p>
+
+<p style="margin-left:21.0pt">（2）&nbsp; 交通补贴：1万元人民币。</p>
+
+<p style="margin-left:21.0pt"><strong>社会实践：</strong>为了让学生更好地了解中国基层社会，延续学院关注中国现实的传统，学院要求学生必须选修四学分的专业实践课程，并且鼓励学生深入调查实践，将实践与学术有效结合。学院提供了多个实践课程，例如《经济学田野调查》和《经济学社会实践》，让学生能够了解并探究经济发展水平、特色经济、乡村资源与环境现状、乡村社会结构等方面的信息。在老师的带领下，学生将分成小组进行一到两周的入户调研，学院已将部分年份的社会实践报告整理结集出版。通过密切的师生及小组合作，学生们可以共同分享、讨论和分析发现，促进相互合作和理解。老师们也将更密切地与学生合作，了解他们的需求和问题，并为他们提供支持和指导。此外，学院暑期思政实践在学生转入前暑期开展，通过丰富的行前理论课程和实践调研行程帮助同学们提前认知专业、熟悉老师和同学。</p>
+
+<p style="margin-left:21.0pt"><strong>学术训练：</strong>学院注重培养开放型、批判型思维的学生，帮助他们具有独立思考能力和创新精神。国家发展研究院的教师在经济学多个领域拥有深入的研究经验，并以开放的态度和方法指导学生进行学术研究。学院鼓励他们更深入地了解各个学科领域，并运用所学知识解决实际问题。同时，学院特别设立<strong>&ldquo;毅夫研究奖&rdquo;</strong>，以鼓励有研究兴趣的学生自主开展创新性研究。学院将为每个项目安排指导老师，指导学生制定研究计划和方法，提供必要的资源和支持，并为每组项目提供5万元的奖金支持。</p>
+
+<p style="margin-left:21.0pt">在课程设置上，为了满足部分学有余力的学生修读难度较高、有研讨性质的经济学课程的需求，针对部分必修课和重要领域的选修课开设<strong>荣誉课程</strong>，为更加深入透彻的学习提供平台。</p>
+
+<p style="margin-left:21.0pt"><strong>小班化教学和密切的交流平台：</strong>本科生核心课程、研究型课程采用小班教学，从而为学生提供了一个更加注重互动、个性化的学习环境。老师更加关注每个学生的学习情况和学术兴趣，为学生提供更多的学术支持和指导。同时，学院还提供各类交流平台，包括&ldquo;承泽第一课新生沙龙&rdquo;、&ldquo;学术茶座&rdquo;、workshop等等，以帮助学生更充分了解其他人的研究方向和成果，拓展自己的视野和思路，为个人发展提供新的思路和灵感。</p>
+
+<p style="margin-left:21.0pt">在这种环境下，国发院本科学生之间、本科与博士学生之间、师生之间均建立了密切的联系，学生们能够相互学习、交流和分享，从不同的视角和经验中获取启发和灵感，互相鼓励和支持，而非独自面对学术和生活的挑战。老师们不仅是学生的指导者和引路人，更是学生的朋友和伙伴。他们与学生进行密切的交流和互动，了解学生的需求和兴趣，帮助学生克服学术上的困难和挑战，激励学生不断前进和进步。</p>
+
+<p style="margin-left:21.0pt"><strong>导师制：</strong>学院以教师个人意愿和不同的学术领域为基础，合理组建学业导师团队，以此为优势为学生提供更好的导师服务。在学生根据自己的需求选择导师后，学院会根据学生的志愿进行导师分配，确保学生能够得到合适的指导。</p>
+
+<p style="margin-left:21.0pt">每个学期，学业导师都会与学生进行深入的谈话，以全程指导学生的选课、学习、科研和生活事宜。通过因材施教的方式，学业导师能够更好地帮助学生制定适合自己的学习计划。这种以学生为中心的导师制度，使学生可以在学术研究和个人发展中得到更加全面和深入的指导。</p>
+
+<p style="margin-left:21.0pt"><strong>学生活动：</strong>国发院的学生活动紧密围绕同学们的学习科研需求，学生会、研究会、CCER Club等学生组织自主举办了国家发展青年论坛、承泽青年读书会、学术Coffee Hour、CCER校友讲堂、心然开朗工作坊等传承多年的品牌活动，在活动中学院老师、校友、各级学生之间展开充分的交流互动、将薪火代代相传。</p>
+
+<p style="margin-left:21.0pt"><strong>学习环境：</strong>国发院承泽园新院区集传统古典与现代化与一体，环境优美、设施齐全，除阶梯教室、多功能厅等授课场地，还有超大报告厅、篮球场、羽毛球场、健身房、餐厅，以及丰富的研讨室、工位、活动室，一站式满足你的各项学习生活需求。</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=529">关于2023—2024学年秋季学期排课的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=529">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=527">北京大学2023年跨学科项目招生通知</a></p>
+                            <a class="cur" href="notice_details.php?id=527">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

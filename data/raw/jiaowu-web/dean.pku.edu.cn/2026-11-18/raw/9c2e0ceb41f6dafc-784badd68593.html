@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>教育部关于印发《全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法（试行）》的通知[2006]14号 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D24">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">教育部关于印发《全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法（试行）》的通知[2006]14号</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>教育部关于印发《全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法（试行）》的通知[2006]14号</h1>
+                    <p style="text-align:center">教学[2006]14号</p>
+
+<p>各省、自治区、直辖市教育厅(教委)、高等学校招生委员会，有关高等学校，有关研究生招生单位:</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp;普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生(以下简称推免生)制 度，是我国硕士研究生招生制度的重要组成部分，是激励广大在校学生勤奋学习、全面发展 的有效措施。做好这项工作对于深化研究生招生制度改革，加大拔尖创新人才选拔培养力度， 推动高等学校全面实施素质教育具有重要的意义。为加强对推免生工作的管理，促进推免生 工作的规范化和制度化，维护全国硕士研究生招生工作秩序，特制定《全国普通高等学校推 荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法(试行)》(以下简称《办法》)， 现印发给你们，并就有关事项通知如下:</p>
+
+<p>一、加强对推免生工作的领导和管理。进行推免生工作的高等学校，要成立由校领导牵 头的推免生遴选工作领导小组，除教务部门、研究生招生部门外，还应有公正、廉洁并有一 定学术水平的教师代表参加。要定期检查、监督和指导推免生工作，并加强对推免生工作所 涉及的各个职能部门的协调，保证推免生工作的顺利进行。各招生单位研究生招生领导小组 也要加强对接收推免生工作的领导和统筹管理。</p>
+
+<p>二、建立、健全推免生工作规章制度。各招生单位要按照《办法》的规定，在充分研究、 集体决策的基础上，制订本单位具体实施办法。实施办法中应包括科学、全面、严谨的推免</p>
+
+<p>生评价体系，严格的工作程序和细致的工作方案。所有办法、标准、程序和结果都要公开透 明，严防不正之风对推免生工作的干扰。</p>
+
+<p>三、坚持公平公正，加强对特殊才能人才的选拔。推免生工作要坚持公开、公平、公正 原则，在对考生进行全面考查的基础上，实行择优选拔。同时对有特殊学术专长者或具有突 出培养潜质者，可不拘一格加以选拔，但必须严格做到程序透明，操作规范，结果公开。</p>
+
+<p>四、实行有进有出的动态管理机制。高等学校可否进行推免生工作直接取决于高等学校 研究生招生管理水平、本科教学质量以及办学行为是否规范。对管理不力、工作薄弱，甚至 有违规违纪行为的学校，将予以通报，并视情况减少名额、甚至暂停其开展推免生工作。</p>
+
+<p>实施中如有问题或建议，请及时反馈我部高校学生司。 附件:全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法(试行)</p>
+
+<p style="text-align:right">中华人民共和国教育部 二○○六年七月十二日</p>
+
+<p>&nbsp;</p>
+
+<h1 style="text-align:center">附件: 全国普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生工作管理办法(试行)</h1>
+
+<h2 style="text-align:center">第一章 总则</h2>
+
+<p>第一条 为促进普通高等学校推荐优秀应届本科毕业生免试攻读硕士学位研究生(以下 简称推免生)工作的健康发展，进一步提高招生工作质量，加大拔尖创新人才选拔培养力度， 引导高等学校全面实施素质教育，制定本办法。</p>
+
+<p>第二条 全国普通高等学校和研究机构(以下统称为招生单位)进行推荐、接收推免生的 工作，均适用本办法。</p>
+
+<p>第三条 本办法所称免试，是指普通高校应届本科毕业生不必经过全国硕士研究生入学 统一考试的初试，直接进入复试;本办法所称推荐是指普通高等学校按规定对本校优秀应届 本科毕业生进行遴选，确认其免初试资格并向招生单位推荐;本办法所称接收，是指招生单 位对报考本单位的具有免初试资格的考生进行的复试和录取。</p>
+
+<p>第四条 推免生工作是全国硕士研究生招生工作的重要组成部分，是研究生招生制度改 革的重要内容，是激励高校在校学生勤奋学习、积极创新、全面发展的有效措施，是提高研 究生选拔质量，培养拔尖创新人才的重要保证。</p>
+
+<p>第五条 推免生工作应做到公开、公正、公平。推荐学校和接收单位均应制订科学、规 范、明确的推荐标准、接收标准及公开透明的工作程序。</p>
+
+<p>第六条 进行推荐和接收工作，应坚持德、智、体全面衡量、择优选拔。在对考生平时 学习和科研能力综合测评基础上，突出对考生创新精神、创新能力和专业能力倾向等的考查。</p>
+
+<p>第七条 提倡优势互补、加强交流，鼓励推免生在不同地区间、招生单位间及不同学科 间的交流。</p>
+
+<p>第八条 教育部负责全国高等学校推免生工作的宏观管理，制订全国普通高等学校推免 生工作管理办法，规定开展推荐工作的高等学校的标准和条件;遴选专家组成推免生工作专 家委员会，对高等学校是否可以开展推荐工作进行评议;公布可开展推荐工作的学校名单和 年度推荐名额。</p>
+
+<p>省、自治区、直辖市研究生招生工作部门具体负责本行政区域内高等学校推免生的管理 和监督工作。</p>
+
+<p>开展推荐工作的高等学校，应成立由校领导牵头，各有关职能部门负责人及专家教授代 表等组成的推免生遴选工作领导小组，负责本校推荐工作;校内院(系)应成立由有关负责人和 教师代表组成的推荐工作小组，具体实施本单位推荐工作。</p>
+
+<p>各招生单位的招生领导小组负责推免生的接收工作。 第九条 教育部对年度推免生规模实行总量控制。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center">第二章 推荐</h2>
+
+<p>第十条 开展推荐工作的高等学校应具备以下条件:</p>
+
+<p>(一)教学质量优秀。</p>
+
+<p>(二)具有经国务院学位委员会批准的博士学位授予权;或具有经国务院学位委员会批准 的硕士学位授予权，且独立招收硕士研究生连续 15 年(体育、艺术院校连续 6 年)以上。</p>
+
+<p>(三)招生工作秩序良好。</p>
+
+<p>(四)办学行为规范。</p>
+
+<p>第十一条 高等学校认为本校符合第十条规定的条件，可以向学校所在地省级研究生招 生主管部门提出进行推免生工作的申请。省级主管部门核实并遴选后转报教育部，教育部组 织推免生工作专家委员会评议后，向社会公示。公示后无异议的，由教育部通知并公布开展 推荐工作的高等学校名单。</p>
+
+<p>第十二条 教育部按照以下原则确定高等学校推免生名额: (一)教育部批准设立研究生院的高等学校一般按应届本科毕业生数的 15%左右确定。</p>
+
+<p>(二)未设立研究生院的&ldquo;211 工程&rdquo;建设高等学校一般按应届本科毕业生数的 5%左右确 定。</p>
+
+<p>(三)其他高等学校一般按应届本科毕业生数的 2%确定，其中初次开展推荐工作的高等 学校，前 3 年每年一般按应届本科毕业生数的 1%确定。</p>
+
+<p>(四)经教育部确定的人文、理科等人才培养基地的高等学校，按教育部批准的基地班招 生人数的 50%左右，单独增加推免生名额，由学校统筹安排。</p>
+
+<p>(五)对国家发展急需的专业适当增加推免生名额。</p>
+
+<p>教育部可根据研究生教育改革与发展的形势，对上述比例做适当调整。</p>
+
+<p>第十三条 高等学校不得将推免生名额跨学校使用，不得以推免生工作为由进行本硕连 读培养和宣传。截至教育部规定时间后，被确定的推免生如果无招生单位接收或本人放弃， 则该生推免生资格作废，名额不得转让。</p>
+
+<p>第十四条 高等学校从具备下列条件的学生中择优遴选推免生: (一)纳入国家普通本科招生计划录取的应届毕业生(不含专升本、第二学士学位、独立学</p>
+
+<p>院学生)。 (二)具有高尚的爱国主义情操和集体主义精神，社会主义信念坚定，社会责任感强，遵</p>
+
+<p>纪守法，积极向上，身心健康。</p>
+
+<p>(三)勤奋学习，刻苦钻研，成绩优秀;学术研究兴趣浓厚，有较强的创新意识、创新能力 和专业能力倾向。</p>
+
+<p>(四)诚实守信，学风端正，无任何考试作弊和剽窃他人学术成果记录。</p>
+
+<p>(五)品行表现优良，无任何违法违纪受处分记录。</p>
+
+<p>(六)对有特殊学术专长或具有突出培养潜质者，经三名以上本校本专业教授联名推荐， 经学校推免生遴选工作领导小组严格审查，可不受综合排名限制，但学生有关说明材料和教 授推荐信要进行公示。</p>
+
+<p>(七)在制定综合评价体系时，可对文艺、体育及社会工作特长等因素予以适当考虑。但 具备这些特长者必须参加综合排名，不得单列。</p>
+
+<p>高等学校可按上述要求制订推免生的具体条件，但应符合法律、行政法规、规章和国家 政策。</p>
+
+<p>第十五条 推荐工作须完成以下程序: (一)学校按照本办法的原则和规定，制订年度推荐工作实施办法，于推荐工作启动前在</p>
+
+<p>校内各院(系)公布。 (二)符合申请条件的学生，可向学校提交申请，填写《普通高等学校推荐免试攻读硕士</p>
+
+<p>学位研究生资格申请表》，并提交相应证明材料。</p>
+
+<p>(三)学校按照规定进行综合测评，择优确定初选名单。</p>
+
+<p>(四)通过初选的学生，要填写教育部统一制定格式的《全国推荐免试攻读硕士学位研究 生登记表》(见附表，以下简称《推免生登记表》)，经院(系)推荐工作小组审核盖章后，报 本校推免生遴选工作领导小组审定。</p>
+
+<p>(五)学校将审定的名单在各院(系)和校内网站公示，公示期不少于 7 天。对有异议的学 生，学校要查明情况，公布处理结果。如无异议，由学校报省级招办备案。未经公示的推免 生资格无效。</p>
+
+<p>(六)省级招办按照有关规定核查《推免生登记表》，并加盖公章。 通过上述程序的学生即取得推免生的资格。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center">第三章 接收</h2>
+
+<p>第十六条 招生单位拟接收推免生数量应通过专业目录向社会公布，各招生专业一般均 应留出一定名额招收统考生。</p>
+
+<p>第十七条 设有研究生院的高等学校接收本校推免生的人数，不得超过本校推免生总数 的 65%，其中地处西部省份或军工、矿业、石油、地质、农林等特殊类型的高等学校，上 述比例可适当放宽，但不得超过 75%。</p>
+
+<p>第十八条 招生单位接收推免生按照以下程序进行:</p>
+
+<p>(一)招生单位在网上公布接收推免生的具体要求和预计人数。</p>
+
+<p>(二)具有推免生资格的考生，向报考的招生单位提交《推免生登记表》及有关材料。</p>
+
+<p>(三)招生单位对推免生申请者的材料进行审查、评议，确定复试名单，在招生单位规定 时间内，向申请者发出复试或不予接收复试的通知。</p>
+
+<p>(四)招生单位对推免生申请者进行复试。经复试后确定拟录取名单，并公示 7 天以上， 无异议的由招生单位通知该考生。</p>
+
+<p>招生单位应制订对推免生申请者的复试办法，规范程序和复试内容。</p>
+
+<p>第十九条 具有推免生资格的考生被录取后仍须参加全国硕士研究生招生考试网上报 名，并按规定及时到指定报考点予以现场确认。</p>
+
+<p>第二十条 超过教育部规定时限接收推免生的无效。</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=22">北京大学本科生中期退课管理办法</a></p>
+                            <a class="cur" href="rules_info.php?id=22">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=12">北京大学本科生成绩评定和记载办法（2025年5月修订）</a></p>
+                            <a class="cur" href="rules_info.php?id=12">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

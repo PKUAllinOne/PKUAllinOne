@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学——香港大学MOOC翻转课堂暑期项目报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D36">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">北京大学——香港大学MOOC翻转课堂暑期项目报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学——香港大学MOOC翻转课堂暑期项目报名通知</h1>
+                    <span>2018-04-20</span>
+                    <p><strong>北京大学&mdash;&mdash;香港大学MOOC</strong><strong>翻转课堂暑期项目</strong>报名通知</p>
+
+<p><strong>项目概况</strong></p>
+
+<p>2018年北京大学和香港大学继续开展MOOC翻转课堂项目。今年暑期共推出两门课，分别是香港大学协理副校长郭予光老师在港大开设的核心课程&ldquo;Everyday&nbsp;Computing&rdquo;（英文授课）和北京大学知名学者&ldquo;呆呆&rdquo;老师陈江开设的&ldquo;创新工程实践&rdquo;（中文授课）。同学们需分别在暑假先进行三周的线上学习，之后汇聚港大/北大校园，进行线下面对面讨论教学。</p>
+
+<p>一周的香港体验（Everyday&nbsp;Computing专属）、两周的北大体验+文化考察，两所高校的明星老师热情指导，创意作品实现从无到有的新突破，还有来自港大、C9高校等的伙伴们作陪，报名参加北京大学-香港大学2018年暑期MOOC翻转课堂，这个暑期我们不见不散！</p>
+
+<p><strong>项目亮点</strong></p>
+
+<p><strong>混合式教学</strong>：翻转课堂&mdash;&mdash;线上自主学习课程，课中参与同伴和老师的互动活动，提高课堂参与度与自主思考的能力</p>
+
+<p><strong>跨文化交流</strong>：课堂学生以北京大学和香港大学本科生为主，清华大学等C9联盟高校各推荐1位优秀学生参加，另有部分国际学生。跨地域跨文化的顶尖学生，一定能碰撞出绚烂的火花！</p>
+
+<p><strong>创新体验</strong>：创意启发与实操练习并进，启发学生突破专业局限找到有价值的原始创新思路。在任课教师的指导下完成从萌发创意、提炼改进，到形成团队、明晰商业模式，直至制作快速原型、构画营销和路演方案的全过程。</p>
+
+<p><strong>学分认可</strong>：&ldquo;创新工程实践&rdquo;成绩单由北京大学出具，&ldquo;Everyday&nbsp;Computing&rdquo;成绩单由香港大学出具。北大学生选修&ldquo;创新工程实践&rdquo;，学分认可为全校任选学分，成绩记录到GPA中；选修&ldquo;Everyday&nbsp;Computing&rdquo;，则通过转学分的方式认定为2学分的A类通选课！成绩不计入GPA。</p>
+
+<p><strong>费用支持</strong>：两门课程均免学费和北大期间的住宿费。选修&ldquo;Everyday&nbsp;Computing&rdquo;的学生，在香港期间免住宿费。所有学生只需承担交通费用和个人生活费用。</p>
+
+<p><strong>文化考察</strong>：加深学员对中华文化的认识与了解，促进实现知行合一的作用。</p>
+
+<p><strong>辅导员制</strong>：可持续的学员和辅导员日常交流，进一步加强课堂团队凝聚力。</p>
+
+<p><strong>课程安排</strong></p>
+
+<p>一、&ldquo;Everyday&nbsp;Computing&nbsp;and&nbsp;the&nbsp;Internet&rdquo;（授课教师：郭予光）</p>
+
+<p>（一）亮点内容：</p>
+
+<p>1、从更专业的方面描述和解释各种代表性的计算算法，</p>
+
+<p>2、运用计算的局限性的知识来判断某个给定的问题是否可计算，</p>
+
+<p>3、应用在设计算法（例如递归）中学到的各种&ldquo;窍门&rdquo;，来对提出的创新型问题给出初步的解决方案。</p>
+
+<p>4、说明你对各种前沿技术的认识，并思考对我们期望从中获得的新服务／产品究竟是什么</p>
+
+<p>5、客观评价某一计算机服务/设施是否对社会有利</p>
+
+<p>6、论证你对&ldquo;计算（机）是一种双刃剑&rdquo;说法的理解，从而反映出我们是否过分依赖计算机设备来教育和娱乐年轻人</p>
+
+<p>（二）授课语言：英语</p>
+
+<p>（三）日程安排：</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="line-height:1.75">
+	<tbody>
+		<tr>
+			<td style="width:284px">
+			<p>日期</p>
+			</td>
+			<td style="width:284px">
+			<p>内容</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:284px">
+			<p>6月30日-7月14日</p>
+			</td>
+			<td style="width:284px">
+			<p>线上学习</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:284px">
+			<p>7月15日</p>
+			</td>
+			<td style="width:284px">
+			<p>赴香港大学报到</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:284px">
+			<p>7月16日-7月20日</p>
+			</td>
+			<td style="width:284px">
+			<p>香港大学线下学习实践+文化考察</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:284px">
+			<p>7月21日</p>
+			</td>
+			<td style="width:284px">
+			<p>离港赴北京大学报到</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:284px">
+			<p>7月22日-8月3日</p>
+			</td>
+			<td style="width:284px">
+			<p>北京大学线下学习实践+文化考察</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>（四）具体内容：本课程是北大春季学期&ldquo;创新工程实践&rdquo;的MOOC形式。视频内容包括如下内容：</p>
+
+<p>1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;创意启发（张海霞）</p>
+
+<p>2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;创新设计思维（鲁百年）</p>
+
+<p>3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;头脑风暴（朱明明）</p>
+
+<p>4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;项目管理（费宇鹏）</p>
+
+<p>5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;游戏化创新设计（尚俊杰）</p>
+
+<p>6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;软件创新实践（叶蔚）</p>
+
+<p>7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电子创新实践（陈江）</p>
+
+<p>8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;商业模式创新（李忠利）</p>
+
+<p>9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3D打印和工业设计（陈江）</p>
+
+<p>10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;用户体验创新（黄文彬）</p>
+
+<p>11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;前沿领域创新（谢广明等）</p>
+
+<p>12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;企业创新（企业家）</p>
+
+<p>13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;知识产权保护（邢建平）</p>
+
+<p>14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;市场营销（陈根）</p>
+
+<p>15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;演讲与表达（李戈）</p>
+
+<p>16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;结课展示（全体）</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;学生按一定进度观看完指定的课程视频后，在教室内听教师讲授课程，并在教师指导下完成实践训练，在课后按小组进行讨论与原型研制，并在最后的课程完成现场的试演报告。&nbsp;</p>
+
+<p><strong>怎么报名</strong></p>
+
+<p>1、Everyday computing：即日起至5月21日上午10点，学生发送报名表至jxt@pku.edu.cn，北大学生限20名，先到先得。（报名表请见附件）</p>
+
+<p>2、创新工程实践：学生在北大elevtive.pku.edu.cn选课。重要的事情说三遍，课程名：创新工程实践（实习）!课号04833710！课程名：创新工程实践（实习）!课号04833710！课程名：创新工程实践（实习）!课号04833710！</p>
+
+<p>选课需按照北大暑期学校选课退课规则，过时无法退课。</p>
+
+<p>两门课程报名后，参照暑期学校退课规则，除因无法坚持学业的疾病等不可抗力因素外，原则上不允许退出本项目。</p>
+
+<p>教务部另行通知报名学生后续事宜。</p>
+
+<p>附件下载:</p>
+
+<ul>
+	<li>附件1&nbsp;<a href="/userfiles/upload/ckeditor/201804251650475717.xls">20180420_香港大学Everyday_Computing报名表.xls &nbsp;&nbsp;(24K)</a></li>
+</ul>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=18">北京大学国际组织与国际公共政策本科项目招生简章</a></p>
+                            <a class="cur" href="notice_details.php?id=18">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=35">北京大学2018年本科双学位招生通知</a></p>
+                            <a class="cur" href="notice_details.php?id=35">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

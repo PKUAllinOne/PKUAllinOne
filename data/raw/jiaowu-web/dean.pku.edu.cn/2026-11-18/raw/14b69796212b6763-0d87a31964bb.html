@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="Author" content="微普科技http://www.wiipu.com" />
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<title>考试纪律 - 学生服务 - 北京大学教务部</title>
+		<link rel="stylesheet" type="text/css" href="css/basic.css" />
+		<link rel="stylesheet" type="text/css" href="css/style.css" />
+		<link rel="stylesheet" type="text/css" href="css/query.css" />
+		<script type="text/javascript" src="js/jquery.min.js"></script>
+		<script type="text/javascript" src="js/sHover.min.js"></script>
+		<script type="text/javascript" src="js/iscroll.js"></script>
+		<script type="text/javascript" src="js/common.js"></script>
+		<!--[if IE 6]> 
+			<script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+			<script type="text/javascript"> 
+			DD_belatedPNG.fix('img,div,span,p'); 
+			</script> 
+		<![endif]-->
+	</head>
+	<body>
+		<div id="wrap">
+
+			<!--右侧菜单-->
+			<div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fstudent_info.php%3Ftype%3D3%26id%3D49">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+			<!--二级banner-->
+			<div id="sub_banner">
+				<img class="bg_sunbanner" src="images/banner/banner_stu.jpg" alt="" />
+				<div class="w1200">
+					<div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+					<div class="sub_title">
+						<div class="banner_text banner_stu">
+							<h2>学生服务</h2>
+							<span>STUDENT</span>
+							<div class="sub_title_l"></div>
+							<div class="sub_title_r"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--二级内容部分-->
+			<div id="sub_content" class="stu_info stu_content">
+				<div class="w1280 mm-style-1280">
+					<!--当前位置-->
+					<div class="top_page w1200">
+						<a href="../index.php">首页</a>
+						<span>&gt;</span>
+						<a href="student.php">学生服务</a>
+						<span>&gt;</span>
+						<a class="active">考试纪律</a>
+					</div>
+
+					<div id="sub_con">
+						<div class="w1240">
+
+							<!-- 左侧导航栏 -->
+							<div class="tab_left">
+								<div class="box">
+									<div class="pin active">
+										<div class="pin_wrap">
+								  			<div class="pin_t">
+                                                <span><a href="https://dean.pku.edu.cn/service/web/mainlogin.php" target="_blank"><img src="images/student/icon_stu3_on.png" alt=""/></a></span>
+								  				<h2>考试和成绩</h2>
+								  			</div>
+								  			<ul>
+											<li><a href="student_info.php?type=3&id=18" >成绩和查卷</a></li><li><a href="student_info.php?type=3&id=19" >成绩单</a></li><li><a href="student_info.php?type=3&id=20" >缓考</a></li><li><a href="student_info.php?type=3&id=49"  class="on">考试纪律</a></li>								  			</ul>
+							  			</div>
+									</div>
+								</div>
+								<div class="clear"></div>
+								<div class="left_menu">
+									<ul>
+										
+										<li>
+											<img src="images/student/icon_stu8.png"/>
+											<a href="https://dean.pku.edu.cn/service/web/mainlogin.php" target="_black">学生服务中心</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu1.png"/>
+											<a href="student_info.php?type=1&id=8" >课程和培养</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu2.png"/>
+											<a href="student_info.php?type=2&id=15" >选课和退课</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu4.png"/>
+											<a href="student_info.php?type=4&id=27" >课程评估</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu5.png"/>
+											<a href="student_info.php?type=5&id=28" >双专业/辅修</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu6.png"/>
+											<a href="student_info.php?type=6&id=22" >本科生科研</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu7.png"/>
+											<a href="student_info.php?type=7&id=21" >推免研究生</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu8.png"/>
+											<a href="student_info.php?type=8&id=40" >学籍异动</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu9.png"/>
+											<a href="student_info.php?type=9&id=29" >学籍信息</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu10.png"/>
+											<a href="student_info.php?type=10&id=46" >证件和证明</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu12.png"/>
+											<a href="student_info.php?type=11&id=23" >出境和转学分</a>
+										</li>
+										<li>
+											<img src="images/student/icon_stu11.png"/>
+											<a href="student_info.php?type=12&id=51" >教室查询预约</a>
+										</li>									</ul>
+								</div>
+							</div>
+							<!-- 左侧导航栏结束 -->
+
+							<div class="main_con">
+								<h1>考试纪律</h1>
+															<div class="item">
+									<img src="images/icon/icon_maoshu.png"/>
+									<h2>服务描述</h2>
+								</div>
+															<div class="list">
+									<h2 style="text-align:center">《北京大学本科考试工作与学习纪律管理规定》</h2>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第七章&nbsp;&nbsp;考试与学习纪律</strong></h2>
+
+<p>第二十六条&nbsp;&nbsp;考生要按规定的考试时间提前5分钟进入考场，隔位就座或按照监考人员的安排就座，将学生证放在桌面。无学生证者或身份无法核实的不能参加考试；迟到超过15分钟不得入场；与考试无关人员不得进入考场。如考试允许提前交卷，考生在考试开始30分钟后可交卷离场；未交卷擅自离开考场，不得重新进入考场继续答卷；交卷后应离开考场，不得在考场内逗留或在考场附近高声交谈。</p>
+
+<p>第二十七条 &nbsp;除非主考教师另有规定，学生只能携带必要的文具参加考试，其它所有物品（包括空白纸张、手机等电子设备）不得带入座位；已经带入考场的手机等电子设备必须关机，与其他物品一起集中放在监考人员指定位置，不得随身携带或带入座位及旁边。</p>
+
+<p>第二十八条 &nbsp;考试使用的试题、答卷、草稿纸由监考人员统一发放和收回，考生不得带出考场。考生在规定时间前答完试卷，应举手示意请监考人员收卷后方可离开；答题时间结束监考人员宣布收卷时，考生应立即停止答卷，在座位上等待监考人员收卷清点无误后，方可离场。</p>
+
+<p>第二十九条&nbsp;&nbsp;考生要严格遵守考场规则，在规定时间内独立完成答卷。凡违反考试纪律或作弊者，按本规定给予相应处分。</p>
+
+<p>第三十条&nbsp;&nbsp;学生因病或其他特殊原因不能参加课程考试时，须在考试前向学生所在院系教务管理部门提出书面缓考申请，经院系批准后递交开课院系教务管理部门。因病请假者，须同时提交校医院诊断证明，课程开考后提交的病假证明和申请无效。</p>
+
+<p>学生未申请缓考或申请未准而不参加考试的，按旷考处理。</p>
+
+<p>第三十一条&nbsp;&nbsp;学生完成作业、论文、报告及其他作品，要自觉遵守国家法律、学术道德和学术规范。学生不得有抄袭、篡改、伪造、提供虚假论文发表证明等违背学术诚信的行为。学生在论文或作品中借鉴或引用他人观点、材料和数据的，必须注明来源。</p>
+
+<h2 style="text-align:center"><strong>第八章&nbsp;&nbsp;&nbsp;违反考试与学习纪律的认定及处理</strong></h2>
+
+<p>第三十二条&nbsp;&nbsp;学生在考试中有下列情形之一的，属违反考试纪律行为，监考人员当场给予口头警告并予以纠正：</p>
+
+<p>（一）未按考场规则隔位就座或未按监考教师指定座位就座的；</p>
+
+<p>（二）至监考人员分发试卷时尚未将书包或其他与考试无关的物品放在指定位置的；</p>
+
+<p>（三）已收起的物品中有未关闭的手机等电子设备，致使呼叫声影响考场秩序的；</p>
+
+<p>（四）未经允许携带自备草稿纸（空白）的；</p>
+
+<p>（五）未遵守监考人员指令，提前开始答题或不按时结束答题的；</p>
+
+<p>（六）在考场附近高声喧哗，交卷后仍在考场逗留或有其他影响考场秩序行为的；</p>
+
+<p>（七）其他违反考试纪律构成口头警告的情形。</p>
+
+<p>第三十三条&nbsp;&nbsp;除开卷考试中教师另有说明外，学生在开始考试答题至交卷离场期间有下列情形之一的，属严重违反考试纪律行为，视情节轻重给予警告或严重警告处分，该门课程总成绩按零分处理：</p>
+
+<p>（一）有第三十二条第（一）、（二）、（三）、（四）、（五）、（六）、（七）款所规定的任何一种行为且无视口头警告继续或再次发生前述行为的；</p>
+
+<p>（二）在考试过程中旁窥、交头接耳、打暗号或做手势的；</p>
+
+<p>（三）考试过程中未经允许借用他人或借给他人文具或教师允许携带的参考书、工具书及其它物品的；</p>
+
+<p>（四）其他考生索要或强拿自己的试卷或草稿纸而未加拒绝也未及时向监考人员报告的；</p>
+
+<p>（五）未经允许在考试过程中擅自离开考场的：</p>
+
+<p>（六）未经允许擅自将试卷、答卷、草稿纸等考试用纸带出考场的；</p>
+
+<p>（七）用规定以外的笔或者纸答题或者在试卷规定以外的地方书写姓名、考号或者以其他方式在答卷上标记信息的；</p>
+
+<p>（八）其他违反考试纪律但尚未构成作弊的行为。</p>
+
+<p>第三十四条&nbsp;&nbsp;除开卷考试中教师另有说明外，学生在开始考试答题至交卷离场期间有下列情形之一的，属考试作弊行为，视情节轻重给予记过或留校察看处分，该门课程总成绩按零分处理：</p>
+
+<p>（一）携带与考试课程内容相关的材料参加考试，或者在本人课桌、座位及旁边发现有与考试课程内容相关的材料的；</p>
+
+<p>（二）携带具有发送、接收信息功能或存储有与考试课程内容相关材料的电子设备（如手机、智能手表、非教师允许的计算器等）参加考试的；</p>
+
+<p>（三）在桌面、身体、衣物或允许使用的文具、工具书等处写有与考试课程相关内容的；</p>
+
+<p>（四）抄袭或协助他人抄袭试题答案或者与考试课程内容相关的资料的；</p>
+
+<p>（五）窃取、索要、强拿、传、接或者交换试卷、答卷、草稿纸或其他与考试课程内容有关的物品的；</p>
+
+<p>（六）利用上厕所等暂时离开考场之机，在考场外看与考试课程相关的资料、与他人交流考试内容、使用手机等各种具有信息发送、接收、存储功能的设备的；</p>
+
+<p>（七）故意毁坏试卷、答卷、草稿纸等考试用纸的；</p>
+
+<p>（八）其他作弊行为。</p>
+
+<p>第三十五条 &nbsp;学生有下列情形之一的，属严重作弊行为，给予开除学籍处分，该门课程总成绩按零分处理：</p>
+
+<p>（一）代替他人或让他人代替自己参加考试的；</p>
+
+<p>（二）组织作弊的；</p>
+
+<p>（三）使用手机等具有通讯功能的设备、器材与他人串通作弊的；</p>
+
+<p>（四）第二次考试作弊的；</p>
+
+<p>（五）其他作弊行为情节严重的。</p>
+
+<p>第三十六条 &nbsp;考试结束后发现的违纪作弊行为，依据其违纪作弊行为的情节，参照第三十三条、三十四条、三十五条处理。</p>
+
+<p>教师在评卷过程中认定学生答案雷同的，可以认定相关学生实施了考试作弊行为。对作弊学生，视情节轻重给予记过或留校察看处分，该门课程总成绩按零分处理。</p>
+
+<p>第三十七条 &nbsp;考试或考查过程中扰乱考场秩序，以不正当手段获取考试试卷、考查题目或答案，以及以各种手段要求老师提分、加分或隐瞒、歪曲违纪作弊事实的，根据情节给予记过或留校察看处分；向他人出售考试试题或答案谋取利益及其他严重扰乱考试秩序的，给予开除学籍处分。</p>
+
+<p>第三十八条&nbsp;&nbsp;学生参加国家、地方政府及其授权机构组织的全国性或者区域性考试以及其他各级各类教育考试，发生违纪作弊或扰乱考试秩序的，视情节轻重参照本规定第三十三条、三十四条、三十五条、三十六条、三十七条处理。</p>
+
+<p>第三十九条&nbsp;&nbsp;学生在学习过程中存在抄袭、篡改、伪造等违背学术诚信行为的，视情形分别予以处理。在作业、论文和公开发表的研究成果中，抄袭、篡改、伪造的内容未构成该作品主要立论基础或主要观点的，属一般违背学术诚信行为；抄袭、篡改、伪造的内容构成该作品主要立论基础或主要观点的，属严重违背学术诚信行为。提供虚假学业、学术性证明的，属严重违背学术诚信行为。</p>
+
+<p>（一）已提交的平时作业、小论文、实验报告，任课教师发现存在抄袭、篡改、伪造等事实的，给予口头警告和教育，本次作业或报告成绩按零分处理；无视口头警告再犯的，视情节给予警告直至留校察看处分，该门课程总成绩按零分处理。</p>
+
+<p>（二）已提交的课程期末论文或报告、本科生研究课程论文，经院系相关教师或专家小组认定存在抄袭、篡改、伪造等事实的，该门课程总成绩按零分处理，属一般违背学术诚信行为的，给予警告或严重警告处分；属严重违背学术诚信行为或有其他严重情节的，给予记过或留校察看处分。</p>
+
+<p>（三）学生已提交的毕业论文（设计），经院系相关教师或专家小组认定存在抄袭、篡改、伪造等事实的，该毕业论文（设计）成绩按零分处理，属一般违背学术诚信行为的，给予警告或严重警告处分；属严重违背学术诚信行为或有其他严重情节的，给予记过处分；情节特别严重的，给予开除学籍处分。</p>
+
+<p>（四）学生在校期间公开发表的研究成果，经相关学术组织认定，存在抄袭、篡改、伪造等事实，属一般违背学术诚信行为的，给予记过或留校察看处分；属严重违背学术诚信行为或有其他严重情节的，给予开除学籍处分。</p>
+
+<p>（五）提供虚假学业、学术性证明的，视情节给予记过或留校察看处分。</p>
+
+<p>（六）由他人替自己撰写论文或者替他人撰写论文的，或参与买卖论文的，给予开除学籍处分。</p>
+
+<p>（七）第二次违背学术诚信，情节严重的，给予开除学籍处分。</p>
+
+<p>（八）有其它违背学术诚信行为的，依据其行为性质和情节轻重，给予相应处分。</p>
+
+<p>第四十条&nbsp;&nbsp;学生有考试违纪作弊等违背学术诚信行为的，其学位授予、推荐免试研究生等事宜，依据教育部和北京大学相关规定处理。</p>
+								</div>
+															<div class="item">
+									<img src="images/icon/icon_liucheng.png"/>
+									<h2>服务流程</h2>
+								</div>
+								<div class="list">
+									<p>无</p>
+								</div>
+															<div class="share_ds">
+									<div class="share_txt">分享到：</div>
+		                			<div class="bdsharebuttonbox" data-tag="share_1">
+										<a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+										<a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+										<a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+									</div>
+									<div class="update_time">更新日期：2019-12-18</div>
+									<div class="clear"></div>
+		                		</div>
+
+															<!-- 相关政策、相关通知、相关下载 -->
+		                		<div class="tab_info">
+		                			<div class="tab_btn">
+		                				<span class="active zc">相关政策</span>
+		                				<span class="tz">相关通知</span>
+		                				<span class="xz">相关下载</span>
+		                			</div>
+		                			<div class="tab_cons">
+										<!-- 相关政策 -->
+		                				<div class="dis block">
+											<ul>
+										<li><a href="rules_info.php?id=57" target="_blank">北京大学学生违纪处分办法</a></li><li><a href="rules_info.php?id=19" target="_blank">国家教育考试违规处理办法（教育部33号令）</a></li><li><a href="rules_info.php?id=8" target="_blank">北京大学本科考试工作与学习纪律管理规定</a></li>											</ul>
+		                				</div>
+										<!-- 相关通知 -->
+		                				<div class="dis">
+		                					<ul>
+												<li>无</li>		                					</ul>
+		                				</div>
+										<!-- 相关下载 -->
+		                				<div class="dis">
+		                					<ul>
+												<li>无</li>		                					</ul>
+		                				</div>
+		                			</div>
+		                		</div>
+							
+							</div>
+							<div class="clear"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--二级公共底部-->
+			<!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+			<div id="return">
+				<img src="images/return_arr.png" alt=""/>
+			</div>
+		</div>
+	</body>
+	<script>
+		$(function () {
+			with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+		})
+	</script>
+</html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2022年“汉语国际教育”本科 跨学科人才培养项目报名 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D463">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2022年“汉语国际教育”本科 跨学科人才培养项目报名</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2022年“汉语国际教育”本科 跨学科人才培养项目报名</h1>
+                    <span>2022-04-29</span>
+                    <p><strong>一、&ldquo;汉语国际教育&rdquo;本科教育项目介绍</strong></p>
+
+<p>汉语国际教育项目是由对外汉语教育学院和教育学院共同开设的本科跨学科培养项目，集聚人文和社会科学两大学部教育类专业优势，培养国际中文教育人才。项目自2021年首次面向全校<strong>中外学生</strong>招生，<strong>每年招生规模为30人</strong>。本年度2020级和2021级学生均可报名（具体说明见后）。</p>
+
+<p>北京大学是中国开展中文教学最早、历史最长的高校之一（1952年 &ldquo;北京大学外国留学生中国语文专修班&rdquo;），在国际中文教学与研究方面一直发挥着引领作用。北京大学教育学科历史悠久，一直致力于探索和发展教育领域的专门知识，培养知行合一的高层次教育研究与教育实践管理人才，追求和保持卓越的教学科研水平，为推动教育科学进步、繁荣教育事业服务。目前全球已有75个国家将中文纳入国民教育体系，4000多所国外大学开设中文课程，中小学中文教学需求日益增长，海外中文教育人才的短缺日益严重；与此同时，以中文作为第二语言的学习研究也日益兴起，汉语国际教育正在迎来更加开放、包容、规范的交叉学科理念和新发展格局。</p>
+
+<p>&ldquo;汉语国际教育&rdquo;项目倡导多样化、多层次的专业课程学习，不仅注重将专业知识学习与实践技能训练相结合，同时也注重训练学生对教育实证的研究及研究过程与方法的规范化，进一步推动应用型复合型文科人才培养模式的建设；同时为学生进一步攻读如汉语国际教育、第二语言教育、应用语言学、高等教育学、教育技术学等专业或研究方向的硕士和博士学位打下宽广基础，有助于申请教育部 &ldquo;国际中文教师资格证&rdquo;并在国内外从事国际中文教育工作，进而为学生未来的职业发展提供更加多样化的选择。</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><strong>二、培养方案</strong></p>
+
+<p>项目对中外学生采用同质化教学管理，共要求20个学分。项目课程由专业核心课程+跨学科选修课+课外实践交流活动三大模块组成，专业类及选修类课程由对外汉语教育学院和教育学院相关研究领域专家开设。</p>
+
+<p>选修本项目的同学需要在项目指定的选课范围内完成<strong>不低于10学分</strong>的专业核心课程。目前列入选课范围的课程包括：</p>
+
+<p>&nbsp;</p>
+
+<table align="center" border="1" cellpadding="0" cellspacing="0" style="width:705px">
+	<tbody>
+		<tr>
+			<td style="height:63px; width:73px">
+			<p>课号</p>
+			</td>
+			<td style="height:63px; width:135px">
+			<p>课程名称</p>
+			</td>
+			<td style="height:63px; width:38px">
+			<p>学分</p>
+			</td>
+			<td style="height:63px; width:57px">
+			<p>周学时</p>
+			</td>
+			<td style="height:63px; width:142px">
+			<p>开课院系</p>
+			</td>
+			<td style="height:63px; width:120px">
+			<p>选课学期</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420007</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>第二语言习得导论</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420004</p>
+
+			<p>04420005</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>中文作为第二语言要素教学（上下）</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2+2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2+2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>秋季/春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420001</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>国际中文教育概论</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420003</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>中文作为第二语言教学法</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>06710680</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>教育政策研究基础</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>06734130</p>
+			</td>
+			<td style="height:8px; width:135px">
+			<p>中华人民共和国教育专题史</p>
+			</td>
+			<td style="height:8px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:57px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:8px; width:120px">
+			<p>秋季</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><strong>课程简介</strong></p>
+
+<p><strong>第二语言习得导论：</strong>课程简要介绍第二语言习得的基本概念、主要假说和发展脉络，使学生了解第二语言习得理论和常用研究方法，扩大学术视野，培养批判思维能力，为以后的学习和教学实践打下坚实的理论基础，并能够运用理论分析汉语作为第二语言习得案例，开展相关研究。在教学过程中注重教师讲解与学生讨论、报告相结合，理论介绍与案例分析相结合。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>中文作为第二语言要素教学：</strong>课程旨在通过学习，使学生基本了解并掌握中文语音、汉字、词汇、语法教学的基本原则、方法与技巧，进而具备一定的中外语言对比和偏误分析能力。同时课程将结合实际案例，进一步培养学生在中文作为第二语言要素教学中的实践能力。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>国际中文教学概论：</strong>课程以国际中文教育学科体系为纲，系统介绍学科性质、特点及发展简史和现状，介绍汉语作为第二语言教学的基本教学理论和习得理论及相关学科的基础理论知识，构建国际中文教育理论体系基本框架，为学生从事国际中文教育打下坚实基础。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>中文作为第二语言教学法：</strong>课程在区分母语与第二语言/外语教学不同性质和任务的基础上，对中文作为第二语言教学在不同阶段的探索和实践进行梳理，对中文听说读写主要技能的教学模式和教学方法进行探讨和展示。在强调基础理论的同时，也强调教学实践能力的培养，力争使学生通过本课程初步了解和掌握中文作为第二语言教学的教学原则、方法和技巧，具备一定的分析问题和解决实际教学问题的能力，并能针对具体的教学目标、教学内容和教学对象采用适当的教学方法。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>教育政策研究基础：</strong>课程参照&ldquo;术语-目录-文献&rdquo;思路设计教学内容，让学习者了解政策研究这个学科领域的概念和理论基础，及其应用到教育领域的学术资源和经验研究。课程将围绕政策研究的现象和政策问题的性质，政策研究中的核心术语、简要历史、主要理论视角、政策制定等方面开展介绍和分析，并兼顾探讨教育政策的价值取向和选择。同时课程还将引入当前我国一些重要的教育政策案例进行讨论，以此希望引导学生思考作为当代中国的教育政策研究者自身所持有对教育世界的本体论、认识论和方法论问题。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>中华人民共和国教育专题史：</strong>课程以1949年中华人民共和国成立以来教育发展过程中所遇到的教育政策问题为叙述和研究对象，但这70年的教育问题是非常复杂的内外因素的交织形成的。人类社会自从有了正式教育系统，就一直处在一系列的两难问题之中，力图根据当时的社会情势做出平衡的选择。清末以来，中国的教育经历了艰难的近代化过程，尔后借鉴西方发达国家的经验，试图推进教育现代化。新中国的教育在传统中国的教育、教育近代化、教育现代化改革的历史遗产中前行，极为鲜明地表现出一种独特的问题史脉络。</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><strong>（二）跨学科课程要求</strong></p>
+
+<p>&nbsp;&nbsp;选修本项目的同学需要在项目指定的选课范围内完成<strong>不低于8学分</strong>的项目选修课。目前列入选课范围的课程包括：</p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:706px">
+	<tbody>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>课号</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>课程名称</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>学分</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>周</p>
+
+			<p>学时</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>开课院系</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>选课学期</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04410095</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>文化与跨文化交际</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>06733030</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>教育与人工智能</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>06733080</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>在线教育的设计与实施</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>教育学院</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>秋季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420002</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>教学资源开发与应用</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>春季</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:8px; width:73px">
+			<p>04420006</p>
+			</td>
+			<td style="height:8px; width:170px">
+			<p>国外中小学外语教学</p>
+			</td>
+			<td style="height:8px; width:28px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:47px">
+			<p>2</p>
+			</td>
+			<td style="height:8px; width:142px">
+			<p>对外汉语教育学院</p>
+			</td>
+			<td style="height:8px; width:104px">
+			<p>春季</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><strong>课程简介</strong></p>
+
+<p><strong>文化与跨文化交际：</strong>课程在讲授文化与跨文化交际基本理论的基础上，进一步让学生了解各种文化存在的合理性、理解文化多样性、树立文化平等意识；同时明确跨文化交际伦理，提高文化教学技能和跨文化交际能力，进而拓展中外文化视野，提高跨文化分析及适应能力并掌握基本应对策略。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>教育与人工智能：</strong>最近，以各个AlphaGo战胜围棋世界冠军等重大事件为代表的人工智能的重大突破，对于教育而言具有三种含义。首先这是教育的胜利，其次将对教育教学产生正面的促进作用、提高教学的产出和投入比，第三将挑战现有的教育制度和教师工作。本课程将从教育学、教育技术、教育经济学、人工智能、技术哲学等多学科的视角、全方位介绍教育、教育技术与人工智能的复杂关系，分析人工智能在教育领域的应用案例，探讨前沿技术在教育领域应用的可能性。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>在线教育的设计与实施：</strong>信息技术的快速发展正在影响着当今社会的各个方面，也创生出了互联网科技与教育领域相结合的一种新的教育形式&mdash;&mdash;在线教育。当前，在线教育的广泛开展，使得教育的生态正在发生变化。在线教育也是国务院颁发的《中国教育现代化2035》所提到的&ldquo;构建服务全民的终身学习体系&rdquo;的重要途径之一。本课程是为了让学生了解在线教育这个领域的概念、理论基础、实践脉络。本课程将首先梳理此领域的发展脉络及主要的理论基础，这些基础包括工业化理论、双向互动理论和联通主义理论等。其次，将让学生学习使用传统互联网、移动互联网的平台与工具设计在线教育课程资源与师生交互活动。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>教学资源开发与应用：</strong>课程主要介绍汉语教学中常用的各类资源，以备课过程为线索，从教材选用、课堂讲练材料组织、课后习题及课程考题编写到教学工具类资源选取，再到安排实际教学资源加工的实践环节，培养学生根据课程和学生特点对教学材料进行适当加工的能力。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>国外中小学外语教学：</strong>课程在简要介绍欧美和亚洲主要国家的中小学外语教学政策、常用教学法等相关信息的基础上，着重介绍汉语教学在国外中小学的发展情况。进而通过&ldquo;环境&rdquo;&ldquo;学习者&rdquo;&ldquo;教学&rdquo;&ldquo;教师&rdquo;四个方面帮助学生梳理海外中小学汉语教学的内容和教学方法，并结合对一些儿童汉语学习的案例分析训练学生将所学理论知识和技能运用于教学实践的能力，为今后的教学和研究奠定基础。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>（三）课外实践交流活动模块</strong></p>
+
+<p>学生需完成2学分的课外实践交流活动。课外实践交流活动主要包括：</p>
+
+<p>1）不少于20小时的留学生语伴实践活动（学生在修完不低于12学分的课程后可提出参加申请，对外汉语教育学院负责安排）</p>
+
+<p>2） 不少于20小时的留学生中文教学课堂观摩活动（对外汉语教育学院负责安排）；</p>
+
+<p>3）至少四场由对外汉语教育学院或教育学院开设的汉语国际教育学术讲座（其中每个学院不少于2场）。</p>
+
+<p>4）撰写一篇3000字的实践报告和一篇3000字的学习报告。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>（四）导师制度</strong></p>
+
+<p>&nbsp;&nbsp;学生加入项目后，本项目的教学指导委员会将考虑学生的意愿，为每位学生指定一位指导教师，指导课程选修，帮助学生分阶段阅读、写作与讨论的学术训练。在完成基础阶段的课程学习后，可根据学生的具体要求，为每位学生设计研究计划和实践计划。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>三、项目管理</strong></p>
+
+<p>&nbsp;&nbsp; 选修&ldquo;汉语国际教育&rdquo;项目的学生，其原所在院系学籍不变。对外汉语教育学院和教育学院共同设置项目的教学指导委员会，教学办公室设在对外汉语教育学院。</p>
+
+<p>（一）选拔与退出机制</p>
+
+<p>专业核心课成绩优异的学生均可自愿报名，经项目教学委员会审核后择优录取。如果报名人数超过定员，则以成绩绩点排序录取。录取情况请在北京大学对外汉语教育学院网站 &ldquo;项目通知&rdquo;中查询。</p>
+
+<p>在修读 &ldquo;汉语国际教育&rdquo;项目期间，学生可以随时向项目教学办公室提出书面申请，退出项目；已经完成的学分，将按北京大学现有本科培养方案，根据各院系具体规定，转变为相应类型的限选课或选修课学分。</p>
+
+<p>学生学习期限为2年，特殊申请可放宽到3年。</p>
+
+<p>（二）学分认定</p>
+
+<p>所有课程按实际课程学分进行认定。项目采用单向学分认定，即参与项目认定的学分不同时参与各院系培养方案或其他本科项目的学分认定。</p>
+
+<p>（三）保研支持</p>
+
+<p>对外汉语教育学院拟对三年级结束时完成&ldquo;汉语国际教育&rdquo;项目规定课程取得学分且表现优秀的本科生提供保研支持。推免阶段，针对已取得推免资格且有意向攻读硕士学位的学生，对外汉语教育学院优先考虑接收其推免申请。</p>
+
+<p>（四）证书获取</p>
+
+<p>申请汉语国际教育项目，并在规定期限内完成项目规定课程可获得项目证书。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>四、申请报名及录取事宜</strong></p>
+
+<p>&nbsp; 本项目计划面向北京大学校本部全日制本科生开放招生。每年春季学期进行报名，并组织面试，经考核通过后录取。当学期就读本科一年级、二年级的学生可以申请，五年制专业或延期毕业的学生可放宽至本科三年级。</p>
+
+<p><strong>报名资格</strong>：本年度主要招收2020级和2021级本科学生，极个别高年级学生，考核后酌情录取。</p>
+
+<p><strong>材料提交</strong>：请填写<strong>附件《汉语国际教育项目报名表》</strong>，并附本科已修课程成绩单（电子成绩单），电子材料发送至&ldquo;汉语国际教育本科项目&rdquo;办公室邮箱：<a href="mailto:guojizhongwen@pku.edu.cn"><strong>guojizhongwen@pku.edu.cn</strong></a>。</p>
+
+<p><strong>2022</strong><strong>年项目报名及录取流程</strong></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="height:380px; width:685px">
+	<tbody>
+		<tr>
+			<td style="width:102px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:132px">
+			<p>时间（北京时间）</p>
+			</td>
+			<td style="width:334px">
+			<p>备注</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:102px">
+			<p>申请报名</p>
+			</td>
+			<td style="width:132px">
+			<p>即日起-5月11日17：00</p>
+			</td>
+			<td style="width:334px">
+			<p><strong>报名材料请发至guojizhongwen@pku.edu.cn</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:102px">
+			<p>项目宣讲会</p>
+
+			<p>（线上）</p>
+			</td>
+			<td style="width:132px">
+			<p>5月10日19：00至20：00</p>
+			</td>
+			<td style="width:334px">
+			<p>腾讯会议ID：244-869-441；密码：758153</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:102px">
+			<p>线上面试</p>
+			</td>
+			<td style="width:132px">
+			<p>5月13日</p>
+			</td>
+			<td style="width:334px">
+			<p>具体时段会根据报名情况调整并电话通知</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:102px">
+			<p>录取查询</p>
+			</td>
+			<td style="width:132px">
+			<p>5月20日</p>
+			</td>
+			<td style="width:334px">
+			<p><a href="https://hanyu.pku.edu.cn/">https://hanyu.pku.edu.cn/</a></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:102px">
+			<p>项目咨询</p>
+			</td>
+			<td colspan="2" style="width:466px">
+			<p><strong>邮件咨询：guojizhongwen@pku.edu.cn</strong></p>
+
+			<p><strong>电话咨询：010-62767058</strong></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>想了解&ldquo;汉语国际教育&rdquo;本科项目宣讲会更多信息，请关注&ldquo;北京大学对外汉语教育学院&rdquo;公众号（SCASL---PKU）相关通知。</p>
+
+<p><img alt="" src="/userfiles/upload/ckeditor/202204291733544167.png" style="height:219px; width:219px" /></p>
+
+<p><a href="/userfiles/upload/ckeditor/202204291736374483.doc">附件：汉语国际项目招生报名表</a></p>
+
+<p style="text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 对外汉语教育学院</p>
+
+<p style="text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;教育学院</p>
+
+<p style="text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2022年4月28日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=464">北京大学“计算艺术”本科教育项目报名通知</a></p>
+                            <a class="cur" href="notice_details.php?id=464">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=462">教务部、教务长办2022年五一假期值班安排</a></p>
+                            <a class="cur" href="notice_details.php?id=462">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

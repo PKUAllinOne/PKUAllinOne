@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>关于组织参加首届中国高校智能机器人创意大赛的通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D23">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">关于组织参加首届中国高校智能机器人创意大赛的通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>关于组织参加首届中国高校智能机器人创意大赛的通知</h1>
+                    <span>2018-01-16</span>
+                    <p>为进一步推进学生创新意识和创造能力培养，强化学生动手能力和工程实践能力，激励广大学生踊跃参加课外科技活动，有效推动新工科建设，经中国高等教育学会、教育部工程图学课程教学指导委员会和中国高校智能机器人创意大赛组委会研究，决定启动首届中国高校智能机器人创意大赛工作。现将有关事项通知如下：</p>
+
+<p><strong>一、大赛主题</strong></p>
+
+<p>参赛学生可根据自己的专业特长和兴趣爱好，在以下两个主题中任选一个作为参赛主题。</p>
+
+<p>主题一（创意类）：<strong>智能机器人</strong><strong>&mdash;&mdash;</strong><strong>让生活更美好</strong></p>
+
+<p>设计开发服务日常生活的智能机器人，该智能机器人将作为一种新型的未来家用电器，进入千家万户。</p>
+
+<p>主题二（竞技类）：<strong>魔方机器人</strong><strong>&mdash;&mdash;</strong><strong>挑战极限</strong></p>
+
+<p>设计制作魔方机器人，综合运用机械、电子、信息和自然科学知识，实现比人&ldquo;计算&rdquo;更快、&ldquo;翻动&rdquo;更加灵活迅速的目标。魔方机器人限采用双手臂，手指限采用二指或五指的形式，手腕容许有转动和摆动，手臂为固定。</p>
+
+<p>（注：三阶魔方，尺寸为55-57mm，随机打乱。）</p>
+
+<p><strong>二、组织机构</strong></p>
+
+<p>本次大赛由中国高等教育学会、教育部工程图学课程教学指导委员会、中国高校智能机器人创意大赛组委会共同主办，浙江大学机器人研究院、中国高等教育学会工程教育专业委员会承办。决赛由浙江省余姚市人民政府承办。</p>
+
+<p>大赛设立组织委员会负责大赛的组织实施；设立专家委员会负责大赛的评审工作；设立仲裁委员会负责比赛过程的监督和异议处理。具体名单另行通知。</p>
+
+<p>北京大学的报名和大赛组织工作由北京大学教务部承担。</p>
+
+<p><strong>三、参赛要求</strong></p>
+
+<p>1．参赛对象：在校本科生、研究生（含2018届毕业生）均可以个人或团队的方式直接报名。可以跨学院、学科报名。每个参赛队学生人数不多于3人，指导教师不多于2人。</p>
+
+<p>2．按照大赛组委会的要求，北京大学本次推荐参赛队按照两个项目总数为10项，校内报名之后教务部将组织专家进行校内评审，最终确定推荐参加比赛的队伍。</p>
+
+<p><strong>四、比赛赛制</strong></p>
+
+<p>大赛采用预赛、复赛赛制。第一阶段为预赛，各参赛队将参赛作品，在规定时间提交大赛秘书处。大赛专家委员会组织专家对参赛作品进行评审，评选出参加决赛的团队。第二阶段为决赛，决赛参赛队必须到现场参加比赛，经现场展示、答辩，由专家组评选出各等级奖项。</p>
+
+<p><strong>五、赛程和要求</strong></p>
+
+<p><strong>（一）参赛报名，</strong><strong>2018</strong><strong>年</strong><strong>1</strong><strong>月</strong><strong>10</strong><strong>日</strong><strong>-3</strong><strong>月</strong><strong>10</strong><strong>日。</strong></p>
+
+<p>1.校内报名。2018年3月4日前，参赛项目小组将《首届高等学校智能机器人创意大赛参赛报名表》（附件1）电子版和《首届高等学校智能机器人创意大赛项目申报表》（附件2）电子版发送到&nbsp;chenhu@pku.edu.cn。</p>
+
+<p>2.校内选拔之后。2018年3月10日前，参赛队由学校统一向大赛秘书处报名。</p>
+
+<p><strong>（二）作品提交，</strong><strong>2018</strong><strong>年</strong><strong>3</strong><strong>月</strong><strong>10</strong><strong>日</strong><strong>-4</strong><strong>月</strong><strong>10</strong><strong>日。</strong></p>
+
+<p>1．&ldquo;选题一&rdquo;参赛作品材料提交：</p>
+
+<p>（1）《首届高等学校智能机器人创意大赛项目申报表》（附件2）电子版和签字盖章的PDF扫描版；</p>
+
+<p>（2）作品设计创意的PDF文档，包括文字、设计图、效果图等，篇幅限A4纸5页以内，文件大小不超过10M。此外，可提供作品的动画或实物视频（2分钟以内，限mpg或rmvb格式，文件大小不超过100M）。</p>
+
+<p>2．&ldquo;选题二&rdquo;参赛作品材料提交：</p>
+
+<p>（1）《首届高等学校智能机器人创意大赛项目申报表》（附件2）电子版及签字盖章的PDF扫描版；</p>
+
+<p>（2）参赛作品实物模型一次完整翻魔方的视频（1分钟以内，限mpg或rmvb格式，文件大小不超过100M）；</p>
+
+<p>（3）作品设计说明的PDF文档，包括文字、图片等，篇幅限A4纸5页以内。</p>
+
+<p><strong>（三）全国决赛，</strong><strong>2018</strong><strong>年</strong><strong>5</strong><strong>月。</strong></p>
+
+<p>具体安排另行通知。&ldquo;选题一&rdquo;决赛作品以实物原理样机、视频、图片等形式参加决赛。&ldquo;选题二&rdquo;决赛作品必须以实物的形式参加决赛。</p>
+
+<p><strong>六、奖项设置</strong></p>
+
+<p>全国决赛设立特等奖、一等奖、二等奖、三等奖，选题一与选题二分别评审。同时，设立&ldquo;优秀组织奖&rdquo;奖项，对在大赛组织和决赛中表现突出的单位给予表彰奖励；设立&ldquo;全国大学生智能机器人创意设计大赛杰出贡献奖&rdquo;，对在大赛工作中做出突出贡献的个人给予表彰奖励。</p>
+
+<p>特等奖10万1项或可空缺；</p>
+
+<p>一等奖5万3项或5%；</p>
+
+<p>二等奖2万6项或15%；</p>
+
+<p>三等奖1万20项或30%；</p>
+
+<p>入围奖0.3万根据预赛评审情况确定。</p>
+
+<p><strong>七、知识产权</strong></p>
+
+<p>参赛作品必须为原创，且不侵犯他人知识产权，已经公开或申请专利的，请注明。大赛主办方享有免费对参赛获奖作品进行部分或全部复制、信息网络传播、展示、汇编的权利，作者拥有署名权。</p>
+
+<p><strong>八、其他事项</strong></p>
+
+<p>1．北京大学教务部基地办公室联系方式：</p>
+
+<p>陈虎，电话：62757529，13911994878</p>
+
+<p>电子邮箱:chenhu@pku.edu.cn</p>
+
+<p>北京大学教务部</p>
+
+<p>&nbsp;2018年1月16日</p>
+
+<h2>附件下载:</h2>
+
+<ul>
+	<li>附件1&nbsp;<a href="/userfiles/upload/ckeditor/201804251053564840.doc">20180116_附件1：首届高等学校智能机器人创意大赛参赛报名表.doc &nbsp;&nbsp;(36.5K)</a></li>
+	<li>附件2&nbsp;<a href="/userfiles/upload/ckeditor/201804251054085433.doc">20180116_附件2：首届高等学校智能机器人创意大赛项目申报表.doc &nbsp;&nbsp;(41.5K)</a></li>
+</ul>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=10">关于本科成绩单上线自助办理的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=10">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=22">北京大学 2018年本科教学改革项目立项通知</a></p>
+                            <a class="cur" href="notice_details.php?id=22">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

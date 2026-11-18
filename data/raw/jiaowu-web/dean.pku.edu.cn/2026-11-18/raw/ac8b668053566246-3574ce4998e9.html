@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学通识教育课程管理办法（试行） - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D164">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学通识教育课程管理办法（试行）</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学通识教育课程管理办法（试行）</h1>
+                    <p style="text-align: center;"><strong>北京大学通识教育课程管理办法（试行）</strong></p>
+
+<p style="text-align: center;"><strong>第一章 总则</strong></p>
+
+<p>第一条 通识教育课程（以下简称通识课程）是我校&ldquo;通识教育与专业教育相结合&rdquo;教学体系的重要组成部分。为进一步加强通识课程管理，提升课程教学水平，结合我校人才培养目标和通识课程建设经验，特制定本办法。</p>
+
+<p>第二条 北京大学通识教育以&ldquo;立德树人&rdquo;为根本，以学生的人格塑造与德性养成为主要目标。通识课程是通识教育目标实现的重要载体之一。通过通识课程学习，学生能够更加清晰地认识自我、认识家国天下、认识宇宙自然，养成文明意识与历史观念，培育人文精神与科学精神，提升思考批判、交流合作与开拓创新的能力。通识课程中的核心课程（以下简称通识核心课）更加注重经典阅读、深度学习、问题探究和能力养成。</p>
+
+<p style="margin-left:-2.1pt">第三条 通识课程重在启迪思想，让学生成为学习的主人，使学习成为养成创造性思维的过程。通识课程应更多地采取&ldquo;大班授课、小班讨论&rdquo;教学模式，培养学生发现问题、思考问题和解决问题的能力，尽力避免单向灌输式的教学方法。</p>
+
+<p style="margin-left:18.0pt">第四条 通识课程分为以下四个系列:</p>
+
+<p>I.人类文明及其传统。这类课程目的是使学生充分理解人类文明的丰富性和多样性，理解人类在思考永恒问题过程中形成的不同传统，从而拓展跨文化的全球视野，提升文明对话的意识和能力，并面向未来思考人类文明在全球化时代的发展方向。</p>
+
+<p>II.现代社会及其问题。这类课程目的是使学生能够从经济、政治、法律和社会等角度深入思考我们置身其中的现代社会，了解不同学科认识现代社会的方法，批判性地反思现代社会面临的问题，把握未来社会的发展走向，建构美好的未来社会。</p>
+
+<p>III.艺术与人文。这类课程的目的是使学生接受人文精神的熏陶，促进学生对古今中外人文艺术的感知，提升审美情趣、想象力和鉴赏力，始终保持对真善美的追求。该系列课程属于美育教育课程，重在以美育人、以文化人，全面提升学生的艺术境界和人文情怀。</p>
+
+<p>IV.数学、自然与技术。这类课程目的是向学生打开自然世界，以科学思维和方法展现大自然内在的法则，使学生理解数学、自然科学、工程技术领域中某些问题的认识过程及未来发展方向，提供观察、思考、认识世界的科学方法，进一步理解科技飞速发展的当今世界。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: center;"><strong>第二章&nbsp;&nbsp; 组织结构</strong></p>
+
+<p>第五条&nbsp; 学校设立通识教育专家委员会 (以下简称专家委员会)，为学校通识教育提供咨询建议并推动通识课程建设。专家委员会办公室设在教务部。</p>
+
+<p>第六条 专家委员会根据工作情况不定期召开工作会议，其职责为：</p>
+
+<p>(一)组织学者专家研究讨论大学通识教育的发展方向；促进通识教育领域的国际和国内交流；推广通识教育理念并为学校推广通识教育营造良好的氛围；</p>
+
+<p>(二)研究通识教育政策，总结国内外通识教育经验，向学校提出本校通识教育相关政策和具体工作规划建议；</p>
+
+<p>(三)推动通识课程的建设，对通识课程的申报进行评审；</p>
+
+<p>(四) 组织开展通识课程质量评估，淘汰不符合标准的通识课程;</p>
+
+<p>(五) 承担其他与通识教育相关工作。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: center;"><strong>第三章&nbsp;&nbsp; 课程开设</strong></p>
+
+<p style="margin-left:-2.1pt">第七条 通识课程申报由教务部教学办公室负责组织实施。新申报的课程及其教学大纲均须经院系审核，由专家委员会组织评审通过。</p>
+
+<p style="margin-left:-2.1pt">第八条 每学期初进行下一学期新开通选课和通识核心课程的申报。</p>
+
+<p style="margin-left:-2.1pt">第九条&nbsp; 通选课的开设：</p>
+
+<p style="margin-left:-2.1pt">以下三类课程可以申请并通过专家委员会审核成为通选课。</p>
+
+<p>（一）至少开设一个学期的符合通识教育理念和质量要求的全校公选课。</p>
+
+<p>（二）各院系（所）或其他单位长期开设的符合通选课标准的专业课。</p>
+
+<p>（三）依据专家委员会建议的主题新开设课程，新开课程应遵照新开课通知完成新开课申请并获得通过。</p>
+
+<p>已开设过的通选课如要更换授课教师，则需先作为公选课开设，再按公选课申请通选课的流程重新申请。</p>
+
+<p style="margin-left:-2.1pt">第十条&nbsp; 通识核心课的开设：</p>
+
+<p style="margin-left:-2.1pt">以下两类课程可以申请并通过专家委员会审核成为通识核心课。</p>
+
+<p>（一）符合通识核心课建设理念和质量要求的通选课、公选课、专业必修课、专业选修课。</p>
+
+<p>（二）依据专家委员会建议的主题新开设课程，新开课程应遵照新开课通知完成新开课申请并获得通过。</p>
+
+<p>被认定为通识核心课的院系专业课，应保证一定课堂容量，提高选课人数上限，在保障专业学生选课的基础上，向全校学生开放选课。已开设过的通识核心课如要更换授课教师，则需重新申请通识核心课认定。</p>
+
+<p style="margin-left:-2.1pt">第十一条 通识课程应当建立结构合理的授课团队，以保证课程的稳定性。</p>
+
+<p style="margin-left:-2.1pt">&nbsp;</p>
+
+<p style="text-align: center;"><strong>第四章&nbsp; 教学管理</strong></p>
+
+<p>第十二条 通识课程每三年应至少开课两次，学校鼓励通识课程实行每学期滚动开课。院系通识课程的开设量、选课人数、课程评价等将作为院系年度教学工作评价的重要指标之一。</p>
+
+<p>第十三条 已经开设的通识课程，不得擅自停开。确有困难需要停开或缓开的，须经学校教务部批准。</p>
+
+<p>第十四条 为了最大限度利用教学资源，选课人数低于十人的课程，该学期暂停。因各种原因连续三年不能开课的，经专家委员会审议退出通识课程系列。</p>
+
+<p>第十五条 教务部对通识课程实行定期学生评估和不定期专家评估。&nbsp;&nbsp;&nbsp;</p>
+
+<p>第十六条 确实不符合通识课程标准或者教学效果较差的课程，经专家委员会认定退出通识课程系列。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: center;"><strong>第五章&nbsp;&nbsp; 学分要求</strong></p>
+
+<p>第十七条 学生选修通识课程的总学分要求为12学分，至少修读一门通识核心课，且在四个课程系列中每个系列至少修读2学分。</p>
+
+<p>第十八条 学生选修本院系开设的通识课程不计入学生毕业所需的通识课程学分，原则上不允许以专业课替代通识教育课程学分。</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align: center;"><strong>第六章&nbsp;&nbsp; 附则</strong></p>
+
+<p>第十九条 本办法自发布之日起实施，通识课程系列划分和修读要求随2020版培养方案执行。由教务部负责解释。</p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=165">北京大学本科思想政治理论课教学管理办法（2020年修订版）</a></p>
+                            <a class="cur" href="rules_info.php?id=165">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=161">北京大学本科联合培养项目设置管理规定</a></p>
+                            <a class="cur" href="rules_info.php?id=161">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

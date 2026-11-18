@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>日本政府（文部科学省）博士生奖学金（第二批）报名通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D612">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">日本政府（文部科学省）博士生奖学金（第二批）报名通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>日本政府（文部科学省）博士生奖学金（第二批）报名通知</h1>
+                    <span>2024-06-05</span>
+                    <p><strong>一、项目简介</strong></p>
+
+<p>国家留学基金管理委员会（以下简称国家留学基金委）将继续选派具有较大发展潜力的优秀人才赴日本学习。</p>
+
+<p><strong>二、协议内容</strong></p>
+
+<p>1.协议名额</p>
+
+<p>1-2 人</p>
+
+<p>2.选派类别</p>
+
+<p>攻读硕士学位研究生</p>
+
+<p>3.留学及资助期限</p>
+
+<p>留学期限：预科（日方称为研究生或非正式生）+正式生课程。</p>
+
+<p>（1）预科期限以日方院校要求为准。如须有预科，日方将对4月赴日的留学人员最长提供24个月资助、对10月赴日的留学人员最长提供18个月资助。</p>
+
+<p>（2）正式生期限按日方院校相应学科的标准学制确定。</p>
+
+<p>4.资助内容</p>
+
+<p>日方提供留学期限内的学费、奖学金资助及一次往返国际旅费。</p>
+
+<p>（1）如有预科，完成预科学习并通过入学考试后方可继续申请享受硕士课程资助。</p>
+
+<p>（2）预科期限内未正式进入硕士课程人员，所有资助终止，须即自行回国。</p>
+
+<p>（3）留学期限内无法取得学位人员，日方不再给予回国机票资助。</p>
+
+<p>5.选派领域</p>
+
+<p>优先支持赴日在经济学、法学、教育学、历史学、理学、工学、农学、医学、管理学等领域从事研究活动</p>
+
+<p><strong>三、申请条件</strong></p>
+
+<p>1.拥护中国共产党的领导和中国特色社会主义制度，热爱祖国、品德良好、遵纪守法，具有服务国家、服务社会、服务人民的责任感和端正的世界观、人生观、价值观。</p>
+
+<p>2.具有良好专业基础和发展潜力，恪守学术道德、遵守学术规范，在工作、学习中表现突出，具有学成回国为国家建设服务的事业心和使命感。</p>
+
+<p>3.具有中华人民共和国国籍，不具有国外永久居留权。</p>
+
+<p>4.身体健康，心理健康。</p>
+
+<p>5.申请时应为国内高等学校或科研院所的<strong>优秀应届本科生</strong>或国内企、事业单位、行政机关、科研机构具有本科学历学位的正式工作人员。<span style="color:#FF0000"><strong>应届本科生最迟须于2024年7月31日前取得本科学历学位。</strong></span></p>
+
+<p>6.1990年4月2日以后出生人员。</p>
+
+<p>7.熟练掌握英语或日语，具有良好的语言学习能力。</p>
+
+<p>8.符合当年《国家留学基金资助出国留学人员选派简章》规定的其他申请条件。</p>
+
+<p><strong>四、申请办法</strong></p>
+
+<p>1.申请时间及方式</p>
+
+<p>申请人经所在单位审核同意后，按&ldquo;信息平台应提交的申请材料及说明&rdquo;（附件1）及&ldquo;应提交的对外联系材料及说明&rdquo;（附件2）要求准备申请材料，于<strong><span style="color:#FF0000">2024年6月4-6月9日</span></strong>间登录国家公派留学管理信息平台（https://sa.csc.edu.cn/student）进行网上报名，并向国家留学基金申请受理单位（以下简称受理单位）提交申请材料。</p>
+
+<p>网报时，&ldquo;申报项目名称&rdquo;选择&ldquo;国外合作项目&rdquo;、&ldquo;可利用合作渠道&rdquo;选择&ldquo;日本政府（文部科学省）博士生奖学金&rdquo;。</p>
+
+<p>推选单位需对申请人的政治思想、道德品行、学术诚信、身心健康情况、学术发展潜力、出国留学必要性、留学计划可行性等进行严格把关，并在申请表主表单位推荐意见栏中对上述内容逐项做出认定。</p>
+
+<p>2.申请受理方式</p>
+
+<p>国家留学基金委委托各受理单位统一受理本地区（单位、部门）的申请，不直接受理个人申请。</p>
+
+<p>各受理单位应对申请人提交的材料进行审核，对拟推荐人选进行公示后，于6月14日前将正式推荐公函、推荐人员名单统一上传信息平台。<strong><u>申请人自行将对外联系材料扫描电子版于6月14日前发送至ouyafei5@csc.edu.cn。</u></strong></p>
+
+<p><strong>五、评审</strong></p>
+
+<p>国家留学基金委将对申请材料进行审核，审核通过者参加中日双方评审（具体以通知为准）。</p>
+
+<p>通过评审人员将被确定为奖学金留学候选人，获得&ldquo;第一次选考合格证明书&rdquo;。<strong><u>留学候选人根据通知将对外联系材料纸质版寄（送）至国家留学基金委欧亚非事务部</u></strong>。</p>
+
+<p><strong>六、联系留学院校</strong></p>
+
+<p>留学候选人凭&ldquo;第一次选考合格证明书&rdquo;及日方审核后的对外联系材料自行联系留学院校，并在日方要求的时限内（一般为当年9月下旬）将取得的日方院校接收通知书（内诺书或入学许可书）及根据日方院校接收通知填好的留学志愿书电子版一并发送至ouyafei5@csc.edu.cn。<strong><u>凡未按时提交日方院校接收通知书，留学候选人资格自动取消。</u></strong></p>
+
+<p><strong>七、日语培训</strong></p>
+
+<p>根据要求，留学候选人须参加在中国赴日本国留学生预备学校（设立在东北师范大学，以下简称留日预校）举行的日语培训，该培训分三个阶段，最长为2024年10月至2025年8月。培训费由国家留学基金提供,培训期间食宿费用由留学候选人自理。具体事宜由留日预校另行通知。</p>
+
+<p>候选人在收到&ldquo;第一次选考合格证明书&rdquo;后务必提前做好国内学习、工作安排。</p>
+
+<p>（1）将根据当年日方确定的标准从具有日语专业本科及以上学历学位或JLPT达到一级（N1）的留学候选人中差额选拔一部分留学候选人为提前赴日人员。提前赴日人员在完成2024年7-8月第三阶段的专业日语培训后，可于2025年4月派出。</p>
+
+<p>（2）留日预校将组织提前赴日人员以外的留学候选人进行日语免修测试，确定相关人员的培训学时。提前赴日人员以外留学候选人的派出时间为2025年9月或10月。</p>
+
+<p><strong><u>留学候选人（包括提前赴日人员）未参加培训或培训不合格者，将不予派出。</u></strong></p>
+
+<p>&nbsp;</p>
+
+<p><strong>八、录取及派出</strong></p>
+
+<p>国家留学基金委根据日方最终的录取结果确定录取名单。录取人员为国家公派留学人员，派出时间为2025年4月或9、10月。</p>
+
+<p><strong>九、咨询方式</strong></p>
+
+<p>联系人：刘老师&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;联系电话：010-66093572</p>
+
+<p>传&nbsp; 真：010-66093929&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电子邮箱：ouyafei5@csc.edu.cn</p>
+
+<p>地&nbsp; 址：北京市西城区车公庄大街9号A3楼13层（邮编：100044）</p>
+
+<p>&nbsp;</p>
+
+<p><strong>十、申请及选派流程</strong></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="width:721px">
+	<tbody>
+		<tr>
+			<td style="height:25px; width:38px">
+			<p><strong>序号</strong></p>
+			</td>
+			<td style="height:25px; width:78px">
+			<p><strong>时 间</strong></p>
+			</td>
+			<td style="height:25px; width:65px">
+			<p><strong>步 骤</strong></p>
+			</td>
+			<td style="height:25px; width:395px">
+			<p><strong>具 体 内 容</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:50px; width:38px">
+			<p>1</p>
+			</td>
+			<td style="height:50px; width:78px">
+			<p>2024年6月4日前</p>
+			</td>
+			<td style="height:50px; width:65px">
+			<p>申请</p>
+
+			<p>准备</p>
+			</td>
+			<td style="height:50px; width:395px">
+			<p>申请人按&ldquo;信息平台应提交的申请材料及说明&rdquo;及&ldquo;应提交的对外联系材料及说明&rdquo;要求准备申请材料。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:75px; width:38px">
+			<p>2</p>
+			</td>
+			<td style="height:75px; width:78px">
+			<p>6月4日-9日</p>
+			</td>
+			<td style="height:75px; width:65px">
+			<p>申请</p>
+			</td>
+			<td style="height:75px; width:395px">
+			<p>申请人经所在单位审核同意后，进行网上报名并向受理单位提交网报申请材料，随后自行将对外联系材料扫描电子版发送至ouyafei5@csc.edu.cn。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:75px; width:38px">
+			<p>3</p>
+			</td>
+			<td style="height:75px; width:78px">
+			<p>6月14日前</p>
+			</td>
+			<td style="height:75px; width:65px">
+			<p>申请受理</p>
+			</td>
+			<td style="height:75px; width:395px">
+			<p>各受理单位向国家留学基金委提交正式推荐公函、推荐人员名单。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:50px; width:38px">
+			<p>4</p>
+			</td>
+			<td style="height:50px; width:78px">
+			<p>6-7月</p>
+			</td>
+			<td style="height:50px; width:65px">
+			<p>评审</p>
+			</td>
+			<td style="height:50px; width:395px">
+			<p>国家留学基金委进行材料审核，通过审核人员参加中日双方评审。（<strong><u>网报时请准确填写常用电子邮箱，注意邮件通知。</u></strong>）</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:24px; width:38px">
+			<p>5</p>
+			</td>
+			<td style="height:24px; width:78px">
+			<p>7月中旬</p>
+			</td>
+			<td style="height:24px; width:65px">
+			<p>第一次选考合格通知</p>
+			</td>
+			<td style="height:24px; width:395px">
+			<p>1.国家留学基金委根据中日双方评审结果确定留学候选人。</p>
+
+			<p>2.国家留学基金委邮件通知第一次选考结果。</p>
+
+			<p>3.留学候选人根据通知将对外联系材料纸质版寄（送）至国家留学基金委。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:38px">
+			<p>6</p>
+			</td>
+			<td style="height:36px; width:78px">
+			<p>7月下旬</p>
+			</td>
+			<td style="height:36px; width:65px">
+			<p>提前赴日审核</p>
+			</td>
+			<td style="height:36px; width:395px">
+			<p>1.确定提前赴日人员。</p>
+
+			<p>2.提前赴日人员根据留日预校通知参加2024年7-8月专业阶段的日语培训。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:38px">
+			<p>7</p>
+			</td>
+			<td style="height:36px; width:78px">
+			<p>7月下旬至8月下旬</p>
+			</td>
+			<td style="height:36px; width:65px">
+			<p>联系留学院校申请接收通知书</p>
+			</td>
+			<td style="height:36px; width:395px">
+			<p>1.国家留学基金委向留学候选人下发&ldquo;第一次选考合格证明书&rdquo;及日方盖章确认的对外联系材料。</p>
+
+			<p>2.留学候选人持&ldquo;第一次选考合格证明书&rdquo;及日方审核后的对外联系材料自行联系留学院校申请接收通知书。</p>
+
+			<p>留学院校只需为日方认可的高等院校，后续攻读学位的课程可以为日文授课课程，也可以为英文授课课程。</p>
+
+			<p>3.提前赴日人员在联系留学院校时可选择2025年4月入学，其他留学候选人只能选择2025年9月或10月入学</p>
+
+			<p>4.申请时为应届硕士研究生的留学候选人应于7月底前将取得的硕士学历学位证书扫描发送至ouyafei5@csc.edu.cn。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:38px">
+			<p>8</p>
+			</td>
+			<td style="height:36px; width:78px">
+			<p>9月下旬</p>
+			</td>
+			<td style="height:36px; width:65px">
+			<p>提交留学院校接收通知书</p>
+			</td>
+			<td style="height:36px; width:395px">
+			<p>留学候选人将<strong><u>日方院校接收通知书</u></strong>（内诺书或入学许可书）及根据日方院校接收通知书内容填好的<strong><u>留学志愿书电子版</u></strong>一并发送至电子邮箱ouyafei5@csc.edu.cn，邮件主题为&ldquo;2025年度MEXT内诺书+姓名&rdquo;。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:38px">
+			<p>9</p>
+			</td>
+			<td style="height:36px; width:78px">
+			<p>10月初</p>
+			</td>
+			<td style="height:36px; width:65px">
+			<p>日语</p>
+
+			<p>培训</p>
+			</td>
+			<td style="height:36px; width:395px">
+			<p>留学候选人（提前赴日人员除外）根据留日预校的开学通知参加日语免修测试。</p>
+
+			<p>留日预校将根据测试结果决定各留学候选人的具体培训学时。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:36px; width:38px">
+			<p>10</p>
+			</td>
+			<td style="height:36px; width:78px">
+			<p>10月至2025年2月</p>
+			</td>
+			<td style="height:36px; width:65px">
+			<p>日方第二次选考</p>
+			</td>
+			<td style="height:36px; width:395px">
+			<p>日方审核留学候选人提交的日方院校接收通知书（内诺书或入学许可书）并落实最终留学院校。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:62px; width:38px">
+			<p>11</p>
+			</td>
+			<td style="height:62px; width:78px">
+			<p>2025年2月至5月</p>
+			</td>
+			<td style="height:62px; width:65px">
+			<p>分批公布录取结果</p>
+			</td>
+			<td style="height:62px; width:395px">
+			<p>国家留学基金委根据日方最终的录取结果分批确定录取名单。申请人可登录国家公派留 学 管 理 信 息 平 台 （http://sa.csc.edu.c n）查询录取结果，下载、打印录取材料。</p>
+
+			<p><strong><u>录取人员如因故放弃，需向日方提供本人签名的英文或日文放弃理由书同时联系国家留学基金委办理取消资格手续。</u></strong></p>
+
+			<p>提前赴日人员将优先第一批录取，其他人员将根据日方通知分批录取。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:96px; width:38px">
+			<p>12</p>
+			</td>
+			<td style="height:96px; width:78px">
+			<p>2025年3月或8、9月</p>
+			</td>
+			<td style="height:96px; width:65px">
+			<p>分批办理派出手续</p>
+			</td>
+			<td style="height:96px; width:395px">
+			<p>1.登录国家公派留学管理信息平台（http://sa.csc.edu.cn）下载录取材料、《出国留学人员须知》等，查阅了解具体派出手续。</p>
+
+			<p>2.因奖学金资助由日方在录取人员赴日正式入学后按月从留学院校领取，故不办理国家留学基金奖学金专用银行卡。</p>
+
+			<p>3.签订并交验 《国家公派出国留学协议书》、办理《国际旅行健康证明书》等。</p>
+
+			<p>4.在国家公派留学管理信息平台选择留学服务机构为&ldquo;教育部留学服务中心（北京）&rdquo;。</p>
+
+			<p>5.联系教育部留学服务中心（北京）（http://zwfw.cscse.edu.cn）递交签证材料，向<strong><u>日本驻华大使馆</u></strong>申请办理赴日留学签证。</p>
+
+			<p>6.赴日机票由日方指定订票机构预定，航班信息由教育部留学服务中心（北京）或日方统一通知，留学人员收悉航班信息后应及时自行联系日方接收院校确认赴日后有关事宜。</p>
+
+			<p>7.根据教育部留学服务中心（北京）的通知领取签证并办理其他相关派出手续。</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:32px; width:38px">
+			<p>13</p>
+			</td>
+			<td style="height:32px; width:78px">
+			<p>2025年4月初或9月、10月</p>
+			</td>
+			<td style="height:32px; width:65px">
+			<p>分批派出</p>
+			</td>
+			<td style="height:32px; width:395px">
+			<p>1.留学人员自抵达日本后10日内，按照所属中国驻日本使（领）馆教育处（组）要求办理报到手续。</p>
+
+			<p>2.因本奖学金录取人员既属于国家公派留学人员，同时也是日本国费留学生，故需同时遵守国家公派留学人员的有关规定（《出国留学人员须知》录取后在线下载）及日本政府（文部科学省）奖学金外国人留学生的有关规定（http://www.mext.go.jp/a_menu/koutou/ryugaku/06032818.htm）。</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>附件：<a href="/userfiles/upload/ckeditor/202406051602554546.docx">1. 信息平台应提交的申请材料及说明</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/userfiles/upload/ckeditor/202406051603134159.docx">&nbsp; 2. 应提交的对外联系材料及说明</a></p>
+
+<p style="margin-left:21.0pt"><a href="/userfiles/upload/ckeditor/202406051603283417.zip">3. 对外联系材料专用表格</a></p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=613">2024年北京大学优秀本科毕业论文名单公示</a></p>
+                            <a class="cur" href="notice_details.php?id=613">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=611">2024年6月15日全国大学英语四、六级考试考前通知</a></p>
+                            <a class="cur" href="notice_details.php?id=611">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

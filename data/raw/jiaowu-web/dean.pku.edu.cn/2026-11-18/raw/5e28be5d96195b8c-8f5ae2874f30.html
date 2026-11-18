@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学中央高校教育教学改革专项 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D62">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学中央高校教育教学改革专项</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学中央高校教育教学改革专项</h1>
+                    <p>&nbsp;</p>
+
+<p style="text-align:center">附件9&nbsp;大学通识教育联盟章程(修订稿)</p>
+
+<p style="text-align:center">&nbsp;</p>
+
+<h2 style="text-align:center"><strong>总则</strong></h2>
+
+<p><strong>第一条 </strong>&nbsp;大学通识教育联盟，由北京大学、清华大学、复旦大学、中山大学于2015年共同发起创立，旨在推动中国高校通识教育的发展，增进高校在通识教育方面的相互交流、协作与支持。为有效推进联盟各项工作的开展，特制定本章程。</p>
+
+<p><strong>第二条 </strong>&nbsp;联盟为中国高校自愿组成的、非官方、非营利性的民间组织。</p>
+
+<p><strong>第三条 </strong>&nbsp;联盟保持开放的机制，欢迎有志于推进通识教育的高等院校加入本联盟。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第二章 &nbsp;组织 </strong></h2>
+
+<p><strong>第四条 &nbsp;</strong>联盟设立理事会。理事会是联盟的最高领导机构，主要职责包括制定和修改联盟章程，审定联盟工作计划，决定联盟的重大事项等。理事会设理事长、副理事长、常务理事和理事。理事长由发起联盟的四校校长担任，副理事长由第二轮加入的六校（浙江大学、南京大学、武汉大学、厦门大学、重庆大学、香港中文大学）主管教学的副校长担任。常务理事由理事长单位和副理事长单位指定的代表以及联盟秘书处人选（秘书长和副秘书长）组成。今后视联盟的发展增设常务理事单位及理事单位。</p>
+
+<p><strong>第五条 </strong>理事会设立秘书处作为联盟日常办事机构。秘书处由发起联盟的四校推荐人选组成，由四校轮流担任执行秘书处。设秘书长1人，副秘书长３人，秘书若干人。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第三章 &nbsp;权利与义务</strong></h2>
+
+<p><strong>第六条</strong>&nbsp;联盟成员高校加入条件：认同通识教育理念、建立通识教育课程体系、设有通识教育相关机构。</p>
+
+<p><strong>第</strong><strong>七</strong><strong>条 </strong>联盟成员高校的基本权利：自愿加入及退出本联盟；监督联盟各项工作并提出意见或建议；参与联盟的各项重大事项和日常活动；定期参加联盟工作会议；推进联盟成员学校之间的合作与资源共享；享有联盟章程规定的相关权利。</p>
+
+<p><strong>第</strong><strong>八</strong><strong>条</strong>&nbsp;联盟成员高校应履行的基本义务：遵守联盟章程，维护联盟的合法权益；贯彻执行联盟理事会的决议和决定；积极主动配合联盟常务秘书处的工作，保证联盟各项工作的正常开展。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第四章 &nbsp;主要工作</strong></h2>
+
+<p><strong>第</strong><strong>九</strong><strong>条</strong>&nbsp;联盟主要工作：</p>
+
+<p>1.每年举办一次&ldquo;大学通识教育年会&rdquo;、&ldquo;大学通识教育核心课程暑期讲习班&rdquo;，不定期举办&ldquo;通识教育核心课程教学研讨会&rdquo; 以及&ldquo;校长论坛&rdquo;等相关会议。</p>
+
+<p>2.出版通识教育丛书、《通识教育评论》杂志，发行《通识教育通讯》，建立联盟微信公共号及网站。联盟成员高校推荐人选组成相关工作委员会，定期召开会议。</p>
+
+<p>3. 在优质课程资源共享、学生校级交流、教师互访学习、修读学分认可、通识教育研究等方面，加强联盟成员高校之间的合作。</p>
+
+<p><strong>第十条&nbsp;</strong>理事会主要工作：</p>
+
+<p>1. 推动通识教育在中国高校的发展，为高等院校开展通识教育提供咨询和支持。</p>
+
+<p>2.对通识教育的各项方案和政策提供咨询和建议，并探讨中国通识教育的评估方式。</p>
+
+<p>3. 委托秘书处对联盟新成员学校进行资格审核，报理事会批准。</p>
+
+<p>4. 理事会每年举行一次会议，由秘书处代为召集（一般在年会期间举行）。理事会做出决议时，须有三分之二的成员到会；在需要表决时，赞成票须超过半数，方为有效。</p>
+
+<p><strong>第十一条&nbsp;&nbsp;</strong>秘书处主要工作：</p>
+
+<p>1.秘书处是联盟的日常工作机构，负责执行理事会的各项决议，并对决议的具体落实向联盟成员学校提出建设性意见。</p>
+
+<p>2.秘书处每年不定期召开若干次工作会议、并向理事会提交年度工作计划和工作报告。</p>
+
+<p>3.秘书处在举办&ldquo;大学通识教育年会&rdquo;或&ldquo;大学通识教育核心课程暑期讲习班&rdquo;期间负责召集理事会会议。</p>
+
+<p>4.秘书处支持和协助各成员学校开展与通识教育相关的教学和研究活动。</p>
+
+<p>&nbsp;</p>
+
+<h2 style="text-align:center"><strong>第五章 &nbsp;附则</strong></h2>
+
+<p><strong>第十</strong><strong>二</strong><strong>条</strong>理事会及其秘书处的工作经费由联盟成员高校共同承担，一般以轮流承办年会、讲习班、理事会、秘书处年度会议等活动的方式分担相关费用。</p>
+
+<p><strong>第十</strong><strong>三</strong><strong>条</strong>本章程自&ldquo;大学通识教育联盟&rdquo;成立之日起实行，由联盟成员高校共同签署生效。</p>
+
+<p><strong>第十四条</strong>&nbsp;本章程解释权、修订权归属联盟理事会。</p>
+
+<p style="margin-left:320px; text-align:right">大学通识教育联盟</p>
+
+<p style="margin-left:360px; text-align:right">2016年6月</p>
+
+<p><strong>大学通识教育联盟机构</strong></p>
+
+<p><strong>理事长：</strong></p>
+
+<p>林建华（北京大学校长）</p>
+
+<p>邱 &nbsp;勇（清华大学校长）</p>
+
+<p>许宁生（复旦大学校长）</p>
+
+<p>罗 &nbsp;俊（中山大学校长）</p>
+
+<p>&nbsp;</p>
+
+<p><strong>副理事长：</strong></p>
+
+<p>高 &nbsp;松（北京大学副校长） 杨 &nbsp;斌（清华大学副校长）</p>
+
+<p>桂永浩（复旦大学副校长） 黎孟枫（中山大学副校长）</p>
+
+<p>罗建红（浙江大学副校长） 王志林（南京大学副校长）</p>
+
+<p>周叶中（武汉大学副校长） 邬大光（厦门大学副校长）</p>
+
+<p>廖瑞金（重庆大学副校长） 潘伟贤（香港中文大学副校长）</p>
+
+<p>&nbsp;</p>
+
+<p><strong>常务理事：</strong></p>
+
+<p>甘 &nbsp;阳（中山大学） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;强世功（北京大学）</p>
+
+<p>曹 &nbsp;莉（清华大学） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;孙向晨（复旦大学）</p>
+
+<p>李恒威（浙江大学） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;周 &nbsp;宪（南京大学）</p>
+
+<p>李建中（武汉大学） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;李晓红（厦门大学）</p>
+
+<p>李正良（重庆大学） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;梁美仪（香港中文大学）</p>
+
+<p>&nbsp;</p>
+
+<p><strong>秘书处（本届轮值秘书处设在中山大学）：</strong></p>
+
+<p><strong>秘书长： &nbsp;</strong>甘 &nbsp;阳（中山大学）</p>
+
+<p><strong>副秘书长：</strong>强世功（北京大学）</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;曹 &nbsp;莉（清华大学）</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;孙向晨（复旦大学）</p>
+
+<p><strong>秘 &nbsp;</strong>&nbsp; &nbsp;<strong>书：</strong>龙 &nbsp;莉（中山大学）</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;曹 &nbsp;宇（北京大学）</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;张伟特（清华大学）</p>
+
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;刘丽华（复旦大学）</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=149">北大基础学科拔尖人才培养试验计划实施草案</a></p>
+                            <a class="cur" href="rules_info.php?id=149">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=63">北京大学中央高校教育教学改革专项经费支出范围暂行规定</a></p>
+                            <a class="cur" href="rules_info.php?id=63">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

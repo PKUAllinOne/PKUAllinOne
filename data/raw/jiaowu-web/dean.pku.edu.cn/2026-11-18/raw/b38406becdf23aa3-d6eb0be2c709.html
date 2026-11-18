@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>北京大学关于本科生退学试读的意见 - 规章制度 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Frules_info.php%3Fid%3D70">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>
+    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>规章制度</h2>
+                    <span>RULES</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="rules.php">规章制度</a>
+                <span>&gt;</span>
+                <a class="active">北京大学关于本科生退学试读的意见</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>北京大学关于本科生退学试读的意见</h1>
+                    <h1>北京大学关于本科生退学试读的意见</h1>
+
+<p>&nbsp;</p>
+
+<p>为了适应北京大学教学改革与人才培养发展的需要，对本科在校生因学业成绩原因达到《北京大学大学生学籍管理办法》退学标准的学生试行&ldquo;试读&rdquo;制度。具体意见如下：</p>
+
+<p>1、每个学期期末各院系要及时清理学生学习成绩，对因学业成绩原因达到退学条件的学生，院系应指定专人及时通知学生本人和家长，劝其退学，并办理自动退学手续。对于有意调整状态、决心通过努力学习予以补救并确有可能改进的学生，可由学生本人向院系教务办公室提出试读一个学期的书面申请，陈述试读理由，制定详细试读规划。院系应由主管教学副院长（副主任）牵头成立专门工作组对学生的退学原因、学业状况、试读规划等方面进行综合评估，提出是否给予&ldquo;试读&rdquo;机会的意见报教务部，由教务部上报学校教务长会议批准。教务长会议批准试读的学生可试读一个学期，未获批准试读的学生按规定尽快办理退学离校手续。</p>
+
+<p>2、学校为试读学生暂时保留学籍。试读学生正常交费、注册。试读学生在试读期间不得申请出国交流和转系转专业等学籍异动。因病休学者试读期顺延；因其它原因不能坚持正常学习者，停止试读，办理退学离校手续。在试读学期未能取得14学分，或取得14学分以上但仍符合退学条款的学生须在下学期开学前办理自动退学手续。试读学期取得14学分（含）以上且不再符合退学条款者，由学生本人书面提交解除试读申请，院系审核同意后报教务部解除试读。解除试读后，再次符合退学条款的，学生应立即办理自动退学手续；未再次符合退学条款的，学习四年期满，依据《北京大学大学生学籍管理细则》和教学计划进行毕业审查确定其毕业、结业或肄业的结论。对不按时办理自动退学手续者，院系应及时报告教务部，注销其学籍。</p>
+
+<p>3、学生申请试读者，院系必须指定专人与学生和家长面谈，明确告知试读相关政策。学生和家长须签署书面申请及知情同意书，提交试读规划，并明确承诺遵守学校的相关规定。院系须出具审核意见。上述材料不完备者，试读申请原则上不予批准。</p>
+
+<p>4、为避免学生不及格课程学分不断累积，各院系要及时清理学生成绩，尤其要加强对达到学业预警线学生的指导和帮助，并采用有效方式与学生家长及时沟通。院系给学生发放的学业预警、退学通知存根、寄送凭条或收条等，以及与家长沟通的各项记录须如实填写日期并真实完整存档。</p>
+
+<p>上述意见经2017年6月16日教务长办公会审议通过，在校本部本科生（含留学生）范围内执行。本意见由教务部负责解释。</p>
+
+<p>&nbsp;</p>
+
+<p>附件：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>北京大学本科生退学试读申请表</strong>&nbsp;</p>
+
+<p>(学生本人填写)</p>
+
+<table style="width:483px">
+	<tbody>
+		<tr>
+			<td colspan="2" style="width:161px">
+			<p>学号：</p>
+			</td>
+			<td style="width:158px">
+			<p>姓名：</p>
+			</td>
+			<td style="width:164px">
+			<p>性别：</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:161px">
+			<p>所在院系：</p>
+			</td>
+			<td style="width:158px">
+			<p>专业：</p>
+			</td>
+			<td style="width:164px">
+			<p>学生类别：</p>
+
+			<p>A普通本科生&nbsp;</p>
+
+			<p>B留学生</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:48px">
+			<p>达到退学情形</p>
+			</td>
+			<td colspan="3" style="width:434px">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:48px">
+			<p>试读申请理由及试读规划</p>
+			</td>
+			<td colspan="3" style="width:434px">
+			<p>（请另附详细试读规划）</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:48px">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>试</p>
+
+			<p>读</p>
+
+			<p>承</p>
+
+			<p>诺</p>
+			</td>
+			<td colspan="3" style="width:434px">
+			<p>我明白我已经达到学校退学条件，应予退学。学校允许我申请试读是给我一个补救的机会。我会努力学习以求补救。</p>
+
+			<p>我认真阅读并理解了学校的学籍管理规定，并知悉：试读学生只是暂时保留学籍。试读学生在试读期间不得申请出国交流和转系转专业等学籍异动。因病休学的试读期顺延，因其它原因不能坚持正常学习的，停止试读，办理退学离校手续。试读学期，必须至少取得14学分。如果试读学期未能取得14学分或取得14学分以上但仍符合退学条款，我将在下学期开学前办理自动退学离校手续。试读学期取得14学分以上、学校解除试读后，若再次符合退学条款，我立即办理自动退学离校手续。如果解除试读后没有再次符合退学条款，学习四年期满，我接受学校依据《北京大学大学生学籍管理细则》进行毕业审查并确定的毕业、结业或肄业结论。在我未按学校规定的时间办理自动退学手续时，学校可以直接注销我的学籍。</p>
+
+			<p><strong>我承诺将严格遵守上述及其他相关规定。</strong></p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;(请仔细阅读上述规定，并抄写承诺)</p>
+
+			<p>_____________________________________&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_</p>
+
+			<p>&nbsp;</p>
+
+			<p>申请人签字：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4" style="width:483px">
+			<p>院系审核意见：</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;主管院长签字：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;（公章）&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4" style="width:483px">
+			<p>教务部意见：</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>主管部长签字：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;（公章）&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;日</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><strong>北京大学本科生退学试读知情同意书</strong></p>
+
+<p>(家长或监护人填写)</p>
+
+<table style="width:477px">
+	<tbody>
+		<tr>
+			<td colspan="3" style="width:184px">
+			<p>学生学号：</p>
+			</td>
+			<td colspan="3" style="width:177px">
+			<p>姓名：</p>
+			</td>
+			<td style="width:116px">
+			<p>性别：</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" style="width:184px">
+			<p>所在院系：</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td colspan="3" style="width:177px">
+			<p>专业：</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:116px">
+			<p>学生类别：</p>
+
+			<p>A普通本科生</p>
+
+			<p>B留学生</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="7" style="width:477px">
+			<p>家长或监护人信息</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>姓名</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>姓名</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>与学生关系</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>与学生关系</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>通讯地址</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>通讯地址</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>电子信箱</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>电子信箱</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>固定电话</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>固定电话</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:102px">
+			<p>手机</p>
+			</td>
+			<td colspan="2" style="width:139px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:95px">
+			<p>手机</p>
+			</td>
+			<td colspan="2" style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:54px">
+			<p>&nbsp;</p>
+
+			<p>知</p>
+
+			<p>情</p>
+
+			<p>同</p>
+
+			<p>意</p>
+
+			<p>书</p>
+			</td>
+			<td colspan="6" style="width:423px">
+			<p>&nbsp;</p>
+
+			<p>我们是学生&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;（以下称学生）的家长&nbsp;（监护人）。我们知晓学生已经达到学校退学条件，应予退学。学校允许学生申请试读是给一个补救的机会。我们同意学生申请试读。</p>
+
+			<p>我们认真阅读并理解了学校的学籍管理规定，并知悉：试读学生只是暂时保留学籍。试读学生在试读期间不得申请出国交流和转系转专业等学籍异动。因病休学的试读期顺延，因其它原因不能坚持正常学习的，停止试读，办理退学离校手续。试读学期，必须至少取得14学分。如果试读学期未能取得14学分或取得14学分以上但仍符合退学条款，学生将在下学期开学前办理自动退学离校手续。试读学期取得14学分以上、学校解除试读后，若再次符合退学条款，学生立即办理自动退学离校手续。如果解除试读后没有再次符合退学条款，学习四年期满，我们接受学校依据《北京大学大学生学籍管理细则》进行毕业审查并确定的毕业、结业或肄业结论。在学生未按学校规定的时间办理自动退学手续时，学校可以直接注销学生的学籍。</p>
+
+			<p><strong>我们保证严格遵守并督促学生遵守学校相关规定。</strong></p>
+
+			<p>（请仔细阅读上述规定，并抄写保证）</p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p>家长或监护人签字：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+			<p>（父母一方签字的须自行征得另一方同意）</p>
+
+			<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;年&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>附件1：<a href="/userfiles/upload/ckeditor/201804251146301506.docx"><strong>北京大学本科生退学试读申请表</strong>&nbsp;</a></p>
+
+<p>附件2：<a href="/userfiles/upload/ckeditor/201804251146435207.docx"><strong>北京大学本科生退学试读知情同意书</strong></a></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="rules_info.php?id=67">北京大学因公出国审批与管理规定</a></p>
+                            <a class="cur" href="rules_info.php?id=67">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="rules_info.php?id=57">北京大学学生违纪处分办法</a></p>
+                            <a class="cur" href="rules_info.php?id=57">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>
+    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

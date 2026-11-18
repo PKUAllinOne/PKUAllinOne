@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>教务部2020暑期值班安排 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D319">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">教务部2020暑期值班安排</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>教务部2020暑期值班安排</h1>
+                    <span>2020-07-03</span>
+                    <table border="1" cellpadding="0" cellspacing="0" style="width:986px">
+	<tbody>
+		<tr>
+			<td colspan="8" style="height:49px; width:586px">
+			<p style="text-align:center">教务部2020暑期值班安排</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="8" style="height:39px; width:986px">值班时间：2020.07.04&mdash;08.30 &nbsp;9:00&mdash;12:00、13:00&mdash;16:00 ；新太阳学生中心</td>
+		</tr>
+		<tr>
+			<td style="height:24px; width:78px">日期</td>
+			<td style="height:24px; width:62px">办公室</td>
+			<td style="height:24px; width:124px">值班人员</td>
+			<td style="height:24px; width:100px">电话</td>
+			<td colspan="2" style="height:24px; width:78px">带班领导</td>
+			<td colspan="2" style="height:24px; width:143px">备注</td>
+		</tr>
+		<tr>
+			<td style="height:24px; width:78px">7月4日</td>
+			<td style="height:24px; width:62px">303</td>
+			<td style="height:24px; width:124px">黄艺燕 董南燕</td>
+			<td style="height:24px; width:100px">62751435</td>
+			<td colspan="2" rowspan="11" style="height:24px; width:78px">4-10日&nbsp; 金顶兵62751438&nbsp;&nbsp;</td>
+			<td colspan="2" rowspan="38" style="height:24px; width:143px">
+			<p>值班说明：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+			<p>1、学生成绩单、在学证明等可在大厅内自助机随时办理；学生事务中心每周二、四、六值班，集中办理学生证、成绩单等事务（106室电话62751406）； &nbsp;</p>
+
+			<p>2、出国盖章、乘车卡等事宜可找值班老师参照教务办说明办理；其他学籍处理等开学后办理。 3、表中值班人员务必按时到岗履职，其他人员根据工作需要随时可来办公；重要通知及时与相关领导、部门或人员沟通；预约或备忘事项做好记录；每天下午4:00之前将当日工作信息报送本部工作群；以便汇总上报学校；</p>
+
+			<p>4、检查门窗关闭及用电情况，防火防盗；严禁使用明火和过度用电；遇有突发事件和异常情况妥善处理，并&ldquo;先口头、再书面&rdquo;及时如实上报。 5、考试中心值班另行安排，电话62751581。</p>
+
+			<p>重要电话： 两办24小时值班电话51201、51301 administ@pku.edu.cn</p>
+
+			<p>新太阳中心大楼： 物业保洁、电力62755438， 安保中控62748929 火警 ―119，校内52119； 急救－120，校内51919；</p>
+
+			<p>故障台－112，52222；零修53319；</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:78px">　</td>
+			<td style="height:23px; width:62px">106</td>
+			<td style="height:23px; width:124px">赵晶 万佳卉</td>
+			<td style="height:23px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:23px; width:78px">　</td>
+			<td style="height:23px; width:62px">324</td>
+			<td style="height:23px; width:124px">谢宁 刘晓峰</td>
+			<td style="height:23px; width:100px">62751432</td>
+		</tr>
+		<tr>
+			<td style="height:22px; width:78px">5日</td>
+			<td style="height:22px; width:62px">303</td>
+			<td style="height:22px; width:124px">洪星星 董南燕</td>
+			<td style="height:22px; width:100px">62751435</td>
+		</tr>
+		<tr>
+			<td style="height:21px; width:78px">　</td>
+			<td style="height:21px; width:62px">106</td>
+			<td style="height:21px; width:124px">赵晶 万佳卉</td>
+			<td style="height:21px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:21px; width:78px">　</td>
+			<td style="height:21px; width:62px">309</td>
+			<td style="height:21px; width:124px">谢宁 刘晓峰</td>
+			<td style="height:21px; width:100px">62765786</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">6日</td>
+			<td style="height:19px; width:62px">324</td>
+			<td style="height:19px; width:124px">王春</td>
+			<td style="height:19px; width:100px">62751432</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">　</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">赵晶</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">7/9/11日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">赵晶</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">8/13日</td>
+			<td style="height:19px; width:62px">312</td>
+			<td style="height:19px; width:124px">陈虎</td>
+			<td style="height:19px; width:100px">62757529</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">10日</td>
+			<td style="height:19px; width:62px">302</td>
+			<td style="height:19px; width:124px">孙燕君</td>
+			<td style="height:19px; width:100px">62751434</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">12/19日</td>
+			<td style="height:19px; width:62px">305</td>
+			<td style="height:19px; width:124px">董南燕</td>
+			<td style="height:19px; width:100px">62751430</td>
+			<td colspan="2" rowspan="5" style="height:19px; width:78px">11-24日&nbsp; 李祎62751405&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="height:22px; width:78px">14/16/18日</td>
+			<td style="height:22px; width:62px">106</td>
+			<td style="height:22px; width:124px">赵晶</td>
+			<td style="height:22px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">15/17/22日</td>
+			<td style="height:19px; width:62px">309</td>
+			<td style="height:19px; width:124px">郭梅</td>
+			<td style="height:19px; width:100px">62765786</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">20/27日</td>
+			<td style="height:19px; width:62px">302</td>
+			<td style="height:19px; width:124px">贺熙</td>
+			<td style="height:19px; width:100px">62751434</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">21/23/25日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">刘晓峰</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">24/26日</td>
+			<td style="height:19px; width:62px">302</td>
+			<td style="height:19px; width:124px">孙燕君</td>
+			<td style="height:19px; width:100px">62751434</td>
+			<td colspan="2" rowspan="3" style="height:19px; width:78px">25-31日 金顶兵62751438</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">28/30/日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">万佳卉</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">29/31日</td>
+			<td style="height:19px; width:62px">303</td>
+			<td style="height:19px; width:124px">洪星星</td>
+			<td style="height:19px; width:100px">62751435</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">8月1/8日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">万佳卉</td>
+			<td style="height:19px; width:100px">62751406</td>
+			<td colspan="2" rowspan="9" style="height:19px; width:78px">1-10日&nbsp; 刘建波62751401</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">2日</td>
+			<td style="height:19px; width:62px">309</td>
+			<td style="height:19px; width:124px">谢宁</td>
+			<td style="height:19px; width:100px">62765786</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">3日</td>
+			<td style="height:19px; width:62px">309</td>
+			<td style="height:19px; width:124px">谢宁 刘晓峰 洪星星 董南燕</td>
+			<td style="height:19px; width:100px">62765786</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">4日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">万佳卉 刘晓峰 洪星星 孙燕君</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">5日</td>
+			<td style="height:19px; width:62px">309</td>
+			<td style="height:19px; width:124px">谢宁 刘晓峰 洪星星 孙燕君</td>
+			<td style="height:19px; width:100px">62765786</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">6日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">万佳卉 刘晓峰 蒋晓涛 董南燕</td>
+			<td style="height:19px; width:100px">
+			<p>62751406</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">7日</td>
+			<td style="height:19px; width:62px">324</td>
+			<td style="height:19px; width:124px">王春 刘晓峰</td>
+			<td style="height:19px; width:100px">62751432</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">9日</td>
+			<td style="height:19px; width:62px">312</td>
+			<td style="height:19px; width:124px">陈岩</td>
+			<td style="height:19px; width:100px">62755459</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">10日</td>
+			<td style="height:19px; width:62px">312</td>
+			<td style="height:19px; width:124px">冯雪松</td>
+			<td style="height:19px; width:100px">62755459</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">11/13/15日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">刘晓峰</td>
+			<td style="height:19px; width:100px">62751406</td>
+			<td colspan="2" rowspan="5" style="height:19px; width:78px">11-20日 王小玥62753223</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">12/14日</td>
+			<td style="height:19px; width:62px">321</td>
+			<td style="height:19px; width:124px">田英一</td>
+			<td style="height:19px; width:100px">62766008</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">16/17日</td>
+			<td style="height:19px; width:62px">305/309</td>
+			<td style="height:19px; width:124px">洪星星/蒋晓涛</td>
+			<td style="height:19px; width:100px">62751435/62765483</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">18/20/22日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">赵晶</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">19日</td>
+			<td style="height:19px; width:62px">321</td>
+			<td style="height:19px; width:124px">宋鑫</td>
+			<td style="height:19px; width:100px">62766008</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">21日</td>
+			<td style="height:19px; width:62px">318</td>
+			<td style="height:19px; width:124px">董礼</td>
+			<td style="height:19px; width:100px">62751400</td>
+			<td colspan="2" rowspan="5" style="height:19px; width:78px">21-30日 傅绥燕62751408</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">23/24日</td>
+			<td style="height:19px; width:62px">313</td>
+			<td style="height:19px; width:124px">王海欣</td>
+			<td style="height:19px; width:100px">62751404</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">25/27/29日</td>
+			<td style="height:19px; width:62px">106</td>
+			<td style="height:19px; width:124px">万佳卉</td>
+			<td style="height:19px; width:100px">62751406</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">26日</td>
+			<td style="height:19px; width:62px">313</td>
+			<td style="height:19px; width:124px">冯倩倩</td>
+			<td style="height:19px; width:100px">62751404</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">28/30日</td>
+			<td style="height:19px; width:62px">308</td>
+			<td style="height:19px; width:124px">于瑞霞</td>
+			<td style="height:19px; width:100px">62752078</td>
+		</tr>
+		<tr>
+			<td style="height:19px; width:78px">31日</td>
+			<td colspan="4" style="height:19px; width:287px">全体到岗上班</td>
+			<td colspan="2" style="height:19px; width:79px">　</td>
+			<td style="height:19px; width:141px">　</td>
+		</tr>
+		<tr>
+			<td colspan="8" style="height:418px; width:586px">
+			<p style="text-align:center">&nbsp;</p>
+
+			<p style="text-align:left">学校公告</p>
+
+			<p>关于落实教育部、北京市疫情防控工作要求做好暑期轮休和工作安排的通知</p>
+
+			<p>&nbsp;</p>
+
+			<p>全校各单位:</p>
+
+			<p>&nbsp;&nbsp;&nbsp; 为进一步落实教育部应对新冠肺炎疫情领导小组办公室《关于做好2020年暑期及秋季开学期间疫情防控工作的通知》以及教育部、北京市有关加强带值班工作的文件精神，结合当前防疫工作实际，根据校历安排和《北京大学关于寒暑假管理服务工作正常有效运行的意见（试行）》（校办〔2013〕6号）（以下简称《意见》），按照学校防疫工作领导小组工作部署，现将2020年暑期有关工作通知如下：</p>
+
+			<p>&nbsp;</p>
+
+			<p>一、暑期疫情防控及常规工作安排</p>
+
+			<p>&nbsp;</p>
+
+			<p>1．全校各单位要始终紧绷疫情防控这根弦，坚决克服麻痹思想、厌战情绪、侥幸心理、松劲心态，持续巩固防控工作成效，抓好常态化疫情防控。学校防疫工作领导小组下设各专项工作组及工作专班根据国家和北京市的疫情形势、相关政策和学校实际情况，继续做好防疫工作，及时调整具体措施。师生员工在暑期轮休期间要严格落实国家、地方和学校相关防控要求，减少不必要外出，原则上不前往国外和国内中高风险地区，出京出境应履行相应的报批程序。注意做好自我防护，科学佩戴口罩，保持社交距离，管理好所在场所环境卫生，保持良好的个人卫生习惯，加强体育锻炼，同时注意其他安全隐患，确保校园与人身安全。</p>
+
+			<p>&nbsp;</p>
+
+			<p>2．教务系统和各院系要根据受疫情影响高考推迟至7月初举行、第二批次毕业生7月底8月初进行论文答辩和学位授予审核等实际情况，妥善安排好相关工作，还要为下学期同时在线上、线下开展教学工作做好准备。</p>
+
+			<p>&nbsp;</p>
+
+			<p>3．在符合防疫要求的前提下，积极推进科研工作。视北京市疫情形势的变化，及时对现场科研的组织方式进行调整、优化。</p>
+
+			<p>&nbsp;</p>
+
+			<p>4．学生暑假：本科生按照校历执行，研究生暑假时间由导师妥善安排。</p>
+
+			<p>&nbsp;</p>
+
+			<p>5．教职工到岗工作及轮休：根据校历安排，各单位在符合疫情防控要求的前提下，按照工作需要和实际情况，实事求是做好暑期教职工到岗工作及轮休安排。各单位应备足人手，确保防疫措施落实到位，各项业务正常开展，为教学科研工作提供有力支撑，启动秋季学期的相关准备工作，同时有序、合理安排教职员工进行轮休。轮休期间学校和各单位所开展的各专项工作，相关教职员工应认真执行。对于前期受疫情影响无法到岗或居家工作、已进行了较长时间休整的人员，如暑期确有工作需要，各单位可适当缩短其轮休时间。</p>
+
+			<p>&nbsp;</p>
+
+			<p>二、暑期管理服务工作要求</p>
+
+			<p>1．加强暑期应急值班值守，学校每天（含节假日）须有一名校领导在岗带班，党办校办值班人员24小时在岗。</p>
+
+			<p>2．各单位每天（包括节假日）安排至少一位固定值班人员在岗值班，值班时间一般为上午9:00&mdash;下午16:00；安排一位带班领导在岗带班，在岗带班时间为上午9:00&mdash;下午16:00，24小时保持手机畅通。</p>
+
+			<p>3．各单位要按照《意见》要求并结合本单位具体情况制定暑期带值班计划，确保暑假期间管理服务工作正常有效运行。</p>
+
+			<p>请各单位于7月5日（星期日）17:00前，将暑期带值班计划在本单位网站进行公布，并通过校内门户网上办事大厅上报学校督查室备案。学校职能部门和服务单位的带值班计划须报主管校领导审批后，报学校督查室备案。</p>
+
+			<p>4．学校将在&ldquo;校内信息门户&rdquo;的&ldquo;学校公告&rdquo;一栏中统一公布各单位暑期带值班计划，同时也将再次统一公布各单位的服务咨询电话；如有调整请自行在单位网站上更新。</p>
+
+			<p>5．各单位值班人员须按照值班要求和值班表计划按时到岗值班并认真履行职责；学校将成立联合工作小组不定期抽查各单位带值班计划执行和服务咨询电话值守情况，并将检查结果予以通报。</p>
+
+			<p>6．各单位要加强信息报送工作，按要求报送疫情防控统计数据和工作简讯，对各类突发事件和异常情况要迅速、妥善予以处理，并按照&ldquo;先口头、再书面&rdquo;的原则及时、如实上报，不得瞒报、迟报和漏报。</p>
+
+			<p>医学部、深圳研究生院可根据本通知，并结合本单位情况自行做好暑期工作安排，报督查室备案。督查室电话：62751201；传真：62751207。</p>
+
+			<p style="text-align:right">&nbsp;</p>
+
+			<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 北京大学疫情防控工作领导小组办公室</p>
+
+			<p style="text-align:right">2020年6月30日</p>
+
+			<p style="text-align:right">&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=320">2020年9月全国大学英语四、六级考试报名工作通知 </a></p>
+                            <a class="cur" href="notice_details.php?id=320">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=318">2020暑期学校上课通知</a></p>
+                            <a class="cur" href="notice_details.php?id=318">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

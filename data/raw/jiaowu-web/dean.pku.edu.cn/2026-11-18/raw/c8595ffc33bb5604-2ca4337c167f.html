@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>教务部疫情防控期间办事指南(0524更新) - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D470">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">教务部疫情防控期间办事指南(0524更新)</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>教务部疫情防控期间办事指南(0524更新)</h1>
+                    <span>2022-05-22</span>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 学校疫情防控期间，为进一步便捷师生业务办理，减少人员聚集，教务部开通了线上办理模式。期间如需加盖教务部公章，请前往新太阳学生中心3层南侧找当日值班老师办理。</p>
+
+<p><strong>一、本科生学籍异动</strong></p>
+
+<p>本科生休学、退学异动办理，采用线上申请&mdash;线上审批办理流程，学生可在校内门户相应模块查看审核进度。具体流程如下：</p>
+
+<p><strong>1</strong><strong>、休学办理流程</strong></p>
+
+<p>（1）学生登录校内信息门户，选择&ldquo;信息服务&rdquo;&mdash;&ldquo;个人服务&rdquo;&mdash;&ldquo;教务部业务&rdquo;&mdash;&ldquo;学籍异动&rdquo;&mdash;&ldquo;新增异动申请&rdquo;&mdash;&ldquo;休学&rdquo;，填写异动信息。提交异动申请后，<strong>将个人、家长签字后的</strong><strong>&ldquo;</strong><strong>休学申请表</strong><strong>&rdquo;</strong><strong>及相关证明材料扫描生成</strong><strong>pdf</strong><strong>文档发送至院系教务老师</strong>。</p>
+
+<p>注：上述材料需要存档，请规范扫描，扫描时请将材料放正对齐，不要拍照。</p>
+
+<p>（2）院系审核同意后，由教务老师在系统中进行审核，并将申请材料电子版发送至jwbzay@pku.edu.cn。</p>
+
+<p>（3）教务部审核同意后，将&ldquo;休学手续单&rdquo;发送至学生的北大邮箱。</p>
+
+<p>（4）学生自行打印&ldquo;休学手续单&rdquo;后，前往单上所列部门（<strong>不需要去学院、财务部</strong>）办理手续并盖章。</p>
+
+<p>（5）学生将盖完章的&ldquo;休学手续单&rdquo;扫描发送至jwbzay@pku.edu.cn，并查看确认收到材料的回复邮件。<strong>未及时发送手续单扫描件，休学手续无法生效</strong>。</p>
+
+<p>（6）院系教务老师定期将学生提交的电子材料打印、签字、盖章后送至教务部存档。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/student_info.php?type=8&amp;id=39">https://dean.pku.edu.cn/web/student_info.php?type=8&amp;id=39</a></p>
+
+<p>咨询电话：62751432 张老师、刘老师</p>
+
+<p>&nbsp;</p>
+
+<p><strong>2</strong><strong>、退学办理流程</strong></p>
+
+<p>（1）学生登陆校内信息门户，选择&ldquo;信息服务&rdquo;&mdash;&ldquo;个人服务&rdquo;&mdash;&ldquo;教务部业务&rdquo;&mdash;&ldquo;学籍异动&rdquo;&mdash;&ldquo;新增异动申请&rdquo;&mdash;&ldquo;退学&rdquo;，填写异动信息。提交异动申请后，<strong>将个人、家长签字后的</strong><strong>&ldquo;</strong><strong>退学申请表</strong><strong>&rdquo;</strong><strong>及相关证明材料扫描生成</strong><strong>pdf</strong><strong>文档发送至院系教务老师</strong>。</p>
+
+<p>注1：本人申请退学，需家长签字，可另附说明。</p>
+
+<p>注2: 上述材料需要存档，请规范扫描，扫描时请将材料放正对齐，不要拍照。</p>
+
+<p>（2）院系审核同意后，由教务老师在系统中进行审核，并将申请材料电子版发送至xiening@pku.edu.cn。</p>
+
+<p>（3）教务部审核同意后，将&ldquo;离校手续单&rdquo;发送至学生的北大邮箱。</p>
+
+<p>（4）学生自行打印&ldquo;离校手续单&rdquo;后，前往单上所列部门（<strong>不需要去学院、财务部、计算中心</strong>）办理相应手续并盖章。</p>
+
+<p>（5）学生将盖完章的&ldquo;离校手续单&rdquo;扫描发送至xiening@pku.edu.cn，并查看确认收到材料的回复邮件。<strong>未及时发送手续单扫描件，离校手续无法生效</strong>。两周内未交回手续单，将按注销学籍处理，不予颁发肄业证书。</p>
+
+<p>注：学满一年（含）以上且取得学分数超过30学分的，经本人申请，可发给肄业证书。如需申领肄业证书，请在发送&ldquo;离校手续单&rdquo;扫描件时一并注明证书邮寄地址，并在办理成绩单盖章时提交两张2寸证件照片至教务部值班老师。</p>
+
+<p>（6）离校手续生效后，学生返回原院系，从院系取得中文成绩单，持成绩单至教务部盖教务部公章。<strong>盖章后，内地学生需将其中一份成绩单交至人事部档案室（勺园行政楼</strong><strong>118</strong><strong>室），存入本人档案并办理转档手续</strong>。</p>
+
+<p>（7）院系教务老师定期将学生提交的电子材料打印、签字盖章后送教务部存档。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/student_info.php?type=8&amp;id=32">https://dean.pku.edu.cn/web/student_info.php?type=8&amp;id=32</a></p>
+
+<p>咨询电话：62765786 谢老师&nbsp;</p>
+
+<p>62751432 张老师、刘老师</p>
+
+<p>&nbsp;</p>
+
+<p><strong>3</strong><strong>、其他异动</strong></p>
+
+<p>转专业请关注转入院系通知；复学等其它异动近期暂不涉及；期末考试安排、毕业离校等事务，请关注教务部后续通知。。</p>
+
+<p>咨询电话：62765786 谢老师&nbsp;</p>
+
+<p>62751432 张老师、刘老师</p>
+
+<p>&nbsp;</p>
+
+<p><strong>二、本科生出境和转学分</strong></p>
+
+<p><strong>1</strong><strong>、出境和停学申请</strong></p>
+
+<p>（1）学生登录校内信息门户，选择&ldquo;信息服务&rdquo;&mdash;&ldquo;全部&rdquo;&mdash;&ldquo;个人服务&rdquo;&mdash;&ldquo;教务部业务&rdquo;&mdash;&ldquo;出境和转学分&rdquo;&mdash;&ldquo;填写出境申请&rdquo;，填写出访信息。提交申请后，<strong>完成</strong><strong>&ldquo;</strong><strong>出访申请表</strong><strong>&rdquo;</strong><strong>和本人、家长和院系等材料的签字盖章</strong>。<strong>停学学生还需完成</strong><strong>&ldquo;</strong><strong>转学分备案申请表</strong><strong>&rdquo;</strong><strong>中签字盖章。</strong></p>
+
+<p>（2）学生将完成签字盖章的所有材料的纸质版<strong>交给教务部当日值班老师（新太阳学生中心</strong><strong>3</strong><strong>层南侧），办理教务部审核，</strong>&ldquo;转学分备案申请表&rdquo;（如有）将留在教务部，<strong>其他材料审核通过后交国际合作部</strong>。</p>
+
+<p>（3）如果疫情影响无法办理院系、教务部的审核盖章，则等进一步通知或待学校恢复正常办公后，把所有材料送至新太阳学生中心 309室。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/student_info.php?type=11&amp;id=25">https://dean.pku.edu.cn/web/student_info.php?type=11&amp;id=25</a></p>
+
+<p>联系人：陈老师 &nbsp;62757529 &nbsp;chenhu@pku.edu.cn</p>
+
+<p>&nbsp;</p>
+
+<p><strong>2</strong><strong>、转学分</strong></p>
+
+<p>（1）学生登录校内信息门户，选择&ldquo;信息服务&rdquo;&mdash;&ldquo;个人服务&rdquo;&mdash;&ldquo;教务部业务&rdquo;&mdash;&ldquo;出境和转学分&rdquo; &mdash;&ldquo;申请交流成绩转换（适用新规则）&rdquo;，填写完成并提交，生成&ldquo;课程抵免申请表&rdquo;或&ldquo;学分认定申请表&rdquo;。</p>
+
+<p>&ldquo;课程抵免申请表&rdquo;或&ldquo;学分认定申请表&rdquo;中，抵免或认定为专业课（含跨院系专业课）由学生所在院系的教学副院长签字盖章（跨院系专业课需先由开课院系审核），大学英语课需由大学英语教研室签字，双学位课程由双学位开课院系签字，通选课、体育课仅需个人签字。</p>
+
+<p>（2）学生将完成签字盖章的所有材料（包括&ldquo;课程抵免申请表&rdquo;或&ldquo;学分认定申请表&rdquo;、 原始的国外高校课程成绩单以及课程介绍、课程大纲等课程材料）扫描发送到chenhu@pku.edu.cn，由教务部线上审核通过。</p>
+
+<p>（3）<strong>学生需及时将上述材料交给教务部值班老师（新太阳学生中心</strong><strong>3</strong><strong>层南侧）。或待学校恢复正常办公后，送至新太阳学生中心</strong><strong> 309</strong><strong>室</strong>。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/student_info.php?type=11&amp;id=23">https://dean.pku.edu.cn/web/student_info.php?type=11&amp;id=23</a></p>
+
+<p>联系人：陈老师&nbsp; 62757529&nbsp;chenhu@pku.edu.cn</p>
+
+<p>&nbsp;</p>
+
+<p><strong>三、本科生证件和证明</strong></p>
+
+<p><strong>1</strong><strong>、</strong><strong>成绩单和学籍、学历证明</strong></p>
+
+<p>由于疫情管控，暂停成绩单、学籍学历证明、证书补办等业务的现场申办和顺丰寄送业务，将根据学校疫情管控情况适时恢复。请同学们通过以下两种方式申办材料：</p>
+
+<p>（1）在校生自助机申办：在校生可在校内自助终端即时办理，登陆自助终端&mdash;校内门户认证&mdash;公文制作&mdash;选择打印项目&mdash;校园卡缴费&mdash;打印材料。</p>
+
+<p>（2）在校生、校友网上申办：请前往<a href="https://dean.pku.edu.cn/service/web/mainlogin.php">教务部网上服务中心</a>（<a href="https://dean.pku.edu.cn/service/web/mainlogin.php">https://dean.pku.edu.cn/service/web/mainlogin.php</a>）&mdash;门户登录&mdash;电子材料申办&mdash;填写申请线上缴费&mdash;接收材料。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/alumnus_info.php?id=2">https://dean.pku.edu.cn/web/alumnus_info.php?id=2</a></p>
+
+<p>咨询电话：62751406万老师</p>
+
+<p>咨询邮箱：zhaoj@pku.edu.cn 赵老师</p>
+
+<p>&nbsp;</p>
+
+<p><strong>2</strong><strong>、</strong><strong>补办学生证、乘车优惠卡，办理非京籍在学证明</strong></p>
+
+<p>咨询电话：62751406万老师</p>
+
+<p>咨询邮箱：zhaoj@pku.edu.cn 赵老师</p>
+
+<p>&nbsp;</p>
+
+<p><strong>四、本科毕业论文管理</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 本科毕业论文终稿需要通过毕业论文管理系统提交，院系可结合院系毕业论文管理工作要求通过毕业论文管理系统进行过程性管理。</p>
+
+<p>毕业论文管理系统登录方式：登录校内门户, 选择&ldquo;信息服务&rdquo;&mdash;&quot;毕业论文管理&rdquo;。</p>
+
+<p>联系人：董老师 &nbsp;62751400&nbsp; dongli@pku.edu.cn</p>
+
+<p>&nbsp;</p>
+
+<p><strong>五、本科生科研</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 本科生科研立项通过线上方式申请。</p>
+
+<p>学生登录<a href="http://162.105.209.64/benyan">本科生科研系统</a>（<a href="http://162.105.209.64/benyan">http://162.105.209.64/benyan</a>）完成立项申请，导师、院系和学校审核通过后则立项成功。</p>
+
+<p>相关政策规定和详细办理流程可参考教务部主页：</p>
+
+<p><a href="https://dean.pku.edu.cn/web/student_info.php?type=6&amp;id=22">https://dean.pku.edu.cn/web/student_info.php?type=6&amp;id=22</a></p>
+
+<p>联系人：陈老师 &nbsp;15901484782 &nbsp;jwbchenyan@pku.edu.cn</p>
+
+<p>&nbsp;</p>
+
+<p><strong>六、本科信息系统管理</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 信息系统个人信息、课程、成绩等相关事项，请咨询62751435黄老师。</p>
+
+<p>&nbsp;</p>
+
+<p style="margin-left:6.0pt"><strong>七、本科教学管理</strong></p>
+
+<p style="margin-left:6.0pt">1、<strong>专业建设、培养方案（主修专业、辅双专业）修订</strong>：联系人 王老师 &nbsp;62751404&nbsp; wanghaixin@pku.edu.cn</p>
+
+<p>&nbsp; 2、<strong>课程建设（新开课、</strong><strong>2022</strong><strong>级核心课程、北京市&ldquo;优课&rdquo;申报等）</strong>：联系人 冯老师 &nbsp;fengqq@pku.edu.cn</p>
+
+<p>&nbsp; 3、<strong>教材工作</strong>：联系人 于老师 &nbsp;62752078 &nbsp;<a href="mailto:yuruixia@pku.edu.cn">yuruixia@pku.edu.cn</a></p>
+
+<p>&nbsp; 4、<strong>教学奖励、教学评估</strong>：联系人 董老师 &nbsp;62751400&nbsp;dongli@pku.edu.cn</p>
+
+<p>其他事项请参照工作通知办理。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">教务部</p>
+
+<p style="text-align:right">2022年5月22日</p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=471">2022年上半年北京地区大学英语四六级笔试延考通知</a></p>
+                            <a class="cur" href="notice_details.php?id=471">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=469">关于21-22学年春季学期本科生增加一次退课操作的通知</a></p>
+                            <a class="cur" href="notice_details.php?id=469">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>

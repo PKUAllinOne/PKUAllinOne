@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="Author" content="微普科技http://www.wiipu.com" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2026-2027学年第一学期本科生选课通知 - 通知公告 - 北京大学教务部</title>
+    <link rel="stylesheet" type="text/css" href="css/basic.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/query.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/sHover.min.js"></script>
+    <script type="text/javascript" src="js/iscroll.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <!--[if IE 6]>
+    <script type="text/javascript" src="js/dd_belatedpng.min.js"></script>
+    <script type="text/javascript">
+        DD_belatedPNG.fix('img,div,span,p');
+    </script>
+    <![endif]-->
+</head>
+
+<body>
+<div id="wrap">
+    <!--右侧菜单-->
+    <div class="iaaa-bar">
+            <a class="iaaa-link iaaa-login" href="https://dean.pku.edu.cn/web/iaaa_login.php?return=http%3A%2F%2Fdean.pku.edu.cn%2Fweb%2Fnotice_details.php%3Fid%3D751">校内登录</a>
+    </div>
+<!--右侧菜单-->
+<script type="text/javascript" src="js/layer/layer.js"></script>
+<script type="text/javascript">
+    $(function(){
+        /**按Enter登录**/
+        $('.form').keyup(function(event){
+            if(event.keyCode ==13){
+                $("#sear_right_btn").trigger("click");
+            }
+        });
+        $('#sear_right_btn').click(function(){
+            var text = $('#sear_right_txt').val();
+            if (text.length == 0) {
+                return false;
+            }
+            $.ajax({
+                type        : 'POST',
+                data        : {
+                    text    : text
+                },
+                dataType    : 'json',
+                url         : 'right_do.php?act=search',
+                success     : function(data){
+                    var status = data.status;
+                    var msg = data.msg;
+                    if(status){
+                        $('#result').empty();
+                        $('#result').append(msg);
+                    }else {
+                        $('#result').empty();
+                    }
+                }
+            });
+        });
+    });
+</script>
+<div id="right_nav">
+    <div class="btn_closemark"></div>
+    <div class="right_tab right_sub_tab">
+        <div class="right_item">
+            <div class="right_pos">
+                <img src="images/icon_right_menu.png" alt="" />
+            </div>
+            <div class="toright">菜单</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right5.png" alt="" />
+            </div>
+            <div class="toright">链接</div>
+        </div>
+        <div class="right_item right_link">
+            <div class="right_pos">
+                <img src="images/icon_right6.png" alt="" />
+            </div>
+            <div class="toright">搜索</div>
+        </div>
+    </div>
+    <div class="right_con">
+        <div class="subcon block">
+            <div class="student_nav">
+                <ul>
+                    <li>
+                        <p class="bdt tosubnav"><img src="images/public/public1.png" alt=""/><a>学生</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="#" >学生服务中心</a></span><span><a href="student_info.php?type=1&id=8" >课程和培养</a></span><span><a href="student_info.php?type=2&id=15" >选课和退课</a></span><span><a href="student_info.php?type=3&id=18" >考试和成绩</a></span><span><a href="student_info.php?type=4&id=27" >课程评估</a></span><span><a href="student_info.php?type=5&id=28" >双专业/辅修</a></span><span><a href="student_info.php?type=6&id=22" >本科生科研</a></span><span><a href="student_info.php?type=7&id=21" >推免研究生</a></span><span><a href="student_info.php?type=8&id=40" >学籍异动</a></span><span><a href="student_info.php?type=9&id=29" >学籍信息</a></span><span><a href="student_info.php?type=10&id=46" >证件和证明</a></span><span><a href="student_info.php?type=11&id=23" >出境和转学分</a></span><span><a href="student_info.php?type=12&id=51" class="bdn">教室查询预约</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public2.png" alt="" /><a>教师</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="teacher_info.php?type=1&id=1" >教师手册</a></span><span><a href="teacher_info.php?type=6&id=28" >教学日历</a></span><span><a href="teacher_info.php?type=2&id=19" >日常教学工作</a></span><span><a href="teacher_info.php?type=3&id=22" >课程和教学改革</a></span><span><a href="teacher_info.php?type=4&id=2" class="bdn">教学质量</a></span><span><a href="teacher_info.php?type=5&id=8" >教材</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public3.png" alt="" /><a>校友</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="alumnus_info.php?id=1" >补办毕业/学位证明书（遗失证书者）</a></span><span><a href="alumnus_info.php?id=2" >本科成绩单、学历学位证明</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" >本科学历学位验证</a></span><span><a href="alumnus_info.php?id=4" class="bdn">学信网相关事项</a></span>                        </div>
+                    </li>
+                    <li>
+                        <p class="tosubnav"><img src="images/public/public4.png" alt="" /><a>公众</a></p>
+                        <div class="sub_stunav">
+                            <span><a href="public_info.php?id=1"  >交换生</a></span><span><a href="public_info.php?id=2"  >旁听</a></span><span><a href="https://bkzs.pku.edu.cn/" target="_blank" >本科招生</a></span><span><a href="http://summer.pku.edu.cn/" target="_blank" >暑期学校</a></span><span><a href="https://dean.pku.edu.cn/service/web/certificateVerification.php" target="_blank" >学历学位验证</a></span><span><a href="public_info.php?id=8"  >2025年教学成果奖材料</a></span><span><a href="public_info.php?id=11"  class="bdn">北京大学成绩单验真方法</a></span>                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="link_nav student_nav">
+                <div class="link_item">
+                    <div class="link_wrap">
+                        <a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a><a href="https://dean.pku.edu.cn/service/web/login.php" target="_blank">申办成绩单</a><a href="http://dean.pku.edu.cn/web/student_info.php?type=12&amp;id=47" target="_blank">空闲教室查询</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subcon">
+            <div class="search_nav student_nav">
+                <div class="form">
+                    <input type="text" name="sear_right_txt" id="sear_right_txt" placeholder="搜索"/>
+                    <input type="button" name="sear_right_btn" id="sear_right_btn"/>
+                </div>
+                <div id="result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--点击右侧出现的遮罩层-->
+<div id="right_mark"></div>    <!--二级banner-->
+    <div id="sub_banner">
+        <img class="bg_sunbanner" src="images/banner/banner_news.jpg" alt="" />
+        <div class="w1200">
+            <div class="sub_log">
+	<a href="http://www.pku.edu.cn/" target="_blank">
+		<img src="images/subtop_logo1.png" alt="北京大学" />
+	</a>
+	<a href="../index.php">
+		<img src="images/subtop_logo2.png" alt="北京大学教务部" />
+	</a>
+</div>
+            <div class="sub_title">
+                <div class="banner_text">
+                    <h2>通知公告</h2>
+                    <span>NOTICE</span>
+                    <div class="sub_title_l"></div>
+                    <div class="sub_title_r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级内容部分-->
+    <div id="sub_content" class="news_info">
+        <div class="w1200">
+            <!--当前位置-->
+            <div class="top_page">
+                <a href="../index.php">首页</a>
+                <span>&gt;</span>
+                <a href="notice.php">通知公告</a>
+                <span>&gt;</span>
+                <a class="active">2026-2027学年第一学期本科生选课通知</a>
+            </div>
+            <div class="news_con">
+                <div class="newsinfo_box">
+                    <h1>2026-2027学年第一学期本科生选课通知</h1>
+                    <span>2026-07-08</span>
+                    <p>依据学校校历的时间安排，现就2026-2027学年第一学期本科生选课具体工作通知如下：</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;1、我校所有本科生课程均实行网上自选，学生须在规定的时间（具体时间见第18项）内登录选课系统(https://elective.pku.edu.cn)进行课程的预选、退课、补选等。期末考试后根据学生选课课程数据录入成绩。学生选课确定后，应珍惜有限资源，努力学习。对未办理退课手续却不参加考试的课程，成绩以0分记；未选的课程，成绩不予登录。</p>
+
+<p>2、各院系本科必修和限选课程在教学资源许可的前提下向全校所有本科生开放。选课系统开放后学生可查看全校课程的相关信息。跨院系选课的名额将在补退选第三阶段开放，有需求的同学可以在第三阶段系统开放名额后选课。</p>
+
+<p>3、学生选课应依据本专业的培养方案和本院系的教学安排来进行。不依照培养方案的安排选课，可能影响培养方案的完成和毕业。选课前，学生应充分了解课程信息，特别是先修课程的要求。</p>
+
+<p>4、为保证学习质量，学校规定本科生每学期主修专业选课一般不低于14学分，不超过25学分；选修主修和双专业课程总学分一般不超过30学分；同一门课程不可以在主修和辅修/双专业中重复修读。</p>
+
+<p>5、选修&ldquo;小班课教学&rdquo;课程的学生，要特别注意必须参加该课程的小班研讨，不要在小班研讨时段选择其他课程，以免时间冲突。课程开设详情请咨询开课院系。</p>
+
+<p>6、<strong>物理类、</strong><strong>化学类</strong><strong>、生物类</strong><strong>实验</strong><strong>课的选课截止时间为20</strong><strong>2</strong><strong>6年9月5日10:00，即</strong><strong>候补</strong><strong>抽签开始时间</strong>。抽签结束后，无法再选物理类、化学类、生物类实验课。另外，物理类、化学类、生物类实验课中期不允许退课。如果在选此类实验课中遇到问题，请及时联系所在院系教务老师解决。</p>
+
+<p>7、从26-27学年开始，&quot;计算概论（C）&quot;只在秋季学期开设。本学期开设&ldquo;数据结构与算法（B）&rdquo;1个班次作为最后一轮次，后续将用&ldquo;人工智能与算法设计&rdquo;替代&ldquo;数据结构与算法（B）&rdquo;，学时学分不变，且只在每学年春季学期开设。</p>
+
+<p>计算概论、数据结构与算法等安排有上机时间的课程，学生选课时要预留上机时段，避免上课或考试时间冲突。</p>
+
+<p>8、选课系统提供主修和双专业两个选课通道。所选主修、双专业的课程均不允许时间冲突。修读辅修专业的学生，请在跨院系选课阶段在主修通道选课。</p>
+
+<p>学生不能申请与自己主修学科相近的专业作为双专业/辅修专业。关于双专业、辅修专业互斥情况，可参考《北京大学辅修/双专业专业与主修专业相斥一览表》,有问题请咨询相关院系。</p>
+
+<p>缓考课程和重修课程也由学生在网上进行选课。如果选课中遇到问题，请咨询开课院系教务。</p>
+
+<p>9、医学部学生在校本部预科阶段学习期间，与本部学生执行同样的规则（另有特殊规定的除外）。非预科阶段学生（<strong>包</strong>括修读双专业、辅修学生）选课上限为10学分。选修校本部课程时要避免上课或考试时间与医学部课程冲突。如执意冲突选课，后果自行承担。</p>
+
+<p>10、关于思政理论课的选课，不同年级的学生按照入学时拿到的选课手册，核对课程号、学分选课，详情参照《本科生课程介绍》&ldquo;思想政治课程&rdquo;中&ldquo;思想政治理论必修课程&rdquo;。</p>
+
+<p>关于思政选择性必修课，请按照在学年级的《北京大学本科生思政选择性必修课培养方案》要求选课。最新课程目录请见教务部官网2026-2027学年第一学期选课手册（后简称&ldquo;选课手册&rdquo;）。</p>
+
+<p>11、体育课为全校公共必修课程，须修满4学分。其中，必选项目学分1学分，具体要求参见《北京大学体育课程培养方案》（2026年6月修订）。每学期只能选修一门体育课程，请同学们合理规划，避免影响正常毕业。</p>
+
+<p>12、关于劳动教育课程的选课，自2021级本科生起，要求在本科阶段劳动教育学时累计不少于 32 学时，详情请见《北京大学本科劳动教育课程培养方案》，最新课程目录请见选课手册。劳动教育慕课免费修读，需要在选课系统中选课。</p>
+
+<p>13、关于通识教育课程的选课，自2020级本科生起，适用新版培养方案，通识课程系列划分和修读要求参照《北京大学通识教育课程培养方案》执行，最新课程目录请见选课手册。</p>
+
+<p>14、关于国家安全教育课和心理健康课程的选课，自2026级起，学生毕业前须完成对应学分要求，请按照《北京大学本科生国家安全教育课程培养方案》与《北京大学本科生心理健康课程培养方案》要求选课，最新课程目录请见选课手册。</p>
+
+<p>15、部分院系试行强制先修制度，选课过程中如果未满足强制先修课的要求，则不允许选课。如果同学们有特殊情况要选课，可以在开学第一周，经任课老师同意后，至开课院系教务办公室处理。</p>
+
+<p>16、学生经过一段时间的学习，确实感到不能坚持学习的课程，学校在学期中安排一次退课机会。中期退课后，成绩单上该门课程如实记载为W（withdrawal，退课），具体操作程序和时间安排以教务部网上通知为准。</p>
+
+<p>17、自 2025 年秋季学期起，学生每学期可以选择 1 门课以 P/NP 方式记载成绩。从预选阶段起，学生可以在选课界面看到某门课程自己能否以 P/NP 方式记载成绩。操作时间为每学期第八周至第九周，具体操作程序和时间安排以教务部网上通知为准。</p>
+
+<p>18、2026年秋季学期网上选课具体时间安排表</p>
+
+<table border="1" cellspacing="0" style="height:763px; width:735px">
+	<tbody>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>选课阶段</p>
+			</td>
+			<td style="width:142px">
+			<p>开始时间</p>
+			</td>
+			<td style="width:142px">
+			<p>结束时间</p>
+			</td>
+			<td style="width:142px">
+			<p>备 &nbsp;&nbsp;注</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="3" style="width:73px">
+			<p>&nbsp;</p>
+
+			<p>预选</p>
+			</td>
+			<td style="width:104px">
+			<p>预选</p>
+			</td>
+			<td style="width:142px">
+			<p>7月10日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月4日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:104px">
+			<p>预选抽签</p>
+			</td>
+			<td style="width:142px">
+			<p>9月4日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月4日下午13:00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:104px">
+			<p>公布抽签结果</p>
+			</td>
+			<td style="width:142px">
+			<p>9月4日下午13:00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td rowspan="3" style="width:73px">
+			<p>&nbsp;</p>
+
+			<p>补退选</p>
+
+			<p>第一阶段</p>
+			</td>
+			<td style="width:104px">
+			<p>候补选课</p>
+			</td>
+			<td style="width:142px">
+			<p>9月4日下午15:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月5日上午10：00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:104px">
+			<p>候补抽签</p>
+			</td>
+			<td style="width:142px">
+			<p>9月5日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月5日下午13:00</p>
+			</td>
+			<td style="width:142px">
+			<p>随机抽签</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:104px">
+			<p>公布候补抽签结果</p>
+			</td>
+			<td style="width:142px">
+			<p>9月5日下午13:00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>补退选第二阶段</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:142px">
+			<p>9月6日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月9日中午12:00</p>
+			</td>
+			<td style="width:142px">
+			<p>先到先得</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>系统维护</p>
+			</td>
+			<td style="width:142px">
+			<p>9月9日中午12:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月9日晚17:00</p>
+			</td>
+			<td style="width:142px">
+			<p>各院系教务设置课程对外开放名额，期间学生不能选课</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>补退选第三阶段</p>
+			</td>
+			<td style="width:142px">
+			<p>9月9日晚17:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月15日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>跨院系选课名额开放</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>补选</p>
+			</td>
+			<td style="width:142px">
+			<p>9月15日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>9月17日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>不能退选</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="width:177px">
+			<p>选课系统关闭</p>
+			</td>
+			<td style="width:142px">
+			<p>9月17日上午10:00</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+			<td style="width:142px">
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="5" style="width:603px">
+			<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;第三周公布最终选课情况，请登陆<strong>校内门户-我的课表</strong>查询。</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>19、所有本科生请在学校规定的时间内进行选课，退课、补选及相关课程调整，选课结束后，选课系统封闭，学生将不能再进行网上操作。</p>
+
+<p>选课是本科人才培养中的基础工作，同学们在选课过程中如有遇到问题，欢迎及时与教务或计算中心反馈、沟通，争取更好地解决问题。</p>
+
+<p>&nbsp;</p>
+
+<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;北京大学教务部</p>
+
+<p style="text-align:right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026年7月8日</p>
+
+<p>&nbsp;</p>
+
+<p><a href="/userfiles/upload/ckeditor/202607081707183933.xlsx">附:《北京大学辅修/双专业专业与主修专业相斥一览表》</a></p>
+                    <div class="share_ds">
+                        <div class="share_txt">分享到：</div>
+                        <div class="bdsharebuttonbox" data-tag="share_1">
+                            <a class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                            <a class="bds_qzone" data-cmd="qzone" title="分享到qq空间"></a>
+                            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                                <div class="red_bar">
+                    <div class="red_con">
+                                                <div class="float_l">
+                            <p><a href="notice_details.php?id=752">2026-2027学年第一学期大学英语课程列表</a></p>
+                            <a class="cur" href="notice_details.php?id=752">上一条</a>
+                        </div>
+                                                <div class="float_r">
+                            <p><a href="notice_details.php?id=750">教务部2026年暑假带值班表</a></p>
+                            <a class="cur" href="notice_details.php?id=750">下一条</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--二级公共底部-->
+    <!-- 二级公共底部 -->
+<div id="sub_footer">
+    <div class="w1200">
+        <div class="footer_l">
+            <a href="http://www.pku.edu.cn/" target="_blank">
+                <img src="images/sub_logo_footer.png" alt="logo"/>
+            </a>
+            <a href="../index.php">
+                <img src="images/sub_logo_footer2.png" alt="logo"/>
+            </a>
+        </div>
+        <div class="footer_r">
+            <div class="footer_rlink">
+                <a href="about.php">了解我们</a>
+                <a href="download.php">信息下载</a>
+                <a>友情链接</a>
+                <a>常用服务</a>
+            </div>
+            <p>Copyright©1998-2018  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></p>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="footer_con">
+            <div class="footer_logo">
+                <a href="http://www.pku.edu.cn/" target="_blank">
+                    <img src="images/logo1.png" alt="北京大学Logo"/>
+                </a>
+                <a href="../index.php">
+                    <img src="images/logo2.png" alt="北大教务处Logo"/>
+                </a>
+            </div>
+            <ul class="footer_nav">
+                <li>
+                    <a class="a_top">了解我们</a>
+                    <a href="about.php">本科教育概览</a>
+                    <a href="about_inst.php">机构设置</a>
+                    <a href="http://dean.pku.edu.cn/">旧版网站</a>
+                </li>
+                <li>
+                    <a class="a_top">信息下载</a>
+                    <a href="openinfo.php">信息公开</a>
+                    <a href="http://xxgk.pku.edu.cn/" target="_blank">信息公开网</a>
+                    <a href="download.php" target="_blank">下载</a>
+                </li>
+                <li>
+                    <a class="a_top">友情链接</a>
+                    <a href="https://www.pku.edu.cn/campus.html#p3a" target="_blank">校历</a><a href="http://www.lib.pku.edu.cn" target="_blank">图书馆</a><a href="http://www.chsi.com.cn/" target="_blank">学信网</a><a href="http://xgb.pku.edu.cn/jxj/jxjxm/index.htm" target="_blank">奖励奖学金</a><a href="http://www.oir.pku.edu.cn/" target="_blank">国际交流</a><a href="http://hmt.pku.edu.cn/" target="_blank">港澳台交流</a><a href="https://scc.pku.edu.cn/" target="_blank">就业服务</a><a href="http://bdst.pku.edu.cn" target="_blank">北大社团</a><a href="http://bdjcjd.pku.edu.cn/index.php" target="_blank">北京大学教材基地</a>                </li>
+                <li class="last">
+                    <a class="a_top">常用服务</a>
+                    <a href="http://www.pku.edu.cn/academics/index.htm" target="_blank">本科院系</a><a href="http://elective.pku.edu.cn" target="_blank">选课系统</a><a href="http://portal.pku.edu.cn" target="_blank">校内门户</a><a href="https://dean.pku.edu.cn/service/web/courseSearch.php" target="_blank">课表查询</a><a href="http://bdkj.pku.edu.cn/" target="_blank">教室预约</a><a href="https://portal.pku.edu.cn/portal2017/#/pub/freeClassroom" target="_blank">空闲教室查询</a><a href="http://dean.pku.edu.cn/student/" target="_blank">申办成绩单</a><a href="http://kcpg.pku.edu.cn/" target="_blank">课程评估</a><a href="http://162.105.209.64/benyan" target="_blank">本科生科研</a>                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="footer_copy">Copyright©  北京大学教务部  All Rights Reserved. 技术支持：<a href="http://www.wiipu.com" target="_blank">微普科技</a></div>
+    </div>
+</div>    <div id="return">
+        <img src="images/return_arr.png" alt=""/>
+    </div>
+</div>
+</body>
+<script>
+    $(function () {
+        var title = $("title").text();
+        var title_H = $("#sub_content .newsinfo_box h2").text();
+        var content = $("#sub_content .newsinfo_box p").first().text();
+        var url = window.location.href;
+        var imgUrl = $("#sub_content .newsinfo_box img").first().attr("src");
+        console.log(content +"...."+ url +"...."+ imgUrl);
+        window._bd_share_config = {
+            common : {
+                bdText : title_H +" - "+ title,
+                bdDesc : content,
+                bdUrl : url,
+                bdPic : imgUrl
+            },
+            share : [{
+                "bdSize" : 16
+            }]
+        };
+        with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+    })
+</script>
+</html>
