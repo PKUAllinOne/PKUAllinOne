@@ -46,6 +46,8 @@ Demo 的定位是"样板间"：允许糙、允许 mock，**Demo 不是标准答�
 
 用法：认领时在图上标好人名，或改脚本里的 `TASKS` 后重跑；状态列从"未开始"改到"进行中/待评审/已完成"。
 
+**第三阶段排期**：[甘特图](gantt/甘特图.html) ｜ **在线 Kanban**：[PKUAllinOne Projects](https://github.com/orgs/PKUAllinOne/projects/1/views/1)（PPT 可直接截图使用）
+
 ## presentation/ —— 课堂报告
 
 | 文件 | 说明 |

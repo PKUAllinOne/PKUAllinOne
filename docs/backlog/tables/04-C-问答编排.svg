@@ -1,92 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1458" height="570" viewBox="0 0 1458 570" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
-<rect width="1458" height="570" fill="#fafaf8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="702" viewBox="0 0 1462 702" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1462" height="702" fill="#fafaf8"/>
 <text x="14.0" y="40.0" font-size="21" font-weight="700" fill="#1a1816" text-anchor="start">C · 问答编排</text>
-<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">领地：server/agent/、core/llm/ ｜ 依赖方向只准 agent → retrieval → core</text>
-<circle cx="1223.7" cy="34" r="5" fill="#2f7d5c"/>
-<text x="1233.7" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已完成 1</text>
-<circle cx="1298.8" cy="34" r="5" fill="#b0761a"/>
-<text x="1308.8" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">进行中 3</text>
-<circle cx="1373.8999999999999" cy="34" r="5" fill="#d8d5d0"/>
-<text x="1383.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">未开始 1</text>
-<line x1="10" y1="64" x2="1448" y2="64" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
-<rect x="10" y="78" width="1438" height="34" fill="#f4f3f0"/>
-<text x="20.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">编号</text>
-<text x="108.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
-<text x="364.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">优先级</text>
-<text x="418.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">规模</text>
-<text x="452.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议负责</text>
-<text x="592.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">依赖</text>
-<text x="684.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">完成标准 / 已完成要点</text>
-<text x="1411.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
-<line x1="10" y1="112" x2="1448" y2="112" stroke="#d8d5d0" stroke-width="1"/>
-<rect x="10" y="112" width="1438" height="98" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="133.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-01</text>
-<text x="108.0" y="133.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">工具注册与工具选择</text>
-<rect x="343" y="122" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="360.0" y="134.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="418.0" y="134.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="452.0" y="134.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
-<text x="592.0" y="134.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-03</text>
-<text x="684.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：search 两路调用（官方 + 社区），上限结构性受限</text>
-<text x="684.0" y="148.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：检索层记录 query_hash/filter_keys/hit_ids/耗时</text>
-<text x="684.0" y="164.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：query_table 作为带描述的工具注册进框架</text>
-<text x="684.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：Agent 自主选路——精确→query_table，流程→search，体验→社区</text>
-<text x="684.0" y="196.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：工具调用加总超时上限</text>
-<text x="1411.0" y="134.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="210" x2="1448" y2="210" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="231.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-02</text>
-<text x="108.0" y="231.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">复合问题拆解</text>
-<rect x="343" y="220" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="360.0" y="232.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="418.0" y="232.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
-<text x="452.0" y="232.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
-<text x="592.0" y="232.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-A-01</text>
-<text x="684.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 能拆出 ≥ 2 个子问题并各自检索、综合成连贯回答</text>
-<text x="684.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 来源分别对应各子问题</text>
-<text x="684.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 拆解中间结果不直接展示给用户，不引入新幻觉</text>
-<text x="684.0" y="278.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· ≥ 5 道多跳题进评测集，有拆解前后对比</text>
-<text x="1411.0" y="232.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
-<line x1="10" y1="292" x2="1448" y2="292" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="292" width="1438" height="114" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="313.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-03</text>
-<text x="108.0" y="313.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">检索自检与重试</text>
-<rect x="343" y="302" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="360.0" y="314.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="418.0" y="314.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="452.0" y="314.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
-<text x="592.0" y="314.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-R-05/01</text>
-<text x="684.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：拒答时 sources 只返回正文实际引用的来源，无引用则空</text>
-<text x="684.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：prompt 写明「资料不足就说不知道，不许编造」</text>
-<text x="684.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：检索回来先评估资料能否回答（用 BL-R-05 的信号）</text>
-<text x="684.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：不够时换问法重查（≤ 2 轮），仍不够就明确拒答</text>
-<text x="684.0" y="376.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：拒答时给出建议的官方渠道</text>
-<text x="684.0" y="392.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：补齐拒答场景的回归测试</text>
-<text x="1411.0" y="314.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="406" x2="1448" y2="406" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="427.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-04</text>
-<text x="108.0" y="427.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">拒答策略与提示词版本化</text>
-<rect x="343" y="416" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="360.0" y="428.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="418.0" y="428.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="452.0" y="428.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
-<text x="592.0" y="428.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">BL-A-03</text>
-<text x="684.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：prompt 写清「资料不足就说不知道」「不得编造」「官方优先于社区经验」</text>
-<text x="684.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：社区经验要求写成「有同学提到」并说明采样范围</text>
-<text x="684.0" y="458.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：prompt 加显式版本标识，改动留版本</text>
-<text x="684.0" y="474.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：同批题在两个版本下跑过，有对比记录</text>
-<text x="1411.0" y="428.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="488" x2="1448" y2="488" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="488" width="1438" height="66" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="509.0" font-size="11" font-weight="700" fill="#94070a" text-anchor="start">BL-A-05</text>
-<text x="108.0" y="509.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">上下文与多轮</text>
-<rect x="343" y="498" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="360.0" y="510.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="418.0" y="510.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="452.0" y="510.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
-<text x="592.0" y="510.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="684.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 历史按最近 4 轮截断，长会话不撑爆上下文</text>
-<text x="684.0" y="524.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 改写失败自动回退原问题，不因它搞挂整条问答</text>
-<text x="684.0" y="540.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 多轮改写已上线并有测试覆盖</text>
-<text x="1411.0" y="510.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
-<line x1="10" y1="554" x2="1448" y2="554" stroke="#eae7e2" stroke-width="1"/>
+<text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">领地：server/agent/、core/llm/ ｜ 依赖方向只准 agent → retrieval → core ｜ 本阶段主链路是 ReAct</text>
+<circle cx="1227.7" cy="34" r="5" fill="#2b6cb0"/>
+<text x="1237.7" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">待评审 4</text>
+<circle cx="1302.8" cy="34" r="5" fill="#b0761a"/>
+<text x="1312.8" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">进行中 2</text>
+<circle cx="1377.8999999999999" cy="34" r="5" fill="#d8d5d0"/>
+<text x="1387.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">未开始 1</text>
+<line x1="10" y1="64" x2="1452" y2="64" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
+<rect x="10" y="78" width="1442" height="34" fill="#f4f3f0"/>
+<text x="20.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
+<text x="340.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">优先级</text>
+<text x="394.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">规模</text>
+<text x="428.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">建议负责</text>
+<text x="568.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">依赖</text>
+<text x="748.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">完成标准 / 已完成要点</text>
+<text x="1415.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
+<line x1="10" y1="112" x2="1452" y2="112" stroke="#d8d5d0" stroke-width="1"/>
+<rect x="10" y="112" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="133.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">工具注册与工具选择</text>
+<rect x="319" y="122" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="134.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="134.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="134.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="134.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">query_table</text>
+<text x="748.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（hli 分支，待合入）：search 与 query_table 作为工具注册进 LangGraph</text>
+<text x="748.0" y="148.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（hli 分支）：精确条件→query_table，流程/政策→search，工具描述写清适用场景</text>
+<text x="748.0" y="164.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：query_table 换成 RAG 正式实现（当前临时读 JSONL）</text>
+<text x="748.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：工具调用加总超时上限，超时明确降级</text>
+<text x="1415.0" y="134.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
+<line x1="10" y1="194" x2="1452" y2="194" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="215.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">复合问题拆解</text>
+<rect x="319" y="204" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="216.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="216.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="428.0" y="216.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="216.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">工具选择</text>
+<text x="748.0" y="214.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 能拆出 ≥ 2 个子问题并各自检索、综合成连贯回答</text>
+<text x="748.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 来源分别对应各子问题</text>
+<text x="748.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 拆解中间结果不直接展示给用户，不引入新幻觉</text>
+<text x="748.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· ≥ 5 道多跳题进评测集，有拆解前后对比</text>
+<text x="1415.0" y="216.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="276" x2="1452" y2="276" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="276" width="1442" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="297.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">检索自检与重试</text>
+<rect x="319" y="286" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="298.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="298.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="298.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="298.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">质量信号 / 混合检索</text>
+<text x="748.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：拒答时 sources 只返回正文实际引用的来源，无引用则空</text>
+<text x="748.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：prompt 写明「资料不足就说不知道，不许编造」</text>
+<text x="748.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：检索回来先评估资料能否回答（用「检索质量信号」）</text>
+<text x="748.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：不够时换问法重查（≤ 2 轮），仍不够就明确拒答</text>
+<text x="748.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：拒答时给出建议的官方渠道，并补回归测试</text>
+<text x="1415.0" y="298.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="374" x2="1452" y2="374" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="395.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">拒答策略与提示词版本化</text>
+<rect x="319" y="384" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="396.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="396.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="396.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="396.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">检索自检</text>
+<text x="748.0" y="394.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：prompt 写清「资料不足就说不知道」「不得编造」「官方优先于社区资料」</text>
+<text x="748.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：Plib 资料要求写成「学生分享/仅供参考」，不冒充官方依据</text>
+<text x="748.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：prompt 加显式版本标识，改动留版本</text>
+<text x="748.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：同批题在两个版本下跑过，有对比记录</text>
+<text x="1415.0" y="396.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
+<line x1="10" y1="456" x2="1452" y2="456" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="456" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="477.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">上下文与多轮</text>
+<rect x="319" y="466" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="478.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="478.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="478.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="478.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="748.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：多轮改写已上线，改写失败回退原问题</text>
+<text x="748.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（hli 分支，待合入）：指代消解、上下文继承、话题切换</text>
+<text x="748.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：历史按最近若干轮截断，长会话不撑爆上下文</text>
+<text x="1415.0" y="478.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
+<line x1="10" y1="522" x2="1452" y2="522" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="543.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">ReAct 循环升级</text>
+<rect x="319" y="532" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="544.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="544.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">L</text>
+<text x="428.0" y="544.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="544.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">工具选择 / 多轮上下文</text>
+<text x="748.0" y="542.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（hli 分支，待合入）：LangGraph 条件边 think → act → observe → plan</text>
+<text x="748.0" y="558.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：终止条件含「资料够了」与最大步数/时间预算</text>
+<text x="748.0" y="574.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：固定流水线保留为回退路径，框架不换、代码不重写</text>
+<text x="748.0" y="590.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：开 PR、补 review、合并后替换 main 的四节点图</text>
+<text x="1415.0" y="544.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
+<line x1="10" y1="604" x2="1452" y2="604" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="604" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="625.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">过程事件产出</text>
+<rect x="319" y="614" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="626.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="626.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="626.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">Agent 与提示词</text>
+<text x="568.0" y="626.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">ReAct 循环</text>
+<text x="748.0" y="624.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（hli 分支，待合入）：thinking / tool_call / tool_result 增量事件</text>
+<text x="748.0" y="640.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：tool_call 与 tool_result 按 tool_call_id 配对，只发摘要不发明细</text>
+<text x="748.0" y="656.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：与契约④ §2 的事件形状对齐</text>
+<text x="748.0" y="672.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：与「SSE 过程事件透传」「过程事件渲染」联调</text>
+<text x="1415.0" y="626.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
+<line x1="10" y1="686" x2="1452" y2="686" stroke="#eae7e2" stroke-width="1"/>
 </svg>
