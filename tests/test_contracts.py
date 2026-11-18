@@ -263,10 +263,10 @@ def test_course_catalog_separate_schema_and_unknown_offering_facts_rejected():
         COURSE_VALIDATOR.validate(row)
 
 
-def test_real_course_catalog_contract_links_all_materials_and_is_not_timetable():
+def test_real_course_catalog_and_official_offerings_pass_contract():
     from pipeline.plib.validate import validate
     folder = ROOT / "data" / "clean" / "course"
     report = validate(folder)
     assert report["course_catalog"] == 551
     assert report["materials"] == 1929
-    assert report["course_offerings"] == 0
+    assert report["course_offerings"] > 0

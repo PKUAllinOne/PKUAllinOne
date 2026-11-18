@@ -427,10 +427,11 @@ def test_load_structured_only_course_domain_and_optional_offering(tmp_path):
     assert len(table.load_structured_data(tmp_path)[2]) == 1
 
 
-def test_real_frozen_structured_delivery_loads_offline_with_zero_offerings():
+def test_real_frozen_structured_delivery_loads_offline_with_official_offerings():
     root = Path(__file__).resolve().parents[1] / "data" / "clean"
     c, m, o = table.load_structured_data(root)
-    assert (len(c), len(m), len(o)) == (551, 1929, 0)
+    assert (len(c), len(m)) == (551, 1929)
+    assert o and all(row["source_type"] == "official" for row in o)
     assert all(row["access_required"] for row in m)
     assert table.Index(c, m, o).query("course", {"teacher": "未知"})["total"] == 0
 
