@@ -159,8 +159,8 @@ def _run_query_table(args, *, deadline=None, stop=None):
 
 
 _SNIPPET_FIELDS = (("name", "课程"), ("course_name", "课程"), ("department", "院系"), ("type", "类型"),
-                   ("semester", "学期"), ("teacher", "教师"), ("credits", "学分"),
-                   ("material_count", "资料数"))
+                   ("course_type", "类型"), ("semester", "学期"), ("teacher", "教师"),
+                   ("teachers", "教师"), ("credits", "学分"), ("material_count", "资料数"))
 
 
 def _row_snippet(row, fallback):
@@ -170,6 +170,11 @@ def _row_snippet(row, fallback):
         value = row.get(key)
         if value in (None, "", []) or label in seen:
             continue
+        if isinstance(value, list):
+            items = [str(item) for item in value if item not in (None, "")]
+            if not items:
+                continue
+            value = "、".join(items)
         seen.add(label)
         parts.append(f"{label}：{value}")
     return "；".join(parts)[:180] if parts else fallback[:180]

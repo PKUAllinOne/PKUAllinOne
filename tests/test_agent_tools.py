@@ -311,4 +311,9 @@ def test_row_snippet_is_readable_and_never_invents_fields() -> None:
     text = _row_snippet(row, "fallback")
     assert text == "课程：多复变函数论选讲；院系：数学科学学院；资料数：1"
     assert "教师" not in text
+    offering = {"name": "数学分析（I）", "department": "数学科学学院", "course_type": "专业必修",
+                "semester": "2026-2027学年第一学期", "teachers": ["王嵬", "王振富"], "credits": 5}
+    assert _row_snippet(offering, "fallback") == (
+        "课程：数学分析（I）；院系：数学科学学院；类型：专业必修；学期：2026-2027学年第一学期；教师：王嵬、王振富；学分：5"
+    )
     assert _row_snippet({}, "fallback-json") == "fallback-json"
