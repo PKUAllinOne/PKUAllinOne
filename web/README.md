@@ -45,10 +45,12 @@ Content-Type: application/json
 响应为 `text/event-stream`，事件顺序如下：
 
 1. `status`：可选的处理状态，前端可忽略未知阶段。
-2. `token`：回答文本片段，前端持续追加并渲染。
-3. `sources`：引用来源数组，成功回答时出现一次。
-4. `done`：结束事件，包含 `message_id`、`session_id`、`request_id`。
-5. `error`：任何阶段失败时以该事件结束。
+2. `thinking`：Agent 的显式执行说明，用于展示思考和决策过程。
+3. `tool_call` / `tool_result`：工具调用开始与结果摘要，按 `tool_call_id` 配对。
+4. `token`：回答文本片段，前端持续追加并渲染。
+5. `sources`：引用来源数组，成功回答时出现一次。
+6. `done`：结束事件，包含 `message_id`、`session_id`、`request_id`。
+7. `error`：任何阶段失败时以该事件结束。
 
 来源字段以前端类型为准：
 
@@ -73,6 +75,7 @@ interface Source {
 | `src/api/chat.ts` | `/api/chat` SSE 请求与事件解析 |
 | `src/components/Sidebar.tsx` | 新建会话、搜索、历史切换和删除 |
 | `src/components/Welcome.tsx` | 首页品牌区与推荐问题 |
+| `src/components/AgentTrace.tsx` | 思考、工具调用和工具结果的流式时间线 |
 | `src/components/MessageList.tsx` | 用户消息、流式回答、错误状态和来源卡片 |
 | `src/components/Composer.tsx` | 多行输入、发送、停止和键盘操作 |
 | `src/lib/markdown.tsx` | 轻量 Markdown 与引用角标渲染 |
