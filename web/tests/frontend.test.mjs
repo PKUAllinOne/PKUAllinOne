@@ -22,6 +22,7 @@ const { streamChat } = await loadModule('../src/api/chat.ts')
 const { isCurrentGeneration, isCurrentLoad, messageFromServer, retryQuestion, prependOlderMessages } = await loadModule('../src/lib/requestState.ts')
 const { listMessages, listSessions, createSession } = await loadModule('../src/api/sessions.ts')
 const { getMe, login, register } = await loadModule('../src/api/auth.ts')
+const { SUGGESTIONS } = await loadModule('../src/suggestions.ts')
 const encoder = new TextEncoder()
 
 // 所有 fetch 都必须由用例打桩，漏打桩直接失败，不访问网络。
@@ -365,4 +366,14 @@ test('JSON 请求 abort 实际透传并拒绝，不返回伪造成功结果', as
   const pending = listMessages('offline-token', 's', { signal: controller.signal })
   controller.abort()
   await assert.rejects(pending, { name: 'AbortError' })
+})
+
+test('首页示例覆盖教务与课程两域且无内部点名表述', () => {
+  assert.equal(SUGGESTIONS.length, 6)
+  const questions = SUGGESTIONS.map((item) => item.question)
+  assert.equal(new Set(questions).size, questions.length)
+  for (const item of SUGGESTIONS) {
+    assert.ok(item.category.trim() && item.question.trim() && item.description.trim())
+    assert.doesNotMatch(item.question, /Plib|样本|收录|修订|选课办法|学生手册|课程号|00\d{6}/)
+  }
 })
