@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Message, Source } from '../types'
 import { renderMarkdown } from '../lib/markdown'
 import { IconBook, IconCap, IconCopy, IconExternal, IconRetry, IconShield } from './icons'
+import AgentTrace from './AgentTrace'
 
 function Typing() {
   return (
@@ -146,7 +147,8 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
             </div>
           ) : (
             <div className="border-l border-[#e8dfdc] pl-4 text-[14.5px] leading-7 text-ink max-md:pl-3.5">
-              {m.text ? renderMarkdown(m.text, sourcePrefix) : <Typing />}
+              {(m.activities.length > 0 || !m.done) && <AgentTrace activities={m.activities} done={m.done} />}
+              {m.text ? renderMarkdown(m.text, sourcePrefix) : m.activities.length === 0 ? <Typing /> : null}
               <SourcesBlock sources={m.sources} idPrefix={sourcePrefix} />
               {m.stopped && (
                 <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f4f2f0] px-3 py-2 text-[11px] text-ink-3">

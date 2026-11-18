@@ -94,6 +94,18 @@ button:not(:disabled) {
   animation: message-enter 0.24s ease-out both;
 }
 
+.agent-trace summary::-webkit-details-marker {
+  display: none;
+}
+
+.agent-timeline {
+  animation: message-enter 0.2s ease-out both;
+}
+
+.typing-pulse {
+  animation: blink 1.2s infinite ease-in-out;
+}
+
 /* 等待回复的三点动画 */
 @keyframes blink {
   0%,

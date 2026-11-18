@@ -4,8 +4,9 @@ import Welcome from './components/Welcome'
 import MessageList from './components/MessageList'
 import Composer from './components/Composer'
 import { IconMenu, IconShield } from './components/icons'
+import { toolActivityTitle } from './components/AgentTrace'
 import { streamChat } from './api/chat'
-import type { Conversation, Message } from './types'
+import type { AgentActivity, AgentStatusEvent, Conversation, Message } from './types'
 
 const STORE_KEY = 'pku-baishitong-history-v1'
 
@@ -19,6 +20,18 @@ function loadConversations(): Conversation[] {
 
 function newId(prefix: string): string {
   return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+}
+
+const STEP_TITLES: Record<AgentStatusEvent['step'], string> = {
+  thinking: '正在理解问题',
+  retrieving: '正在搜索知识库',
+  reranking: '正在整理检索结果',
+  querying: '正在查询结构化资料',
+  generating: '正在组织回答',
+}
+
+function finishRunning(activities: AgentActivity[]): AgentActivity[] {
+  return activities.map((item) => (item.state === 'running' ? { ...item, state: 'done' } : item))
 }
 
 export default function App() {
@@ -35,14 +48,18 @@ export default function App() {
 
   const current = conversations.find((c) => c.id === currentId) ?? null
 
-  const patchMessage = (convId: string, msgId: string, patch: Partial<Message>) => {
+  const mutateMessage = (convId: string, msgId: string, update: (message: Message) => Message) => {
     setConversations((prev) =>
       prev.map((c) =>
         c.id !== convId
           ? c
-          : { ...c, messages: c.messages.map((m) => (m.id === msgId ? { ...m, ...patch } : m)) },
+          : { ...c, messages: c.messages.map((m) => (m.id === msgId ? update(m) : m)) },
       ),
     )
+  }
+
+  const patchMessage = (convId: string, msgId: string, patch: Partial<Message>) => {
+    mutateMessage(convId, msgId, (message) => ({ ...message, ...patch }))
   }
 
   const ask = async (question: string) => {
@@ -66,8 +83,24 @@ export default function App() {
       setSidebarOpen(false)
     }
 
-    const userMsg: Message = { id: newId('m'), role: 'user', text: q, sources: [], done: true, error: false }
-    const botMsg: Message = { id: newId('m'), role: 'bot', text: '', sources: [], done: false, error: false }
+    const userMsg: Message = {
+      id: newId('m'),
+      role: 'user',
+      text: q,
+      sources: [],
+      activities: [],
+      done: true,
+      error: false,
+    }
+    const botMsg: Message = {
+      id: newId('m'),
+      role: 'bot',
+      text: '',
+      sources: [],
+      activities: [],
+      done: false,
+      error: false,
+    }
     setConversations((prev) =>
       prev.map((c) => (c.id === convId ? { ...c, messages: [...c.messages, userMsg, botMsg] } : c)),
     )
@@ -76,15 +109,94 @@ export default function App() {
     let streamFailed = false
     try {
       await streamChat(q, {
+        onStatus: (event) =>
+          mutateMessage(convId!, botMsg.id, (message) => ({
+            ...message,
+            activities: [
+              ...finishRunning(message.activities),
+              {
+                id: newId('status-'),
+                kind: 'status',
+                title: event.message || STEP_TITLES[event.step],
+                state: 'running',
+              },
+            ],
+          })),
+        onThinking: ({ text }) =>
+          mutateMessage(convId!, botMsg.id, (message) => {
+            const activities = [...message.activities]
+            const last = activities[activities.length - 1]
+            if (last?.kind === 'thinking' && last.state === 'running') {
+              activities[activities.length - 1] = {
+                ...last,
+                detail: `${last.detail ?? ''}${text}`,
+              }
+            } else {
+              activities.push({
+                id: newId('thinking-'),
+                kind: 'thinking',
+                title: '梳理下一步',
+                detail: text,
+                state: 'running',
+              })
+            }
+            return { ...message, activities: finishRunning(activities.slice(0, -1)).concat(activities.slice(-1)) }
+          }),
+        onToolCall: (event) =>
+          mutateMessage(convId!, botMsg.id, (message) => ({
+            ...message,
+            activities: [
+              ...finishRunning(message.activities),
+              {
+                id: `tool-${event.tool_call_id}`,
+                kind: 'tool',
+                title: toolActivityTitle(event, true),
+                detail: typeof event.args?.query === 'string' ? `“${event.args.query}”` : undefined,
+                state: 'running',
+                toolName: event.name,
+              },
+            ],
+          })),
+        onToolResult: (event) =>
+          mutateMessage(convId!, botMsg.id, (message) => ({
+            ...message,
+            activities: message.activities.map((item) =>
+              item.id === `tool-${event.tool_call_id}`
+                ? {
+                    ...item,
+                    title: toolActivityTitle(
+                      { tool_call_id: event.tool_call_id, name: item.toolName ?? 'tool' },
+                      false,
+                    ),
+                    detail: event.summary,
+                    count: event.count,
+                    state: event.ok ? 'done' : 'error',
+                  }
+                : item,
+            ),
+          })),
         onToken: (t) => {
           got += t
           patchMessage(convId!, botMsg.id, { text: got })
         },
         onSources: (items) => patchMessage(convId!, botMsg.id, { sources: items }),
-        onDone: () => patchMessage(convId!, botMsg.id, { done: true }),
+        onDone: () =>
+          mutateMessage(convId!, botMsg.id, (message) => ({
+            ...message,
+            activities: finishRunning(message.activities),
+            done: true,
+          })),
         onError: (msg) => {
           streamFailed = true
-          patchMessage(convId!, botMsg.id, { error: true, text: msg, done: true })
+          mutateMessage(convId!, botMsg.id, (message) => ({
+            ...message,
+            activities: message.activities.map((item) =>
+              item.state === 'running' ? { ...item, state: 'error' } : item,
+            ),
+            error: true,
+            text: msg,
+            done: true,
+          }))
         },
       }, controller.signal)
       if (!streamFailed && !got) {
