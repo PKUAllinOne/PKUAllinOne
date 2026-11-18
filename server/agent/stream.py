@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Iterator
-from time import monotonic
+from threading import Event
 from typing import Any
 
 from core.embeddings import EmbeddingError
 from core.llm import LLMError
-from server.agent.errors import RECOVERABLE_RETRIEVAL_CODES, AgentError
-from server.agent.graph import graph, loop_timeout
+from server.agent.errors import RECOVERABLE_RETRIEVAL_CODES, AgentError, check_request
+from server.agent.graph import graph, initial_state
 from server.agent.prompts import PROMPT_VERSION
 from server.retrieval.types import RetrievalError
 
@@ -49,6 +49,9 @@ def stream_reply(
     history: list | None = None,
     request_id: str = "",
     user_context: dict | None = None,
+    *,
+    deadline: float | None = None,
+    stop=None,
 ) -> Iterator[dict[str, Any]]:
     """逐事件 yield：status* → (thinking|tool_call|tool_result|token)* → sources。"""
     _ = user_context  # 本期匿名调用；个人课表等用户体系上线后按权限过滤
@@ -57,10 +60,19 @@ def stream_reply(
 
     sources: list[dict[str, Any]] = []
     last_status: dict[str, Any] | None = None
-    inputs = {"question": message, "history": history or [], "request_id": request_id,
-              "deadline": monotonic() + loop_timeout()}
+    closed = Event()
+
+    def stopped():
+        return closed.is_set() or bool(stop is not None and (
+            stop() if callable(stop) else stop.is_set()))
+
+    inputs = initial_state(message, history, request_id, deadline=deadline, stop=stopped)
+    updates = None
     try:
-        for mode, payload in graph.stream(inputs, stream_mode=["custom", "updates"]):
+        check_request(inputs["request_deadline"], stopped)
+        updates = graph.stream(inputs, stream_mode=["custom", "updates"])
+        for mode, payload in updates:
+            check_request(inputs["request_deadline"], stopped)
             if mode != "custom":
                 for delta in payload.values() if isinstance(payload, dict) else []:
                     if isinstance(delta, dict) and delta.get("sources") is not None:
@@ -80,11 +92,19 @@ def stream_reply(
             if event["type"] == "status":
                 last_status = event
             yield event
-    except Exception as exc:  # 任何上游异常都要变成契约内的 error 事件
+        check_request(inputs["request_deadline"], stopped)
+    except Exception as exc:  # noqa: BLE001 -- 流边界将任何上游异常收敛为 error 事件
         error = classify(exc)
-        logger.exception("stream_reply failed request_id=%s code=%s", request_id or "-", error.code)
+        logger.warning("stream_reply failed: %s", type(exc).__name__)
+        closed.set()
         yield error.to_event()
         return
+    finally:
+        closed.set()
+        if updates is not None:
+            close = getattr(updates, "close", None)
+            if close is not None:
+                close()
 
     logger.info("stream_reply done request_id=%s sources=%d", request_id or "-", len(sources))
     yield {"type": "sources", "items": sources}
@@ -92,6 +112,10 @@ def stream_reply(
 
 def classify(exc: Exception) -> AgentError:
     """区分资料不足（正常拒答，不走这里）、检索故障和模型故障。"""
+    if isinstance(exc, AgentError):
+        return exc
+    if isinstance(exc, LLMError) and exc.code in ("timeout", "cancelled"):
+        return AgentError("internal_error", exc.message, bool(exc.retryable))
     if isinstance(exc, RetrievalError):
         if exc.code in RECOVERABLE_RETRIEVAL_CODES:
             return AgentError("retrieval_unavailable", "资料查询暂时不可用，请稍后重试",

@@ -1,12 +1,32 @@
 // 契约④（contracts/openapi.yaml）的前端镜像类型。
 // 前端只认识契约④，不依赖 server/ 里的任何内部结构。
 
+export const SourceType = {
+  Official: 'official',
+  Community: 'community',
+  Personal: 'personal',
+  Unknown: 'unknown',
+} as const
+
+export type SourceType = (typeof SourceType)[keyof typeof SourceType]
+
+export function sourceTypeOf(source: Source): SourceType {
+  const value = source.source_type
+  switch (typeof value === 'string' ? value.trim().toLowerCase() : '') {
+    case 'official': return SourceType.Official
+    case 'community':
+    case 'treehole': return SourceType.Community
+    case 'personal': return SourceType.Personal
+    default: return SourceType.Unknown
+  }
+}
+
 export interface Source {
   citation_id?: string
   title: string
   url: string
   snippet: string
-  source_type?: string
+  source_type?: SourceType
   access_required?: boolean
 }
 
@@ -33,7 +53,7 @@ export interface ServerMessage {
   role: 'user' | 'assistant'
   content: string
   sources: Source[]
-  status: 'completed' | 'failed' | 'cancelled'
+  status: 'completed' | 'failed' | 'cancelled' | 'running'
   created_at: string
 }
 
@@ -41,6 +61,7 @@ export type Role = 'user' | 'bot'
 
 export interface Message {
   id: string
+  serverId?: string
   role: Role
   text: string
   sources: Source[]
@@ -55,6 +76,8 @@ export interface Conversation {
   title: string
   messages: Message[]
   loaded?: boolean
+  hasOlder?: boolean
+  oldestMessageId?: string
   updatedAt?: string
 }
 

@@ -43,6 +43,20 @@ uv run python -m pipeline.jiaowu.corpus --checkpoint ../教务资料库/batches/
 下载中心提示登录可见更多：本版仅涵盖匿名页面能发现的链接，不尝试获取登录后内容。
 初步检查 robots.txt 返回 403，未获得规则；本版保持低频公开访问，不绕过拒绝访问。
 
+## 课程目录（courseSearch）
+
+`courseSearch.php` 的课程查询接口返回结构化 JSON，单独采集，不与通知正文混在一起：
+
+```bash
+uv run python -m crawler.jiaowu.courses                       # 默认当前学期，原始页存 data/raw/jiaowu-course/
+uv run python -m crawler.jiaowu.courses --term 26-27-1        # 指定学期
+uv run python -m crawler.jiaowu.courses --no-fetch            # 断网时用已有原始页重建开课表
+```
+
+单页 10 条，按 `startrow` 翻页，`checkpoint.json` 支持中断续跑，请求间隔默认 2 秒。
+教学班行按课程号合并成契约 `course` 的开课记录（`course_id + semester` 唯一），
+教学班、教室、备注保留在 `extra.sections`；输出 `data/clean/course/course_offerings.jsonl`。
+
 ## 可提交的数据包
 
 本机完整原件与 Git 审查包分开管理。导出命令将入包原件复制到仓库，并用仓库相对路径重建清洗数据：

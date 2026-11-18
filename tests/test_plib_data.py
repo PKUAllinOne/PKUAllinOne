@@ -126,3 +126,73 @@ def test_schema_invalid_title_no_partial_output(tmp_path):
     with pytest.raises(ValidationError):
         build([item], tmp_path)
     assert list(tmp_path.glob("*.jsonl")) == []
+
+
+def test_new_catalog_contract_is_not_an_offering(tmp_path):
+    item = record()
+    item["uploader"] = "来源展示名"
+    build([item], tmp_path)
+    catalog = rows(tmp_path, "course_catalog")[0]
+    assert catalog["catalog_id"] == "plib:00132321"
+    assert catalog["material_ids"] == ["plib:1"]
+    assert catalog["source_url"] == item["source_course_url"]
+    assert catalog["course_id"] == item["course_id"]
+    assert not {"semester", "teachers", "credits", "schedule"} & catalog.keys()
+    assert catalog["extra"] == {"provider": "plib", "metadata_only": True, "knowledge_access": "public"}
+    material = rows(tmp_path, "materials")[0]
+    assert material["uploader"] == "来源展示名"
+    assert material["access_required"] is True
+    assert material["extra"]["metadata_only"] is True
+    assert material["extra"]["knowledge_access"] == "public"
+    assert not (tmp_path / "course_offerings.jsonl").exists()
+
+
+def test_url_digest_catalog_ids_stable_without_course_numbers(tmp_path):
+    from pipeline.plib.build import build_course_catalog
+    one, two = record("1", None), record("2", None)
+    one["source_course_url"] = "https://example.org/course/internal-a"
+    two["source_course_url"] = "https://example.org/course/internal-b"
+    forward = build_course_catalog([one, two])
+    assert forward == build_course_catalog([two, one])
+    assert len({row["catalog_id"] for row in forward}) == 2
+    assert all(row["catalog_id"].startswith("plib:url-") for row in forward)
+    assert all(row["course_id"] is None for row in forward)
+
+
+def test_catalog_only_generation_does_not_rewrite_frozen_outputs(tmp_path):
+    from pipeline.plib.build import generate_course_catalog
+    build([record()], tmp_path)
+    before = {p.name: p.read_bytes() for p in tmp_path.glob("*.jsonl") if p.name != "course_catalog.jsonl"}
+    report = generate_course_catalog([record(), record("2")], tmp_path)
+    assert report == {"course_catalog": 1, "course_offerings": 0}
+    assert before == {p.name: p.read_bytes() for p in tmp_path.glob("*.jsonl") if p.name != "course_catalog.jsonl"}
+    assert rows(tmp_path, "course_catalog")[0]["material_ids"] == ["plib:1", "plib:2"]
+
+
+def test_missing_catalog_facts_are_not_extracted_from_description(tmp_path):
+    item = record(description="教师甲，学分3，周一上课")
+    item["department"] = None
+    build([item], tmp_path)
+    course = rows(tmp_path, "course_catalog")[0]
+    assert course["department"] is None
+    assert not {"semester", "teachers", "credits", "schedule"} & course.keys()
+
+
+def test_build_preserves_restricted_marker_without_granting_source_access(tmp_path):
+    item = record()
+    item.update(knowledge_access="restricted", deleted=True)
+    build([item], tmp_path)
+    material = rows(tmp_path, "materials")[0]
+    assert material["extra"]["knowledge_access"] == "restricted"
+    assert material["extra"]["deleted"] is True
+    assert material["access_required"] is True
+    document = rows(tmp_path, "documents")[0]
+    assert document["extra"]["knowledge_access"] == "restricted"
+    assert document["extra"]["deleted"] is True
+
+
+def test_build_rejects_nested_body_disguised_as_description_before_writing(tmp_path):
+    item = record(description={"body": "不能保存文件正文"})
+    with pytest.raises(ValueError, match="嵌套正文"):
+        build([item], tmp_path)
+    assert list(tmp_path.glob("*.jsonl")) == []

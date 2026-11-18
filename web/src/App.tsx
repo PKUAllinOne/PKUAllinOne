@@ -8,15 +8,15 @@ import { toolActivityTitle } from './components/AgentTrace'
 import { IconCap, IconMenu, IconShield } from './components/icons'
 import { getMe } from './api/auth'
 import { ApiError } from './api/http'
-import { createSession, listMessages, listSessions } from './api/sessions'
+import { createSession, listMessages, listSessions, MESSAGE_PAGE_SIZE } from './api/sessions'
 import { streamChat } from './api/chat'
+import { isCurrentGeneration, isCurrentLoad, messageFromServer, prependOlderMessages, retryQuestion, type LoadGeneration } from './lib/requestState'
 import type {
   AgentActivity,
   AgentStatusEvent,
   AuthResponse,
   Conversation,
   Message,
-  ServerMessage,
   SessionSummary,
 } from './types'
 
@@ -41,19 +41,6 @@ function storeAuth(auth: AuthResponse | null): void {
 
 function currentAuthMode(): AuthMode {
   return window.location.hash.includes('register') ? 'register' : 'login'
-}
-
-function messageFromServer(message: ServerMessage): Message {
-  return {
-    id: message.id,
-    role: message.role === 'assistant' ? 'bot' : 'user',
-    text: message.content,
-    sources: message.sources ?? [],
-    activities: [],
-    done: true,
-    error: message.status === 'failed',
-    stopped: message.status === 'cancelled',
-  }
 }
 
 function conversationFromServer(session: SessionSummary): Conversation {
@@ -89,80 +76,140 @@ export default function App() {
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [conversationLoading, setConversationLoading] = useState(false)
+  const [loading, setLoading] = useState<(LoadGeneration & { older: boolean }) | null>(null)
+  const [sessionsLoading, setSessionsLoading] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const requestRef = useRef<AbortController | null>(null)
+  const accountGeneration = useRef(0)
+  const loadGeneration = useRef(0)
+  const sessionsGeneration = useRef(0)
+  const currentIdRef = useRef<string | null>(null)
+  const controllers = useRef(new Set<AbortController>())
+  const loadController = useRef<AbortController | null>(null)
 
   const current = conversations.find((conversation) => conversation.id === currentId) ?? null
+  const conversationLoading = loading?.sessionId === currentId && !loading?.older
+  const olderLoading = loading?.sessionId === currentId && loading?.older === true
+  const serverRunning = !busy && current?.loaded && current.messages.some((message) => !message.done)
+  const sendDisabled = sessionsLoading || !!loading || !!serverRunning || (!!currentId && !current?.loaded)
 
-  const mutateMessage = (convId: string, msgId: string, update: (message: Message) => Message) => {
-    setConversations((prev) =>
-      prev.map((conversation) =>
-        conversation.id !== convId
-          ? conversation
-          : {
-              ...conversation,
-              messages: conversation.messages.map((message) =>
-                message.id === msgId ? update(message) : message,
-              ),
-            },
-      ),
-    )
+  const beginRequest = () => {
+    const controller = new AbortController()
+    controllers.current.add(controller)
+    return controller
   }
 
-  const patchMessage = (convId: string, msgId: string, patch: Partial<Message>) => {
-    mutateMessage(convId, msgId, (message) => ({ ...message, ...patch }))
+  const cancelLoad = () => {
+    loadGeneration.current++
+    loadController.current?.abort()
+    loadController.current = null
+  }
+
+  const invalidateAccount = () => {
+    accountGeneration.current++
+    sessionsGeneration.current++
+    cancelLoad()
+    for (const controller of controllers.current) controller.abort()
+    controllers.current.clear()
+    requestRef.current = null
+  }
+
+  const selectConversation = (id: string | null) => {
+    cancelLoad()
+    currentIdRef.current = id
+    setLoading(null)
+    setCurrentId(id)
   }
 
   const signOut = (message = '') => {
-    requestRef.current?.abort()
+    invalidateAccount()
     storeAuth(null)
     setAuth(null)
+    setBooting(false)
     setConversations([])
-    setCurrentId(null)
+    selectConversation(null)
     setBusy(false)
-    setConversationLoading(false)
+    setSessionsLoading(false)
     setNotice(message)
     window.history.replaceState(null, '', '#/login')
   }
 
-  const refreshSessions = async (token: string, preferredId?: string) => {
-    const summaries = await listSessions(token)
-    setConversations((prev) =>
-      summaries.map((summary) => {
+  const refreshSessions = async (token: string) => {
+    const account = accountGeneration.current
+    const generation = ++sessionsGeneration.current
+    const controller = beginRequest()
+    const active = () => isCurrentGeneration(account, accountGeneration.current)
+      && generation === sessionsGeneration.current && !controller.signal.aborted
+    setSessionsLoading(true)
+    try {
+      const summaries = await listSessions(token, controller.signal)
+      if (!active()) return
+      setConversations((prev) => !active() ? prev : summaries.map((summary) => {
         const existing = prev.find((conversation) => conversation.id === summary.id)
         return existing
           ? { ...existing, title: summary.title || existing.title, updatedAt: summary.updated_at }
           : conversationFromServer(summary)
-      }),
-    )
-    setCurrentId((previous) => {
-      if (preferredId && summaries.some((item) => item.id === preferredId)) return preferredId
-      if (previous && summaries.some((item) => item.id === previous)) return previous
-      return summaries[0]?.id ?? null
-    })
+      }))
+      const previous = currentIdRef.current
+      const nextId = previous && summaries.some((item) => item.id === previous)
+        ? previous : summaries[0]?.id ?? null
+      if (previous !== nextId) selectConversation(nextId)
+    } finally {
+      controllers.current.delete(controller)
+      if (active()) setSessionsLoading(false)
+    }
   }
 
-  const loadConversation = async (sessionId: string) => {
-    if (!auth) return
+  const loadConversation = async (sessionId: string, options: { force?: boolean; before?: string } = {}) => {
+    if (!auth || currentIdRef.current !== sessionId) return
     const target = conversations.find((conversation) => conversation.id === sessionId)
-    if (!target || target.loaded) return
-    setConversationLoading(true)
+    if (!options.force && !options.before && (!target || target.loaded)) return
+    cancelLoad()
+    const snapshot: LoadGeneration = {
+      account: accountGeneration.current,
+      load: loadGeneration.current,
+      sessionId,
+    }
+    const controller = beginRequest()
+    loadController.current = controller
+    const active = () => !controller.signal.aborted && isCurrentLoad(snapshot, {
+      account: accountGeneration.current,
+      load: loadGeneration.current,
+      sessionId: currentIdRef.current,
+    })
+    setLoading({ ...snapshot, older: !!options.before })
+    if (options.force) {
+      setConversations((prev) => !active() ? prev : prev.map((conversation) =>
+        conversation.id === sessionId ? { ...conversation, loaded: false } : conversation,
+      ))
+    }
     try {
-      const messages = await listMessages(auth.access_token, sessionId)
-      setConversations((prev) =>
-        prev.map((conversation) =>
-          conversation.id === sessionId
-            ? { ...conversation, messages: messages.map(messageFromServer), loaded: true }
-            : conversation,
-        ),
-      )
+      const messages = await listMessages(auth.access_token, sessionId, { before: options.before, signal: controller.signal })
+      if (!active()) return
+      setConversations((prev) => !active() ? prev : prev.map((conversation) => {
+        if (conversation.id !== sessionId) return conversation
+        const page = messages.map((server) => messageFromServer(server,
+          conversation.messages.find((local) => local.id === server.id || local.serverId === server.id),
+        ))
+        return {
+          ...conversation,
+          messages: options.before ? prependOlderMessages(page, conversation.messages) : page,
+          loaded: true,
+          hasOlder: messages.length === MESSAGE_PAGE_SIZE,
+          oldestMessageId: messages[0]?.id ?? (options.before ? conversation.oldestMessageId : undefined),
+        }
+      }))
     } catch (error) {
+      if (!active()) return
       if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
-      else setNotice(error instanceof ApiError ? error.message : '会话加载失败，请稍后重试')
+      else setNotice(error instanceof ApiError ? error.message : '会话加载失败，请点击重新加载')
     } finally {
-      setConversationLoading(false)
+      controllers.current.delete(controller)
+      if (active()) {
+        loadController.current = null
+        setLoading((value) => value && isCurrentLoad(value, snapshot) ? null : value)
+      }
     }
   }
 
@@ -170,26 +217,27 @@ export default function App() {
     const stored = loadStoredAuth()
     if (!stored) {
       setBooting(false)
-      return
+      return invalidateAccount
     }
-    let active = true
+    const account = accountGeneration.current
+    const controller = beginRequest()
+    const active = () => isCurrentGeneration(account, accountGeneration.current) && !controller.signal.aborted
     void (async () => {
       try {
-        const user = await getMe(stored.access_token)
-        if (!active) return
+        const user = await getMe(stored.access_token, controller.signal)
+        if (!active()) return
         const nextAuth = { ...stored, user }
         storeAuth(nextAuth)
         setAuth(nextAuth)
         await refreshSessions(nextAuth.access_token)
       } catch {
-        if (active) signOut()
+        if (active()) signOut()
       } finally {
-        if (active) setBooting(false)
+        controllers.current.delete(controller)
+        if (active()) setBooting(false)
       }
     })()
-    return () => {
-      active = false
-    }
+    return invalidateAccount
   }, [])
 
   useEffect(() => {
@@ -200,6 +248,7 @@ export default function App() {
 
   useEffect(() => {
     if (auth && currentId) void loadConversation(currentId)
+    return cancelLoad
   }, [auth, currentId])
 
   useEffect(() => {
@@ -214,42 +263,74 @@ export default function App() {
   }
 
   const handleAuthenticated = (result: AuthResponse) => {
+    invalidateAccount()
+    const account = accountGeneration.current
     storeAuth(result)
     setAuth(result)
+    setConversations([])
+    selectConversation(null)
+    setBusy(false)
     setBooting(false)
     setNotice('')
     window.history.replaceState(null, '', '#/chat')
     void refreshSessions(result.access_token).catch((error) => {
-      setNotice(error instanceof ApiError ? error.message : '会话列表加载失败')
+      if (!isCurrentGeneration(account, accountGeneration.current)) return
+      if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
+      else setNotice(error instanceof ApiError ? error.message : '会话列表加载失败')
     })
   }
 
   const ask = async (question: string) => {
     if (!auth) return
     const q = question.trim()
-    if (busy || !q) return
-    const controller = new AbortController()
+    if (busy || requestRef.current || loadController.current || sendDisabled || !q || currentIdRef.current !== currentId) return
+    const account = accountGeneration.current
+    const controller = beginRequest()
+    const clientRequestId = crypto.randomUUID?.() ?? newId('request-')
     requestRef.current = controller
+    const active = () => isCurrentGeneration(account, accountGeneration.current) && requestRef.current === controller
+    const mutateMessage = (convId: string, msgId: string, update: (message: Message) => Message) => {
+      if (!active()) return
+      setConversations((prev) => !active() ? prev : prev.map((conversation) =>
+        conversation.id !== convId ? conversation : {
+          ...conversation,
+          messages: conversation.messages.map((message) => message.id === msgId ? update(message) : message),
+        },
+      ))
+    }
+    const patchMessage = (convId: string, msgId: string, patch: Partial<Message>) => {
+      mutateMessage(convId, msgId, (message) => ({ ...message, ...patch }))
+    }
     setBusy(true)
     setNotice('')
 
     let convId = currentId
     try {
-      if (!convId || !conversations.some((conversation) => conversation.id === convId)) {
-        const created = await createSession(auth.access_token, q.length > 36 ? q.slice(0, 36) + '…' : q)
-        convId = created.id
-        const conversation: Conversation = {
-          ...conversationFromServer(created),
-          loaded: true,
+      if (!convId) {
+        const created = await createSession(auth.access_token, q.length > 36 ? q.slice(0, 36) + '…' : q, controller.signal)
+        if (active() && !controller.signal.aborted) {
+          convId = created.id
+          const conversation: Conversation = { ...conversationFromServer(created), loaded: true }
+          setConversations((prev) => !active() ? prev : [conversation, ...prev])
+          selectConversation(convId)
+          setSidebarOpen(false)
         }
-        setConversations((prev) => [conversation, ...prev])
-        setCurrentId(convId)
-        setSidebarOpen(false)
       }
+      controller.signal.throwIfAborted()
     } catch (error) {
-      if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
-      else setNotice(error instanceof ApiError ? error.message : '无法创建会话，请稍后重试')
-      setBusy(false)
+      if (active()) {
+        if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
+        else if (!controller.signal.aborted) setNotice(error instanceof ApiError ? error.message : '无法创建会话，请稍后重试')
+      }
+      controllers.current.delete(controller)
+      if (active()) {
+        requestRef.current = null
+        setBusy(false)
+      }
+      return
+    }
+    if (!active() || !convId) {
+      controllers.current.delete(controller)
       return
     }
 
@@ -271,7 +352,7 @@ export default function App() {
       done: false,
       error: false,
     }
-    setConversations((prev) =>
+    setConversations((prev) => !active() ? prev :
       prev.map((conversation) =>
         conversation.id === convId
           ? { ...conversation, messages: [...conversation.messages, userMsg, botMsg] }
@@ -358,9 +439,10 @@ export default function App() {
             patchMessage(convId!, botMsg.id, { text: got })
           },
           onSources: (items) => patchMessage(convId!, botMsg.id, { sources: items }),
-          onDone: () =>
+          onDone: (event) =>
             mutateMessage(convId!, botMsg.id, (message) => ({
               ...message,
+              serverId: event.messageId,
               activities: finishRunning(message.activities),
               done: true,
             })),
@@ -378,10 +460,12 @@ export default function App() {
           },
         },
         controller.signal,
+        clientRequestId,
       )
       if (!streamFailed && !got) patchMessage(convId!, botMsg.id, { text: '（空回复）', done: true })
       else if (!streamFailed) patchMessage(convId!, botMsg.id, { done: true })
     } catch (error) {
+      if (!active()) return
       if (controller.signal.aborted) {
         patchMessage(convId!, botMsg.id, {
           error: false,
@@ -404,31 +488,40 @@ export default function App() {
         })
       }
     } finally {
-      if (requestRef.current === controller) requestRef.current = null
-      setBusy(false)
-      if (auth) void refreshSessions(auth.access_token, convId ?? undefined).catch(() => undefined)
+      controllers.current.delete(controller)
+      if (active()) {
+        // POST 没有删除旧轮语义；重新提问后以服务端历史为准。
+        await loadConversation(convId, { force: true })
+        if (active()) {
+          try {
+            await refreshSessions(auth.access_token)
+          } catch (error) {
+            if (active()) {
+              if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
+              else setNotice('会话列表同步失败，请稍后重新加载')
+            }
+          }
+        }
+        if (active()) {
+          if (controller.signal.aborted) setNotice('已停止接收回答；服务器可能仍在处理，请重新加载历史确认。')
+          requestRef.current = null
+          setBusy(false)
+        }
+      }
     }
   }
 
   const handleStop = () => requestRef.current?.abort()
 
-  const handleRetry = (question: string) => {
-    if (busy || !currentId) return
-    setConversations((prev) =>
-      prev.map((conversation) => {
-        if (conversation.id !== currentId) return conversation
-        const messages = [...conversation.messages]
-        while (messages.length && messages[messages.length - 1].role !== 'user') messages.pop()
-        if (messages.length) messages.pop()
-        return { ...conversation, messages }
-      }),
-    )
-    void ask(question)
+  const handleRetry = (messageId: string) => {
+    if (busy || requestRef.current || sendDisabled || !current?.loaded) return
+    const question = retryQuestion(current.messages, messageId)
+    if (question) void ask(question)
   }
 
   const handleNew = () => {
-    if (busy) return
-    setCurrentId(null)
+    if (busy || requestRef.current) return
+    selectConversation(null)
     setSidebarOpen(false)
   }
 
@@ -469,8 +562,8 @@ export default function App() {
           busy={busy}
           account={auth.user.account}
           onSelect={(id) => {
-            if (!busy) {
-              setCurrentId(id)
+            if (!busy && !requestRef.current) {
+              if (id !== currentIdRef.current) selectConversation(id)
               setSidebarOpen(false)
             }
           }}
@@ -519,20 +612,42 @@ export default function App() {
 
         <div className="nice-scroll flex-1 overflow-y-auto">
           <div className="mx-auto max-w-[860px] px-6 max-md:px-4">
+            {current?.loaded && (
+              <div className="flex justify-center gap-3 pt-4 text-[12px] text-maroon">
+                {current.hasOlder && (
+                  <button disabled={busy || !!loading} onClick={() => void loadConversation(current.id, { before: current.oldestMessageId })}>
+                    {olderLoading ? '正在加载更早消息…' : '加载更早消息'}
+                  </button>
+                )}
+                <button disabled={busy || !!loading} onClick={() => void loadConversation(current.id, { force: true })}>
+                  重新加载服务器历史
+                </button>
+              </div>
+            )}
+            {serverRunning && (
+              <p className="pt-3 text-center text-[12px] text-ink-3">服务器仍在处理上一轮，请重新加载历史确认状态后再发送。</p>
+            )}
             {conversationLoading ? (
               <div className="flex min-h-[420px] items-center justify-center gap-2 text-[12px] text-ink-3">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d8d1cd] border-t-maroon" />
                 正在恢复会话…
               </div>
+            ) : currentId && !current?.loaded ? (
+              <div className="py-16 text-center text-[12px] text-ink-3">
+                <p>当前会话尚未加载，发送已禁用。</p>
+                <button className="mt-3 text-maroon hover:underline" disabled={busy || sessionsLoading} onClick={() => void loadConversation(currentId, { force: true })}>
+                  重新加载会话
+                </button>
+              </div>
             ) : current && current.messages.length ? (
-              <MessageList messages={current.messages} onRetry={handleRetry} />
+              <MessageList messages={current.messages} onRetry={handleRetry} retryDisabled={busy || sendDisabled} />
             ) : (
               <Welcome onAsk={ask} />
             )}
           </div>
         </div>
 
-        <Composer busy={busy} disabled={conversationLoading} onSend={ask} onStop={handleStop} />
+        <Composer key={auth.user.id} busy={busy} disabled={sendDisabled} onSend={ask} onStop={handleStop} />
       </main>
     </div>
   )

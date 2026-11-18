@@ -23,13 +23,19 @@ ENV UV_COMPILE_BYTECODE=1 \
 COPY pyproject.toml uv.lock ./
 COPY core/ core/
 COPY pipeline/ pipeline/
+COPY crawler/ crawler/
 COPY server/ server/
 # contracts/ 是运行时依赖：schema 校验（server/retrieval/validation）在 import 时读取
 COPY contracts/ contracts/
 
-RUN uv sync --frozen --no-dev
+# 构建后非 editable 安装，避免运行时依赖 dev 构建工具；parser 只按需装既有 extra。
+ARG INSTALL_JIAOWU=false
+RUN if [ "$INSTALL_JIAOWU" = "true" ]; then \
+      uv sync --frozen --no-dev --no-editable --extra jiaowu; \
+    else uv sync --frozen --no-dev --no-editable; fi
 
-ENV PATH="/app/.venv/bin:$PATH"
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH="/app"
 
 # 前端产物：server/api/main.py 挂载 web/dist 提供静态站点
 COPY --from=web /build/dist web/dist

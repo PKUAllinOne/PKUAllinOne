@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: PKUAllinOne API
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Agentic RAG 产品 API。成功问答的 SSE 顺序为
     status* → (thinking|tool_call|tool_result|token)* → sources → done；
@@ -16,7 +16,6 @@ info:
     **人话上手**：`docs/api/对外接口-Phase1.md`、`docs/roles/后端服务-联调指南.md`。
 security:
   - bearerAuth: []
-  - {}
 
 paths:
   /api/auth/register:
@@ -36,6 +35,8 @@ paths:
               schema: { $ref: "#/components/schemas/TokenResponse" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
 
   /api/auth/login:
     post:
@@ -52,7 +53,10 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/TokenResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
 
   /api/me:
     get:
@@ -140,6 +144,11 @@ paths:
         - error: ApiError 加 request_id，可出现在任何阶段并结束流。
         时序 status* → (thinking|tool_call|tool_result|token)* → sources → done，单连接保序。
         旧客户端忽略不认识的事件名即可（新增事件向后兼容）。
+        client_request_id 为用户级幂等键：同键同输入且已终止时重放保存结果，
+        同键不同输入、仍在执行或会话仍有未确认停止执行时返回409。
+        重放必须保持最初的 session_id（包括null）和message，重新提问使用新键。
+        断流/取消保存固定助手消息终态；只有保存完成后才能发送done。
+        thinking仅是短行动计划，不是模型隐式推理；超时/非法引用以error结束。
       requestBody:
         required: true
         content:
@@ -153,7 +162,15 @@ paths:
               schema: { type: string }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
         "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+        "504":
+          description: 准备请求超时（code=request_timeout）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApiError" }
 
   /api/feedback:
     post:
@@ -211,7 +228,12 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/ApiError" }
     Conflict:
-      description: 账号已存在
+      description: 账号已存在、幂等键内容冲突、轮次执行中或会话占用
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+    Unavailable:
+      description: 会话存储或服务暂不可用
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ApiError" }
@@ -227,8 +249,13 @@ components:
       additionalProperties: false
       required: [account, password]
       properties:
-        account: { type: string, minLength: 1 }
-        password: { type: string, minLength: 8, writeOnly: true }
+        account: { type: string, minLength: 1, maxLength: 64 }
+        password:
+          type: string
+          minLength: 8
+          maxLength: 72
+          writeOnly: true
+          description: 同时限制UTF-8编码不超过72字节，超限拒绝，不截断密码
 
     User:
       type: object
@@ -262,10 +289,11 @@ components:
         session_id:
           type: [string, "null"]
           description: 为空时创建新会话
-        message: { type: string, minLength: 1 }
+        message: { type: string, minLength: 1, maxLength: 20000 }
         client_request_id:
-          type: string
-          description: 客户端生成的可选去重 ID
+          type: [string, "null"]
+          maxLength: 128
+          description: 用户级可选幂等ID；不提供时不保证跨请求去重
 
     Source:
       type: object
@@ -298,7 +326,7 @@ components:
         sources:
           type: array
           items: { $ref: "#/components/schemas/Source" }
-        status: { type: string, enum: [completed, failed, cancelled] }
+        status: { type: string, enum: [running, completed, failed, cancelled] }
         created_at: { type: string, format: date-time }
 
     ApiError:
@@ -307,7 +335,7 @@ components:
       properties:
         code:
           type: string
-          enum: [invalid_request, unauthorized, forbidden, not_found, rate_limited, retrieval_unavailable, model_unavailable, internal_error]
+          enum: [invalid_request, unauthorized, forbidden, not_found, rate_limited, retrieval_unavailable, model_unavailable, internal_error, storage_unavailable, request_conflict, turn_running, session_busy, terminal_conflict, cancelled, request_timeout, stale_turn]
         message: { type: string, description: 面向用户的可读信息 }
         retryable: { type: boolean }
         request_id: { type: string }

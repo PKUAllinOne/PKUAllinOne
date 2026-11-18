@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import time
+import uuid
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from threading import RLock
 from typing import Any
 
-from server.api.sessions_repo import MessageRow, SessionRow
+from server.api.errors import ApiHTTPError
+from server.api.sessions_repo import MessageRow, PreparedTurn, SessionRow, request_fingerprint
 from server.api.users_repo import UserRow, new_user_id
 
 
@@ -21,6 +25,8 @@ class MemoryStore:
     sessions: dict[str, SessionRow] = field(default_factory=dict)
     session_owners: dict[str, str] = field(default_factory=dict)
     messages: dict[str, list[MessageRow]] = field(default_factory=dict)
+    turns: dict[str, dict] = field(default_factory=dict)
+    lock: Any = field(default_factory=RLock)
 
     def install(self, monkeypatch: Any) -> None:
         monkeypatch.setattr("server.api.users_repo.create_user", self.create_user)
@@ -35,6 +41,13 @@ class MemoryStore:
             "server.api.sessions_repo.load_history_for_agent", self.load_history_for_agent
         )
         monkeypatch.setattr("server.api.sessions_repo.insert_message", self.insert_message)
+        monkeypatch.setattr("server.api.sessions_repo.prepare_turn", self.prepare_turn)
+        monkeypatch.setattr("server.api.sessions_repo.finish_turn", self.finish_turn)
+        monkeypatch.setattr("server.api.sessions_repo.release_execution", self.release_execution)
+        monkeypatch.setattr("server.api.sessions_repo.release_stale_turn", self.release_stale_turn)
+        from server.api.rate_limit import AuthLimiter, TokenBucket
+        monkeypatch.setattr("server.api.auth_routes.AUTH_RATE_LIMITER", AuthLimiter(limit=1000))
+        monkeypatch.setattr("server.api.main.CHAT_RATE_LIMITER", TokenBucket(rate=1000, capacity=1000))
 
     def create_user(self, account: str, password_hash: str) -> UserRow:
         if account in self.users_by_account:
@@ -110,11 +123,17 @@ class MemoryStore:
         rows = self.list_messages(user_id, session_id, limit=20)
         if rows is None:
             return None
-        return [
-            {"role": m.role, "content": m.content}
-            for m in rows
-            if m.status == "completed"
-        ]
+        turns = [t for t in self.turns.values() if t["prepared"].session_id == session_id]
+        managed = {mid for t in turns for mid in (t["uid"], t["prepared"].assistant_message_id)}
+        completed = [t for t in turns if t["prepared"].status == "completed"][-10:]
+        by_id = {m.id: m for m in self.messages[session_id]}
+        history = [{"role": by_id[mid].role, "content": by_id[mid].content}
+                   for t in completed for mid in (t["uid"], t["prepared"].assistant_message_id)]
+        legacy = [m for m in self.messages[session_id]
+                  if m.id not in managed and m.status == "completed"]
+        remaining = 20 - len(history)
+        return [{"role": m.role, "content": m.content}
+                for m in (legacy[-remaining:] if remaining else [])] + history
 
     def insert_message(
         self,
@@ -140,3 +159,71 @@ class MemoryStore:
         self.messages.setdefault(session_id, []).append(row)
         self.touch_session(session_id)
         return row
+
+    def _expire_stale(self, user_id):
+        for tid, t in self.turns.items():
+            if t["user_id"] == user_id and t["expires"] < time.monotonic():
+                self.finish_turn(tid, status="failed", content=t["prepared"].content, sources=[],
+                                 error={"code": "stale_turn", "message": "旧执行租约已过期",
+                                        "retryable": False}, execution_stopped=False)
+
+    def prepare_turn(self, user_id, session_id, message, client_request_id, *, title, lease_seconds):
+        with self.lock:
+            if user_id not in self.users_by_id:
+                raise ApiHTTPError(401, "unauthorized", "未登录或登录态无效")
+            if session_id and not self.get_session_for_user(user_id, session_id):
+                raise ApiHTTPError(404, "not_found", "会话不存在或不属于当前用户")
+            self._expire_stale(user_id)
+            fp = request_fingerprint(session_id, message)
+            if client_request_id:
+                for t in self.turns.values():
+                    if t["user_id"] == user_id and t["key"] == client_request_id:
+                        if t["fingerprint"] != fp:
+                            raise ApiHTTPError(409, "request_conflict", "请求标识已用于不同内容")
+                        if t["prepared"].status == "running":
+                            raise ApiHTTPError(409, "turn_running", "请求仍在执行")
+                        return t["prepared"]
+            if session_id and any(t["prepared"].session_id == session_id and
+                                  (t["prepared"].status == "running" or t["active"])
+                                  for t in self.turns.values()):
+                raise ApiHTTPError(409, "session_busy", "会话仍有未确认停止的执行")
+            sid = session_id or self.create_session(user_id, title).id
+            history = self.load_history_for_agent(user_id, sid)
+            u = self.insert_message(sid, role="user", content=message, status="completed")
+            a = self.insert_message(sid, role="assistant", content="", status="running")
+            prepared = PreparedTurn("t-" + uuid.uuid4().hex, sid, a.id, "running", history)
+            self.turns[prepared.id] = {"prepared": prepared, "user_id": user_id,
+                                       "key": client_request_id, "fingerprint": fp,
+                                       "uid": u.id, "active": True,
+                                       "expires": time.monotonic() + lease_seconds}
+            self.touch_session(sid, title=title)
+            return prepared
+
+    def finish_turn(self, turn_id, *, status, content, sources, error=None, execution_stopped=True):
+        with self.lock:
+            t = self.turns[turn_id]
+            p = t["prepared"]
+            if p.status != "running":
+                return False
+            t["prepared"] = replace(p, status=status, content=content, sources=sources, error=error)
+            t["active"] = t["active"] and not execution_stopped
+            self.messages[p.session_id] = [
+                replace(m, content=content, status=status, sources=sources)
+                if m.id == p.assistant_message_id else m for m in self.messages[p.session_id]
+            ]
+            return True
+
+    def release_execution(self, turn_id):
+        with self.lock:
+            self.turns[turn_id]["active"] = False
+
+    def release_stale_turn(self, user_id, turn_id, *, confirmed_stopped=False):
+        if not confirmed_stopped:
+            raise ValueError("必须确认旧执行已停止")
+        with self.lock:
+            self._expire_stale(user_id)
+            t = self.turns[turn_id]
+            if t["user_id"] != user_id or t["expires"] >= time.monotonic():
+                return False
+            t["active"] = False
+            return True

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { login, register } from '../api/auth'
 import { ApiError } from '../api/http'
 import type { AuthResponse } from '../types'
@@ -30,16 +30,23 @@ export default function AuthPage({ mode, onModeChange, onAuthenticated }: Props)
   const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const requestRef = useRef<AbortController | null>(null)
   const isRegister = mode === 'register'
 
   useEffect(() => {
     setPassword('')
     setConfirmPassword('')
     setError('')
+    setBusy(false)
+    return () => {
+      requestRef.current?.abort()
+      requestRef.current = null
+    }
   }, [mode])
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (busy || requestRef.current) return
     const normalizedAccount = account.trim()
     if (!normalizedAccount) {
       setError('请输入账号')
@@ -53,17 +60,23 @@ export default function AuthPage({ mode, onModeChange, onAuthenticated }: Props)
       setError('两次输入的密码不一致')
       return
     }
+    const controller = new AbortController()
+    requestRef.current = controller
+    const active = () => requestRef.current === controller && !controller.signal.aborted
     setBusy(true)
     setError('')
     try {
       const result = isRegister
-        ? await register(normalizedAccount, password)
-        : await login(normalizedAccount, password)
-      onAuthenticated(result)
+        ? await register(normalizedAccount, password, controller.signal)
+        : await login(normalizedAccount, password, controller.signal)
+      if (active()) onAuthenticated(result)
     } catch (reason) {
-      setError(reason instanceof ApiError ? reason.message : '服务暂时不可用，请稍后重试')
+      if (active()) setError(reason instanceof ApiError ? reason.message : '服务暂时不可用，请稍后重试')
     } finally {
-      setBusy(false)
+      if (active()) {
+        requestRef.current = null
+        setBusy(false)
+      }
     }
   }
 

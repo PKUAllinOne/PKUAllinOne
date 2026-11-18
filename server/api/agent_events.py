@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from threading import Event
+from time import monotonic
 from typing import Any
 
 from server.agent.stream import stream_reply
@@ -30,10 +32,22 @@ def iter_agent_events(
     message: str,
     history: list[Any],
     request_id: str,
+    *,
+    deadline: float | None = None,
+    stop: Event | None = None,
 ) -> Iterator[tuple[str, Any]]:
-    """产出 (kind, payload)：status | token | sources | error，外加 ReAct 的过程事件。"""
-    for event in stream_reply(message, history, request_id, user_context=None):
-        yield from _normalize_agent_event(event)
+    """贯穿整请求预算与停止信号；流执行中的看门狗由 API 收口。"""
+    gen = stream_reply(message, history, request_id, user_context=None, deadline=deadline, stop=stop)
+    try:
+        for event in gen:
+            if stop is not None and stop.is_set():
+                return
+            if deadline is not None and monotonic() >= deadline:
+                raise TimeoutError
+            yield from _normalize_agent_event(event)
+    finally:
+        if hasattr(gen, "close"):
+            gen.close()
 
 
 def _normalize_agent_event(event: Any) -> Iterator[tuple[str, Any]]:
@@ -44,7 +58,7 @@ def _normalize_agent_event(event: Any) -> Iterator[tuple[str, Any]]:
             return
         if kind in FORWARDED_KINDS:
             yield kind, payload
-        return
+            return
 
     if isinstance(event, dict):
         kind = event.get("type") or event.get("event")

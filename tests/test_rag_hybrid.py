@@ -33,22 +33,36 @@ def test_chinese_keywords_and_deterministic_fusion():
     assert retrieval.fuse(dense, keyword, 60) == fused
 
 
-def test_trace_and_public_search_use_same_pipeline(monkeypatch):
-    calls = []
+@pytest.mark.parametrize("filters,expected", [
+    ({"domain": "course"}, {"domain": "course", "source_type": "community"}),
+    ({"domain": "course", "source_type": "official"},
+     {"domain": "course", "source_type": "official"}),
+    ({"domain": "jiaowu-web"}, {"domain": "jiaowu-web", "source_type": "official"}),
+    (None, {"source_type": "official"}),
+])
+def test_trace_and_public_search_use_same_pipeline(monkeypatch, filters, expected):
+    dense_calls, keyword_calls = [], []
+    original = dict(filters) if filters is not None else None
 
     def dense(q, k, filters):
-        calls.append((k, filters))
+        dense_calls.append((k, dict(filters)))
         return [hit("a"), hit("b")]
 
+    def keyword(q, k, filters):
+        keyword_calls.append((k, dict(filters)))
+        return [hit("b"), hit("c")]
+
     monkeypatch.setattr(retrieval, "_search_pgvector", dense)
-    monkeypatch.setattr(retrieval, "_search_keywords", lambda *a: [hit("b"), hit("c")])
+    monkeypatch.setattr(retrieval, "_search_keywords", keyword)
     monkeypatch.setattr(retrieval, "rerank", lambda q, h, s: list(reversed(h)))
+    monkeypatch.setenv("RAG_RETRIEVAL_MODE", "hybrid")
     monkeypatch.setenv("RAG_CANDIDATE_K", "3")
-    trace = retrieval.search_with_trace("退课", 1, {"domain": "course"})
+    trace = retrieval.search_with_trace("退课", 1, filters)
     assert [h["chunk_id"] for h in trace["before"]] == ["b"]
     assert [h["chunk_id"] for h in trace["hits"]] == ["c"]
-    assert retrieval.search("退课", 1, {"domain": "course"}) == trace["hits"]
-    assert calls[0] == (3, {"domain": "course", "source_type": "official"})
+    assert retrieval.search("退课", 1, filters) == trace["hits"]
+    assert dense_calls == keyword_calls == [(3, expected), (3, expected)]
+    assert filters == original  # 默认来源不修改调用方的过滤条件
 
 
 def test_keyword_sql_reuses_permission_filters_without_embedding(monkeypatch):

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Message, Source } from '../types'
+import { SourceType, sourceTypeOf, type Message, type Source } from '../types'
 import { renderMarkdown } from '../lib/markdown'
+import { retryQuestion } from '../lib/requestState'
 import { IconBook, IconCap, IconCopy, IconExternal, IconRetry, IconShield } from './icons'
 import AgentTrace from './AgentTrace'
 
@@ -23,8 +24,11 @@ function hostOf(url: string): string {
   }
 }
 
-function isCommunitySource(source: Source): boolean {
-  return source.source_type?.toLowerCase().includes('treehole') === true || hostOf(source.url).includes('treehole')
+const SOURCE_LABELS: Record<SourceType, string> = {
+  official: '官方来源',
+  community: '社区讨论',
+  personal: '个人来源',
+  unknown: '来源性质未知',
 }
 
 function SourcesBlock({ sources, idPrefix }: { sources: Source[]; idPrefix: string }) {
@@ -39,7 +43,10 @@ function SourcesBlock({ sources, idPrefix }: { sources: Source[]; idPrefix: stri
       <div className="grid gap-2">
         {sources.map((source, index) => {
           const citationId = source.citation_id || String(index + 1)
-          const community = isCommunitySource(source)
+          const sourceType = sourceTypeOf(source)
+          const official = sourceType === SourceType.Official
+          const community = sourceType === SourceType.Community
+          const personal = sourceType === SourceType.Personal
           return (
             <a
               key={`${source.url}-${citationId}`}
@@ -62,20 +69,20 @@ function SourcesBlock({ sources, idPrefix }: { sources: Source[]; idPrefix: stri
                     <span className="text-[10.5px] text-ink-3">{hostOf(source.url)}</span>
                     <span
                       className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9.5px] font-medium ${
-                        community ? 'bg-[#fff3dc] text-[#8a5a13]' : 'bg-[#edf6f1] text-[#2f6f58]'
+                        official ? 'bg-[#edf6f1] text-[#2f6f58]' : 'bg-[#fff3dc] text-[#8a5a13]'
                       }`}
                     >
-                      {!community && <IconShield className="h-2.5 w-2.5" />}
-                      {community ? '社区讨论' : '官方来源'}
+                      {official && <IconShield className="h-2.5 w-2.5" />}
+                      {SOURCE_LABELS[sourceType]}
                     </span>
                   </span>
                   {source.snippet && (
                     <span className="mt-2 block text-[12px] leading-5 text-ink-2">{source.snippet}</span>
                   )}
-                  {(community || source.access_required) && (
+                  {(!official || source.access_required) && (
                     <span className="mt-2 block border-t border-[#eee9e6] pt-2 text-[10.5px] leading-4 text-ink-3">
-                      {community ? '个人经验，非官方依据。' : ''}
-                      {community && source.access_required ? ' ' : ''}
+                      {community || personal ? '个人经验，非官方依据。' : !official ? '来源性质未确认，请核对原文。' : ''}
+                      {!official && source.access_required ? ' ' : ''}
                       {source.access_required ? '访问原文可能需要登录或相应权限。' : ''}
                     </span>
                   )}
@@ -137,7 +144,7 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
                   className="mt-2.5 inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#e3c4bf] bg-white px-2.5 text-[11.5px] font-medium text-[#8c3a32] transition-colors hover:border-[#c99992] hover:bg-[#fffafa]"
                 >
                   <IconRetry className="h-3.5 w-3.5" />
-                  重新回答
+                  重新提问（追加新一轮）
                 </button>
               )}
             </div>
@@ -148,14 +155,14 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
           ) : (
             <div className="border-l border-[#e8dfdc] pl-4 text-[14.5px] leading-7 text-ink max-md:pl-3.5">
               {(m.activities.length > 0 || !m.done) && <AgentTrace activities={m.activities} done={m.done} />}
-              {m.text ? renderMarkdown(m.text, sourcePrefix) : m.activities.length === 0 ? <Typing /> : null}
+              {m.text ? renderMarkdown(m.text, sourcePrefix) : m.done ? <span>（无回答内容）</span> : m.activities.length === 0 ? <Typing /> : null}
               <SourcesBlock sources={m.sources} idPrefix={sourcePrefix} />
               {m.stopped && (
                 <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f4f2f0] px-3 py-2 text-[11px] text-ink-3">
-                  <span>已停止生成，可以继续提问或重新回答。</span>
+                  <span>已停止接收；重新提问会追加新一轮，不替换历史。</span>
                   {onRetry && (
                     <button onClick={onRetry} className="ml-auto font-medium text-maroon hover:underline">
-                      重试
+                      重新提问
                     </button>
                   )}
                 </div>
@@ -176,30 +183,30 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
 export default function MessageList({
   messages,
   onRetry,
+  retryDisabled = false,
 }: {
   messages: Message[]
-  onRetry: (question: string) => void
+  onRetry: (messageId: string) => void
+  retryDisabled?: boolean
 }) {
   const bottomRef = useRef<HTMLDivElement>(null)
   const lastText = messages[messages.length - 1]?.text ?? ''
+  const lastId = messages[messages.length - 1]?.id
 
   // 流式输出时跟随到底部
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [lastText, messages.length])
+  }, [lastText, lastId])
 
   return (
     <div className="px-0 pb-5 pt-7" aria-live="polite">
-      {messages.map((message, index) => {
-        const question =
-          message.role === 'bot'
-            ? [...messages.slice(0, index)].reverse().find((item) => item.role === 'user')?.text
-            : undefined
+      {messages.map((message) => {
+        const question = retryDisabled ? null : retryQuestion(messages, message.id)
         return (
           <MessageRow
             key={message.id}
             m={message}
-            onRetry={question ? () => onRetry(question) : undefined}
+            onRetry={question ? () => onRetry(message.id) : undefined}
           />
         )
       })}

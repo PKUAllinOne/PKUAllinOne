@@ -44,7 +44,8 @@ def test_shared_env_passes_with_keys_and_own_db(monkeypatch):
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
     monkeypatch.setenv("SILICONFLOW_API_KEY", "k")
-    monkeypatch.setenv("JWT_SECRET", "k")
+    import secrets
+    monkeypatch.setenv("JWT_SECRET", secrets.token_urlsafe(32))
     monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_prod")
     config.assert_runtime_config()
 
@@ -57,3 +58,28 @@ def test_env_float_defaults_and_parses(monkeypatch):
     monkeypatch.setenv("CHAT_RATE_LIMIT", "abc")
     with pytest.raises(ValueError):
         config.env_float("CHAT_RATE_LIMIT", 20.0)
+
+
+@pytest.mark.parametrize("secret", ["", "short", "x" * 32,
+                                     "dev-only-jwt-secret-change-me-32b!!",
+                                     "replace-this-with-a-random-secret-value"])
+@pytest.mark.parametrize("env", ["staging", "production"])
+def test_shared_jwt_rejects_weak_placeholder_without_echo(monkeypatch, secret, env):
+    monkeypatch.setenv("APP_ENV", env)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "offline-key")
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "offline-key")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://offline:offline@db:5432/pku_prod")
+    monkeypatch.setenv("JWT_SECRET", secret)
+    for validate in (config.assert_runtime_config, config.jwt_secret):
+        with pytest.raises(RuntimeError) as caught:
+            validate()
+        assert "JWT_SECRET" in str(caught.value)
+        assert not secret or secret not in str(caught.value)
+
+
+def test_shared_jwt_utf8_bytes_and_random_secret(monkeypatch):
+    import secrets
+    monkeypatch.setenv("APP_ENV", "production")
+    secret = secrets.token_urlsafe(32)
+    monkeypatch.setenv("JWT_SECRET", secret)
+    assert len(config.jwt_secret().encode("utf-8")) >= 32

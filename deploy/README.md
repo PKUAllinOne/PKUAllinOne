@@ -98,8 +98,8 @@ docker compose -p pku-staging -f deploy/docker-compose.prod.yml \
 
 - **数据库端口不映射宿主机**，只在 compose 内网可达。运维要进库用 `docker compose -p pku-prod exec db psql -U pku -d pku_prod`；
 - 配置改了要 `up -d` 重建容器才生效（`restart` 不重读 env）；
-- 数据入库（共享环境）：`APP_ENV` 为共享档时 `ingest` 必须显式 `--force`——它是破坏性替换写入：
-  `docker compose -p pku-prod -f deploy/docker-compose.prod.yml --env-file /etc/pkuallinone/prod.env run --rm api python -m server.retrieval.ingest --force`；
+- 默认启动只执行幂等建表，不自动 ingest。`CLEAN_DATA_HOST_PATH` 挂到 `/app/data/clean`，只读且宿主目录须存在；先核对目标库和选定子目录，不盲目全量入库；
+- 手工入库（共享环境）须另行确认替换范围后显式 `--force --data-dir /app/data/clean/<选定子目录>`，它会替换选定文档全部 chunks。执行前核对输入文件及备份，不把全量命令作为启动步骤；
 - 更新发布：仓库根 `git pull` → 重新 `up -d --build`。回滚用 `git checkout <旧提交>` 后重建。
 
 ## 4. 验收与健康检查
@@ -129,3 +129,13 @@ curl -s http://localhost:8000/test/hello
 | 端口 | 本地 API `8000`、PostgreSQL `5432`（冲突时改 compose 映射）；共享环境 `HOST_PORT` 在 env 文件里定 |
 
 本地不用 Docker 跑 API 时，仍可用根目录 README 中的 `uv run uvicorn server.api.main:app --port 8000`。
+
+## 6. 会话执行、认证与镜像边界
+
+- 同一用户的非空 `client_request_id` 绑定规范化后的问题和输入 `session_id`。相同请求终态重放固定消息 ID；不同内容、running、同会话另一执行均返回 409。空 ID 兼容，但不保证跨请求幂等。
+- `chat_turns` 是加法 DDL，固定 user/assistant ID 与 ordinal；assistant 初始 running，终态条件更新一次。新历史只使用 completed 整轮；legacy 已完成记录按原记录保留，不臆造配对。
+- `AGENT_REQUEST_TIMEOUT` 默认 90 秒，含准备和流消费。生产者持有同步生成器并在同线程关闭，队列有界。超时/取消只请求停止；`CHAT_STOP_GRACE` 等待有界，不意味着同步上游已立刻停止。未退出生产者仍占用会话。
+- `CHAT_STALE_GRACE` 默认 30 秒。租约过期后下一次准备会将遗留 running 标为 failed（`stale_turn`），原请求可重放，不自动调模型；执行占用仍保留。运维必须核实旧进程和上游已停止，再在受控维护环境调用 `sessions_repo.release_stale_turn(user_id, turn_id, confirmed_stopped=True)`；该操作有归属及过期条件，禁止未经核实自动释放。
+- 密码至少 8 字符且 UTF-8 不超过 72 字节，不截断；账号 1–64 字符。未知账号执行 dummy bcrypt 校验，登录错误统一。认证限流分别按 socket IP/账号，TTL 与表容量有界；不信任任意转发头。限流仅每进程有效，多 worker/多实例需额外网关全局限流。
+- 共享环境 JWT 必填且至少 32 字节，拒绝明显占位/重复弱值；模板留空，错误不会回显值。生产 compose 显式透传 JWT、认证/请求预算与 DB 超时。
+- Docker 使用 `--frozen --no-dev --no-editable`，构建工具仅用于构建，不带 dev 测试组。API 不需要教务 parser；确需镜像执行 parser 时设置 `INSTALL_JIAOWU=true`，只启用已有 `jiaowu` extra。此 extra 不包含 python-pptx，PPT 清洗应使用宿主机已准备的离线环境，不假定生产 API 含全套 parser。

@@ -15,7 +15,10 @@ _URL_A = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
 _URL_B = "https://dean.pku.edu.cn/web/notice_details.php?id=703"
 
 
-def _fake_search(query, top_k=3, filters=None):
+def _fake_search(query, top_k=3, filters=None, *, deadline=None, stop=None,
+                 status_callback=None):
+    assert deadline is not None and callable(stop) and callable(status_callback)
+    status_callback("reranking", "正在重排候选资料")
     return [
         {
             "text": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
@@ -38,7 +41,7 @@ def _fake_search(query, top_k=3, filters=None):
     ]
 
 
-def _fake_stream(messages):
+def _fake_stream(messages, *, deadline=None, stop=None):
     yield from ["补退选分两个阶段[1]，退课时间见通知[2]。"]
 
 
@@ -46,7 +49,7 @@ def _refuse_db():
     raise OSError("tests must not touch a real database")
 
 
-def _fake_planner(messages, tools):
+def _fake_planner(messages, tools, *, deadline=None, stop=None):
     """ReAct 循环打桩：第一轮点 search，看到工具返回后收口去生成。"""
     if any(message.get("role") == "tool" for message in messages):
         return {"content": "", "tool_calls": []}
@@ -146,8 +149,17 @@ def test_chat_sse_done_and_sources() -> None:
     events = _parse_sse(res.text)
     kinds = [name for name, _ in events]
     assert "sources" in kinds
-    assert "done" in kinds
+    assert "done" in kinds and "error" not in kinds
+    assert kinds.count("sources") == kinds.count("done") == 1
     assert kinds.index("sources") < kinds.index("done")
+    reranking = next(index for index, (name, payload) in enumerate(events)
+                     if name == "status" and payload["step"] == "reranking")
+    assert events[reranking][1] == {"step": "reranking", "message": "正在重排候选资料"}
+    assert kinds.index("tool_call") < reranking < kinds.index("tool_result") < kinds.index("token")
+    call = next(payload for name, payload in events if name == "tool_call")
+    result = next(payload for name, payload in events if name == "tool_result")
+    assert call["name"] == "search" and call["tool_call_id"] == result["tool_call_id"]
+    assert result["ok"] is True and result["count"] == 2
 
     _, sources_payload = next(item for item in events if item[0] == "sources")
     assert "items" in sources_payload
@@ -159,7 +171,8 @@ def test_chat_sse_done_and_sources() -> None:
     assert done_payload.get("request_id") == client_request_id
     assert done_payload.get("message_id")
     assert done_payload.get("session_id")
-    assert sources_payload["items"]
+    assert [item["citation_id"] for item in sources_payload["items"]] == ["1", "2"]
+    assert [item["url"] for item in sources_payload["items"]] == [_URL_A, _URL_B]
 
 
 def test_chat_session_id_null_creates_persisted_session() -> None:
@@ -197,6 +210,14 @@ def test_chat_whitespace_message_returns_400() -> None:
     with TestClient(app) as client:
         headers = _auth_headers(client, "ws-msg")
         res = client.post("/api/chat", headers=headers, json={"message": "   "})
+    assert res.status_code == 400
+    assert res.json()["code"] == "invalid_request"
+
+
+def test_chat_oversized_message_returns_400() -> None:
+    with TestClient(app) as client:
+        headers = _auth_headers(client, "big-msg")
+        res = client.post("/api/chat", headers=headers, json={"message": "问" * 20001})
     assert res.status_code == 400
     assert res.json()["code"] == "invalid_request"
 
@@ -398,7 +419,8 @@ def test_startup_schema_failure_rejects_shared_env(monkeypatch: pytest.MonkeyPat
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
     monkeypatch.setenv("SILICONFLOW_API_KEY", "k")
-    monkeypatch.setenv("JWT_SECRET", "prod-jwt")
+    import secrets
+    monkeypatch.setenv("JWT_SECRET", secrets.token_urlsafe(32))
     monkeypatch.setenv("DATABASE_URL", "postgresql://pku:pku@db:5432/pku_prod")
     monkeypatch.setattr("server.api.main.db_connect", _fail)
     with pytest.raises(RuntimeError, match="数据库建表失败"), TestClient(app):

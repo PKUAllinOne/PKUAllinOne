@@ -2,17 +2,27 @@
 
 import logging
 import math
+from contextvars import ContextVar
+from dataclasses import replace
 from functools import lru_cache
 from threading import Lock
 
 from openai import APIError, APITimeoutError, OpenAI
 
+from core import budget
 from core.embeddings.settings import EmbeddingError, EmbeddingSettings
 
 logger = logging.getLogger(__name__)
 MODEL_NAME = "BAAI/bge-m3"
 DIMENSION = 1024
 _LOCAL_LOCK = Lock()
+_BACKEND = ContextVar("embedding_backend", default=None)
+
+
+def last_backend_info():
+    """只返回实际本次后端/模型/回退类型；无 URL、key 或本机路径。"""
+    value = _BACKEND.get()
+    return dict(value) if value else None
 
 
 def _validate_vectors(vectors, count: int) -> list[list[float]]:
@@ -78,7 +88,7 @@ def _embed_local(texts: list[str], settings: EmbeddingSettings) -> list[list[flo
         return _validate_vectors(vectors, len(texts))
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
+def embed_texts(texts: list[str], *, deadline=None, stop=None) -> list[list[float]]:
     """保持输入顺序；API 任一批失败时丢弃部分结果，整次调用转用本地模型。
 
     两端均使用 BGE-M3、1024 维 dense、无 query 指令、单位化向量。
@@ -88,14 +98,33 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
         raise EmbeddingError("invalid_input", "texts 必须是非空文本组成的列表")
     if not texts:
         return []
-    settings = EmbeddingSettings.from_env()
+    _BACKEND.set(None)
     try:
-        return _validate_vectors(_embed_api(texts, settings), len(texts))
+        budget.check(deadline, stop)
+    except (TimeoutError, InterruptedError) as exc:
+        raise EmbeddingError("cancelled" if isinstance(exc, InterruptedError) else "timeout",
+                             "Embedding 调用预算已结束", True) from exc
+    settings = EmbeddingSettings.from_env()
+    if deadline is not None:
+        settings = replace(settings, timeout=budget.timeout(settings.timeout, deadline, stop))
+    try:
+        vectors = _validate_vectors(_embed_api(texts, settings), len(texts))
+        budget.check(deadline, stop)
+        _BACKEND.set({"backend": "api", "model": settings.api_model, "fallback": False})
+        return vectors
     except (APIError, EmbeddingError, ValueError, TypeError, AttributeError, TimeoutError) as api_error:
         # 不输出异常正文（可能含 key、请求内容或服务端响应）。
         logger.warning("embedding_api_fallback error_type=%s", type(api_error).__name__)
         try:
-            return _validate_vectors(_embed_local(texts, settings), len(texts))
+            budget.check(deadline, stop)
+            vectors = _validate_vectors(_embed_local(texts, settings), len(texts))
+            budget.check(deadline, stop)
+            _BACKEND.set({"backend": "local", "model": MODEL_NAME, "fallback": True,
+                          "fallback_error_type": type(api_error).__name__})
+            return vectors
+        except (TimeoutError, InterruptedError) as exc:
+            raise EmbeddingError("cancelled" if isinstance(exc, InterruptedError) else "timeout",
+                                 "Embedding 调用预算已结束", True) from exc
         except EmbeddingError:
             raise
         except (ImportError, OSError, RuntimeError, ValueError, TypeError) as local_error:

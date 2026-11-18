@@ -2,12 +2,14 @@
 
 import math
 import os
+from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 
 import httpx
 
+from core import budget
 from server.retrieval.settings import RetrievalSettings
 from server.retrieval.types import RetrievalError, SearchHit
 
@@ -54,7 +56,20 @@ def _rerank_local(query: str, hits: list[SearchHit], settings: RetrievalSettings
         raise RetrievalError("unavailable", "本地 BGE 重排不可用；请检查缓存模型和设备配置", True) from exc
 
 
-def rerank(query: str, hits: list[SearchHit], settings: RetrievalSettings) -> list[SearchHit]:
+def rerank(query: str, hits: list[SearchHit], settings: RetrievalSettings, *,
+           deadline=None, stop=None) -> list[SearchHit]:
+    try:
+        return budget.call(lambda: _rerank(query, hits, settings, deadline, stop),
+                           deadline=deadline, stop=stop)
+    except (TimeoutError, InterruptedError) as exc:
+        raise RetrievalError("cancelled" if isinstance(exc, InterruptedError) else "timeout",
+                             "重排预算已结束", True) from exc
+
+
+def _rerank(query, hits, settings, deadline, stop):
+    budget.check(deadline, stop)
+    if deadline is not None:
+        settings = replace(settings, rerank_timeout=budget.timeout(settings.rerank_timeout, deadline, stop))
     if not hits or settings.backend() == "none":
         return [dict(hit) for hit in hits]
     if settings.backend() == "local":

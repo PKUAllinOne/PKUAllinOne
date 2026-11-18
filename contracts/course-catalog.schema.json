@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/course-catalog.schema.json",
+  "title": "CourseCatalog（课程资料分组目录）",
+  "description": "目录分组不代表正式开课记录；不从资料介绍推断学期、教师或学分。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog_id", "course_id", "name", "department", "source_url", "updated_at", "material_ids", "extra", "source_type", "access_required"],
+  "properties": {
+    "catalog_id": {"type": "string", "minLength": 1},
+    "course_id": {"type": ["string", "null"], "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "department": {"type": ["string", "null"]},
+    "source_url": {"type": "string", "format": "uri"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "material_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "source_type": {"type": "string", "enum": ["official", "community"]},
+    "access_required": {"type": "boolean"},
+    "extra": {"type": "object"}
+  }
+}

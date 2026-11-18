@@ -41,7 +41,7 @@ Authorization: Bearer <access_token>
 | `GET /api/me` | 校验登录态并恢复当前用户 |
 | `GET /api/sessions` | 获取当前用户的会话列表 |
 | `POST /api/sessions` | 创建新会话 |
-| `GET /api/sessions/{id}/messages` | 加载历史消息与来源 |
+| `GET /api/sessions/{id}/messages?limit=50&before={message_id}` | 每页加载历史消息与来源，`before` 可选 |
 | `POST /api/chat` | SSE 流式问答 |
 
 聊天请求示例：
@@ -72,12 +72,18 @@ interface Source {
   title: string
   url: string
   snippet: string
-  source_type?: string
+  source_type?: 'official' | 'community' | 'personal' | 'unknown'
   access_required?: boolean
 }
 ```
 
 正文中的 `[1]` 会根据 `citation_id="1"` 跳转到当前回答对应的来源卡片。来源锚点按消息 ID 隔离，支持多轮对话。
+
+来源按显式 `source_type` 分类：`official` 才显示官方标识，`community`（包括 Plib）与 `personal` 显示非官方提醒；缺失、无法识别的类型均显示来源性质未知，不根据域名推断官方。兼容旧值 `treehole` 为社区来源。
+
+SSE 支持跨 chunk 的 LF、CRLF、CR 与 UTF-8 字节分片，多行 `data` 按换行连接。只有完整的 `done` 或 `error` 事件才正常终止；未终止 EOF 抛 `stream_interrupted`，畸形 JSON 抛 `invalid_stream`。终止或中止后停止消费并取消、释放 reader。
+
+`streamChat(question, sessionId, token, handlers, signal?, requestId?)` 保留原参数顺序。显式传入的请求 ID 原样提交，省略时生成新 ID；HTTP 409 原样报错，不自动重发。后端的同键重放与冲突处理需由后端实现，前端不伪造幂等结果。
 
 ## 前端结构
 
@@ -106,7 +112,12 @@ interface Source {
 - 未登录时进入登录/注册页，登录后恢复当前账号的会话历史。
 - 生成期间发送按钮切换为停止按钮，可中止当前 SSE 请求。
 - `thinking`、`tool_call`、`tool_result` 会展示为可收起的 ReAct 执行时间线。
-- 请求失败或主动停止后，可以针对最后一条用户问题重新生成。
+- 只允许末轮已结束的失败/停止回答点击“重新提问（追加新一轮）”：使用新请求 ID，保留旧轮，不模拟服务端删除或替换；请求后重新加载服务端历史与会话列表。同步失败时禁用发送，需点击重新加载。
+- 历史每页 50 条，通过“加载更早消息”与 `before` 游标前置去重；重新加载服务器历史会回到最新一页，可再次加载更早消息。
+- 账号代次、会话加载代次与当前会话 ID 共同阻止旧响应回写；未加载的当前会话不可发送。退出或卸载会取消 SSE 与 JSON 请求。
+- 停止只中止接收请求，不保证服务器取消生成；可点击“重新加载服务器历史”核对最终状态。服务端历史中的 `running` 不伪装完成，需重新加载确认结束后才能发送。
+
+离线测试覆盖来源分类、SSE 分片/终止/清理、请求 ID/409、账号和会话代次纯函数、历史分页去重与 signal 传递。真实 UI 的账号切换、快速会话切换、分页滚动、断流/停止和追加重新提问仍需人工验收；离线测试不代表浏览器或后端联调通过。
 - 页面适配桌面和移动端；移动端侧栏以抽屉形式展开。
 - 动画遵循系统 `prefers-reduced-motion` 设置。
 
@@ -115,6 +126,7 @@ interface Source {
 ```bash
 npm run dev       # 开发服务器，端口 5173
 npm run build     # TypeScript 检查并生成生产构建
+npm run test      # node:test + 现有 esbuild 离线回归，不新增依赖
 npm run preview   # 预览生产构建
 ```
 

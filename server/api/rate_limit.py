@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import time
 from threading import Lock
 
@@ -33,4 +34,39 @@ class TokenBucket:
 CHAT_RATE_LIMITER = TokenBucket(
     rate=env_float("CHAT_RATE_LIMIT", 20.0),
     capacity=env_float("CHAT_RATE_BURST", 60.0),
+)
+
+
+class AuthLimiter:
+    """每进程的 IP/账号固定 TTL 窗口；不信任转发头，不保证跨 worker 全局限流。"""
+    def __init__(self, *, limit: int = 20, ttl: float = 60.0, max_entries: int = 2048):
+        if limit < 1 or ttl <= 0 or max_entries < 2:
+            raise ValueError("认证限流配置必须为正且容量至少为 2")
+        self.limit, self.ttl, self.max_entries = limit, ttl, max_entries
+        self.entries: dict[str, tuple[float, int]] = {}
+        self.lock = Lock()
+
+    def consume(self, ip: str, account: str) -> bool:
+        keys = ("ip:" + ip, "account:" + hashlib.sha256(account.encode()).hexdigest())
+        now = time.monotonic()
+        with self.lock:
+            for key in list(self.entries):
+                if self.entries[key][0] <= now:
+                    del self.entries[key]
+            if any(self.entries.get(k, (0, 0))[1] >= self.limit for k in keys):
+                return False
+            missing = sum(k not in self.entries for k in keys)
+            # 容量满时拒绝新身份，不通过驱逐未过期记录绕过限速。
+            if len(self.entries) + missing > self.max_entries:
+                return False
+            for k in keys:
+                expires, count = self.entries.get(k, (now + self.ttl, 0))
+                self.entries[k] = (expires, count + 1)
+            return True
+
+
+AUTH_RATE_LIMITER = AuthLimiter(
+    limit=int(env_float("AUTH_RATE_BURST", 20)),
+    ttl=env_float("AUTH_RATE_TTL", 60),
+    max_entries=int(env_float("AUTH_RATE_MAX_ENTRIES", 2048)),
 )

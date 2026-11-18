@@ -28,6 +28,8 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
+      args:
+        INSTALL_JIAOWU: ${INSTALL_JIAOWU:-false}
     ports:
       - "8000:8000"
     env_file:
@@ -37,6 +39,13 @@ services:
       # 容器内访问 pgvector 用服务名 db（覆盖 .env 里的 localhost）
       DATABASE_URL: postgresql://pku:pku@db:5432/pku_demo
       APP_ENV: ${APP_ENV:-dev}
+    volumes:
+      - type: bind
+        source: ${CLEAN_DATA_HOST_PATH:-../data/clean}
+        target: /app/data/clean
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
       db:
         condition: service_healthy

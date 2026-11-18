@@ -1,106 +1,208 @@
-"""DeepSeek 客户端：流式给回答、非流式给短任务（query 改写），真实现调 API。
+"""模型边界：剩余期限、协作取消和资源回收；不记录请求或 SDK 异常正文。
 
-上层（agent/api）只依赖 `chat_stream` / `chat` / `chat_tools` 三个入口；失败统一收敛为
-LLMError，供 Agent 把模型故障和拒答、检索故障区分开（契约④要求）。
+同步 SDK 无法强杀。等待方按总期限退出并发起资源回收，SDK 与回收线程均为 daemon，
+不会继续投递结果；网络单次等待也受剩余 timeout 约束。close 本身阻塞也不拖住等待方。
 """
 
 import json
 import logging
+from queue import Empty, Full, Queue
+from threading import Event, Lock, Thread
+from time import monotonic
 
 from core.config import DEEPSEEK_API_KEY, DEEPSEEK_MODEL, env_float
 
 logger = logging.getLogger("core.llm")
+POLL_INTERVAL = 0.05
 
 
 class LLMError(RuntimeError):
-    """模型侧故障，与检索故障分开（契约④要求 Agent 区分拒答和故障）。"""
+    """模型侧故障，与检索故障分开。"""
 
     def __init__(self, code: str, message: str, retryable: bool = False):
         super().__init__(message)
         self.code, self.message, self.retryable = code, message, retryable
 
 
-def chat_stream(messages: list[dict]):
-    """流式生成：逐段 yield 回答文本。"""
-    yield from _stream_real(messages)
+def _stopped(stop) -> bool:
+    return bool(stop is not None and (stop() if callable(stop) else stop.is_set()))
 
 
-def chat(messages: list[dict]) -> str:
-    """非流式单轮生成，用于检索 query 改写这类短任务。"""
-    return _chat_real(messages)
+def _check(deadline, stop) -> None:
+    if _stopped(stop):
+        raise LLMError("cancelled", "请求已取消", False)
+    if deadline is not None and monotonic() >= deadline:
+        raise LLMError("timeout", "回答生成超时，请重试", True)
 
 
-def chat_tools(messages: list[dict], tools: list[dict]) -> dict:
-    """工具决策：让模型在给定工具里选一个（或几个）并给出参数。
+def _timeout(deadline=None, stop=None) -> float:
+    _check(deadline, stop)
+    configured = env_float("DEEPSEEK_TIMEOUT", 60.0)
+    if not 0 < configured < float("inf"):
+        raise LLMError("model_unavailable", "模型超时配置无效", False)
+    remaining = configured if deadline is None else deadline - monotonic()
+    if remaining <= 0:
+        raise LLMError("timeout", "回答生成超时，请重试", True)
+    return min(configured, remaining)
 
-    返回 `{"content": 过程叙述, "tool_calls": [{"id","name","args"}]}`；
-    不返回正文答案——最终回答仍走 `chat_stream`，否则前端拿不到 token 流。
-    """
-    return _chat_tools_real(messages, tools)
 
-
-# ---------- 真实现：DeepSeek ----------
-
-
-def _client():
+def _client(*, deadline=None, stop=None):
+    timeout = _timeout(deadline, stop)
     from openai import OpenAI
 
     if not DEEPSEEK_API_KEY:
-        raise LLMError("model_unavailable", "未配置 DEEPSEEK_API_KEY（cp deploy/.env.example .env 并填写）")
-    # timeout 必须显式给：openai 默认不限时，上游卡住会把 SSE 拖到客户端超时
+        raise LLMError("model_unavailable", "未配置模型访问凭据", False)
     return OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com",
-                  timeout=env_float("DEEPSEEK_TIMEOUT", 60.0), max_retries=1)
+                  timeout=timeout, max_retries=0)
 
 
 def _wrap(exc: Exception) -> LLMError:
-    logger.warning("deepseek failed: %s: %s", type(exc).__name__, exc)
+    logger.warning("deepseek failed: %s", type(exc).__name__)
     return LLMError("model_unavailable", "回答生成失败，请重试", True)
 
 
-def _chat_real(messages: list[dict]) -> str:
+def _close(resource) -> None:
     try:
-        completion = _client().chat.completions.create(
-            model=DEEPSEEK_MODEL, messages=messages, stream=False
-        )
-        return completion.choices[0].message.content or ""
+        resource.close()
+    except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+        logger.warning("deepseek close failed: %s", type(exc).__name__)
+
+
+def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=None):
+    """单工作线程投递结果，等待方不会被同步 create / next 的阻塞拖过总期限。"""
+    _check(deadline, stop)
+    if deadline is None:
+        deadline = monotonic() + _timeout(stop=stop)
+    resources = []
+    lock = Lock()
+    abandoned = Event()
+    results = Queue(maxsize=1)
+
+    def track(resource):
+        with lock:
+            if not abandoned.is_set():
+                resources.append(resource)
+                return
+        _close(resource)
+
+    def release():
+        with lock:
+            owned = resources[:]
+            resources.clear()
+        for resource in reversed(owned):
+            # 回收彼此独立：stream.close 卡住也不能阻止 client.close 或拖过请求期限。
+            Thread(target=_close, args=(resource,), daemon=True).start()
+
+    def send(kind, value=None):
+        while not abandoned.is_set():
+            _check(deadline, stop)
+            try:
+                results.put((kind, value), timeout=min(POLL_INTERVAL, _timeout(deadline, stop)))
+                return
+            except Full:
+                continue
+
+    try:
+        client = _client(deadline=deadline, stop=stop)
+        track(client)
+        _check(deadline, stop)
+
+        def produce():
+            try:
+                _check(deadline, stop)
+                kwargs = {"model": DEEPSEEK_MODEL, "messages": messages, "stream": streaming,
+                          "timeout": _timeout(deadline, stop)}
+                if tools is not None:
+                    kwargs["tools"] = tools
+                response = client.chat.completions.create(**kwargs)
+                if streaming:
+                    track(response)
+                _check(deadline, stop)
+                if streaming:
+                    for chunk in response:
+                        _check(deadline, stop)
+                        if abandoned.is_set():
+                            return
+                        if chunk.choices:
+                            delta = chunk.choices[0].delta.content
+                            if delta:
+                                send("value", delta)
+                else:
+                    send("value", response)
+                send("end")
+            except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+                if not abandoned.is_set():
+                    try:
+                        send("error", exc)
+                    except LLMError:
+                        pass  # 等待方会自行检测超时或取消
+            finally:
+                release()
+
+        Thread(target=produce, daemon=True).start()
+        while True:
+            _check(deadline, stop)
+            try:
+                kind, value = results.get(timeout=min(POLL_INTERVAL, _timeout(deadline, stop)))
+            except Empty:
+                continue
+            _check(deadline, stop)
+            if kind == "end":
+                return
+            if kind == "error":
+                raise value
+            yield value
     except LLMError:
         raise
-    except Exception as exc:  # openai 侧异常统一收敛成 LLMError，供 Agent 分类
-        raise _wrap(exc) from exc
+    except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+        raise _wrap(exc) from None
+    finally:
+        abandoned.set()
+        release()
 
 
-def _stream_real(messages: list[dict]):
+def chat_stream(messages: list[dict], *, deadline=None, stop=None):
+    """逐段生成，调用方 close 或 stop 后关闭 SDK stream 和 client。"""
+    yield from _completion(messages, streaming=True, deadline=deadline, stop=stop)
+
+
+def chat(messages: list[dict], *, deadline=None, stop=None) -> str:
+    """非流式短任务；调用前后均检查控制信号。"""
+    with_stream = _completion(messages, deadline=deadline, stop=stop)
     try:
-        stream = _client().chat.completions.create(
-            model=DEEPSEEK_MODEL, messages=messages, stream=True
-        )
-        for chunk in stream:
-            delta = chunk.choices[0].delta.content
-            if delta:
-                yield delta
+        completion = next(with_stream)
+        answer = completion.choices[0].message.content or ""
+        _check(deadline, stop)
+        return answer
     except LLMError:
         raise
-    except Exception as exc:  # 流式中途断开同样按模型故障上报，不能伪装成拒答
-        raise _wrap(exc) from exc
+    except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+        raise _wrap(exc) from None
+    finally:
+        with_stream.close()
 
 
-def _chat_tools_real(messages: list[dict], tools: list[dict]) -> dict:
+def chat_tools(messages: list[dict], tools: list[dict], *, deadline=None, stop=None) -> dict:
+    """返回短行动计划和结构化工具调用，不在这里生成最终答案。"""
+    with_stream = _completion(messages, tools=tools, deadline=deadline, stop=stop)
     try:
-        completion = _client().chat.completions.create(
-            model=DEEPSEEK_MODEL, messages=messages, tools=tools, stream=False
-        )
+        completion = next(with_stream)
+        message = completion.choices[0].message
+        calls = []
+        for index, call in enumerate(message.tool_calls or []):
+            try:
+                args = json.loads(call.function.arguments or "{}")
+            except ValueError:
+                raise LLMError("model_unavailable", "工具调用参数解析失败，请重试", True) from None
+            if not isinstance(args, dict):
+                raise LLMError("model_unavailable", "工具调用参数必须是对象，请重试", True)
+            calls.append({"id": call.id or f"call_{index}",
+                          "name": call.function.name, "args": args})
+        _check(deadline, stop)
+        return {"content": message.content or "", "tool_calls": calls}
     except LLMError:
         raise
-    except Exception as exc:
-        raise _wrap(exc) from exc
-
-    message = completion.choices[0].message
-    calls = []
-    for index, call in enumerate(message.tool_calls or []):
-        try:
-            args = json.loads(call.function.arguments or "{}")
-        except ValueError as exc:  # 参数不是 JSON 属于模型侧故障，不能当成"没选工具"
-            raise LLMError("model_unavailable", "工具调用参数解析失败，请重试", True) from exc
-        calls.append({"id": call.id or f"call_{index}",
-                      "name": call.function.name, "args": args})
-    return {"content": message.content or "", "tool_calls": calls}
+    except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+        raise _wrap(exc) from None
+    finally:
+        with_stream.close()

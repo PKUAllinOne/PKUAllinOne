@@ -1,0 +1,43 @@
+import type { Message, ServerMessage } from '../types'
+
+export function messageFromServer(message: ServerMessage, local?: Message): Message {
+  return {
+    id: message.id,
+    role: message.role === 'assistant' ? 'bot' : 'user',
+    text: message.content,
+    sources: message.sources ?? [],
+    activities: local?.activities ?? [],
+    done: message.status !== 'running',
+    error: message.status === 'failed',
+    stopped: message.status === 'cancelled',
+  }
+}
+
+export function isCurrentGeneration(captured: number, current: number): boolean {
+  return captured === current
+}
+
+export interface LoadGeneration {
+  account: number
+  load: number
+  sessionId: string | null
+}
+
+export function isCurrentLoad(captured: LoadGeneration, current: LoadGeneration): boolean {
+  return isCurrentGeneration(captured.account, current.account)
+    && captured.load === current.load
+    && captured.sessionId === current.sessionId
+}
+
+export function retryQuestion(messages: Message[], messageId: string): string | null {
+  const last = messages.at(-1)
+  const user = messages.at(-2)
+  return last?.id === messageId && last.role === 'bot' && last.done
+    && (last.error || last.stopped) && user?.role === 'user'
+    ? user.text : null
+}
+
+export function prependOlderMessages(older: Message[], current: Message[]): Message[] {
+  const ids = new Set(current.map((message) => message.id))
+  return [...older.filter((message) => !ids.has(message.id)), ...current]
+}

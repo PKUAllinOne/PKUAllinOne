@@ -1,6 +1,10 @@
 {
   "materials": 1929,
   "courses": 551,
+  "course_catalog": 551,
+  "course_offerings": 1991,
+  "catalog_scope": "material_groups_not_official_timetable",
+  "catalog_metadata_publication": "local_review_approved_metadata_only",
   "chunks": 1931,
   "documents": 1929,
   "schema_and_integrity": "passed",

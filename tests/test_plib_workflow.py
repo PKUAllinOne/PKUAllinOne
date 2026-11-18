@@ -135,3 +135,18 @@ def test_cli_full_dispatches_without_running_sample(run_local, monkeypatch):
     module.main()
     assert captured["max_requests"] == 5
     assert calls == []
+
+
+def test_sample_workflow_writes_separate_catalog_without_fabricated_offering(run_local):
+    run, _, _, root = run_local
+    run(2)
+    catalog = read_rows(root, "data/clean/course/course_catalog.jsonl")
+    old_groups = read_rows(root, "data/clean/course/courses.jsonl")
+    assert len(catalog) == len(old_groups) == 1
+    assert catalog[0]["material_ids"] == ["plib:1", "plib:2"]
+    assert catalog[0]["catalog_id"] == "plib:00132321"
+    assert not {"semester", "teachers", "credits", "schedule"} & catalog[0].keys()
+    assert not (root / "data/clean/course/course_offerings.jsonl").exists()
+    report = json.loads((root / "data/raw/plib/report.json").read_text("utf-8"))
+    assert report["courses"] == len(catalog) and report["materials"] == 2
+    assert report["complete"] is False
