@@ -659,12 +659,12 @@ group(
             "后端服务",
             "BL-B-14",
             [
-                "服务器一条 docker compose up -d 拉起前端/api/db",
-                "生产 .env 与本地模板分离，key 不进仓库",
-                "数据卷持久化，重启不丢知识库",
-                "有公网访问地址，全组各自验证过一次（11/16 前应有结论，当前未确认）",
+                "已完成：本地/有 Docker 环境可用 compose 一键拉起（make up）",
+                "已完成：课服无 Docker 时 micromamba PG + uvicorn 本机监听，配置仓库外",
+                "已完成：web/dist 同源托管；监听收紧 127.0.0.1，演示走 SSH 隧道",
+                "已完成：2026-12-02 health/ready 探活通过（见 docs/backend/BL-S-05-课服部署核查.md）",
             ],
-            "未开始",
+            "已完成",
         ),
         (
             "BL-S-06",

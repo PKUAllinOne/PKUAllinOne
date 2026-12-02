@@ -23,9 +23,13 @@ fi
 
 pkill -f "uvicorn server.api.main:app --host .* --port ${PORT}" 2>/dev/null || true
 sleep 1
+# 仅本机监听；演示走 SSH 隧道，勿改成 0.0.0.0 公网裸奔
 nohup uv run uvicorn server.api.main:app --host 127.0.0.1 --port "$PORT" \
-  >"$HOME/pkuallinone-env/uvicorn.log" 2>&1 &
-echo "started pid=$! port=$PORT"
+  >"${PKU_LOG:-$HOME/pkuallinone-env/logs/api.out}" 2>&1 &
+echo $! >"${PKU_PID_FILE:-$HOME/pkuallinone-env/api.pid}"
+echo "started pid=$(cat "${PKU_PID_FILE:-$HOME/pkuallinone-env/api.pid}") port=$PORT"
 sleep 1
 curl -sf "http://127.0.0.1:${PORT}/api/health" || true
+echo
+curl -sf "http://127.0.0.1:${PORT}/api/health/ready" || true
 echo
