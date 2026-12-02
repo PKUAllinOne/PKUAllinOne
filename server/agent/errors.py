@@ -23,6 +23,6 @@ class AgentError(RuntimeError):
 def check_request(deadline=None, stop=None) -> None:
     """deadline 是 monotonic 绝对时刻；stop 支持 Event 或无参谓词。"""
     if stop is not None and (stop() if callable(stop) else stop.is_set()):
-        raise AgentError("internal_error", "请求已取消", False)
+        raise AgentError("cancelled", "请求已取消", False)
     if deadline is not None and monotonic() >= deadline:
-        raise AgentError("internal_error", "请求处理超时，请重试", True)
+        raise AgentError("request_timeout", "请求处理超时，请稍后重试", True)

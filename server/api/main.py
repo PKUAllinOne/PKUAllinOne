@@ -220,7 +220,10 @@ async def chat(req: ChatRequest, request: Request, user: RequireUser):
         preparation.add_done_callback(abandon_done)
         if isinstance(exc, asyncio.CancelledError):
             raise
-        raise ApiHTTPError(504, "request_timeout", "准备请求已超时", request_id=request_id) from exc
+        raise ApiHTTPError(
+            504, "request_timeout", "准备请求已超时，请稍后重试",
+            retryable=True, request_id=request_id,
+        ) from exc
     except ApiHTTPError as exc:
         if not exc.request_id:
             exc.request_id = request_id

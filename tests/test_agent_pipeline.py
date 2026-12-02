@@ -470,6 +470,8 @@ def test_stream_reply_payloads_carry_sources_and_tokens(monkeypatch, stub_search
     (RetrievalError("timeout", "检索超时", True), "retrieval_unavailable", True),
     (RetrievalError("unavailable", "检索数据库暂不可用", True), "retrieval_unavailable", True),
     (RetrievalError("invalid_filter", "过滤字段不支持"), "internal_error", False),
+    (LLMError("timeout", "回答生成超时，请重试", True), "request_timeout", True),
+    (LLMError("cancelled", "请求已取消", False), "cancelled", False),
     (LLMError("model_unavailable", "回答生成失败，请重试", True), "model_unavailable", True),
     (RuntimeError("unexpected"), "internal_error", True),
 ])
@@ -477,6 +479,9 @@ def test_classify_separates_retrieval_model_and_bug(exc, code, retryable):
     error = classify(exc)
     assert (error.code, error.retryable) == (code, retryable)
     assert isinstance(error, AgentError)
+    # 对外文案不含密钥/堆栈；模型类错误统一友好短句
+    assert "api" not in error.message.lower()
+    assert "traceback" not in error.message.lower()
 
 
 def test_stream_reply_reports_retrieval_failure(monkeypatch, answering):

@@ -192,7 +192,7 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
         watchdog_fired = True
         stop.set()
         try:
-            await finish("failed", _error("request_timeout", "请求已超时，等待旧执行确认退出"))
+            await finish("failed", _error("request_timeout", "请求处理超时，请稍后重试", True))
         except Exception:  # noqa: BLE001 独立看门狗的存储失败由租约和请求重放收口
             logger.warning("超时终态持久化失败，需租约核查 request_id=%s", request_id)
 
@@ -254,7 +254,7 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
         raise
     except Exception as exc:  # noqa: BLE001 流内任意业务异常统一转成SSE错误
         if isinstance(exc, TimeoutError):
-            error = _error("request_timeout", "请求已超时，已请求停止；会话等待旧执行确认退出")
+            error = _error("request_timeout", "请求处理超时，请稍后重试", True)
         elif isinstance(exc, ApiHTTPError):
             error = exc.as_body()
         else:

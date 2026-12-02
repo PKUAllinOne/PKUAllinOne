@@ -111,11 +111,17 @@ def stream_reply(
 
 
 def classify(exc: Exception) -> AgentError:
-    """区分资料不足（正常拒答，不走这里）、检索故障和模型故障。"""
+    """区分资料不足（正常拒答，不走这里）、检索故障和模型故障。
+
+    超时/取消使用契约④枚举码（request_timeout / cancelled），避免一律 internal_error。
+    对外 message 保持友好短句；日志只记异常类型名，不落正文或密钥。
+    """
     if isinstance(exc, AgentError):
         return exc
-    if isinstance(exc, LLMError) and exc.code in ("timeout", "cancelled"):
-        return AgentError("internal_error", exc.message, bool(exc.retryable))
+    if isinstance(exc, LLMError) and exc.code == "cancelled":
+        return AgentError("cancelled", "请求已取消", False)
+    if isinstance(exc, LLMError) and exc.code == "timeout":
+        return AgentError("request_timeout", "回答生成超时，请稍后重试", True)
     if isinstance(exc, RetrievalError):
         if exc.code in RECOVERABLE_RETRIEVAL_CODES:
             return AgentError("retrieval_unavailable", "资料查询暂时不可用，请稍后重试",
@@ -125,5 +131,6 @@ def classify(exc: Exception) -> AgentError:
         return AgentError("retrieval_unavailable", "资料查询暂时不可用，请稍后重试",
                           bool(exc.retryable))
     if isinstance(exc, LLMError):
-        return AgentError("model_unavailable", exc.message, bool(exc.retryable))
+        return AgentError("model_unavailable", "回答生成暂时不可用，请稍后重试",
+                          bool(exc.retryable))
     return AgentError("internal_error", "服务暂时不可用，请稍后重试", True)

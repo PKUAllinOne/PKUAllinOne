@@ -631,10 +631,10 @@ group(
                 "已完成：ApiError 错误码枚举与 retryable 语义，SSE error 事件收尾",
                 "已完成：request_id 贯穿日志与 SSE done/error 事件",
                 "已完成：检索层记录 query_hash/命中 ID/耗时/错误码",
-                "待办：模型/检索超时异常统一返回友好提示，服务不崩",
-                "待办：日志不记 API key，不落敏感正文（逐条核查）",
+                "已完成：超时/取消映射 request_timeout、cancelled，对外友好短句",
+                "已完成：日志脱敏核查（见 docs/backend/BL-S-03-可观测与脱敏核查.md）",
             ],
-            "进行中",
+            "已完成",
         ),
         (
             "BL-S-04",

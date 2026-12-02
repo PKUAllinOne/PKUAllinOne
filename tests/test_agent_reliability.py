@@ -376,5 +376,7 @@ def test_missing_source_type_is_not_promoted_to_official():
 def test_classify_preserves_agent_errors_and_timeout_cancellation():
     error = AgentError("internal_error", "无效资料引用", False)
     assert classify(error) is error
-    assert classify(LLMError("timeout", "超时", True)).retryable is True
-    assert classify(LLMError("cancelled", "取消", False)).retryable is False
+    timed = classify(LLMError("timeout", "超时", True))
+    assert timed.code == "request_timeout" and timed.retryable is True
+    cancelled = classify(LLMError("cancelled", "取消", False))
+    assert cancelled.code == "cancelled" and cancelled.retryable is False
