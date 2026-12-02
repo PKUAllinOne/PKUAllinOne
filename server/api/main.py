@@ -25,6 +25,7 @@ from core.db import init_schema, psycopg
 from server.api import sessions_repo
 from server.api.auth_passwords import PASSWORD_MESSAGE
 from server.api.auth_routes import router as auth_router
+from server.api.catalog_routes import router as catalog_router
 from server.api.chat import prepare_chat, replay_turn, request_timeout, sse_chat_stream
 from server.api.deps import RequireUser
 from server.api.errors import ApiHTTPError
@@ -62,6 +63,7 @@ def _init_schema_or_degrade() -> None:
 app = FastAPI(title="PKUAllinOne Demo", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(sessions_router)
+app.include_router(catalog_router)
 
 # 前端构建产物（web/ 下 npm run build 产出）。开发期用 `npm run dev`（vite 代理 /api）。
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"

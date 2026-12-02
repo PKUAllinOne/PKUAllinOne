@@ -11,8 +11,8 @@ info:
     **Phase1（已交付，2026-11）**：`GET /api/health`、`POST /api/chat`（匿名 SSE）；
     `GET /test/hello`（非本文件路径）→ 纯文本 `hello world`。该阶段未挂载 auth/sessions，
     空 `session_id` 只生成 ephemeral id 并在 `done` 回传，不落库。
-    **当前阶段（第三次课堂展示前）**：实现 `/api/auth/*`、`/api/me`、`/api/sessions*`
-    （自建账号 + 会话落库），`bearerAuth` 对受保护接口生效。`/api/feedback` 仍后置。
+    **当前阶段**：实现 `/api/auth/*`、`/api/me`、`/api/sessions*`、`/api/documents*`
+    （自建账号 + 会话落库 + 分类浏览），`bearerAuth` 对受保护接口生效。`/api/feedback` 仍后置。
     **人话上手**：`docs/api/对外接口-Phase1.md`、`docs/roles/后端服务-联调指南.md`。
 security:
   - bearerAuth: []
@@ -204,6 +204,56 @@ paths:
                 properties:
                   status: { type: string, const: ok }
 
+  /api/documents:
+    get:
+      summary: 分类浏览——按部门/类别/域列出知识库文档
+      parameters:
+        - in: query
+          name: domain
+          schema: { type: string }
+        - in: query
+          name: department
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: q
+          description: 按标题关键词过滤
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        "200":
+          description: 文档列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /api/documents/{doc_id}:
+    get:
+      summary: 分类浏览——文档详情
+      parameters:
+        - in: path
+          name: doc_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 文档详情
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -328,6 +378,43 @@ components:
           items: { $ref: "#/components/schemas/Source" }
         status: { type: string, enum: [running, completed, failed, cancelled] }
         created_at: { type: string, format: date-time }
+
+    DocumentSummary:
+      type: object
+      additionalProperties: false
+      required: [doc_id, title, department, category, domain, source_url, snippet]
+      properties:
+        doc_id: { type: string }
+        title: { type: string }
+        department: { type: string }
+        category: { type: string }
+        domain: { type: string }
+        source_url: { type: string, format: uri }
+        snippet: { type: string, description: 正文摘要，便于浏览列表展示 }
+        published_at: { type: [string, "null"], format: date-time }
+        source_type: { type: string, enum: [official, community, personal] }
+
+    DocumentList:
+      type: object
+      additionalProperties: false
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/DocumentSummary" }
+        total: { type: integer, minimum: 0 }
+        limit: { type: integer }
+        offset: { type: integer }
+
+    DocumentDetail:
+      allOf:
+        - $ref: "#/components/schemas/DocumentSummary"
+        - type: object
+          required: [content]
+          properties:
+            content:
+              type: string
+              description: 清洗后正文（截断上限由实现约定）
 
     ApiError:
       type: object

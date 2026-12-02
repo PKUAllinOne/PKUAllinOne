@@ -158,6 +158,19 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
+## 5.1 分类浏览（BL-S-02，契约增量）
+
+需登录（`Authorization: Bearer`）。
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/documents` | 查询参数：`domain` / `department` / `category` / `q` / `limit` / `offset` |
+| GET | `/api/documents/{doc_id}` | 文档详情（含截断后的 `content`） |
+
+字段权威见 `contracts/openapi.yaml` 的 `DocumentList` / `DocumentDetail`。
+
+---
+
 ## 6. 并发冒烟（后端自测 · BL-S-04）
 
 ```bash

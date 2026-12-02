@@ -614,11 +614,11 @@ group(
             "后端服务",
             "BL-D-02",
             [
-                "按 department/category/domain 列出文档（标题/摘要/来源 URL/时间）",
-                "支持关键词过滤与分页",
-                "契约④新增路径，同 PR 更新 openapi 与文档",
+                "已完成：GET /api/documents 按 department/category/domain 列出文档",
+                "已完成：标题关键词 q + limit/offset 分页；GET /api/documents/{doc_id} 详情",
+                "已完成：contracts/openapi.yaml 增量路径与 schema；pytest 覆盖鉴权与过滤",
             ],
-            "未开始",
+            "已完成",
         ),
         (
             "BL-S-03",
