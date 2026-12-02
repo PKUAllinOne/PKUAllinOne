@@ -158,14 +158,20 @@ curl -sN -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
-## 6. 并发冒烟（后端自测）
+## 6. 并发冒烟（后端自测 · BL-S-04）
 
 ```bash
-PYTHONPATH=. python scripts/smoke_concurrent_chat.py
+uv run python scripts/smoke_concurrent_chat.py
 # 可选：SMOKE_CONCURRENCY=20
+# 可选：SMOKE_OUT=docs/backend/smoke_concurrent_chat_result.json
 ```
 
-期望：全部为 `200` 或 `429`（全局限流），无 5xx；打印 p50/max 耗时。说明见《软件需求说明书》≥20 并发目标。脚本内打桩 Agent 上游，不打爆第三方 API。
+脚本会：`APP_ENV=ci` + 内存会话（`MemoryStore`）+ 打桩 `stream_reply`，并自动签发 JWT；不连真库、不调真模型。
+
+期望：全部为 `200` 或 `429`（全局限流），无 5xx；打印 p50/max 耗时。说明见《软件需求说明书》≥20 并发目标。
+
+**留档（2026-12-02）**：`docs/backend/smoke_concurrent_chat_result.json`  
+并发 20 → `ok=20`、`rate_limited=0`、`other=0`，p50≈1.37s，max≈1.39s，`pass=true`。
 
 ---
 

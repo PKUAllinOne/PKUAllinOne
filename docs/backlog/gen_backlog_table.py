@@ -645,11 +645,11 @@ group(
             "—",
             [
                 "已完成：TokenBucket 进程内限流，触发返回 429",
-                "已完成：scripts/smoke_concurrent_chat.py 并发冒烟脚本",
-                "待办：跑 20 并发留档，确认全部 200/429 且无 5xx，记录 p50/max 耗时",
-                "待办：并发结果写进文档（性能需求 ≥ 20 人同时使用）",
+                "已完成：scripts/smoke_concurrent_chat.py 并发冒烟脚本（适配 JWT + 内存会话打桩）",
+                "已完成：2026-12-02 跑 20 并发留档，全部 200、无 5xx，p50≈1.37s / max≈1.39s",
+                "已完成：结果写入 docs/backend/smoke_concurrent_chat_result.json，并同步对外接口/联调文档",
             ],
-            "进行中",
+            "已完成",
         ),
         (
             "BL-S-05",

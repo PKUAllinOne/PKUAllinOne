@@ -1,83 +1,125 @@
-"""WP5 冒烟：检索/生成打桩后并发 POST /api/chat，观察成功率与耗时。
+"""BL-S-04 冒烟：打桩 Agent + 内存会话，并发 POST /api/chat。
 
-用法（仓库根目录，服务已在 8000 监听，或本脚本自起 TestClient）：
+用法（仓库根目录）：
 
-    python scripts/smoke_concurrent_chat.py
+    uv run python scripts/smoke_concurrent_chat.py
 
-不依赖 Redis；仅打印摘要，退出码 0 表示全部成功。
-压测打桩 Agent 上游，不打爆第三方 API。
+环境变量：
+    SMOKE_CONCURRENCY  并发数，默认 20
+    SMOKE_OUT          结果 JSON 路径（可选）
+
+不连真库、不调真模型；允许部分 429，不允许 5xx。
 """
 
 from __future__ import annotations
 
+import json
 import os
+import secrets
 import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+from pathlib import Path
 
+from _pytest.monkeypatch import MonkeyPatch
 from fastapi.testclient import TestClient
 
-import server.agent.graph as agent_graph
+from server.api.auth_tokens import create_access_token
 from server.api.main import app
-
-_URL = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
-
-
-def _fake_search(query, top_k=3, filters=None):
-    return [{
-        "text": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
-        "chunk_id": "demo-001-c007", "doc_id": "demo-001",
-        "heading": "选课通知", "title": "2026-2027学年第一学期本科生选课通知",
-        "source_url": _URL, "section_path": "教务部 > 本科生选课",
-        "score": 0.6332, "domain": "jiaowu-web", "department": "教务部",
-        "category": "课程", "source_type": "official", "published_at": None,
-        "fetched_at": "2026-10-03T14:42:19+00:00", "access_required": False,
-    }]
+from tests.auth_fakes import MemoryStore
 
 
-def _fake_stream(messages):
-    yield from ["补退选分两个阶段[1]。"]
+def _success(message, history=None, request_id="", user_context=None, *, deadline=None, stop=None):
+    yield {"type": "token", "text": "补退选分两个阶段[1]。"}
+    yield {
+        "type": "sources",
+        "items": [{
+            "title": "2026-2027学年第一学期本科生选课通知",
+            "source_url": "https://dean.pku.edu.cn/web/notice_details.php?id=751",
+            "snippet": "补退选分两个阶段：第一阶段候补抽签，第二阶段先到先得。",
+        }],
+    }
 
 
-agent_graph.search = _fake_search
-agent_graph.chat_stream = _fake_stream
+def _refuse_db():
+    raise OSError("冒烟禁止连接真实数据库")
 
 
-def _one(i: int) -> tuple[int, float, int]:
+def _one(i: int, headers: dict[str, str]) -> tuple[int, float, int]:
     t0 = time.perf_counter()
     with TestClient(app) as client:
         res = client.post(
             "/api/chat",
+            headers=headers,
             json={"message": "补退选怎么操作？", "client_request_id": f"smoke-{i}"},
         )
-        # 读完 body，避免未消费流
         _ = res.text
-    elapsed = time.perf_counter() - t0
-    return i, elapsed, res.status_code
+    return i, time.perf_counter() - t0, res.status_code
 
 
 def main() -> int:
     n = int(os.environ.get("SMOKE_CONCURRENCY", "20"))
-    print(f"concurrency={n}（检索/生成已打桩）")
-    latencies: list[float] = []
-    codes: list[int] = []
-    with ThreadPoolExecutor(max_workers=n) as pool:
-        futs = [pool.submit(_one, i) for i in range(n)]
-        for fut in as_completed(futs):
-            _, elapsed, code = fut.result()
-            latencies.append(elapsed)
-            codes.append(code)
-            print(f"  status={code} elapsed={elapsed:.2f}s")
+    mp = MonkeyPatch()
+    try:
+        mp.setenv("APP_ENV", "ci")
+        mp.setenv("JWT_SECRET", secrets.token_urlsafe(32))
+        for target in (
+            "server.api.main.db_connect",
+            "server.api.sessions_repo.connect",
+            "server.api.users_repo.connect",
+            "core.db.connect",
+        ):
+            mp.setattr(target, _refuse_db)
+        store = MemoryStore()
+        store.install(mp)
+        mp.setattr("server.api.agent_events.stream_reply", _success)
 
-    ok = sum(1 for c in codes if c == 200)
-    limited = sum(1 for c in codes if c == 429)
-    print(
-        f"summary: ok={ok} rate_limited={limited} other={n - ok - limited} "
-        f"p50={statistics.median(latencies):.2f}s "
-        f"max={max(latencies):.2f}s"
-    )
-    # 允许部分 429（全局限流）；不允许 5xx / 挂死
-    return 0 if ok + limited == n and ok > 0 else 1
+        user = store.create_user("smoke-user", "unused-hash")
+        headers = {"Authorization": "Bearer " + create_access_token(user.id)}
+
+        print(f"concurrency={n}（Agent 已打桩，内存会话，需登录）")
+        latencies: list[float] = []
+        codes: list[int] = []
+        with ThreadPoolExecutor(max_workers=n) as pool:
+            futs = [pool.submit(_one, i, headers) for i in range(n)]
+            for fut in as_completed(futs):
+                _, elapsed, code = fut.result()
+                latencies.append(elapsed)
+                codes.append(code)
+                print(f"  status={code} elapsed={elapsed:.2f}s")
+
+        ok = sum(1 for c in codes if c == 200)
+        limited = sum(1 for c in codes if c == 429)
+        other = n - ok - limited
+        p50 = statistics.median(latencies) if latencies else 0.0
+        mx = max(latencies) if latencies else 0.0
+        summary = {
+            "ran_at": datetime.now(UTC).isoformat(),
+            "concurrency": n,
+            "ok": ok,
+            "rate_limited": limited,
+            "other": other,
+            "p50_s": round(p50, 3),
+            "max_s": round(mx, 3),
+            "status_codes": codes,
+            "pass": ok + limited == n and ok > 0 and other == 0,
+        }
+        print(
+            f"summary: ok={ok} rate_limited={limited} other={other} "
+            f"p50={p50:.2f}s max={mx:.2f}s pass={summary['pass']}"
+        )
+
+        out = os.environ.get("SMOKE_OUT")
+        if out:
+            path = Path(out)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"wrote {path}")
+
+        return 0 if summary["pass"] else 1
+    finally:
+        mp.undo()
 
 
 if __name__ == "__main__":
