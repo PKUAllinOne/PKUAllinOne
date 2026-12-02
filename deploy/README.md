@@ -53,7 +53,14 @@ Compose 会给 `api` 容器注入 `DATABASE_URL=postgresql://pku:pku@db:5432/pku
 
 ## 2. 启动（本地）
 
-在仓库根目录执行（推荐先有 `.env`）：
+**一键（推荐）**——仓库根目录，需已有 `.env`：
+
+```bash
+make up
+# 或：bash deploy/dev-up.sh
+```
+
+等价手写：
 
 ```bash
 docker compose -f deploy/docker-compose.yml --env-file .env up -d --build
@@ -68,7 +75,14 @@ docker compose -f deploy/docker-compose.yml up -d db
 停止并删除容器（保留 `pgdata` 卷）：
 
 ```bash
-docker compose -f deploy/docker-compose.yml down
+make down
+# 或：docker compose -f deploy/docker-compose.yml down
+```
+
+探活：
+
+```bash
+make health
 ```
 
 ## 3. 共享环境（staging / production，同机可各起一套）
@@ -130,7 +144,43 @@ curl -s http://localhost:8000/test/hello
 
 本地不用 Docker 跑 API 时，仍可用根目录 README 中的 `uv run uvicorn server.api.main:app --port 8000`。
 
-## 6. 会话执行、认证与镜像边界
+## 6. 课程服务器（无 rootless Docker 时）
+
+课服若无法 `docker compose`（无权限 / 无 Docker），采用 **本机进程** 方案：
+
+| 组件 | 做法 |
+| --- | --- |
+| Postgres / pgvector | 用户态安装（如 micromamba 环境内的 postgres），自选端口（例：`55451`） |
+| API | `uv run uvicorn server.api.main:app --host 127.0.0.1 --port 8011` |
+| 配置 | 仓库外 `runtime.env`（含 `DATABASE_URL`、`JWT_SECRET`、模型 key），`chmod 600` |
+| 前端 | 本机 `cd web && npm ci && npm run build`，再 `scp -r dist` 到课服 `web/dist`（课服常无 GitHub 凭据，勿依赖服务器 `git pull`） |
+| 访问 | **不要公网暴露 8011**；演示机 SSH 隧道：`ssh -N -L 8011:127.0.0.1:8011 -p <ssh端口> <user>@<课服>`，浏览器打开 `http://127.0.0.1:8011` |
+
+启动脚本模板：[pku-start.example.sh](pku-start.example.sh)（复制到课服 `~/bin/pku-start.sh` 后按路径修改）。
+
+最小验收：
+
+```bash
+curl -s http://127.0.0.1:8011/api/health
+curl -s http://127.0.0.1:8011/api/health/ready
+```
+
+## 7. 常见故障排查
+
+| 现象 | 可能原因 | 处理 |
+| --- | --- | --- |
+| 启动直接退出，日志提 `JWT_SECRET` / `pku_demo` | `APP_ENV=staging\|production` 校验失败 | 补齐密钥；生产库名不要用 `pku_demo` |
+| `/api/health` ok 但 `/ready` 503 | DB 未起、连错库、防火墙 | 查 `DATABASE_URL`、postgres 进程、`connect_timeout` |
+| 登录 401 / 注册 500 | JWT 未配、表未建、时区/编码 | 确认 lifespan 建表成功；`JWT_SECRET` ≥32 且非弱占位 |
+| chat 一直转圈后 error | 模型 key 无效、超时、上游限流 | 看 uvicorn 日志异常**类型名**（不应出现 key 明文）；调大 `AGENT_REQUEST_TIMEOUT` 或先 MOCK |
+| 课服 `git fetch` 要用户名密码 | 无 GitHub 凭据 | 本地拉代码构建前端，`scp` `web/dist`；或配置 deploy key |
+| 隧道连上但页面旧 | `web/dist` 未更新 | 重新 `npm run build` 并覆盖课服 `dist` 后重启 API |
+| 429 `rate_limited` | 进程内 TokenBucket | 调 `.env` 的 `CHAT_RATE_LIMIT` / `CHAT_RATE_BURST`；多实例需网关限流 |
+| 端口占用 | 本机或其他组占用 | 换 `PKU_PORT` / compose `HOST_PORT` |
+
+并发自测（打桩、不连真模型）：`make smoke-concurrent`。
+
+## 8. 会话执行、认证与镜像边界
 
 - 同一用户的非空 `client_request_id` 绑定规范化后的问题和输入 `session_id`。相同请求终态重放固定消息 ID；不同内容、running、同会话另一执行均返回 409。空 ID 兼容，但不保证跨请求幂等。
 - `chat_turns` 是加法 DDL，固定 user/assistant ID 与 ordinal；assistant 初始 running，终态条件更新一次。新历史只使用 completed 整轮；legacy 已完成记录按原记录保留，不臆造配对。

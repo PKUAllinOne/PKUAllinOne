@@ -676,10 +676,10 @@ group(
             [
                 "已完成：deploy/README.md 写清 .env 准备、compose 启动、健康检查",
                 "已完成：docker-compose 含 db + api，env_file 可选、卷持久化",
-                "待办：补一键启动脚本或 Makefile 目标",
-                "待办：上云后补常见故障排查章节",
+                "已完成：Makefile / deploy/dev-up.sh 一键启动；课服 pku-start.example.sh",
+                "已完成：课服无 Docker 路径 + 常见故障排查（deploy/README §6–7）",
             ],
-            "进行中",
+            "已完成",
         ),
         (
             "BL-S-07",
