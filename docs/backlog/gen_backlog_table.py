@@ -598,13 +598,12 @@ group(
             "后端服务",
             "BL-S-07",
             [
-                "已完成（PR #20，待合入）：用户/会话/消息/sources 落库",
+                "已完成：用户/会话/消息/sources/chat_turns 落库（含幂等轮次）",
                 "已完成：会话列表 / 新建 / 历史消息三端点，字段与 openapi.yaml 一致",
                 "已完成：chat 传 session_id 时消息写入对应会话，用户隔离",
-                "待办：PR 合入后同步对外接口文档与联调指南",
-                "待办：前端能从服务端恢复历史（对接「会话历史接后端」）",
+                "已完成：对外接口文档与联调指南已同步；前端侧栏接服务端历史",
             ],
-            "待评审",
+            "已完成",
         ),
         (
             "BL-S-02",
@@ -689,12 +688,11 @@ group(
             "后端服务",
             "—",
             [
-                "已完成（PR #20，待合入）：/api/auth/register、/api/auth/login、/api/me",
+                "已完成：/api/auth/register、/api/auth/login、/api/me 已合入 main",
                 "已完成：JWT 签发与校验、密码哈希存储，不明文落盘",
-                "已完成：用户隔离，不能只凭 session_id 取数",
-                "待办：PR 与 main 的 uv.lock 冲突需 rebase 后合并",
+                "已完成：用户隔离，不能只凭 session_id 取数；不做 IAAA",
             ],
-            "待评审",
+            "已完成",
         ),
         (
             "BL-S-08",
@@ -704,11 +702,11 @@ group(
             "后端服务",
             "BL-A-07",
             [
-                "已完成（PR #20，待合入）：chat.py 转发 thinking / tool_call / tool_result",
+                "已完成：chat.py 转发 thinking / tool_call / tool_result",
                 "已完成：事件形状按契约④ §2，单连接保序",
-                "待办：与 Agent 事件、前端渲染三方联调",
+                "已完成：与 Agent ReAct、前端过程面板联调可用",
             ],
-            "待评审",
+            "已完成",
         ),
         (
             "BL-S-09",

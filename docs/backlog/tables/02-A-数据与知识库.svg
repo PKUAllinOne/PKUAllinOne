@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="522" viewBox="0 0 1462 522" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
-<rect width="1462" height="522" fill="#fafaf8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="538" viewBox="0 0 1462 538" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1462" height="538" fill="#fafaf8"/>
 <text x="14.0" y="40.0" font-size="21" font-weight="700" fill="#1a1816" text-anchor="start">A · 数据与知识库</text>
 <text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">领地：crawler/&lt;域&gt;/、pipeline/&lt;域&gt;/ ｜ 两个域：教务（董钰）、课程（张璟怡）｜ 产物遵守契约②</text>
 <circle cx="1227.7" cy="34" r="5" fill="#2f7d5c"/>
@@ -43,41 +43,42 @@
 <text x="748.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：人工抽查 3 chunk/文档，确认条件时间链接未被截断</text>
 <text x="1415.0" y="200.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
 <line x1="10" y1="276" x2="1452" y2="276" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="276" width="1442" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<rect x="10" y="276" width="1442" height="114" fill="#ffffff" opacity=".55" rx="3"/>
 <text x="20.0" y="297.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课程域：结构化课程记录</text>
 <rect x="319" y="286" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
 <text x="336.0" y="298.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
 <text x="394.0" y="298.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
 <text x="428.0" y="298.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
 <text x="568.0" y="298.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">两域认领</text>
-<text x="748.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：按 course.schema.json 产出 551 门 CourseRecord，schema 与完整性校验通过</text>
-<text x="748.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：semester 明确，不混学期</text>
-<text x="748.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：142 条缺 course_id、631 条缺课程简介（validation-report 记录）</text>
-<text x="748.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：抽 20 条与官网核对课号/课名/教师/学分</text>
-<text x="748.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：走 ingest 幂等入库，重复执行不产生重复行</text>
+<text x="748.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：产出 551 组 Plib 课程资源分组（course_catalog.jsonl，metadata_only）；不满足 CourseRecord 契约（</text>
+<text x="760.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">缺学期/教师/学分），正式课程记录待交付</text>
+<text x="748.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：semester 明确，不混学期</text>
+<text x="748.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：142 条缺 course_id、631 条缺课程简介（validation-report 记录）</text>
+<text x="748.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：抽 20 条与官网核对课号/课名/教师/学分</text>
+<text x="748.0" y="376.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：走 ingest 幂等入库，重复执行不产生重复行</text>
 <text x="1415.0" y="298.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="374" x2="1452" y2="374" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="395.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课程域：数据完整性补齐</text>
-<rect x="319" y="384" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="336.0" y="396.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="394.0" y="396.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="428.0" y="396.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
-<text x="568.0" y="396.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">课程记录</text>
-<text x="748.0" y="394.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 带 course_id 的记录占比提升到 100%，缺课程号条目逐条核对</text>
-<text x="748.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 缺简介的 631 条按 Plib 元数据补 description，不取正文</text>
-<text x="748.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 补齐后用 validation-report 重跑，complete=true 才发布</text>
-<text x="1415.0" y="396.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
-<line x1="10" y1="440" x2="1452" y2="440" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="440" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="461.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">数据更新机制（增量重爬）</text>
-<rect x="319" y="450" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
-<text x="336.0" y="462.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
-<text x="394.0" y="462.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="428.0" y="462.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">数据域负责人 ×2</text>
-<text x="568.0" y="462.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">教务数据 / 课程记录</text>
-<text x="748.0" y="460.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 重跑采集只处理新增或内容变化的页面（靠 content_hash）</text>
-<text x="748.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变化文档整篇替换旧 chunk，不留孤儿片段</text>
-<text x="748.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变更写进日志，能回答「这条信息何时更新」</text>
-<text x="1415.0" y="462.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
-<line x1="10" y1="506" x2="1452" y2="506" stroke="#eae7e2" stroke-width="1"/>
+<line x1="10" y1="390" x2="1452" y2="390" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="411.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">课程域：数据完整性补齐</text>
+<rect x="319" y="400" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="412.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="412.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="412.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
+<text x="568.0" y="412.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">课程记录</text>
+<text x="748.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 带 course_id 的记录占比提升到 100%，缺课程号条目逐条核对</text>
+<text x="748.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 缺简介的 631 条按 Plib 元数据补 description，不取正文</text>
+<text x="748.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 补齐后用 validation-report 重跑，complete=true 才发布</text>
+<text x="1415.0" y="412.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="456" x2="1452" y2="456" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="456" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="477.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">数据更新机制（增量重爬）</text>
+<rect x="319" y="466" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
+<text x="336.0" y="478.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="394.0" y="478.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="478.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">数据域负责人 ×2</text>
+<text x="568.0" y="478.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">教务数据 / 课程记录</text>
+<text x="748.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 重跑采集只处理新增或内容变化的页面（靠 content_hash）</text>
+<text x="748.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变化文档整篇替换旧 chunk，不留孤儿片段</text>
+<text x="748.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 变更写进日志，能回答「这条信息何时更新」</text>
+<text x="1415.0" y="478.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
+<line x1="10" y1="522" x2="1452" y2="522" stroke="#eae7e2" stroke-width="1"/>
 </svg>

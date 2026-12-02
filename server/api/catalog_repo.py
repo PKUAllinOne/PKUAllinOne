@@ -75,7 +75,7 @@ def list_documents(
             total = int(total_row[0]) if total_row else 0
             cur.execute(sql_items, [*params, limit, offset])
             rows = cur.fetchall()
-    except Exception as exc:  # noqa: BLE001 — 转统一存储错误
+    except Exception as exc:
         raise ApiHTTPError(503, "storage_unavailable", "知识库暂不可用", retryable=True) from exc
     return {
         "items": [_item_from_row(r) for r in rows],
@@ -97,7 +97,7 @@ def get_document(doc_id: str) -> dict[str, Any]:
                 (doc_id,),
             )
             row = cur.fetchone()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise ApiHTTPError(503, "storage_unavailable", "知识库暂不可用", retryable=True) from exc
     if row is None:
         raise ApiHTTPError(404, "not_found", "文档不存在", retryable=False)

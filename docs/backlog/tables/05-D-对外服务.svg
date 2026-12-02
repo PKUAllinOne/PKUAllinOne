@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="850" viewBox="0 0 1462 850" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
-<rect width="1462" height="850" fill="#fafaf8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1462" height="818" viewBox="0 0 1462 818" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif">
+<rect width="1462" height="818" fill="#fafaf8"/>
 <text x="14.0" y="40.0" font-size="21" font-weight="700" fill="#1a1816" text-anchor="start">D · 对外服务</text>
 <text x="14.0" y="62.0" font-size="11.5" font-weight="400" fill="#5c5650" text-anchor="start">领地：server/api/、deploy/ ｜ 契约④字段只能加不能删改 ｜ 本期自建账号，不接 IAAA</text>
-<circle cx="1152.6" cy="34" r="5" fill="#2f7d5c"/>
-<text x="1162.6" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已完成 1</text>
-<circle cx="1227.6999999999998" cy="34" r="5" fill="#2b6cb0"/>
-<text x="1237.7" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">待评审 3</text>
-<circle cx="1302.7999999999997" cy="34" r="5" fill="#b0761a"/>
-<text x="1312.8" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">进行中 3</text>
-<circle cx="1377.8999999999996" cy="34" r="5" fill="#d8d5d0"/>
-<text x="1387.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">未开始 2</text>
+<circle cx="1377.9" cy="34" r="5" fill="#2f7d5c"/>
+<text x="1387.9" y="38.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">已完成 9</text>
 <line x1="10" y1="64" x2="1452" y2="64" stroke="#94070a" stroke-width="1.4" opacity=".65"/>
 <rect x="10" y="78" width="1442" height="34" fill="#f4f3f0"/>
 <text x="20.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">任务</text>
@@ -20,116 +14,114 @@
 <text x="748.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="start">完成标准 / 已完成要点</text>
 <text x="1415.0" y="99.0" font-size="11.5" font-weight="700" fill="#5c5650" text-anchor="middle">状态</text>
 <line x1="10" y1="112" x2="1452" y2="112" stroke="#d8d5d0" stroke-width="1"/>
-<rect x="10" y="112" width="1442" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<rect x="10" y="112" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
 <text x="20.0" y="133.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">会话持久化与会话接口</text>
 <rect x="319" y="122" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
 <text x="336.0" y="134.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
 <text x="394.0" y="134.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
 <text x="428.0" y="134.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
 <text x="568.0" y="134.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">账号体系</text>
-<text x="748.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（PR #20，待合入）：用户/会话/消息/sources 落库</text>
+<text x="748.0" y="132.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：用户/会话/消息/sources/chat_turns 落库（含幂等轮次）</text>
 <text x="748.0" y="148.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：会话列表 / 新建 / 历史消息三端点，字段与 openapi.yaml 一致</text>
 <text x="748.0" y="164.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：chat 传 session_id 时消息写入对应会话，用户隔离</text>
-<text x="748.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：PR 合入后同步对外接口文档与联调指南</text>
-<text x="748.0" y="196.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：前端能从服务端恢复历史（对接「会话历史接后端」）</text>
-<text x="1415.0" y="134.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
-<line x1="10" y1="210" x2="1452" y2="210" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="231.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">分类浏览接口</text>
-<rect x="319" y="220" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
-<text x="336.0" y="232.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
-<text x="394.0" y="232.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="232.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="232.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">教务数据</text>
-<text x="748.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 按 department/category/domain 列出文档（标题/摘要/来源 URL/时间）</text>
-<text x="748.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 支持关键词过滤与分页</text>
-<text x="748.0" y="262.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 契约④新增路径，同 PR 更新 openapi 与文档</text>
-<text x="1415.0" y="232.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
-<line x1="10" y1="276" x2="1452" y2="276" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="276" width="1442" height="98" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="297.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">错误处理、日志与可观测性</text>
-<rect x="319" y="286" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="336.0" y="298.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="394.0" y="298.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="298.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="298.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="748.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：ApiError 错误码枚举与 retryable 语义，SSE error 事件收尾</text>
-<text x="748.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：request_id 贯穿日志与 SSE done/error 事件</text>
-<text x="748.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：检索层记录 query_hash/命中 ID/耗时/错误码</text>
-<text x="748.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：模型/检索超时异常统一返回友好提示，服务不崩</text>
-<text x="748.0" y="360.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：日志不记 API key，不落敏感正文（逐条核查）</text>
-<text x="1415.0" y="298.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="374" x2="1452" y2="374" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="395.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">限流与并发</text>
-<rect x="319" y="384" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="336.0" y="396.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="394.0" y="396.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="396.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="396.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="748.0" y="394.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：TokenBucket 进程内限流，触发返回 429</text>
-<text x="748.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：scripts/smoke_concurrent_chat.py 并发冒烟脚本</text>
-<text x="748.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：跑 20 并发留档，确认全部 200/429 且无 5xx，记录 p50/max 耗时</text>
-<text x="748.0" y="442.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：并发结果写进文档（性能需求 ≥ 20 人同时使用）</text>
-<text x="1415.0" y="396.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="456" x2="1452" y2="456" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="456" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="477.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">上云部署</text>
-<rect x="319" y="466" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="336.0" y="478.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="394.0" y="478.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="428.0" y="478.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="478.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">部署骨架</text>
-<text x="748.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 服务器一条 docker compose up -d 拉起前端/api/db</text>
-<text x="748.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 生产 .env 与本地模板分离，key 不进仓库</text>
-<text x="748.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 数据卷持久化，重启不丢知识库</text>
-<text x="748.0" y="524.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 有公网访问地址，全组各自验证过一次（11/16 前应有结论，当前未确认）</text>
-<text x="1415.0" y="478.0" font-size="11" font-weight="600" fill="#9a928a" text-anchor="middle">未开始</text>
-<line x1="10" y1="538" x2="1452" y2="538" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="559.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">部署文档与运维手册</text>
-<rect x="319" y="548" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
-<text x="336.0" y="560.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
-<text x="394.0" y="560.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="560.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="560.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">上云部署</text>
-<text x="748.0" y="558.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：deploy/README.md 写清 .env 准备、compose 启动、健康检查</text>
-<text x="748.0" y="574.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：docker-compose 含 db + api，env_file 可选、卷持久化</text>
-<text x="748.0" y="590.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：补一键启动脚本或 Makefile 目标</text>
-<text x="748.0" y="606.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：上云后补常见故障排查章节</text>
-<text x="1415.0" y="560.0" font-size="11" font-weight="600" fill="#b0761a" text-anchor="middle">进行中</text>
-<line x1="10" y1="620" x2="1452" y2="620" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="620" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="641.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">自建账号体系</text>
-<rect x="319" y="630" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="336.0" y="642.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="394.0" y="642.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
-<text x="428.0" y="642.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="642.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="748.0" y="640.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（PR #20，待合入）：/api/auth/register、/api/auth/login、/api/me</text>
-<text x="748.0" y="656.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：JWT 签发与校验、密码哈希存储，不明文落盘</text>
-<text x="748.0" y="672.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：用户隔离，不能只凭 session_id 取数</text>
-<text x="748.0" y="688.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：PR 与 main 的 uv.lock 冲突需 rebase 后合并</text>
-<text x="1415.0" y="642.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
-<line x1="10" y1="702" x2="1452" y2="702" stroke="#eae7e2" stroke-width="1"/>
-<text x="20.0" y="723.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">SSE 过程事件透传</text>
-<rect x="319" y="712" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="336.0" y="724.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="394.0" y="724.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="724.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="724.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">过程事件</text>
-<text x="748.0" y="722.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成（PR #20，待合入）：chat.py 转发 thinking / tool_call / tool_result</text>
-<text x="748.0" y="738.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：事件形状按契约④ §2，单连接保序</text>
-<text x="748.0" y="754.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 待办：与 Agent 事件、前端渲染三方联调</text>
-<text x="1415.0" y="724.0" font-size="11" font-weight="600" fill="#2b6cb0" text-anchor="middle">待评审</text>
-<line x1="10" y1="768" x2="1452" y2="768" stroke="#eae7e2" stroke-width="1"/>
-<rect x="10" y="768" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
-<text x="20.0" y="789.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">环境分档与启动校验</text>
-<rect x="319" y="778" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
-<text x="336.0" y="790.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
-<text x="394.0" y="790.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
-<text x="428.0" y="790.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
-<text x="568.0" y="790.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="748.0" y="788.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：APP_ENV 分档，staging / production 启动期强制校验</text>
-<text x="748.0" y="804.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：缺 key、DATABASE_URL 指向开发库时拒绝启动</text>
-<text x="748.0" y="820.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：共享环境配置放仓库外，compose project 隔离 staging / prod</text>
-<text x="1415.0" y="790.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
-<line x1="10" y1="834" x2="1452" y2="834" stroke="#eae7e2" stroke-width="1"/>
+<text x="748.0" y="180.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：对外接口文档与联调指南已同步；前端侧栏接服务端历史</text>
+<text x="1415.0" y="134.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="194" x2="1452" y2="194" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="215.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">分类浏览接口</text>
+<rect x="319" y="204" width="34" height="17" rx="8.5" fill="#6b7280" opacity=".13"/>
+<text x="336.0" y="216.5" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">P2</text>
+<text x="394.0" y="216.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="216.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="216.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">教务数据</text>
+<text x="748.0" y="214.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：GET /api/documents 按 department/category/domain 列出文档</text>
+<text x="748.0" y="230.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：标题关键词 q + limit/offset 分页；GET /api/documents/{doc_id} 详情</text>
+<text x="748.0" y="246.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：contracts/openapi.yaml 增量路径与 schema；pytest 覆盖鉴权与过滤</text>
+<text x="1415.0" y="216.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="260" x2="1452" y2="260" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="260" width="1442" height="98" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="281.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">错误处理、日志与可观测性</text>
+<rect x="319" y="270" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="282.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="282.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="282.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="282.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="748.0" y="280.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：ApiError 错误码枚举与 retryable 语义，SSE error 事件收尾</text>
+<text x="748.0" y="296.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：request_id 贯穿日志与 SSE done/error 事件</text>
+<text x="748.0" y="312.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：检索层记录 query_hash/命中 ID/耗时/错误码</text>
+<text x="748.0" y="328.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：超时/取消映射 request_timeout、cancelled，对外友好短句</text>
+<text x="748.0" y="344.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：日志脱敏核查（见 docs/backend/BL-S-03-可观测与脱敏核查.md）</text>
+<text x="1415.0" y="282.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="358" x2="1452" y2="358" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="379.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">限流与并发</text>
+<rect x="319" y="368" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="380.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="380.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="380.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="380.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="748.0" y="378.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：TokenBucket 进程内限流，触发返回 429</text>
+<text x="748.0" y="394.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：scripts/smoke_concurrent_chat.py 并发冒烟脚本（适配 JWT + 内存会话打桩）</text>
+<text x="748.0" y="410.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：2026-12-02 跑 20 并发留档，全部 200、无 5xx，p50≈1.37s / max≈1.39s</text>
+<text x="748.0" y="426.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：结果写入 docs/backend/smoke_concurrent_chat_result.json，并同步对外接口/联调文档</text>
+<text x="1415.0" y="380.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="440" x2="1452" y2="440" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="440" width="1442" height="82" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="461.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">上云部署</text>
+<rect x="319" y="450" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="462.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="462.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="462.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="462.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">部署骨架</text>
+<text x="748.0" y="460.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：本地/有 Docker 环境可用 compose 一键拉起（make up）</text>
+<text x="748.0" y="476.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：课服无 Docker 时 micromamba PG + uvicorn 本机监听，配置仓库外</text>
+<text x="748.0" y="492.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：web/dist 同源托管；监听收紧 127.0.0.1，演示走 SSH 隧道</text>
+<text x="748.0" y="508.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：2026-12-02 health/ready 探活通过（见 docs/backend/BL-S-05-课服部署核查.md）</text>
+<text x="1415.0" y="462.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="522" x2="1452" y2="522" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="543.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">部署文档与运维手册</text>
+<rect x="319" y="532" width="34" height="17" rx="8.5" fill="#b0761a" opacity=".13"/>
+<text x="336.0" y="544.5" font-size="10" font-weight="700" fill="#b0761a" text-anchor="middle">P1</text>
+<text x="394.0" y="544.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="544.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="544.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">上云部署</text>
+<text x="748.0" y="542.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：deploy/README.md 写清 .env 准备、compose 启动、健康检查</text>
+<text x="748.0" y="558.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：docker-compose 含 db + api，env_file 可选、卷持久化</text>
+<text x="748.0" y="574.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：Makefile / deploy/dev-up.sh 一键启动；课服 pku-start.example.sh</text>
+<text x="748.0" y="590.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：课服无 Docker 路径 + 常见故障排查（deploy/README §6–7）</text>
+<text x="1415.0" y="544.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="604" x2="1452" y2="604" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="604" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="625.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">自建账号体系</text>
+<rect x="319" y="614" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="626.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="626.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
+<text x="428.0" y="626.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="626.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="748.0" y="624.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：/api/auth/register、/api/auth/login、/api/me 已合入 main</text>
+<text x="748.0" y="640.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：JWT 签发与校验、密码哈希存储，不明文落盘</text>
+<text x="748.0" y="656.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：用户隔离，不能只凭 session_id 取数；不做 IAAA</text>
+<text x="1415.0" y="626.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="670" x2="1452" y2="670" stroke="#eae7e2" stroke-width="1"/>
+<text x="20.0" y="691.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">SSE 过程事件透传</text>
+<rect x="319" y="680" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="692.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="692.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="692.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="692.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">过程事件</text>
+<text x="748.0" y="690.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：chat.py 转发 thinking / tool_call / tool_result</text>
+<text x="748.0" y="706.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：事件形状按契约④ §2，单连接保序</text>
+<text x="748.0" y="722.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：与 Agent ReAct、前端过程面板联调可用</text>
+<text x="1415.0" y="692.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="736" x2="1452" y2="736" stroke="#eae7e2" stroke-width="1"/>
+<rect x="10" y="736" width="1442" height="66" fill="#ffffff" opacity=".55" rx="3"/>
+<text x="20.0" y="757.0" font-size="12" font-weight="600" fill="#1a1816" text-anchor="start">环境分档与启动校验</text>
+<rect x="319" y="746" width="34" height="17" rx="8.5" fill="#b3261e" opacity=".13"/>
+<text x="336.0" y="758.5" font-size="10" font-weight="700" fill="#b3261e" text-anchor="middle">P0</text>
+<text x="394.0" y="758.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">S</text>
+<text x="428.0" y="758.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">后端服务</text>
+<text x="568.0" y="758.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
+<text x="748.0" y="756.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：APP_ENV 分档，staging / production 启动期强制校验</text>
+<text x="748.0" y="772.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：缺 key、DATABASE_URL 指向开发库时拒绝启动</text>
+<text x="748.0" y="788.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 已完成：共享环境配置放仓库外，compose project 隔离 staging / prod</text>
+<text x="1415.0" y="758.0" font-size="11" font-weight="600" fill="#2f7d5c" text-anchor="middle">已完成</text>
+<line x1="10" y1="802" x2="1452" y2="802" stroke="#eae7e2" stroke-width="1"/>
 </svg>

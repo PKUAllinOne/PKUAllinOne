@@ -141,7 +141,7 @@
 <text x="394.0" y="874.0" font-size="11" font-weight="600" fill="#5c5650" text-anchor="middle">M</text>
 <text x="428.0" y="874.0" font-size="11" font-weight="400" fill="#1a1816" text-anchor="start">课程域负责人</text>
 <text x="568.0" y="874.0" font-size="10" font-weight="400" fill="#9a928a" text-anchor="start">—</text>
-<text x="748.0" y="872.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· PR #19 已合：551 门课程记录 + 1929 条 Plib 资料元数据</text>
+<text x="748.0" y="872.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· PR #19 已合：551 组 Plib 课程资源分组（非完整课程目录）+ 1929 条 Plib 资料元数据</text>
 <text x="748.0" y="888.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 只索引元数据（标题/课程/院系/类型/学期/上传者/下载量/更新时间/原站链接）</text>
 <text x="748.0" y="904.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· 不下载正文、不入库正文，access_required=true 显式标注</text>
 <text x="748.0" y="920.0" font-size="11" font-weight="400" fill="#5c5650" text-anchor="start">· pipeline/plib 构建与校验脚本齐备，含目录差异记录</text>
