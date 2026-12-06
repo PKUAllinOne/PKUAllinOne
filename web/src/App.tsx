@@ -4,19 +4,23 @@ import Welcome from './components/Welcome'
 import MessageList from './components/MessageList'
 import Composer from './components/Composer'
 import AuthPage, { type AuthMode } from './components/AuthPage'
+import CategoryPage from './components/CategoryPage'
 import { toolActivityTitle } from './components/AgentTrace'
 import { IconCap, IconMenu, IconShield } from './components/icons'
 import { getMe } from './api/auth'
 import { ApiError } from './api/http'
 import { createSession, listMessages, listSessions, MESSAGE_PAGE_SIZE } from './api/sessions'
 import { streamChat } from './api/chat'
+import { getQuotaUsage } from './api/usage'
 import { isCurrentGeneration, isCurrentLoad, messageFromServer, prependOlderMessages, retryQuestion, type LoadGeneration } from './lib/requestState'
 import type {
   AgentActivity,
   AgentStatusEvent,
+  Attachment,
   AuthResponse,
   Conversation,
   Message,
+  QuotaUsage,
   SessionSummary,
 } from './types'
 
@@ -79,6 +83,10 @@ export default function App() {
   const [loading, setLoading] = useState<(LoadGeneration & { older: boolean }) | null>(null)
   const [sessionsLoading, setSessionsLoading] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [view, setView] = useState<'chat' | 'browse'>('chat')
+  const [quota, setQuota] = useState<QuotaUsage | null>(null)
+  const [quotaLoading, setQuotaLoading] = useState(false)
+  const [quotaError, setQuotaError] = useState('')
   const [notice, setNotice] = useState('')
   const requestRef = useRef<AbortController | null>(null)
   const accountGeneration = useRef(0)
@@ -87,6 +95,7 @@ export default function App() {
   const currentIdRef = useRef<string | null>(null)
   const controllers = useRef(new Set<AbortController>())
   const loadController = useRef<AbortController | null>(null)
+  const quotaController = useRef<AbortController | null>(null)
 
   const current = conversations.find((conversation) => conversation.id === currentId) ?? null
   const conversationLoading = loading?.sessionId === currentId && !loading?.older
@@ -110,6 +119,8 @@ export default function App() {
     accountGeneration.current++
     sessionsGeneration.current++
     cancelLoad()
+    quotaController.current?.abort()
+    quotaController.current = null
     for (const controller of controllers.current) controller.abort()
     controllers.current.clear()
     requestRef.current = null
@@ -131,8 +142,33 @@ export default function App() {
     selectConversation(null)
     setBusy(false)
     setSessionsLoading(false)
+    setQuota(null)
+    setQuotaLoading(false)
+    setQuotaError('')
+    setView('chat')
     setNotice(message)
     window.history.replaceState(null, '', '#/login')
+  }
+
+  const refreshQuota = async (token: string) => {
+    quotaController.current?.abort()
+    const controller = new AbortController()
+    quotaController.current = controller
+    setQuotaLoading(true)
+    setQuotaError('')
+    try {
+      const usage = await getQuotaUsage(token, controller.signal)
+      if (!controller.signal.aborted) setQuota(usage)
+    } catch (error) {
+      if (controller.signal.aborted) return
+      if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
+      else setQuotaError(error instanceof ApiError ? error.message : '额度信息暂不可用')
+    } finally {
+      if (quotaController.current === controller) {
+        quotaController.current = null
+        setQuotaLoading(false)
+      }
+    }
   }
 
   const refreshSessions = async (token: string) => {
@@ -230,6 +266,7 @@ export default function App() {
         storeAuth(nextAuth)
         setAuth(nextAuth)
         await refreshSessions(nextAuth.access_token)
+        await refreshQuota(nextAuth.access_token)
       } catch {
         if (active()) signOut()
       } finally {
@@ -278,9 +315,10 @@ export default function App() {
       if (isUnauthorized(error)) signOut('登录状态已失效，请重新登录')
       else setNotice(error instanceof ApiError ? error.message : '会话列表加载失败')
     })
+    void refreshQuota(result.access_token)
   }
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, attachments: Attachment[] = []) => {
     if (!auth) return
     const q = question.trim()
     if (busy || requestRef.current || loadController.current || sendDisabled || !q || currentIdRef.current !== currentId) return
@@ -339,6 +377,7 @@ export default function App() {
       role: 'user',
       text: q,
       sources: [],
+      attachments,
       activities: [],
       done: true,
       error: false,
@@ -348,6 +387,7 @@ export default function App() {
       role: 'bot',
       text: '',
       sources: [],
+      attachments: [],
       activities: [],
       done: false,
       error: false,
@@ -439,10 +479,12 @@ export default function App() {
             patchMessage(convId!, botMsg.id, { text: got })
           },
           onSources: (items) => patchMessage(convId!, botMsg.id, { sources: items }),
+          onUsage: (usage) => patchMessage(convId!, botMsg.id, { usage }),
           onDone: (event) =>
             mutateMessage(convId!, botMsg.id, (message) => ({
               ...message,
               serverId: event.messageId,
+              usage: event.usage ?? message.usage,
               activities: finishRunning(message.activities),
               done: true,
             })),
@@ -461,6 +503,7 @@ export default function App() {
         },
         controller.signal,
         clientRequestId,
+        attachments.filter((attachment) => !attachment.expired && !attachment.uploading && !attachment.localError).map((attachment) => attachment.id),
       )
       if (!streamFailed && !got) patchMessage(convId!, botMsg.id, { text: '（空回复）', done: true })
       else if (!streamFailed) patchMessage(convId!, botMsg.id, { done: true })
@@ -501,6 +544,7 @@ export default function App() {
               else setNotice('会话列表同步失败，请稍后重新加载')
             }
           }
+          void refreshQuota(auth.access_token)
         }
         if (active()) {
           if (controller.signal.aborted) setNotice('已停止接收回答；服务器可能仍在处理，请重新加载历史确认。')
@@ -521,6 +565,7 @@ export default function App() {
 
   const handleNew = () => {
     if (busy || requestRef.current) return
+    setView('chat')
     selectConversation(null)
     setSidebarOpen(false)
   }
@@ -561,13 +606,27 @@ export default function App() {
           currentId={currentId}
           busy={busy}
           account={auth.user.account}
+          activeView={view}
+          quota={quota}
+          quotaLoading={quotaLoading}
+          quotaError={quotaError}
           onSelect={(id) => {
             if (!busy && !requestRef.current) {
+              setView('chat')
               if (id !== currentIdRef.current) selectConversation(id)
               setSidebarOpen(false)
             }
           }}
           onNew={handleNew}
+          onChat={() => {
+            if (!busy) setView('chat')
+          }}
+          onBrowse={() => {
+            if (!busy && !requestRef.current) {
+              setView('browse')
+              setSidebarOpen(false)
+            }
+          }}
           onLogout={() => signOut()}
           onClose={() => setSidebarOpen(false)}
         />
@@ -578,6 +637,15 @@ export default function App() {
           <div className="absolute left-1/2 top-[74px] z-20 -translate-x-1/2 rounded-full border border-[#e5d1cd] bg-white/95 px-4 py-2 text-[11.5px] text-[#8e3d35] shadow-lg">
             {notice}
           </div>
+        )}
+
+        {view === 'browse' && (
+          <CategoryPage
+            token={auth.access_token}
+            onBack={() => setView('chat')}
+            onMenu={() => setSidebarOpen(true)}
+            onUnauthorized={() => signOut('登录状态已失效，请重新登录')}
+          />
         )}
 
         <header className="flex h-16 flex-shrink-0 items-center gap-3 border-b border-line/90 bg-white/90 px-4 backdrop-blur-sm md:px-6">
@@ -647,7 +715,7 @@ export default function App() {
           </div>
         </div>
 
-        <Composer key={auth.user.id} busy={busy} disabled={sendDisabled} onSend={ask} onStop={handleStop} />
+        <Composer key={auth.user.id} token={auth.access_token} busy={busy} disabled={sendDisabled} onSend={ask} onStop={handleStop} />
       </main>
     </div>
   )

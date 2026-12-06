@@ -53,8 +53,49 @@ export interface ServerMessage {
   role: 'user' | 'assistant'
   content: string
   sources: Source[]
+  attachments?: Attachment[]
+  usage?: TokenUsage
   status: 'completed' | 'failed' | 'cancelled' | 'running'
   created_at: string
+}
+
+export interface Attachment {
+  id: string
+  filename?: string
+  mime: 'image/jpeg' | 'image/png' | 'image/gif' | 'image/webp'
+  size: number
+  created_at: string
+  expires_at: string
+  expired: boolean
+  previewUrl?: string
+  uploading?: boolean
+  localError?: string
+}
+
+export interface TokenUsage {
+  prompt_tokens: number
+  completion_tokens: number
+  total_tokens: number
+  estimated: boolean
+}
+
+export type QuotaWindowKey = 'five_hour' | 'weekly'
+
+export interface QuotaWindowUsage {
+  limit_tokens: number
+  used_tokens: number
+  remaining_tokens: number
+  resets_at: string
+}
+
+export interface QuotaUsage {
+  plan: 'free' | string
+  five_hour?: QuotaWindowUsage
+  weekly?: QuotaWindowUsage
+  daily_limit_tokens?: number
+  used_tokens?: number
+  remaining_tokens?: number
+  resets_at?: string
 }
 
 export type Role = 'user' | 'bot'
@@ -65,6 +106,8 @@ export interface Message {
   role: Role
   text: string
   sources: Source[]
+  attachments?: Attachment[]
+  usage?: TokenUsage
   activities: AgentActivity[]
   done: boolean
   error: boolean
@@ -109,6 +152,7 @@ export interface DoneEvent {
   messageId: string
   sessionId: string
   requestId: string
+  usage?: TokenUsage
 }
 
 export interface AgentActivity {
@@ -129,6 +173,7 @@ export interface StreamHandlers {
   onToolResult: (event: AgentToolResultEvent) => void
   onToken: (text: string) => void
   onSources: (items: Source[]) => void
+  onUsage: (usage: TokenUsage) => void
   onDone: (event: DoneEvent) => void
   onError: (message: string) => void
 }

@@ -42,6 +42,11 @@ Authorization: Bearer <access_token>
 | `GET /api/sessions` | 获取当前用户的会话列表 |
 | `POST /api/sessions` | 创建新会话 |
 | `GET /api/sessions/{id}/messages?limit=50&before={message_id}` | 每页加载历史消息与来源，`before` 可选 |
+| `GET /api/documents` | 分类浏览文档列表，支持域、部门、分类、来源、关键词与分页 |
+| `GET /api/documents/facets` | 分类浏览 facet 与文档计数 |
+| `GET /api/documents/{doc_id}` | 文档正文详情 |
+| `POST /api/attachments` | multipart 上传单张对话图片 |
+| `GET /api/me/usage` | 当前用户 token 额度与用量 |
 | `POST /api/chat` | SSE 流式问答 |
 
 聊天请求示例：
@@ -50,6 +55,7 @@ Authorization: Bearer <access_token>
 {
   "session_id": "s-xxx",
   "message": "补退选怎么操作？",
+  "attachments": ["attachment-id"],
   "client_request_id": "客户端生成的去重 ID"
 }
 ```
@@ -61,8 +67,9 @@ Authorization: Bearer <access_token>
 3. `tool_call` / `tool_result`：工具调用开始与结果摘要，按 `tool_call_id` 配对。
 4. `token`：回答文本片段，前端持续追加并渲染。
 5. `sources`：引用来源数组，成功回答时出现一次。
-6. `done`：结束事件，包含 `message_id`、`session_id`、`request_id`。
-7. `error`：任何阶段失败时以该事件结束。
+6. `usage`：本轮 token 用量，成功结束时出现。
+7. `done`：结束事件，包含 `message_id`、`session_id`、`request_id`，并携带 `usage`。
+8. `error`：任何阶段失败时以该事件结束。
 
 来源字段以前端类型为准：
 
@@ -93,8 +100,13 @@ SSE 支持跨 chunk 的 LF、CRLF、CR 与 UTF-8 字节分片，多行 `data` �
 | `src/api/chat.ts` | `/api/chat` SSE 请求与事件解析 |
 | `src/api/auth.ts` | 登录、注册和当前用户接口 |
 | `src/api/sessions.ts` | 会话列表、新建会话和历史消息接口 |
+| `src/api/documents.ts` | 分类浏览列表、facets 和文档详情 |
+| `src/api/attachments.ts` | 对话图片 multipart 上传 |
+| `src/api/usage.ts` | token 额度获取、双窗口归一化和百分比计算 |
 | `src/api/http.ts` | 统一 Bearer 请求与 ApiError 解析 |
 | `src/components/AuthPage.tsx` | 登录与注册页面 |
+| `src/components/CategoryPage.tsx` | 分类浏览、筛选、分页和文档详情 |
+| `src/components/QuotaMeter.tsx` | 5 小时与周额度百分比展示 |
 | `src/components/Sidebar.tsx` | 新建会话、搜索、历史切换和退出登录 |
 | `src/components/Welcome.tsx` | 首页品牌区与推荐问题 |
 | `src/components/AgentTrace.tsx` | 思考、工具调用和工具结果的流式时间线 |
@@ -112,6 +124,10 @@ SSE 支持跨 chunk 的 LF、CRLF、CR 与 UTF-8 字节分片，多行 `data` �
 - 未登录时进入登录/注册页，登录后恢复当前账号的会话历史。
 - 生成期间发送按钮切换为停止按钮，可中止当前 SSE 请求。
 - `thinking`、`tool_call`、`tool_result` 会展示为可收起的 ReAct 执行时间线。
+- 输入框支持粘贴图片或选择 JPEG/PNG/GIF/WebP 文件；单条消息最多 8 张，上传成功后才可发送。
+- 附件消息显示本地预览和文件信息；历史接口只返回附件元数据时显示附件占位卡。
+- 额度面板按 5 小时与周两个窗口显示已用百分比和重置时间。后端当前若仍只返回旧 `daily_*` 字段，前端会显示不可用提示，不会把日额度伪装成周额度。
+- `POST /api/documents*` 或额度端点尚未实现时，分类页和额度组件显示明确的未上线/不可用状态。
 - 只允许末轮已结束的失败/停止回答点击“重新提问（追加新一轮）”：使用新请求 ID，保留旧轮，不模拟服务端删除或替换；请求后重新加载服务端历史与会话列表。同步失败时禁用发送，需点击重新加载。
 - 历史每页 50 条，通过“加载更早消息”与 `before` 游标前置去重；重新加载服务器历史会回到最新一页，可再次加载更早消息。
 - 账号代次、会话加载代次与当前会话 ID 共同阻止旧响应回写；未加载的当前会话不可发送。退出或卸载会取消 SSE 与 JSON 请求。

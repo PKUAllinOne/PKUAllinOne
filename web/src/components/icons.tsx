@@ -148,3 +148,52 @@ export const IconDatabase = ({ className = '' }: { className?: string }) => (
     <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7" />
   </svg>
 )
+
+export const IconGrid = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+)
+
+export const IconImage = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <circle cx="8.5" cy="9" r="1.5" />
+    <path d="m5 18 5-5 3 3 2-2 4 4" />
+  </svg>
+)
+
+export const IconPaperclip = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="m20.5 11.5-8.8 8.8a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 1 1-2.8-2.8l8.8-8.8" />
+  </svg>
+)
+
+export const IconX = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="m6 6 12 12M18 6 6 18" />
+  </svg>
+)
+
+export const IconClock = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+)
+
+export const IconCalendar = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M16 3v4M8 3v4M3 10h18" />
+  </svg>
+)
+
+export const IconArrowLeft = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </svg>
+)
