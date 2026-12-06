@@ -51,6 +51,11 @@
       "description": "原文发布时间；未知为空，不能用抓取时间冒充"
     },
     "cleaned_at": { "type": "string", "format": "date-time" },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "内容最近一次变化时间；content_hash 变化时才更新，抓取时间不算内容变化。用于分类浏览按最近更新排序"
+    },
     "content_hash": {
       "type": "string",
       "description": "清洗正文哈希，用于增量入库和复现"

@@ -270,3 +270,39 @@ def test_real_course_catalog_and_official_offerings_pass_contract():
     assert report["course_catalog"] == 551
     assert report["materials"] == 1929
     assert report["course_offerings"] > 0
+
+
+def test_openapi_contract_surface_is_present_and_resolvable():
+    """契约④机器版守门：第四阶段新增的接口、字段和错误码不能被实现顺手删掉。"""
+    import re
+
+    import yaml
+
+    text = (CONTRACTS_DIR / "openapi.yaml").read_text(encoding="utf-8")
+    spec = yaml.safe_load(text)
+
+    for path in ("/api/attachments", "/api/me/usage", "/api/documents",
+                 "/api/documents/facets", "/api/documents/{doc_id}"):
+        assert path in spec["paths"], f"openapi 缺少 {path}"
+
+    schemas = spec["components"]["schemas"]
+    assert "attachments" in schemas["ChatRequest"]["properties"]
+    assert "attachments" in schemas["Message"]["properties"]
+    assert "usage" in schemas["Message"]["properties"]
+    assert schemas["User"]["properties"]["plan"]["enum"] == ["free"]
+    for name in ("Attachment", "TokenUsage", "QuotaUsage", "DocumentFacets"):
+        assert name in schemas, f"openapi 缺少 schema {name}"
+
+    codes = schemas["ApiError"]["properties"]["code"]["enum"]
+    for code in ("quota_exceeded", "attachment_too_large", "unsupported_media_type"):
+        assert code in codes, f"ApiError.code 缺少 {code}"
+
+    missing = []
+    for ref in sorted(set(re.findall(r'\$ref: "#/([^"]+)"', text))):
+        node = spec
+        for part in ref.split("/"):
+            node = node.get(part) if isinstance(node, dict) else None
+            if node is None:
+                missing.append(ref)
+                break
+    assert not missing, f"openapi 存在无法解析的 $ref：{missing}"

@@ -20,6 +20,7 @@
 - 配置只走 `.env`（模板在 `deploy/.env.example`）：key、连接串不进代码、不进 git、不进聊天记录和文档；
 - **环境分档**：`APP_ENV`（`dev` / `ci` / `staging` / `production`）。`staging` / `production` 启动期强制校验（缺 key、`DATABASE_URL` 指着开发库 `pku_demo` 时拒绝启动）；共享环境配置放**仓库外**（如 `/etc/pkuallinone/`），见 [deploy/README.md](deploy/README.md) §0。写共享库的破坏性操作（如 `ingest`）须显式确认；
 - 数据库各自本地起：`docker compose -f deploy/docker-compose.yml up -d`，不维护共享开发库；
+- **定时任务的例外**：写共享库的破坏性操作默认要显式确认，只有满足下面全部条件的定时任务可以免确认——① 只写本域数据、下线范围按 `domain` 限定（见契约③ §4.1）；② 先全量校验再写库，任一输入不合格整批不写；③ 失败回滚并保留旧版本，留可追溯日志；④ 开关与频率外置到 `.env`，共享环境是否开启由项目管理岗拍板。人工执行的 `ingest` / `retire_documents` 仍然必须显式确认；
 - API key（DeepSeek / 硅基流动）各自申请、各自保管，放各自本地 `.env`；不搞统一分发。
 
 ## 依赖

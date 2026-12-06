@@ -2,22 +2,35 @@
 
 > 工具和流式接口细节看契约③④⑤。
 
-## 当前阶段（第三次课堂展示前）
+## 当前阶段（第四阶段：图片多模态 + token 统计）
 
-本阶段的核心是把 [graph.py](../../server/agent/graph.py) 现在的**四节点固定流水线**（rewrite → retrieve → generate → format）改成**完整多步 ReAct 循环**。
+上一阶段已交付：ReAct 循环、工具选择、多轮上下文管理与过程事件输出。本阶段两件事，外加配合全链路优化。
 
-这是本阶段**唯一会动主链路**的活，所以它优先级最高，也最需要留退路：
+### 1. 图片多模态（契约④ §2.1）
 
-- **11/17 前**必须跑通端到端。滑了就退到"单次工具决策"（保留固定流水线，只加一个"这题该查官方还是查结构化数据"的分支），保住其他部分别受影响。
-- 实现路径：LangGraph 里把线性边改成**条件边**，节点变成 think → act(调工具) → observe → 判断是否继续，终止条件包括"资料够了"和"达到最大步数"。框架不换、代码不重写。
-- **工具选择**是本阶段的展示亮点。本期有两个工具、语义差异清晰：
-  - 政策、规定、截止日期、办理流程 → `search`；
-  - 学分、教师、课表、学期等精确条件 → `query_table(kind="course")`；
-  - "这门课有哪些往年卷" → `query_table(kind="material")`；
-  - "课程讲什么内容" → `search(domain="course")`。
-- **多轮对话**要做真正的上下文管理，不只是"改写 query"：指代消解、上下文继承、话题切换。
-- **过程事件输出**（给前端渲染 loading 用，随 ReAct 改造一起做）：按契约④ §2 的事件规则产出 `status`（step 枚举 `thinking|retrieving|reranking|querying|generating`）、`thinking`（think 步骤的显式过程叙述，**一两句话的行动计划**，增量小块发送——不是模型隐式思维链，也不写长篇推理）、`tool_call` / `tool_result`（`tool_call_id` 配对，result 只给 `summary` 和 `count` 摘要，明细进正文或 sources）。事件 payload 见契约④ §2 示例。
-- `search_experience`（树洞）本期不实现，工具清单里不要留空壳。
+- **视觉模型与调用方式由本岗定**（内联 base64、公开 URL 或 Files API），但必须满足硬约束：
+  - 图片只随本轮**用户消息**进入模型，**绝不放进 assistant 消息**——模型侧对 assistant 带图直接报错；
+  - 格式按文件实际内容判断，只接受 JPEG / PNG / GIF / WebP；大小与条数上限由后端岗定并写入 `.env`，本岗只读取；
+  - 走 `.env` 的模型配置，不在代码里写死型号；`core/llm` 若要加第二个 client，属于 `core/` 改动，需通知全员。
+- **prompt 适配**：图片里没有可依据的内容时要如实说明或拒答，**不能凭图片编造政策、时间、学分**；图片只是理解问题的输入，sources 仍然只列实际引用的资料。
+- 图片与检索怎么配合（先读图再检索、还是先检索再核对图片）由本岗定，并用评测题验证效果。
+
+### 2. token 统计（契约④ §2.2）
+
+- **上报本轮 usage**：以上游模型返回的 usage 为准，**图片按尺寸换算的 token 一并计入**；
+- 拿不到 usage（断流、取消、超时）时，按已生成内容兜底估算并把 `estimated` 标 true——不允许因为拿不到 usage 就不上报；
+- **只上报、不扣额度**：额度记账、超额拦截与重置由后端负责，Agent 不自己判断"还能不能用"。
+
+### 3. 配合全链路优化（负责人：金馨煜）
+
+全链路优化由 RAG 架构岗主导，本岗配合 prompt 与流程侧改动；范围由 RAG 岗提出并过会，prompt 改动要有同批评测题的前后对照。
+
+### 本阶段验收
+
+- 带图提问能正确理解图片内容，图片里没有依据时会说明或拒答，不编造；
+- 历史回放不会把图片塞进 assistant 消息；
+- 每轮都上报 usage，兜底估算有 `estimated` 标记；
+- 图片相关改动有评测题或 bad case 对照。
 
 ## 目标
 
@@ -36,7 +49,7 @@
 
 | 你拿到什么 | 你交出什么 |
 | --- | --- |
-| 后端的 `message`、`history`、`request_id` | `status`、`token`、`sources` 内部事件 |
+| 后端的 `message`、`history`、`request_id`、`attachments` | `status`、`token`、`sources`、`usage` 内部事件 |
 | RAG 的 SearchHit / TableResult | 有依据的回答和引用 |
 | 检索异常 | 可识别的 AgentError |
 | 评测题和 bad case | prompt、流程及评测结果的改进 |
@@ -44,7 +57,7 @@
 内部调用保持简单：
 
 ```python
-stream_reply(message, history, request_id, user_context=None)
+stream_reply(message, history, request_id, user_context=None, attachments=None)
 ```
 
 来源使用 `citation_id` 对应正文 `[1]`，并携带 `title`、`url`、`snippet`；`doc_id`、`chunk_id` 用于追溯。
