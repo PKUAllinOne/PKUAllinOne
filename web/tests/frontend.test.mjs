@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 import { webcrypto } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto
 
 async function loadModule(path) {
   const result = await build({
-    entryPoints: [new URL(path, import.meta.url).pathname],
+    entryPoints: [fileURLToPath(new URL(path, import.meta.url))],
     bundle: true,
     write: false,
     platform: 'node',
@@ -22,6 +23,8 @@ const { streamChat } = await loadModule('../src/api/chat.ts')
 const { isCurrentGeneration, isCurrentLoad, messageFromServer, retryQuestion, prependOlderMessages } = await loadModule('../src/lib/requestState.ts')
 const { listMessages, listSessions, createSession } = await loadModule('../src/api/sessions.ts')
 const { getMe, login, register } = await loadModule('../src/api/auth.ts')
+const { listDocuments, getDocumentFacets, getDocument } = await loadModule('../src/api/documents.ts')
+const { percentageUsed, quotaWindows } = await loadModule('../src/api/usage.ts')
 const { SUGGESTIONS } = await loadModule('../src/suggestions.ts')
 const encoder = new TextEncoder()
 
@@ -34,6 +37,7 @@ function handlers(overrides = {}) {
   const events = []
   const callbacks = Object.fromEntries([
     'onStatus', 'onThinking', 'onToolCall', 'onToolResult', 'onToken', 'onSources', 'onDone', 'onError',
+    'onUsage',
   ].map((name) => [name, (value) => events.push([name, value])]))
   return { events, callbacks: { ...callbacks, ...overrides } }
 }
@@ -181,6 +185,21 @@ test('SSE 过程事件完整转发，sources 保留 community 与访问权限', 
   assert.deepEqual(events[5][1], { messageId: '', sessionId: 's', requestId: 'r' })
 })
 
+test('SSE usage 事件与 done 中的 usage 都能传递计费 token', async (t) => {
+  const usage = { prompt_tokens: 12, completion_tokens: 8, total_tokens: 20, estimated: false }
+  mockStream(t, [
+    sse('token', { text: '回答' }),
+    sse('sources', { items: [] }),
+    sse('usage', usage),
+    sse('done', { message_id: 'm', usage }),
+  ])
+  const { events, callbacks } = handlers()
+  await streamChat('测试', 's', 'offline-token', callbacks)
+  assert.deepEqual(events.map(([name]) => name), ['onToken', 'onSources', 'onUsage', 'onDone'])
+  assert.deepEqual(events[2][1], usage)
+  assert.deepEqual(events[3][1].usage, usage)
+})
+
 test('SSE 调用 handler 抛错时也清理 reader', async (t) => {
   const stream = mockStream(t, [sse('token', { text: 'x' })], { close: false })
   const callbacks = handlers({ onToken: () => { throw new Error('handler 失败') } }).callbacks
@@ -227,6 +246,17 @@ test('SSE 可选 requestId 原样传递，旧签名自动生成不同请求 ID',
   assert.equal(bodies[0].session_id, 's')
   assert.ok(bodies[1].client_request_id)
   assert.notEqual(bodies[1].client_request_id, bodies[2].client_request_id)
+})
+
+test('聊天请求把附件 ID 作为 attachments 数组发送', async (t) => {
+  let body
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, '/api/chat')
+    body = JSON.parse(options.body)
+    return new Response(sse('done', {}))
+  })
+  await streamChat('分析图片', 's', 'offline-token', handlers().callbacks, undefined, 'request-with-image', ['a-1'])
+  assert.deepEqual(body.attachments, ['a-1'])
 })
 
 for (const code of ['turn_running', 'request_conflict']) {
@@ -334,6 +364,49 @@ test('历史向前分页按 ID 去重前置，不破坏末轮及原数组', () =
   assert.deepEqual(prependOlderMessages(older, current).map((item) => item.id), ['m1', 'm2', 'm3', 'm4'])
   assert.deepEqual(prependOlderMessages([], current), current)
   assert.deepEqual([older, current], snapshot)
+})
+
+test('双额度窗口：优先五小时与周窗口，百分比取整并限制在 0–100', () => {
+  const five = { limit_tokens: 1000, used_tokens: 320, remaining_tokens: 680, resets_at: '2026-12-06T15:00:00+08:00' }
+  const week = { limit_tokens: 5000, used_tokens: 3900, remaining_tokens: 1100, resets_at: '2026-12-12T00:00:00+08:00' }
+  assert.deepEqual(quotaWindows({ plan: 'free', five_hour: five, weekly: week }), { five_hour: five, weekly: week })
+  assert.equal(percentageUsed(five), 32)
+  assert.equal(percentageUsed(week), 78)
+  assert.equal(percentageUsed({ ...five, used_tokens: 2000 }), 100)
+  assert.equal(percentageUsed({ ...five, used_tokens: -1 }), 0)
+  assert.equal(percentageUsed(null), null)
+})
+
+test('旧单日额度不会被伪装成五小时或周额度', () => {
+  assert.deepEqual(quotaWindows({
+    plan: 'free',
+    daily_limit_tokens: 1000,
+    used_tokens: 300,
+    remaining_tokens: 700,
+    resets_at: '2026-12-07T00:00:00+08:00',
+  }), { five_hour: null, weekly: null })
+})
+
+test('分类浏览 API 正确编码筛选、facets 与文档详情路径', async (t) => {
+  const requests = []
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    requests.push(url)
+    if (url.startsWith('/api/documents/facets')) return Response.json({ domains: [], departments: [], categories: [] })
+    if (url.startsWith('/api/documents/')) return Response.json({ doc_id: 'a/b', title: '详情' })
+    return Response.json({ items: [], total: 0, limit: 12, offset: 0 })
+  })
+  await listDocuments('offline-token', {
+    domain: 'jiaowu-web', department: '教务部', category: '选课',
+    source_type: 'official', q: '补退选', sort: 'published', limit: 12, offset: 24,
+  })
+  await getDocumentFacets('offline-token')
+  await getDocument('offline-token', 'a/b')
+  assert.match(requests[0], /^\/api\/documents\?/)
+  assert.match(requests[0], /domain=jiaowu-web/)
+  assert.match(requests[0], /q=%E8%A1%A5%E9%80%80%E9%80%89/)
+  assert.match(requests[0], /offset=24/)
+  assert.equal(requests[1], '/api/documents/facets')
+  assert.equal(requests[2], '/api/documents/a%2Fb')
 })
 
 test('JSON 接口 signal 传递；messages 带 before/limit 与安全编码', async (t) => {

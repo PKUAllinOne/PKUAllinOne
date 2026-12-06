@@ -6,6 +6,11 @@ export function messageFromServer(message: ServerMessage, local?: Message): Mess
     role: message.role === 'assistant' ? 'bot' : 'user',
     text: message.content,
     sources: message.sources ?? [],
+    attachments: (message.attachments ?? []).map((attachment) => ({
+      ...attachment,
+      previewUrl: local?.attachments?.find((item) => item.id === attachment.id)?.previewUrl,
+    })),
+    usage: message.usage,
     activities: local?.activities ?? [],
     done: message.status !== 'running',
     error: message.status === 'failed',

@@ -1,19 +1,41 @@
 import { useState } from 'react'
-import type { Conversation } from '../types'
-import { IconCap, IconLogout, IconPlus, IconSearch, IconSide, IconUser } from './icons'
+import type { Conversation, QuotaUsage } from '../types'
+import { IconCap, IconGrid, IconLogout, IconPlus, IconSearch, IconSide, IconUser } from './icons'
+import QuotaMeter from './QuotaMeter'
 
 interface Props {
   conversations: Conversation[]
   currentId: string | null
   busy: boolean
   account: string
+  activeView: 'chat' | 'browse'
+  quota: QuotaUsage | null
+  quotaLoading: boolean
+  quotaError?: string
   onSelect: (id: string) => void
   onNew: () => void
+  onChat: () => void
+  onBrowse: () => void
   onLogout: () => void
   onClose: () => void
 }
 
-export default function Sidebar({ conversations, currentId, busy, account, onSelect, onNew, onLogout, onClose }: Props) {
+export default function Sidebar({
+  conversations,
+  currentId,
+  busy,
+  account,
+  activeView,
+  quota,
+  quotaLoading,
+  quotaError,
+  onSelect,
+  onNew,
+  onChat,
+  onBrowse,
+  onLogout,
+  onClose,
+}: Props) {
   const [keyword, setKeyword] = useState('')
   const list = conversations.filter((c) => !keyword.trim() || c.title.includes(keyword.trim()))
 
@@ -48,6 +70,29 @@ export default function Sidebar({ conversations, currentId, busy, account, onSel
         <IconPlus className="h-4 w-4" />
         新对话
       </button>
+
+      <div className="mx-4 mb-3 grid grid-cols-2 rounded-xl border border-[#e4ddd8] bg-[#eee9e6] p-1">
+        <button
+          onClick={onChat}
+          disabled={busy}
+          className={`h-8 rounded-lg text-[10.5px] font-semibold transition-colors ${
+            activeView === 'chat' ? 'bg-white text-ink shadow-sm' : 'text-ink-3'
+          } disabled:opacity-45`}
+        >
+          问答
+        </button>
+        <button
+          onClick={onBrowse}
+          data-view="browse"
+          disabled={busy}
+          className={`flex h-8 items-center justify-center gap-1.5 rounded-lg text-[10.5px] font-semibold transition-colors ${
+            activeView === 'browse' ? 'bg-white text-maroon shadow-sm' : 'text-ink-3'
+          } disabled:opacity-45`}
+        >
+          <IconGrid className="h-3.5 w-3.5" />
+          分类浏览
+        </button>
+      </div>
 
       {/* 搜索 */}
       <div className="relative mx-4 mb-4">
@@ -95,6 +140,8 @@ export default function Sidebar({ conversations, currentId, busy, account, onSel
           ))
         )}
       </div>
+
+      <QuotaMeter usage={quota} loading={quotaLoading} error={quotaError} />
 
       {/* 底部用户 */}
       <div className="flex items-center gap-3 border-t border-line px-4 py-4">

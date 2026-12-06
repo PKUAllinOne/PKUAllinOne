@@ -1,4 +1,4 @@
-import type { AgentStatusEvent, Source, StreamHandlers } from '../types'
+import type { AgentStatusEvent, Source, StreamHandlers, TokenUsage } from '../types'
 import { ApiError, errorFromResponse } from './http'
 
 export async function streamChat(
@@ -8,6 +8,7 @@ export async function streamChat(
   handlers: StreamHandlers,
   signal?: AbortSignal,
   requestId?: string,
+  attachmentIds: string[] = [],
 ): Promise<void> {
   const res = await fetch('/api/chat', {
     method: 'POST',
@@ -18,6 +19,7 @@ export async function streamChat(
     body: JSON.stringify({
       session_id: sessionId,
       message: question,
+      attachments: attachmentIds,
       client_request_id: requestId ?? (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`),
     }),
     signal,
@@ -34,7 +36,7 @@ export async function streamChat(
   let event = 'message'
   let data: string[] = []
   let terminated = false
-  const knownEvents = new Set(['status', 'thinking', 'tool_call', 'tool_result', 'token', 'sources', 'done', 'error'])
+  const knownEvents = new Set(['status', 'thinking', 'tool_call', 'tool_result', 'token', 'sources', 'usage', 'done', 'error'])
 
   const dispatch = () => {
     const name = event
@@ -74,13 +76,18 @@ export async function streamChat(
       handlers.onToken(payload.text)
     } else if (name === 'sources' && Array.isArray(payload.items)) {
       handlers.onSources(payload.items as Source[])
+    } else if (name === 'usage') {
+      const usage = parseUsage(payload)
+      if (usage) handlers.onUsage(usage)
     } else if (name === 'done') {
       terminated = true
-      handlers.onDone({
+      const usage = parseUsage(payload.usage)
+      const done = {
         messageId: String(payload.message_id ?? ''),
         sessionId: String(payload.session_id ?? ''),
         requestId: String(payload.request_id ?? ''),
-      })
+      }
+      handlers.onDone(usage ? { ...done, usage } : done)
     } else if (name === 'error') {
       terminated = true
       handlers.onError(String(payload.message ?? '回答生成失败，请重新提问'))
@@ -139,5 +146,21 @@ export async function streamChat(
     } finally {
       reader.releaseLock()
     }
+  }
+}
+
+function parseUsage(value: unknown): TokenUsage | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const usage = value as Record<string, unknown>
+  if (
+    typeof usage.prompt_tokens !== 'number'
+    || typeof usage.completion_tokens !== 'number'
+    || typeof usage.total_tokens !== 'number'
+  ) return undefined
+  return {
+    prompt_tokens: usage.prompt_tokens,
+    completion_tokens: usage.completion_tokens,
+    total_tokens: usage.total_tokens,
+    estimated: usage.estimated === true,
   }
 }

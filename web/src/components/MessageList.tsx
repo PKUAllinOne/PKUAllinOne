@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { SourceType, sourceTypeOf, type Message, type Source } from '../types'
+import { SourceType, sourceTypeOf, type Attachment, type Message, type Source } from '../types'
 import { renderMarkdown } from '../lib/markdown'
 import { retryQuestion } from '../lib/requestState'
-import { IconBook, IconCap, IconCopy, IconExternal, IconRetry, IconShield } from './icons'
+import { IconBook, IconCap, IconCopy, IconExternal, IconImage, IconRetry, IconShield } from './icons'
 import AgentTrace from './AgentTrace'
 
 function Typing() {
@@ -115,6 +115,44 @@ function CopyButton({ text }: { text: string }) {
   )
 }
 
+function formatBytes(size: number): string {
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  return `${(size / 1024 / 1024).toFixed(1)} MB`
+}
+
+function AttachmentGrid({ attachments }: { attachments: Attachment[] }) {
+  if (!attachments.length) return null
+  return (
+    <div className="mb-2 grid max-w-[360px] grid-cols-2 gap-1.5">
+      {attachments.map((attachment) => (
+        <div
+          key={attachment.id}
+          className={`relative overflow-hidden rounded-xl border border-[#ded7d3] bg-[#f3efec] ${
+            attachment.expired ? 'opacity-60' : ''
+          }`}
+        >
+          {attachment.previewUrl && !attachment.expired ? (
+            <img
+              src={attachment.previewUrl}
+              alt={attachment.filename ?? '对话图片'}
+              className="h-[120px] w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-[92px] flex-col items-center justify-center gap-1.5 text-ink-3">
+              <IconImage className="h-5 w-5" />
+              <span className="text-[9px]">{attachment.expired ? '图片已过期' : '历史图片附件'}</span>
+            </div>
+          )}
+          <div className="truncate bg-white/92 px-2 py-1 text-[8.5px] text-ink-3">
+            {attachment.filename ?? '图片'} · {formatBytes(attachment.size)}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
   const isUser = m.role === 'user'
   const sourcePrefix = `src-${m.id}`
@@ -149,7 +187,8 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
               )}
             </div>
           ) : isUser ? (
-            <div className="rounded-2xl rounded-tr-md border border-[#e5dfdb] bg-[#f3efec] px-4 py-2.5 text-[14px] leading-7 text-ink">
+            <div className="max-w-[430px] rounded-2xl rounded-tr-md border border-[#e5dfdb] bg-[#f3efec] px-3 py-2.5 text-[14px] leading-7 text-ink">
+              <AttachmentGrid attachments={m.attachments ?? []} />
               {m.text}
             </div>
           ) : (
@@ -168,8 +207,13 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
                 </div>
               )}
               {m.done && m.text && !m.stopped && (
-                <div className="mt-2 flex">
+                <div className="mt-2 flex items-center gap-2">
                   <CopyButton text={m.text} />
+                  {m.usage && (
+                    <span className="text-[9px] text-ink-3">
+                      本轮 {m.usage.total_tokens.toLocaleString()} tokens{m.usage.estimated ? '（估算）' : ''}
+                    </span>
+                  )}
                 </div>
               )}
             </div>
