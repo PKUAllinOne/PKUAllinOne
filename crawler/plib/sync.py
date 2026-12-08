@@ -117,9 +117,10 @@ def _seed(raw):
 
 
 def synchronize(client, url, root, *, max_pages=1000, max_requests=10000,
-                max_seconds=86400, max_rounds=2, recheck_hours=0, new_run=False):
+                max_seconds=86400, max_rounds=2, recheck_hours=0, new_run=False, detail_limit=None):
     """预算按本次进程计；默认逐条刷新。失败只存检查点，不切换完整产物指针。"""
     if (min(max_pages, max_requests, max_seconds) <= 0 or max_rounds < 2
+            or (detail_limit is not None and detail_limit < 1)
             or not math.isfinite(recheck_hours) or recheck_hours < 0):
         raise ValueError("运行预算必须为正，需允许一轮采集和一轮检查")
     root = Path(root)
@@ -127,11 +128,11 @@ def synchronize(client, url, root, *, max_pages=1000, max_requests=10000,
     canonical = listing_url(url, 1)
     with process_lock(raw / "collector.lock"):
         return _synchronize(client, canonical, root, raw, max_pages, max_requests,
-                            max_seconds, max_rounds, recheck_hours, new_run)
+                            max_seconds, max_rounds, recheck_hours, new_run, detail_limit)
 
 
 def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
-                 max_rounds, recheck_hours, new_run):
+                 max_rounds, recheck_hours, new_run, detail_limit):
     checkpoint = raw / "sync-state.json"
     old = json.loads(checkpoint.read_text("utf-8")) if checkpoint.exists() else None
     if old and old["listing_url"] != url:
@@ -156,6 +157,7 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
                      "collection_seen": None}
     state.setdefault("collection_seen", state["previous_seen"])
     state["completion_policy"] = "one_collection_one_check"
+    details_read = 0
     requests = 0
     started = time.monotonic()
 
@@ -226,15 +228,21 @@ def _synchronize(client, url, root, raw, max_pages, max_requests, max_seconds,
                         datetime.now(UTC)-datetime.fromisoformat(recent)).total_seconds() < recheck_hours*3600:
                     state["skipped_recent"].append(mid)
                 else:
+                    if details_read == detail_limit:
+                        result = report()
+                        result["paused"] = True
+                        save_json(raw / "sync-report.json", result)
+                        return result
+                    details_read += 1
                     target = client.base.rstrip("/") + "/material/" + mid.split(":")[1]
                     record = detail_record(get(target), mid, client.base,
                                            checkpoint.relative_to(root).as_posix())
-                    # 每条详情在保存进度前先做契约校验；不污染可恢复检查点。
-                    from tempfile import TemporaryDirectory
-                    with TemporaryDirectory(dir=raw) as temporary:
-                        build([record], Path(temporary))
                     status = "added" if previous is None else (
                         "unchanged" if previous.get("content_hash") == record["content_hash"] else "changed")
+                    if status != "unchanged":
+                        from tempfile import TemporaryDirectory
+                        with TemporaryDirectory(dir=raw) as temporary:
+                            build([record], Path(temporary))
                     state[status].append(mid)
                     if status == "unchanged":
                         record["updated_at"] = previous["updated_at"]
@@ -280,7 +288,11 @@ def _publish(root, raw, state, report):
     # 指针切换之前的文件写入失败不会影响上一版本。
     snapshot.parent.mkdir(parents=True, exist_ok=True)
     snapshot.write_text("".join(json.dumps(row, ensure_ascii=False)+"\n" for row in rows), "utf-8")
-    build(rows, version)
+    previous = None
+    if pointer.exists():
+        prior = json.loads(pointer.read_text("utf-8"))["run_id"]
+        previous = root / "data" / "plib-batches" / prior / "course"
+    build(rows, version, previous=previous)
     result = report()
     result.update(complete=True, publication="complete_batch",
                   retained_unseen="kept_pending_verification")

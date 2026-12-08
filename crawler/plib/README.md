@@ -106,3 +106,17 @@ $plibCurrent = Get-Content data/raw/plib/current.json | ConvertFrom-Json
 重新运行--full会复用已完成扫描，不强迫再扫；待处理详情仍须完成。
 报告completion_policy=one_collection_one_check，check_added/check_absent记录检查轮差异。
 历史round编号可能保留为3，不代表会再追加第四轮。
+
+## 本机定时更新
+
+在仓库根目录的 PowerShell 运行 `uv run python -m crawler.plib.schedule`。
+首次立即同步，每批最多读取 20 条到期或新增详情，暂停 5 分钟后自动续跑；整个版本发布后等待 24 小时再检查。保持电脑开机和终端运行；
+Ctrl+C 停止。需要仅执行一小批时加 `--once`。
+在根目录 .env 设置 PLIB_SYNC_INTERVAL_HOURS（默认 24）与 PLIB_RECHECK_HOURS
+（默认 168）；原有 PLIB_INTERVAL_SECONDS 继续控制单次请求间隔。
+新 ID 当轮读取详情，旧 ID 到期再复查；同一内容哈希复用上批切片。
+目录缺席的资料保留为待核实。成功批次仍发布到本地 current.json 指向的目录。
+每次结果追加到 data/raw/plib/scheduled-runs.jsonl。普通网络超时等待后最多连续重试 3 次，登录失效、限流等错误退出。请检查同步报告、
+登录状态及网络，处理后重新启动。此命令只更新本机文件。
+
+PLIB_BATCH_DETAILS、PLIB_BATCH_WAIT_MINUTES、PLIB_TIMEOUT_RETRIES 分别配置上述批量、等待时间和重试上限。目录分页仍整轮扫描。日志 paused 表示正常分批，complete 表示已发布；--once 只运行一小批，暂停时正常退出，超时时返回失败。

@@ -304,3 +304,75 @@ def test_check_new_detail_failure_does_not_publish(tmp_path):
         synchronize(site, URL, tmp_path)
     assert not (tmp_path / "data/raw/plib/current.json").exists()
     assert load(tmp_path)["pending"] == ["plib:3"]
+
+
+def test_local_schedule_runs_twice_then_stops_on_failure(tmp_path, monkeypatch):
+    import sys
+
+    from crawler.plib import schedule
+
+    site = Site()
+    monkeypatch.setattr(schedule, "__file__", str(tmp_path / "crawler/plib/schedule.py"))
+    monkeypatch.setattr(sys, "argv", ["schedule"])
+    monkeypatch.setenv("PLIB_LIST_URL", URL)
+    monkeypatch.setenv("PLIB_SYNC_INTERVAL_HOURS", "12")
+    monkeypatch.setenv("PLIB_RECHECK_HOURS", "168")
+    monkeypatch.setattr(schedule, "Client", lambda: site)
+    waits = []
+
+    def advance(seconds):
+        waits.append(seconds)
+        if len(waits) == 1:
+            site.pages[listing_url(URL, 2)] = listing([3])
+            site.pages[BASE + "/material/3"] = detail("新资料")
+        else:
+            site.pages[listing_url(URL, 1)] = StopCollection("session expired")
+
+    monkeypatch.setattr(schedule.time, "sleep", advance)
+    assert schedule.main() == 1
+    log = tmp_path / "data/raw/plib/scheduled-runs.jsonl"
+    first, second, failed = map(json.loads, log.read_text("utf-8").splitlines())
+    assert waits == [12 * 3600] * 2
+    assert first["added"] == 2 and second["added"] == 1
+    assert second["pending_verification"] == 1
+    assert site.calls.count(BASE + "/material/1") == 1
+    assert failed["status"] == "failed"
+    assert load(tmp_path, "current.json")["run_id"] == second["run_id"]
+
+
+def test_scheduled_batches_resume_timeout_and_publish(tmp_path, monkeypatch):
+    import sys
+
+    from crawler.plib import schedule
+
+    site = Site()
+    waits = []
+    monkeypatch.setattr(schedule, "__file__", str(tmp_path / "crawler/plib/schedule.py"))
+    monkeypatch.setattr(sys, "argv", ["schedule"])
+    monkeypatch.setenv("PLIB_LIST_URL", URL)
+    monkeypatch.setenv("PLIB_BATCH_DETAILS", "1")
+    monkeypatch.setenv("PLIB_BATCH_WAIT_MINUTES", "2")
+    monkeypatch.setenv("PLIB_TIMEOUT_RETRIES", "1")
+    monkeypatch.setenv("PLIB_SYNC_INTERVAL_HOURS", "12")
+    monkeypatch.setattr(schedule, "Client", lambda: site)
+
+    def advance(seconds):
+        waits.append(seconds)
+        if len(waits) == 1:
+            assert load(tmp_path)["pending"] == ["plib:2"]
+            site.pages[BASE + "/material/2"] = TimeoutError()
+        elif len(waits) == 2:
+            assert not (tmp_path / "data/raw/plib/current.json").exists()
+            site.pages[BASE + "/material/2"] = detail()
+        else:
+            site.pages[listing_url(URL, 1)] = TimeoutError()
+
+    monkeypatch.setattr(schedule.time, "sleep", advance)
+    assert schedule.main() == 1
+    assert waits == [120, 120, 12 * 3600, 120]
+    assert site.calls.count(BASE + "/material/1") == 1
+    assert site.calls.count(BASE + "/material/2") == 2
+    log = tmp_path / "data/raw/plib/scheduled-runs.jsonl"
+    entries = [json.loads(line) for line in log.read_text("utf-8").splitlines()]
+    assert [row["status"] for row in entries] == ["paused", "timeout", "complete", "timeout", "timeout"]
+    assert load(tmp_path, "current.json")["run_id"] == entries[0]["run_id"] == entries[2]["run_id"]
