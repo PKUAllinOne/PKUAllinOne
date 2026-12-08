@@ -135,6 +135,20 @@ def _error(code: str, message: str, retryable: bool = False) -> dict:
     return {"code": code, "message": message, "retryable": retryable}
 
 
+def _usage_payload(payload) -> dict | None:
+    """只把契约 TokenUsage 的四个字段透给前端；形状不对就整条丢弃。"""
+    if not isinstance(payload, dict):
+        return None
+    try:
+        counts = {name: int(payload[name])
+                  for name in ("prompt_tokens", "completion_tokens", "total_tokens")}
+    except (KeyError, TypeError, ValueError):
+        return None
+    if any(value < 0 for value in counts.values()):
+        return None
+    return {**counts, "estimated": payload.get("estimated") is True}
+
+
 async def _finish(turn_id: str, status: str, content: str, sources: list,
                   error: dict | None, stopped: bool) -> bool:
     return await asyncio.shield(asyncio.create_task(asyncio.to_thread(
@@ -157,6 +171,7 @@ async def replay_turn(turn: sessions_repo.PreparedTurn, request_id: str) -> Asyn
 
 async def sse_chat_stream(message: str, session_id: str, request_id: str,
                           http_request: Request, history: list | None = None, *,
+                          attachments: list | None = None,
                           turn_id: str | None = None, message_id: str | None = None,
                           deadline: float | None = None,
                           persist: bool = True) -> AsyncIterator[str]:
@@ -165,7 +180,7 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
     deadline = deadline if deadline is not None else time.monotonic() + request_timeout()
     stop = threading.Event()
     producer = None
-    sources, tokens = [], []
+    sources, tokens, usage = [], [], None
     terminal = False
     terminal_status = None
     terminal_lock = asyncio.Lock()
@@ -203,6 +218,7 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
             raise ClientDisconnected
         producer = SyncProducer(
             lambda: iter_agent_events(message, history or [], request_id,
+                                      attachments=attachments,
                                       deadline=deadline, stop=stop), stop,
             (lambda: sessions_repo.release_execution(turn_id)) if persist else None,
         )
@@ -223,6 +239,10 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
                 yield format_sse("token", payload)
             elif kind == "sources":
                 sources = extract_sources_items(payload)
+            elif kind == "usage" and isinstance(payload, dict):
+                parsed = _usage_payload(payload)
+                if parsed is not None:
+                    usage = parsed
             elif kind == "error" and isinstance(payload, dict):
                 error = _error(payload.get("code", "internal_error"),
                                payload.get("message", "回答生成失败，请重试"),
@@ -233,8 +253,13 @@ async def sse_chat_stream(message: str, session_id: str, request_id: str,
         cited = ensure_citation_ids(sources)
         await finish("completed", cited=cited)
         yield format_sse("sources", {"items": cited})
-        yield format_sse("done", {"message_id": message_id or sessions_repo.new_message_id(),
-                                 "session_id": session_id, "request_id": request_id})
+        if usage is not None:
+            yield format_sse("usage", usage)
+        done = {"message_id": message_id or sessions_repo.new_message_id(),
+                "session_id": session_id, "request_id": request_id}
+        if usage is not None:
+            done["usage"] = usage
+        yield format_sse("done", done)
     except (asyncio.CancelledError, GeneratorExit, ClientDisconnected) as exc:
         stop.set()
         if not terminal:

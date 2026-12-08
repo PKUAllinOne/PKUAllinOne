@@ -68,7 +68,26 @@ def _close(resource) -> None:
         logger.warning("deepseek close failed: %s", type(exc).__name__)
 
 
-def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=None):
+def _usage_dict(raw) -> dict | None:
+    """SDK usage → 契约 TokenUsage 的三个计数；拿不到就返回 None（由上层兜底估算）。"""
+    if raw is None:
+        return None
+    try:
+        return {"prompt_tokens": max(0, int(raw.prompt_tokens or 0)),
+                "completion_tokens": max(0, int(raw.completion_tokens or 0)),
+                "total_tokens": max(0, int(raw.total_tokens or 0))}
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def _capture(sink: dict | None, raw) -> None:
+    parsed = _usage_dict(raw)
+    if sink is not None and parsed is not None:
+        sink.update(parsed)
+
+
+def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=None,
+                model=None, usage: dict | None = None):
     """单工作线程投递结果，等待方不会被同步 create / next 的阻塞拖过总期限。"""
     _check(deadline, stop)
     if deadline is None:
@@ -110,10 +129,13 @@ def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=No
         def produce():
             try:
                 _check(deadline, stop)
-                kwargs = {"model": DEEPSEEK_MODEL, "messages": messages, "stream": streaming,
-                          "timeout": _timeout(deadline, stop)}
+                kwargs = {"model": model or DEEPSEEK_MODEL, "messages": messages,
+                          "stream": streaming, "timeout": _timeout(deadline, stop)}
                 if tools is not None:
                     kwargs["tools"] = tools
+                if streaming:
+                    # 末块 usage 是本轮计量的唯一上游口径（含图片换算 token）。
+                    kwargs["stream_options"] = {"include_usage": True}
                 response = client.chat.completions.create(**kwargs)
                 if streaming:
                     track(response)
@@ -123,11 +145,13 @@ def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=No
                         _check(deadline, stop)
                         if abandoned.is_set():
                             return
+                        _capture(usage, getattr(chunk, "usage", None))
                         if chunk.choices:
                             delta = chunk.choices[0].delta.content
                             if delta:
                                 send("value", delta)
                 else:
+                    _capture(usage, getattr(response, "usage", None))
                     send("value", response)
                 send("end")
             except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
@@ -161,14 +185,17 @@ def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=No
         release()
 
 
-def chat_stream(messages: list[dict], *, deadline=None, stop=None):
+def chat_stream(messages: list[dict], *, deadline=None, stop=None,
+                usage: dict | None = None):
     """逐段生成，调用方 close 或 stop 后关闭 SDK stream 和 client。"""
-    yield from _completion(messages, streaming=True, deadline=deadline, stop=stop)
+    yield from _completion(messages, streaming=True, deadline=deadline, stop=stop,
+                           usage=usage)
 
 
-def chat(messages: list[dict], *, deadline=None, stop=None) -> str:
+def chat(messages: list[dict], *, deadline=None, stop=None,
+         usage: dict | None = None) -> str:
     """非流式短任务；调用前后均检查控制信号。"""
-    with_stream = _completion(messages, deadline=deadline, stop=stop)
+    with_stream = _completion(messages, deadline=deadline, stop=stop, usage=usage)
     try:
         completion = next(with_stream)
         answer = completion.choices[0].message.content or ""
@@ -182,9 +209,11 @@ def chat(messages: list[dict], *, deadline=None, stop=None) -> str:
         with_stream.close()
 
 
-def chat_tools(messages: list[dict], tools: list[dict], *, deadline=None, stop=None) -> dict:
+def chat_tools(messages: list[dict], tools: list[dict], *, deadline=None, stop=None,
+               usage: dict | None = None) -> dict:
     """返回短行动计划和结构化工具调用，不在这里生成最终答案。"""
-    with_stream = _completion(messages, tools=tools, deadline=deadline, stop=stop)
+    with_stream = _completion(messages, tools=tools, deadline=deadline, stop=stop,
+                              usage=usage)
     try:
         completion = next(with_stream)
         message = completion.choices[0].message
@@ -200,6 +229,29 @@ def chat_tools(messages: list[dict], tools: list[dict], *, deadline=None, stop=N
                           "name": call.function.name, "args": args})
         _check(deadline, stop)
         return {"content": message.content or "", "tool_calls": calls}
+    except LLMError:
+        raise
+    except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障
+        raise _wrap(exc) from None
+    finally:
+        with_stream.close()
+
+
+def chat_vision(messages: list[dict], *, model: str, deadline=None, stop=None,
+                usage: dict | None = None) -> str:
+    """多模态一次性调用（图片只在调用方拼好的 user 消息里，结果不回流成消息历史）。
+
+    型号由 `.env` 的 `DEEPSEEK_VISION_MODEL` 经上层传入；留空表示本环境不启用图片问答。
+    """
+    if not model.strip():
+        raise LLMError("vision_unavailable", "当前环境未启用图片识别", False)
+    with_stream = _completion(messages, deadline=deadline, stop=stop,
+                              model=model.strip(), usage=usage)
+    try:
+        completion = next(with_stream)
+        text = completion.choices[0].message.content or ""
+        _check(deadline, stop)
+        return text
     except LLMError:
         raise
     except Exception as exc:  # noqa: BLE001 -- SDK 边界仅记录异常类型并收敛故障

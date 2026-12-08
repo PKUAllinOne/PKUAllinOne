@@ -41,7 +41,7 @@ def _fake_search(query, top_k=3, filters=None, *, deadline=None, stop=None,
     ]
 
 
-def _fake_stream(messages, *, deadline=None, stop=None):
+def _fake_stream(messages, *, deadline=None, stop=None, usage=None):
     yield from ["补退选分两个阶段[1]，退课时间见通知[2]。"]
 
 
@@ -49,7 +49,7 @@ def _refuse_db():
     raise OSError("tests must not touch a real database")
 
 
-def _fake_planner(messages, tools, *, deadline=None, stop=None):
+def _fake_planner(messages, tools, *, deadline=None, stop=None, usage=None):
     """ReAct 循环打桩：第一轮点 search，看到工具返回后收口去生成。"""
     if any(message.get("role") == "tool" for message in messages):
         return {"content": "", "tool_calls": []}

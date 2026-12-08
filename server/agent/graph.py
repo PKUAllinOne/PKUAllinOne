@@ -17,10 +17,13 @@ from langgraph.graph import END, START, StateGraph
 
 from core.config import env_float
 from core.llm import LLMError, chat, chat_stream, chat_tools
+from server.agent import usage as usage_meter
+from server.agent.attachments import normalize
 from server.agent.errors import AgentError, check_request
-from server.agent.prompts import build_messages, plan_messages, resolve_messages
+from server.agent.prompts import IMAGE_UNAVAILABLE, build_messages, plan_messages, resolve_messages
 from server.agent.sources import assign_citations, to_sources
 from server.agent.tools import MAX_TOOL_CALLS, TOOL_SPECS, run_tool
+from server.agent.vision import describe_images, vision_model
 
 logger = logging.getLogger("server.agent.graph")
 DEFAULT_LOOP_TIMEOUT = 40.0
@@ -41,19 +44,24 @@ class State(TypedDict, total=False):
     materials: list
     answer: str
     sources: list
+    images: list  # 本轮用户图片，只在 read_images 里用一次
+    image_notes: str  # 视觉模型转写，进 prompt 但不进历史
+    usage: dict  # 本轮累计 token 计量
 
 
 def loop_timeout() -> float:
     return env_float("AGENT_LOOP_TIMEOUT", DEFAULT_LOOP_TIMEOUT)
 
 
-def initial_state(question, history=None, request_id="", *, deadline=None, stop=None) -> State:
+def initial_state(question, history=None, request_id="", *, attachments=None,
+                  deadline=None, stop=None) -> State:
     now = monotonic()
     request_deadline = deadline if deadline is not None else now + env_float(
         "AGENT_REQUEST_TIMEOUT", DEFAULT_REQUEST_TIMEOUT)
     return {"question": question, "history": history or [], "request_id": request_id,
             "deadline": min(now + loop_timeout(), request_deadline),
-            "request_deadline": request_deadline, "stop": stop}
+            "request_deadline": request_deadline, "stop": stop,
+            "images": normalize(attachments), "usage": usage_meter.empty()}
 
 
 def _controls(state: State, *, loop=False) -> dict:
@@ -75,6 +83,38 @@ def _today() -> str:
     return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
 
 
+def _merge_usage(state: State, sink: dict) -> dict:
+    return usage_meter.merge(state.get("usage"), sink)
+
+
+def read_images(state: State) -> dict:
+    """图片只在这里读一次：转写进 prompt，图片本身不进消息和后续历史。"""
+    _check(state)
+    images = state.get("images") or []
+    if not images:
+        return {}
+    count = len(images)
+    if not vision_model():
+        # 未配置视觉模型：如实告知模型看不了图，绝不假装看过。
+        return {"image_notes": IMAGE_UNAVAILABLE.format(count=count)}
+    _emit(kind="status", step="thinking", message="正在读取图片")
+    sink: dict = {}
+    notes = ""
+    try:
+        notes = describe_images(state["question"], images, **_controls(state), usage=sink)
+    except Exception as exc:
+        _check(state)
+        if isinstance(exc, AgentError):
+            raise
+        if isinstance(exc, LLMError) and exc.code in ("timeout", "cancelled"):
+            raise
+        logger.warning("image describe failed: %s", type(exc).__name__)
+    acc = _merge_usage(state, sink)
+    if not notes:
+        return {"image_notes": IMAGE_UNAVAILABLE.format(count=count), "usage": acc}
+    return {"image_notes": notes, "usage": acc}
+
+
 def resolve(state: State) -> dict:
     """多轮补全失败可回退，但超时和取消不能吞掉。"""
     _check(state)
@@ -82,8 +122,10 @@ def resolve(state: State) -> dict:
     if not history:
         return {"question": question}
     _emit(kind="status", step="thinking", message="正在理解问题")
+    sink: dict = {}
     try:
-        resolved = chat(resolve_messages(question, history), **_controls(state)).strip() or question
+        resolved = chat(resolve_messages(question, history, state.get("image_notes", "")),
+                        usage=sink, **_controls(state)).strip() or question
         _check(state)
     except Exception as exc:
         _check(state)
@@ -91,20 +133,22 @@ def resolve(state: State) -> dict:
                 "timeout", "cancelled"):
             raise
         logger.warning("context resolve failed: %s", type(exc).__name__)
-        return {"question": question}
-    return {"question": resolved}
+        return {"question": question, "usage": _merge_usage(state, sink)}
+    return {"question": resolved, "usage": _merge_usage(state, sink)}
 
 
 def plan(state: State) -> dict:
     """先检查预算再问模型，assistant 仅保留确实会执行的 tool_calls。"""
     _check(state)
+    notes = state.get("image_notes", "")
     messages = state.get("messages") or plan_messages(
-        state["question"], state.get("history"), _today(), MAX_TOOL_CALLS)
+        state["question"], state.get("history"), _today(), MAX_TOOL_CALLS, notes)
     budget = MAX_TOOL_CALLS - state.get("tool_calls", 0)
     if budget <= 0 or monotonic() >= state.get("deadline", float("inf")):
         return {"messages": messages, "pending": []}
     _emit(kind="status", step="thinking", message="正在规划检索")
-    decision = chat_tools(messages, TOOL_SPECS, **_controls(state, loop=True))
+    sink: dict = {}
+    decision = chat_tools(messages, TOOL_SPECS, usage=sink, **_controls(state, loop=True))
     _check(state, loop=True)
     calls = decision["tool_calls"][:budget]
     if calls:
@@ -119,7 +163,8 @@ def plan(state: State) -> dict:
                           "arguments": json.dumps(call["args"], ensure_ascii=False)}}
             for call in calls
         ]
-    return {"messages": [*messages, assistant], "pending": calls}
+    return {"messages": [*messages, assistant], "pending": calls,
+            "usage": _merge_usage(state, sink)}
 
 
 def act(state: State) -> dict:
@@ -188,10 +233,12 @@ def generate(state: State) -> dict:
     _check(state)
     writer = get_stream_writer()
     materials = assign_citations(state.get("evidence") or [])
-    messages = build_messages(state["question"], materials, state.get("history"))
+    messages = build_messages(state["question"], materials, state.get("history"),
+                              state.get("image_notes", ""))
     _emit(kind="status", step="generating", message="正在组织回答")
     tokens = []
-    stream = chat_stream(messages, **_controls(state))
+    sink: dict = {}
+    stream = chat_stream(messages, usage=sink, **_controls(state))
     try:
         _check(state)
         for token in stream:
@@ -203,7 +250,8 @@ def generate(state: State) -> dict:
         close = getattr(stream, "close", None)
         if close is not None:
             close()
-    return {"answer": "".join(tokens), "materials": materials}
+    return {"answer": "".join(tokens), "materials": materials,
+            "usage": _merge_usage(state, sink)}
 
 
 def format_node(state: State) -> dict:
@@ -216,12 +264,14 @@ def format_node(state: State) -> dict:
 
 def build_graph():
     g = StateGraph(State)
+    g.add_node("read_images", read_images)
     g.add_node("resolve", resolve)
     g.add_node("plan", plan)
     g.add_node("act", act)
     g.add_node("generate", generate)
     g.add_node("format", format_node)
-    g.add_edge(START, "resolve")
+    g.add_edge(START, "read_images")
+    g.add_edge("read_images", "resolve")
     g.add_edge("resolve", "plan")
     g.add_conditional_edges("plan", route_after_plan, {"act": "act", "generate": "generate"})
     g.add_conditional_edges("act", route_after_act, {"plan": "plan", "generate": "generate"})

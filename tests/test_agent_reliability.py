@@ -34,7 +34,7 @@ def call(index=1):
 def fake_graph(monkeypatch):
     seen = {"plan": [], "tool": [], "generate": [], "close": []}
 
-    def planner(messages, tools, *, deadline=None, stop=None):
+    def planner(messages, tools, *, deadline=None, stop=None, usage=None):
         seen["plan"].append((messages, deadline, stop))
         if any(m.get("role") == "tool" for m in messages):
             return {"content": "", "tool_calls": []}
@@ -46,7 +46,7 @@ def fake_graph(monkeypatch):
         status_callback("reranking", "正在重排候选资料")
         return ToolOutcome(True, "查到资料", 1, materials=[material()])
 
-    def generate(messages, *, deadline=None, stop=None):
+    def generate(messages, *, deadline=None, stop=None, usage=None):
         seen["generate"].append((messages, deadline, stop))
         try:
             yield "结论见[1]。"
@@ -156,7 +156,7 @@ def test_expiry_between_parallel_tools_does_not_start_second(monkeypatch, fake_g
 def test_max_rounds_skip_extra_planning(monkeypatch, fake_graph):
     count = []
 
-    def greedy(messages, tools, *, deadline=None, stop=None):
+    def greedy(messages, tools, *, deadline=None, stop=None, usage=None):
         count.append(True)
         return {"content": "再查", "tool_calls": [call(len(count))]}
 
@@ -174,7 +174,7 @@ def test_tool_observation_retains_evidence_date_and_source(fake_graph):
 
 
 def test_resolve_timeout_is_not_swallowed(monkeypatch, fake_graph):
-    def timeout(messages, *, deadline=None, stop=None):
+    def timeout(messages, *, deadline=None, stop=None, usage=None):
         raise LLMError("timeout", "回答生成超时，请重试", True)
 
     monkeypatch.setattr(ag, "chat", timeout)
@@ -191,15 +191,15 @@ def test_request_expiry_after_boundary_cannot_be_success(monkeypatch, fake_graph
     monkeypatch.setattr(errors, "monotonic", lambda: clock[0])
     closed = []
 
-    def late_resolve(messages, *, deadline=None, stop=None):
+    def late_resolve(messages, *, deadline=None, stop=None, usage=None):
         clock[0] += 6
         return "迟到的改写"
 
-    def late_plan(messages, tools, *, deadline=None, stop=None):
+    def late_plan(messages, tools, *, deadline=None, stop=None, usage=None):
         clock[0] += 6
         return {"content": "", "tool_calls": [call()]}
 
-    def late_generate(messages, *, deadline=None, stop=None):
+    def late_generate(messages, *, deadline=None, stop=None, usage=None):
         try:
             clock[0] += 6
             yield "迟到的正文[1]"
@@ -225,7 +225,7 @@ def test_request_expiry_after_boundary_cannot_be_success(monkeypatch, fake_graph
 def test_cancel_after_plan_starts_no_tool(monkeypatch, fake_graph):
     stop = Event()
 
-    def cancel(messages, tools, *, deadline=None, stop=None):
+    def cancel(messages, tools, *, deadline=None, stop=None, usage=None):
         external_stop.set()
         return {"content": "查资料", "tool_calls": [call()]}
 
@@ -239,7 +239,7 @@ def test_cancel_after_plan_starts_no_tool(monkeypatch, fake_graph):
 def test_multiturn_and_legacy_positional_entrypoints(monkeypatch, fake_graph):
     seen = []
 
-    def resolve(messages, *, deadline=None, stop=None):
+    def resolve(messages, *, deadline=None, stop=None, usage=None):
         seen.append((messages, deadline, stop))
         return "课程资料有哪些"
 
@@ -248,7 +248,7 @@ def test_multiturn_and_legacy_positional_entrypoints(monkeypatch, fake_graph):
                {"role": "assistant", "content": "已有目录"}]
     assert ag.run_agent("还有吗", history)["sources"]
     events = list(stream_reply("还有吗", history, "r-old", {"anonymous": True}))
-    assert events[-1]["type"] == "sources"
+    assert events[-1]["type"] == "usage" and events[-2]["type"] == "sources"
     assert len(seen) == 2 and all(item[1] is not None for item in seen)
     assert fake_graph["plan"][0][0][-1]["content"] == "课程资料有哪些"
     assert fake_graph["tool"][-1][2] == "r-old"
@@ -268,7 +268,7 @@ def test_cancel_during_generation_closes_stream_without_sources(monkeypatch, fak
     stop = Event()
     closed = []
 
-    def cancel(messages, *, deadline=None, stop=None):
+    def cancel(messages, *, deadline=None, stop=None, usage=None):
         try:
             yield "已发正文"
             assert external_stop.wait(2)
@@ -312,7 +312,7 @@ def test_stream_generator_close_sets_cooperative_stop(monkeypatch):
 
 
 def test_invalid_citation_errors_after_tokens_without_rewriting(monkeypatch, fake_graph):
-    def invalid(messages, *, deadline=None, stop=None):
+    def invalid(messages, *, deadline=None, stop=None, usage=None):
         yield "错误引用[99]。"
 
     monkeypatch.setattr(ag, "chat_stream", invalid)

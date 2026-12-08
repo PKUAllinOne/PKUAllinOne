@@ -10,8 +10,9 @@ from typing import Any
 from server.agent.stream import stream_reply
 
 # 契约④ §2 里 ReAct 的三类过程事件也要转发：漏在白名单外会被当成未知事件，
-# /api/chat 就在 tool_call 那一步按 internal_error 断掉。
-FORWARDED_KINDS = ("status", "token", "error", "thinking", "tool_call", "tool_result")
+# /api/chat 就在 tool_call 那一步按 internal_error 断掉。usage 是第四阶段新增事件。
+FORWARDED_KINDS = ("status", "token", "error", "thinking", "tool_call", "tool_result",
+                   "usage")
 
 
 def extract_sources_items(payload: Any) -> list:
@@ -33,11 +34,20 @@ def iter_agent_events(
     history: list[Any],
     request_id: str,
     *,
+    attachments: list[Any] | None = None,
     deadline: float | None = None,
     stop: Event | None = None,
 ) -> Iterator[tuple[str, Any]]:
-    """贯穿整请求预算与停止信号；流执行中的看门狗由 API 收口。"""
-    gen = stream_reply(message, history, request_id, user_context=None, deadline=deadline, stop=stop)
+    """贯穿整请求预算与停止信号；流执行中的看门狗由 API 收口。
+
+    `attachments` 是后端已解析好的本轮图片（`{id, mime, data: bytes}`），
+    只在本轮用户消息里用一次；没有附件时连参数都不传，保持旧调用兼容。
+    """
+    extra: dict[str, Any] = {}
+    if attachments is not None:
+        extra["attachments"] = attachments
+    gen = stream_reply(message, history, request_id, user_context=None,
+                       deadline=deadline, stop=stop, **extra)
     try:
         for event in gen:
             if stop is not None and stop.is_set():

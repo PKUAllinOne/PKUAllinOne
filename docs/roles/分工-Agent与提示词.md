@@ -78,6 +78,20 @@ stream_reply(message, history, request_id, user_context=None, attachments=None)
 - 检索没结果时可以改写 query 重查；工具故障时返回明确错误。
 - 只把实际支持回答的资料放进 sources，引用编号必须能对应。
 
+### 第四阶段与后端的接口（实现口径）
+
+- **附件**：后端校验归属/大小/条数后，把本轮图片读成 bytes，经
+  `iter_agent_events(..., attachments=[{"id": ..., "mime": ..., "data": b"..."}])`
+  → `stream_reply(message, history, request_id, attachments=...)` 传入。Agent 再按文件内容
+  嗅探 JPEG/PNG/GIF/WebP；不合法的返回 `unsupported_media_type` 错误事件。
+  图片只在本轮视觉调用里使用，不进图状态、不进历史。
+- **视觉模型**：型号走 `.env` 的 `DEEPSEEK_VISION_MODEL`（留空=本环境不启用图片问答，
+  Agent 会如实告知"无法查看图片"，不编造）。转写文本只进 system prompt。
+- **usage**：成功时 Agent 在 `sources` 之后追加一次内部事件
+  `{"type": "usage", "prompt_tokens": ..., "completion_tokens": ..., "total_tokens": ..., "estimated": bool}`；
+  后端透传为 SSE `usage` 并写入 `done.usage`。断流/取消/超时也会先报一次（`estimated=true`）。
+  额度记账、超额拦截由后端负责，Agent 只报不扣。
+
 ## 完成标准
 
 - Agent 可以脱离 Web 服务独立测试。
