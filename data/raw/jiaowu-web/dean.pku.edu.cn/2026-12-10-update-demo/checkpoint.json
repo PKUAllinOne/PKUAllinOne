@@ -1,0 +1,22 @@
+{
+  "records": {
+    "https://dean.pku.edu.cn/web/notice_details.php?id=777": {
+      "saved_path": "data/raw/jiaowu-web/dean.pku.edu.cn/2026-12-10-update-demo/raw/9b98b28ed9697097-f8b17b90b0d5.html",
+      "content_hash": "sha256:f8b17b90b0d5433084228fa4bf8b4a32cdaeaf5efafd69ba84446e16caac22b1",
+      "bytes": 20957,
+      "content_type": "text/html",
+      "final_url": "https://dean.pku.edu.cn/web/notice_details.php?id=777",
+      "content_disposition": "",
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=777",
+      "kind": "article",
+      "status": "success",
+      "check_status": "success",
+      "parents": [],
+      "title": "关于2026-2027学年第一学期期末考试工作安排的通知",
+      "fetched_at": "2026-12-09T17:30:04.172806+00:00",
+      "checked_at": "2026-12-09T17:30:04.172806+00:00",
+      "last_changed_at": "2026-12-09T17:30:04.172806+00:00",
+      "recheck_hours": 168
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Example only: this file is NOT installed automatically.
+# Backend owner must confirm actual checkout/uv paths, task user permissions,
+# writable state/log directories, and project-manager approval before enabling.
+# Copy auto-update.env.example to /etc/pkuallinone/jiaowu.env (outside checkout),
+# set JIAOWU_SYNC_ENABLED=true and JIAOWU_STATE_DIR=/var/lib/pkuallinone/jiaowu.
+# If CRAWL_SCHEDULE_ENABLED exists in shared.env/environment, it must also be true;
+# explicit false disables this task even if its JIAOWU_SYNC_ENABLED is true.
+# When that global key is absent, the domain switch alone controls the task.
+# Keep JIAOWU_AUTO_INGEST=false: this task updates files, NOT the shared database.
+# Pre-install dependencies once with uv sync --frozen --extra jiaowu.
+# Each tick runs one bounded batch; due checks control actual 24h/168h/720h reads.
+# scheduler.lock/collector.lock prevent overlapping runs; inspect exit status
+# and /var/lib/pkuallinone/jiaowu/scheduled-runs.jsonl for failed/paused states.
+# Failed runs report phase/exception type; details are in latest-report.json.
+# Ensure /var/log/pkuallinone exists and is writable by the task user first.
+*/5 * * * * cd /opt/PKUAllinOne && /usr/local/bin/uv run --frozen --extra jiaowu python -m crawler.jiaowu.schedule --env-file /etc/pkuallinone/jiaowu.env --once >> /var/log/pkuallinone/jiaowu-update.log 2>&1

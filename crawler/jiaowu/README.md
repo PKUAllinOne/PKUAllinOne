@@ -1,5 +1,10 @@
 # 教务公开资料采集与交接
 
+第四阶段入口：`python -m crawler.jiaowu.schedule --once`。支持到期复查、新链接发现、
+有限批次续跑和完整文件快照发布；默认关闭，不写数据库。配置、服务器 cron 示例、
+本地验证与接入缺口见 [自动更新交接](../../docs/jiaowu-auto-update.md)。
+下文的 `crawler.jiaowu.sync` 仍是旧版一次性批次工具，不应直接当作定时更新入口。
+
 本版从通知、规章、办事指南和下载目录自动发现链接，保存原始文件，离线生成 document/chunk。
 只访问匿名公开页面，不登录学生服务，不猜附件 ID。旧版三页 Demo 的代码、原始样本和测试保留在仓库；当前 `data/clean/jiaowu-web/` 使用本版产物。
 
