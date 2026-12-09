@@ -5,6 +5,6 @@ prompt 不在这里——prompt 属于 server/agent（Agent 岗领地）；
 `chat_tools` 给 Agent 的 ReAct 循环选工具。
 """
 
-from core.llm.client import LLMError, chat, chat_stream, chat_tools
+from core.llm.client import LLMError, chat, chat_stream, chat_tools, chat_vision
 
-__all__ = ["LLMError", "chat", "chat_stream", "chat_tools"]
+__all__ = ["LLMError", "chat", "chat_stream", "chat_tools", "chat_vision"]

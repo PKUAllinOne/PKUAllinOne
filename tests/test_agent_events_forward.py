@@ -29,12 +29,14 @@ def test_process_events_reach_the_sse_layer(monkeypatch):
          "summary": "找到 12 条", "count": 12},
         {"type": "token", "text": "有这些卷子"},
         {"type": "sources", "items": [{"citation_id": "1", "title": "目录"}]},
+        {"type": "usage", "prompt_tokens": 90, "completion_tokens": 10,
+         "total_tokens": 100, "estimated": False},
     ]
 
     forwarded = collect(monkeypatch, events)
 
     assert [kind for kind, _ in forwarded] == [
-        "status", "thinking", "tool_call", "tool_result", "token", "sources"]
+        "status", "thinking", "tool_call", "tool_result", "token", "sources", "usage"]
     assert forwarded[2][1]["name"] == "query_table"  # 参数原样带过去，前端才拼得出调用行
 
 

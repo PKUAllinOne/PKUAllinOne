@@ -9,7 +9,7 @@ from server.agent.stream import stream_reply
 from server.agent.tools import ToolOutcome
 
 _ALLOWED_TYPES = frozenset({"status", "thinking", "tool_call", "tool_result", "token",
-                            "sources", "error"})
+                            "sources", "usage", "error"})
 _DEMO_QUESTION = "补退选怎么操作？"
 _URL = "https://dean.pku.edu.cn/web/notice_details.php?id=751"
 
@@ -30,11 +30,11 @@ def _fake_search(query, top_k=3, filters=None, *, deadline=None, stop=None,
     }]
 
 
-def _fake_stream(messages, *, deadline=None, stop=None):
+def _fake_stream(messages, *, deadline=None, stop=None, usage=None):
     yield from ["补退选分两个阶段[1]。"]
 
 
-def _fake_planner(messages, tools, *, deadline=None, stop=None):
+def _fake_planner(messages, tools, *, deadline=None, stop=None, usage=None):
     """查一轮就够：第一轮点 search，看到工具返回后收口去生成。"""
     if any(message.get("role") == "tool" for message in messages):
         return {"content": "", "tool_calls": []}
@@ -76,7 +76,8 @@ def test_stream_reply_event_contract() -> None:
     result = next(e for e in events if e["type"] == "tool_result")
     assert call["tool_call_id"] == result["tool_call_id"]
     assert result["ok"] is True and result["count"] == 1
-    assert "error" not in types and types_in_order[-1] == "sources"
+    assert "error" not in types and types_in_order[-1] == "usage"
+    assert types_in_order[-2] == "sources"
 
     sources_events = [e for e in events if e.get("type") == "sources"]
     assert len(sources_events) == 1
