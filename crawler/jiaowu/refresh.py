@@ -164,6 +164,7 @@ def _run(workspace, checkpoint, clean, delay, max_requests, max_bytes, total_bud
             state["active"] = None
             save(state_file, state)
             recovered = dict(published["report"], recovered_publication=True, status="complete")
+            save(Path(published["data_dir"]).parent / "report.json", recovered)
             save(workspace / "latest-report.json", recovered)
             return recovered
     records = state["records"]

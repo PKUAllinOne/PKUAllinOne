@@ -200,6 +200,7 @@ def test_recover_after_pointer_commit_before_state_cleanup(tmp_path, source, mon
     mtime = snapshot.stat().st_mtime_ns
     recovered = refresh.run(tmp_path)
     assert recovered["recovered_publication"]
+    assert refresh.read(snapshot.parent.parent / "report.json")["status"] == "complete"
     assert current(tmp_path) == before and snapshot.stat().st_mtime_ns == mtime
     assert refresh.run(tmp_path)["status"] == "noop"
 
