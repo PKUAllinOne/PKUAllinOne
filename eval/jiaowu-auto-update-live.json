@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-09T17:30:04.250921+00:00",
+  "scope": "bounded public network smoke; not a completed whole-site refresh or database update",
+  "source_baseline": "2026-11-18 Git package",
+  "requests": 17,
+  "batch1": {
+    "status": "paused",
+    "requests_this_batch": 8,
+    "pending": 951
+  },
+  "batch2": {
+    "status": "paused",
+    "requests_this_batch": 8,
+    "pending": 943
+  },
+  "same_run_resumed": true,
+  "new_urls_discovered": [
+    {
+      "url": "https://dean.pku.edu.cn/web/notice.php?type=32",
+      "title": "交流",
+      "kind": "list"
+    },
+    {
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=777",
+      "title": "关于2026-2027学年第一学期期末考试工作安排的通知",
+      "kind": "article"
+    },
+    {
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=776",
+      "title": "关于2026年 “短期本科生科研训练”立项的通知",
+      "kind": "article"
+    },
+    {
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=775",
+      "title": "北京大学2026年12月12日四六级(笔试)考前通知",
+      "kind": "article"
+    },
+    {
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=774",
+      "title": "哈尔滨工业大学2026年国际联合寒期学校报名通知",
+      "kind": "article"
+    }
+  ],
+  "new_article_checkpoint": "data/raw/jiaowu-web/dean.pku.edu.cn/2026-12-10-update-demo/checkpoint.json",
+  "new_article_build": {
+    "documents": 1,
+    "chunks": 3,
+    "added": 1,
+    "extracted": 1
+  },
+  "unchanged_build": {
+    "documents": 1,
+    "chunks": 3,
+    "unchanged": 1,
+    "reused": 1,
+    "extracted": 0
+  },
+  "database_written": false,
+  "scheduler_installed": false
+}
