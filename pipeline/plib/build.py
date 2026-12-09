@@ -60,9 +60,24 @@ def generate_course_catalog(records, output):
     return {"course_catalog": len(rows), "course_offerings": 0}
 
 
-def build(records, output):
+def previous_chunks(directory):
+    if directory is None:
+        return {}, {}
+    hashes = {}
+    chunks = {}
+    for line in (directory / "materials.jsonl").read_text("utf-8").splitlines():
+        row = json.loads(line)
+        hashes[row["material_id"]] = row["extra"].get("content_hash")
+    for line in (directory / "chunks.jsonl").read_text("utf-8").splitlines():
+        row = json.loads(line)
+        chunks.setdefault(row["extra"]["material_id"], []).append(row)
+    return hashes, chunks
+
+
+def build(records, output, *, previous=None):
     """只接收白名单元数据，不保存 HTML、Cookie 或资料正文。"""
     records = list(records)
+    hashes, cached_chunks = previous_chunks(previous)
     catalog = build_course_catalog(records)
     root = Path(__file__).resolve().parents[2]
     output = Path(output)
@@ -120,6 +135,9 @@ def build(records, output):
                             **{k: record[k] for k in ("knowledge_access", "visibility", "deleted",
                                                      "restricted", "status") if k in record}}}
         documents.append(document)
+        if mid in cached_chunks and record.get("content_hash") and hashes[mid] == record["content_hash"]:
+            chunks.extend(cached_chunks[mid])
+            continue
         # 每份短介绍独立成块；长介绍按段落/长度切分，保留课程和标题。
         prefix = f"课程：{record.get('course_name') or '未标注'}\n资料：{record['title']}\n"
         for i, start in enumerate(range(0, len(text), 600), 1):
