@@ -429,7 +429,7 @@ em{font-style:normal;color:var(--accent)}
     </div>
     <div class="lines-grid stagger">
       <div class="line-cell"><span class="num">01</span><div class="name">数据域负责人 ×3</div><div class="en">DOMAIN OWNERS</div><div class="desc">每人负责一个域全链路：获取→清洗→评测→调优。</div><div class="accent">周雨露 · 董钰 · 张璟怡</div></div>
-      <div class="line-cell"><span class="num">02</span><div class="name">RAG 架构</div><div class="en">RETRIEVAL</div><div class="desc">检索工具链：向量化入库、混合检索、重排、表格精确查询。</div><div class="accent">金馨煜</div></div>
+      <div class="line-cell"><span class="num">02</span><div class="name">RAG 架构</div><div class="en">RETRIEVAL</div><div class="desc">检索工具链：向量化入库、混合检索、重排、表格精确查询。</div><div class="accent">金善煜</div></div>
       <div class="line-cell"><span class="num">03</span><div class="name">Agent 与后端机动</div><div class="en">AGENT &amp; PROMPT</div><div class="desc">系统的大脑：智能体循环设计、prompt 构建与调优。</div><div class="accent">李文静</div></div>
       <div class="line-cell"><span class="num">04</span><div class="name">后端服务</div><div class="en">BACKEND</div><div class="desc">API 设计、会话管理、Docker 部署运维。</div><div class="accent">潘宇辉</div></div>
       <div class="line-cell"><span class="num">05</span><div class="name">前端</div><div class="en">FRONTEND</div><div class="desc">聊天界面、来源引用交互、体验打磨。</div><div class="accent">胡睿凡</div></div>
@@ -495,7 +495,7 @@ const NOTES=[
 "【约40秒】课程要求介绍一个开源项目，我们选自己正在用的 LangGraph。它把问答流程写成一张可控的状态图：现在三个节点——检索、生成、整理来源，今天 Demo 跑的就是它；将来给生成加一条「资料够不够」的回边，就升级成 Agentic RAG——业界正在成为主流的架构，图还是这张图、框架不用换。另外我们调研过 RAGFlow 这类成品引擎，最终选择自建：换取切块策略和智能体路径的完全自主。（时间紧的话，这页只讲第一句。技术选型的完整清单正在调研，过会后更新。）",
 "【约50秒】我们最有特色的部分：八个人加 AI 怎么协作。2026 年大家都在用 AI 写代码，但八个人各自指挥 AI，写出来的一定是八种风格。所以开工先立五件基础设施：一，契约先行，接口只许加不许擅改；二，AGENTS.md 给 AI 立组规，人人产出同一风格；三，分支加 PR，同伴审查才进主干；四，接口级 mock，环境变量切换真假，演示永远稳定；五，评测驱动，先建考卷再改学生。这套把工业纪律带进 AI 时代协作的方法，就是我们的创意加分点。",
 "【约2分钟·含现场】现在看真的。（切到浏览器 http://127.0.0.1:8000）第一步：地址栏访问 /test/hello——课程验收点，显示 hello world。第二步：点「补退选怎么操作？」——注意流式打字机输出，末尾来源卡片可以点开看原文。第三步：点「北大哪家食堂最好吃？」——注意，它拒答了：知识库里没有相关资料。它宁可不会答，也不瞎编，这是和通用聊天机器人最本质的区别，也是我们评测集里的拒答题。第四步：换个说法问「大一下学期想退掉一门课怎么办」——命中同一条来源，说明它懂的是语义不是关键词。演示用的是放映模式全回放，是接口级 mock 的实际应用；组内验收时切冒险模式，就是全真 API。（若现场翻车：笑着说「这就是我们评测集的第一个 bad case」，切回 PPT 继续。）",
-"【约30秒】团队八个人、六块领地，分工已经全部认领：三位数据域负责人——周雨露、董钰、张璟怡，各管一个数据域的全链路；RAG 架构金馨煜；Agent 与后端机动李文静；后端服务潘宇辉；前端胡睿凡；项目管理郭林科。分工按数据域纵向切，每人对自己的数据从头管到尾，质量问题直接追到人；相邻岗位互审、互为 backup。仓库在 GitHub：PKUAllinOne 组织下的 PKUAllinOne，全员 collaborators。",
+"【约30秒】团队八个人、六块领地，分工已经全部认领：三位数据域负责人——周雨露、董钰、张璟怡，各管一个数据域的全链路；RAG 架构金善煜；Agent 与后端机动李文静；后端服务潘宇辉；前端胡睿凡；项目管理郭林科。分工按数据域纵向切，每人对自己的数据从头管到尾，质量问题直接追到人；相邻岗位互审、互为 backup。仓库在 GitHub：PKUAllinOne 组织下的 PKUAllinOne，全员 collaborators。",
 "【约45秒】计划四步走，不排死日期，按能力里程碑推进。第一阶段已完成：技术路线验证加一个能跑的 Demo。第二阶段 MVP：一个数据域端到端跑通，人人电脑可演示。第三阶段是全域扩张加调优：办事流程、课程评价、培养方案、开课信息、教授信息逐个接入；同时建评测集，RAG 效果用分数说话、持续调优。第四阶段是我们最想要的形态：自动更新加数据飞轮——源站一变系统自动感知、增量重爬；用户问出来的 bad case 自动回流、补全知识库。问的人越多，知识库越全，答得越准——系统自进化，这是我们给这个项目画的最终形态。",
 "【约20秒】收尾三句话：我们要做的，是有问必答、答必有据的校园信息基础设施；我们沉淀的，是工业级的人加 AI 的协作方法；我们的路线，是从固定流水线到 Agentic RAG。不只是课程作业——目标是做一个自己天天会挂在浏览器里用的东西。谢谢，欢迎提问。（Q&A 备用：数据合规——只采公开通知、限速抓取、不碰需要登录的数据源，全组红线。为什么不用小北——通用合规问答无法定制校内信息检索这个具体场景。）"
 ];
