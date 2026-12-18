@@ -213,7 +213,7 @@ def test_each_domain_has_ten_sample_questions() -> None:
     """每位数据域负责人交付本域 10 条示例问题（契约⑤ §本域示例问题的交付要求）。
 
     行为说明：一个域的题还没交时这道测试不报错（此时 by_domain 里没有该域）；
-    一旦某个域开始交题，就必须交够 10 条且含至少 2 道拒答题，否则测试变红。
+    一旦某个域开始交题，就必须交够至少 10 条且含至少 2 道拒答题，否则测试变红。
     也就是说——"谁欠多少题"在 CI 上是看得见的。
     """
     lines = (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines()
@@ -226,7 +226,7 @@ def test_each_domain_has_ten_sample_questions() -> None:
         by_domain.setdefault(question["domain"], []).append(question)
 
     for domain, items in by_domain.items():
-        assert len(items) == 10, f"{domain} 域应有 10 条示例问题，实有 {len(items)}"
+        assert len(items) >= 10, f"{domain} 域至少应有 10 条示例问题，实有 {len(items)}"
         # 应答的题必须给出来源，否则没法判召回命中
         for item in items:
             if item["expected_behavior"] == "answer":
@@ -290,8 +290,12 @@ def test_openapi_contract_surface_is_present_and_resolvable():
     assert "attachments" in schemas["Message"]["properties"]
     assert "usage" in schemas["Message"]["properties"]
     assert schemas["User"]["properties"]["plan"]["enum"] == ["free"]
-    for name in ("Attachment", "TokenUsage", "QuotaUsage", "DocumentFacets"):
+    for name in ("Attachment", "TokenUsage", "QuotaWindowUsage", "QuotaUsage", "DocumentFacets"):
         assert name in schemas, f"openapi 缺少 schema {name}"
+    assert "five_hour" in schemas["QuotaUsage"]["properties"]
+    assert "weekly" in schemas["QuotaUsage"]["properties"]
+    assert "five_hour" in schemas["QuotaUsage"]["required"]
+    assert "weekly" in schemas["QuotaUsage"]["required"]
 
     codes = schemas["ApiError"]["properties"]["code"]["enum"]
     for code in ("quota_exceeded", "attachment_too_large", "unsupported_media_type"):

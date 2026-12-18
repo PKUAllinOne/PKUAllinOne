@@ -86,7 +86,8 @@ stream_reply(message, history, request_id, user_context=None, attachments=None)
   嗅探 JPEG/PNG/GIF/WebP；不合法的返回 `unsupported_media_type` 错误事件。
   图片只在本轮视觉调用里使用，不进图状态、不进历史。
 - **视觉模型**：型号走 `.env` 的 `DEEPSEEK_VISION_MODEL`（留空=本环境不启用图片问答，
-  Agent 会如实告知"无法查看图片"，不编造）。转写文本只进 system prompt。
+  Agent 会如实告知"无法查看图片"，不编造）。可选 `VISION_BASE_URL` 与 `VISION_API_KEY`
+  支持路由到兼容 OpenAI 协议的多模态端点（留空时回退 DeepSeek）。转写文本只进 system prompt。
 - **usage**：成功时 Agent 在 `sources` 之后追加一次内部事件
   `{"type": "usage", "prompt_tokens": ..., "completion_tokens": ..., "total_tokens": ..., "estimated": bool}`；
   后端透传为 SSE `usage` 并写入 `done.usage`。断流/取消/超时也会先报一次（`estimated=true`）。

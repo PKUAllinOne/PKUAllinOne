@@ -15,14 +15,14 @@
 - `/api/chat` 带 `Authorization: Bearer <token>`，按当前用户校验会话归属后调用 Agent；
 - OpenAPI 的 `bearerAuth` 从可选收紧为受保护接口必需。
 
-**第四阶段（契约增量，草案待过会）**：本轮只做加法——新增接口、新增可选字段、新增事件，旧客户端可忽略。
+**第四阶段（契约增量，已定稿）**：本轮只做加法——新增接口、新增可选字段、新增事件，旧客户端可忽略。
 
 - 分类浏览补全：`GET /api/documents` 补可见性过滤、`source_type`、`sort`，新增 `GET /api/documents/facets`；
 - 图片附件：新增 `POST /api/attachments`，`ChatRequest.attachments` 引用 `attachment_id`；
 - token 计量与免费额度：新增 `GET /api/me/usage`、SSE `usage` 事件、`done.usage`，超额返回 `quota_exceeded`；
 - `User` 增加 `plan`（当前取值只有 `free`），为后续档位留口。
 
-未定数值（每日额度、附件大小与条数上限、保留期、额度重置时点）由实现岗位自定，外置到 `.env` 并在分工会上知会；不在代码里写死。
+未定数值（免费额度（5 小时与周双窗口）、附件大小与条数上限、保留期、额度重置时点）由实现岗位自定，外置到 `.env` 并在分工会上知会；不在代码里写死。
 
 ## 1. 后端调用 Agent
 
@@ -116,13 +116,13 @@ data: {"message_id":"m-8f3a2c","session_id":"abc123","request_id":"r-123","usage
 
 ## 2.2 token 计量与免费额度
 
-`GET /api/me/usage` 返回 `QuotaUsage`：`plan`、`daily_limit_tokens`、`used_tokens`、`remaining_tokens`、`resets_at`。前端据此展示剩余额度。
+`GET /api/me/usage` 返回 `QuotaUsage`：`plan` 与 `five_hour` / `weekly` 双窗口 `QuotaWindowUsage`（每窗口包含 `limit_tokens`、`used_tokens`、`remaining_tokens`、`resets_at`），并保留旧单日字段（`daily_limit_tokens`、`used_tokens`、`remaining_tokens`、`resets_at`）作为可选向后兼容字段。前端据此展示双窗口剩余额度。
 
 - **口径**：以上游模型返回的 usage 为准；**图片按尺寸换算的 token 一并计入**（每张有上限，与文本一起计费）。
-- **拦截**：开始 SSE 前先校验当日剩余额度，用尽返回 429 且 `code=quota_exceeded`，与限流的 `rate_limited` 区分；`retryable=false`，前端提示"今日额度已用完"并展示 `resets_at`。
+- **拦截**：开始 SSE 前先校验当前 5 小时与周窗口剩余额度，任一窗口用尽返回 429 且 `code=quota_exceeded`，与限流的 `rate_limited` 区分；`retryable=false`，前端提示当前窗口额度已用完并展示 `resets_at`。
 - **兜底**：断流、取消或超时导致拿不到 usage 时，按已生成内容估算并把 `usage.estimated` 置 true——不允许因为拿不到 usage 就不记账。
 - **幂等与断连**：`client_request_id` 重放不重复计量；取消或断流的轮次按实际已消耗记账。这两条必须一致，否则同一轮会被算两次或漏算。
-- **档位**：`User.plan` 当前只有 `free`，字段先留着；每日额度数值与重置时点由后端岗自定，外置到 `.env`。
+- **档位**：`User.plan` 当前只有 `free`，字段先留着；双窗口额度数值（`QUOTA_FIVE_HOUR_TOKENS` / `QUOTA_WEEKLY_TOKENS`）与重置时点由后端岗自定，外置到 `.env`。
 - **记账归属**：额度记账由后端负责，Agent 只上报本轮 usage，不自己扣额度。
 
 ## 3. 来源与引用
@@ -172,7 +172,7 @@ Agent 只返回实际用于回答的来源并去重。正文引用 ID 必须在 
 | `POST /api/auth/register` | 创建用户 |
 | `POST /api/auth/login` | 登录并获取 token |
 | `GET /api/me` | 获取当前用户（含 `plan`） |
-| `GET /api/me/usage` | 今日免费额度与已用量 |
+| `GET /api/me/usage` | 当前用户免费额度与已用量（5 小时 / 周双窗口） |
 | `GET /api/sessions` | 当前用户的会话列表 |
 | `POST /api/sessions` | 新建会话 |
 | `GET /api/sessions/{id}/messages` | 当前用户指定会话的历史消息 |
@@ -204,7 +204,7 @@ data: {"code":"retrieval_unavailable","message":"资料查询暂时不可用，�
 
 | `code` | HTTP | 场景 | `retryable` |
 | --- | --- | --- | --- |
-| `quota_exceeded` | 429 | 当日免费额度用尽 | false |
+| `quota_exceeded` | 429 | 当前窗口免费额度用尽（5 小时或周窗口） | false |
 | `attachment_too_large` | 413 | 附件超过大小上限 | false |
 | `unsupported_media_type` | 415 | 附件格式不是 JPEG / PNG / GIF / WebP | false |
 

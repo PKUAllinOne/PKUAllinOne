@@ -13,9 +13,9 @@ info:
     空 `session_id` 只生成 ephemeral id 并在 `done` 回传，不落库。
     **当前阶段**：实现 `/api/auth/*`、`/api/me`、`/api/sessions*`、`/api/documents*`
     （自建账号 + 会话落库 + 分类浏览），`bearerAuth` 对受保护接口生效。`/api/feedback` 仍后置。
-    **第四阶段（契约增量，草案待过会）**：分类浏览补全（可见性过滤、facets、source_type/sort）、
+    **第四阶段（契约增量，已定稿）**：分类浏览补全（可见性过滤、facets、source_type/sort）、
     图片附件（`POST /api/attachments` + `ChatRequest.attachments`）、
-    token 计量与免费额度（`GET /api/me/usage`、`quota_exceeded`、SSE `usage`）。
+    token 计量与免费额度（`GET /api/me/usage` 支持 `five_hour` + `weekly` 双窗口、`quota_exceeded`、SSE `usage`）。
     本轮改动全部是新增接口、新增可选字段和新增事件，旧客户端可忽略；
     未定数值由实现岗位自定并外置到 `.env`，在分工会上知会即可。
     **人话上手**：`docs/api/对外接口-Phase1.md`、`docs/roles/后端服务-联调指南.md`。
@@ -76,11 +76,11 @@ paths:
 
   /api/me/usage:
     get:
-      summary: 当前用户今日额度与已用量
+      summary: 当前用户免费额度与已用量（5 小时 / 周双窗口）
       description: |
-        免费额度按自然日统计，口径是模型计费 token（含图片换算 token）；
-        重置时点与时区由后端岗自定并写入 `resets_at`。
-        前端据此展示剩余额度；额度用尽后 `/api/chat` 返回 429 且 code=quota_exceeded。
+        免费额度按 `five_hour`（5 小时窗口）与 `weekly`（周窗口）双窗口统计，口径是模型计费 token（含图片换算 token）；
+        保留单日字段作为向后兼容可选字段；重置时点与时区由后端岗自定并写入各窗口 `resets_at`。
+        前端据此展示剩余额度；任一窗口用尽后 `/api/chat` 返回 429 且 code=quota_exceeded。
       responses:
         "200":
           description: 今日额度
@@ -204,7 +204,7 @@ paths:
         模型侧不支持 assistant 消息携带图片，历史回放不得把图片放进 assistant 消息。
 
         ## 额度
-        开始 SSE 前先校验当日剩余额度，用尽返回 429 且 code=quota_exceeded（与 rate_limited 区分）。
+        开始 SSE 前先校验当前窗口剩余额度（5 小时 / 周窗口），任一窗口用尽返回 429 且 code=quota_exceeded（与 rate_limited 区分）。
         计量以上游模型返回的 usage 为准，图片按尺寸换算的 token 一并计入；
         断流、取消或超时导致拿不到 usage 时，按已生成内容兜底估算并在 `usage.estimated` 标记 true。
         幂等键重放不重复计量；取消或断流的轮次按实际已消耗记账。
@@ -229,7 +229,7 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "429":
-          description: 限流（code=rate_limited）或当日免费额度用尽（code=quota_exceeded）
+          description: 限流（code=rate_limited）或当前窗口免费额度用尽（code=quota_exceeded）
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ApiError" }
@@ -591,16 +591,28 @@ components:
           type: boolean
           description: true 表示上游未返回 usage（断流/取消/超时），数值按已生成内容兜底估算
 
+    QuotaWindowUsage:
+      type: object
+      additionalProperties: false
+      required: [limit_tokens, used_tokens, remaining_tokens, resets_at]
+      properties:
+        limit_tokens: { type: integer, minimum: 0 }
+        used_tokens: { type: integer, minimum: 0 }
+        remaining_tokens: { type: integer, minimum: 0 }
+        resets_at: { type: string, format: date-time }
+
     QuotaUsage:
       type: object
       additionalProperties: false
-      required: [plan, daily_limit_tokens, used_tokens, remaining_tokens, resets_at]
+      required: [plan, five_hour, weekly]
       properties:
         plan: { type: string, enum: [free] }
-        daily_limit_tokens: { type: integer, minimum: 0, description: 每日免费额度，具体数值由后端岗自定并外置到 .env }
-        used_tokens: { type: integer, minimum: 0 }
-        remaining_tokens: { type: integer, minimum: 0 }
-        resets_at: { type: string, format: date-time, description: 下次额度重置时间 }
+        five_hour: { $ref: "#/components/schemas/QuotaWindowUsage" }
+        weekly: { $ref: "#/components/schemas/QuotaWindowUsage" }
+        daily_limit_tokens: { type: integer, minimum: 0, description: 可选向后兼容字段：单日免费额度，外置到 .env }
+        used_tokens: { type: integer, minimum: 0, description: 可选向后兼容字段：单日已用 token }
+        remaining_tokens: { type: integer, minimum: 0, description: 可选向后兼容字段：单日剩余 token }
+        resets_at: { type: string, format: date-time, description: 可选向后兼容字段：单日额度重置时间 }
 
     FacetItem:
       type: object
