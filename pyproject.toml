@@ -13,6 +13,7 @@ dependencies = [
     "jsonschema>=4.23",
     "bcrypt>=5.0.0",
     "pyjwt>=2.8",
+    "python-multipart>=0.0.9",
 ]
 
 [dependency-groups]

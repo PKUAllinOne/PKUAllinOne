@@ -5,11 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 from core.db import connect
+from server.api.attachments_routes import AttachmentRow, attachment_to_dict
 from server.api.errors import ApiHTTPError
 
 HISTORY_MESSAGE_LIMIT = 20
@@ -31,6 +32,7 @@ class MessageRow:
     sources: list
     status: str
     created_at: datetime
+    attachments: list = field(default_factory=list)
 
 
 def new_session_id() -> str:
@@ -64,6 +66,7 @@ def message_to_dict(row: MessageRow) -> dict[str, Any]:
         "sources": row.sources if isinstance(row.sources, list) else [],
         "status": row.status,
         "created_at": _dt_iso(row.created_at),
+        "attachments": list(row.attachments),
     }
 
 
@@ -186,7 +189,30 @@ def list_messages(
                 (session_id, limit),
             )
         rows = list(reversed(cur.fetchall()))
-    return [_message_from_row(r) for r in rows]
+        attachments = _load_message_attachments(cur, [r[0] for r in rows])
+    return [_message_from_row(r, attachments.get(r[0])) for r in rows]
+
+
+def _load_message_attachments(cur, message_ids: list[str]) -> dict[str, list[dict]]:
+    if not message_ids:
+        return {}
+    cur.execute(
+        """
+        SELECT ma.message_id, a.id, a.user_id, a.filename, a.mime, a.size,
+               a.created_at, a.expires_at, a.deleted_at
+        FROM message_attachments ma
+        JOIN attachments a ON a.id = ma.attachment_id
+        WHERE ma.message_id = ANY(%s)
+        ORDER BY ma.message_id, ma.position
+        """,
+        (message_ids,),
+    )
+    now = datetime.now(UTC)
+    grouped: dict[str, list[dict]] = {}
+    for row in cur.fetchall():
+        grouped.setdefault(row[0], []).append(
+            attachment_to_dict(AttachmentRow(*row[1:]), now=now))
+    return grouped
 
 
 def _load_history(cur, session_id: str) -> list[dict[str, str]]:
@@ -261,7 +287,8 @@ def _expire_stale(cur, user_id: str) -> None:
 
 
 def prepare_turn(user_id: str, session_id: str | None, message: str,
-                 client_request_id: str | None, *, title: str, lease_seconds: float) -> PreparedTurn:
+                 client_request_id: str | None, *, title: str, lease_seconds: float,
+                 attachment_ids: list[str] | None = None) -> PreparedTurn:
     """一个事务锁定归属、幂等键、历史与固定 user/assistant 占位。"""
     fingerprint = request_fingerprint(session_id, message)
     with connect() as conn, conn.cursor() as cur:
@@ -314,6 +341,7 @@ def prepare_turn(user_id: str, session_id: str | None, message: str,
             VALUES (%s, %s, 'user', %s, 'completed'), (%s, %s, 'assistant', '', 'running')
             """, (uid, sid, message, aid, sid),
         )
+        _link_message_attachments(cur, uid, user_id, attachment_ids)
         cur.execute(
             """
             INSERT INTO chat_turns (id, user_id, session_id, client_request_id,
@@ -327,6 +355,30 @@ def prepare_turn(user_id: str, session_id: str | None, message: str,
                     "THEN %s ELSE title END WHERE id = %s", (title, sid))
         conn.commit()
     return PreparedTurn(tid, sid, aid, "running", history)
+
+
+def _link_message_attachments(cur, message_id: str, user_id: str,
+                              attachment_ids: list[str] | None) -> None:
+    unique = list(dict.fromkeys(attachment_ids or []))
+    if not unique:
+        return
+    cur.execute(
+        """
+        SELECT id FROM attachments
+        WHERE id = ANY(%s) AND user_id = %s
+          AND deleted_at IS NULL AND expires_at > NOW()
+        """,
+        (unique, user_id),
+    )
+    found = {row[0] for row in cur.fetchall()}
+    if len(found) != len(unique):
+        raise ApiHTTPError(400, "invalid_request", "图片附件不存在或已过期", retryable=False)
+    for position, attachment_id in enumerate(unique):
+        cur.execute(
+            "INSERT INTO message_attachments (message_id, attachment_id, position) "
+            "VALUES (%s, %s, %s)",
+            (message_id, attachment_id, position),
+        )
 
 
 def finish_turn(turn_id: str, *, status: str, content: str, sources: list,
@@ -408,7 +460,7 @@ def insert_message(
     return _message_from_row(row)
 
 
-def _message_from_row(row: tuple) -> MessageRow:
+def _message_from_row(row: tuple, attachments: list | None = None) -> MessageRow:
     sources = row[3]
     if isinstance(sources, str):
         sources = json.loads(sources)
@@ -421,4 +473,5 @@ def _message_from_row(row: tuple) -> MessageRow:
         sources=list(sources),
         status=row[4],
         created_at=row[5],
+        attachments=list(attachments or []),
     )

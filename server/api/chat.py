@@ -42,12 +42,14 @@ def request_timeout() -> float:
 
 
 def prepare_chat(user_id: str, session_id: str | None, message: str,
-                 client_request_id: str | None = None) -> sessions_repo.PreparedTurn:
+                 client_request_id: str | None = None, *,
+                 attachment_ids: list[str] | None = None) -> sessions_repo.PreparedTurn:
     try:
         return sessions_repo.prepare_turn(
             user_id, session_id, message, client_request_id,
             title=_title_from_message(message),
             lease_seconds=request_timeout() + max(1.0, env_float("CHAT_STALE_GRACE", 30.0)),
+            attachment_ids=attachment_ids,
         )
     except ApiHTTPError:
         raise

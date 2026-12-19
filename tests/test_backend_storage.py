@@ -183,7 +183,8 @@ def test_message_pagination_ordinal_and_owned_cursor(monkeypatch, before):
     now = datetime.now(UTC)
     rows = [("a", "assistant", "答", [], "running", now),
             ("u", "user", "问", [], "completed", now)]
-    conn, _ = _connection(monkeypatch, [("SELECT m.id", rows)])
+    conn, _ = _connection(monkeypatch, [("SELECT m.id", rows),
+                                       ("SELECT ma.message_id", [])])
     messages = sessions_repo.list_messages("owner", "session", before=before)
     assert [m.id for m in messages] == ["u", "a"]
     sql, params = conn.statements[0]
@@ -194,6 +195,55 @@ def test_message_pagination_ordinal_and_owned_cursor(monkeypatch, before):
         assert params == ("session", "cursor", "session", 50)
     else:
         assert params == ("session", 50)
+
+
+def test_message_pagination_backfills_attachment_metadata(monkeypatch):
+    from datetime import UTC, datetime, timedelta
+    monkeypatch.setattr(sessions_repo, "get_session_for_user", lambda u, s: object())
+    now = datetime.now(UTC)
+    rows = [("u", "user", "看图", [], "completed", now)]
+    attachment = [
+        ("u", "att-1", "owner", "a.png", "image/png", 36, now, now + timedelta(hours=1), None),
+        ("u", "att-2", "owner", "b.png", "image/png", 36, now, now - timedelta(seconds=1), None),
+    ]
+    conn, _ = _connection(monkeypatch, [("SELECT m.id", rows),
+                                       ("SELECT ma.message_id", attachment)])
+    messages = sessions_repo.list_messages("owner", "session")
+    assert [a["id"] for a in messages[0].attachments] == ["att-1", "att-2"]
+    assert [a["expired"] for a in messages[0].attachments] == [False, True]
+    assert messages[0].attachments[0]["mime"] == "image/png"
+    assert "data" not in messages[0].attachments[0]
+    assert "ORDER BY ma.message_id, ma.position" in conn.statements[1][0]
+
+
+def test_prepare_turn_links_owned_attachments(monkeypatch):
+    script = _new_script()[:8] + [
+        ("SELECT id FROM attachments", [("att-1",), ("att-2",)]),
+        ("INSERT INTO message_attachments", None),
+        ("INSERT INTO message_attachments", None),
+    ] + _new_script()[8:]
+    conn, _ = _connection(monkeypatch, script)
+    turn = sessions_repo.prepare_turn(
+        "u", None, "问题", "key", title="问题", lease_seconds=120,
+        attachment_ids=["att-1", "att-2", "att-1"])
+    assert turn.status == "running"
+    links = [(sql, params) for sql, params in conn.statements
+             if "INSERT INTO message_attachments" in sql]
+    assert [params[1:] for _, params in links] == [("att-1", 0), ("att-2", 1)]
+    assert links[0][1][0] == links[1][1][0]
+    assert conn.commits == 1
+
+
+def test_prepare_turn_rejects_foreign_or_expired_attachment(monkeypatch):
+    script = _new_script()[:8] + [("SELECT id FROM attachments", [("att-1",)])] + _new_script()[8:]
+    conn, _ = _connection(monkeypatch, script)
+    with pytest.raises(ApiHTTPError) as caught:
+        sessions_repo.prepare_turn(
+            "u", None, "问题", "key", title="问题", lease_seconds=120,
+            attachment_ids=["att-1", "att-foreign"])
+    assert caught.value.status_code == 400 and caught.value.code == "invalid_request"
+    assert not any("INSERT INTO message_attachments" in sql for sql, _ in conn.statements)
+    assert conn.commits == 0 and conn.rolled_back
 
 
 def test_turn_ddl_is_additive_and_idempotent():
