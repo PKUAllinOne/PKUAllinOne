@@ -10,7 +10,13 @@ from queue import Empty, Full, Queue
 from threading import Event, Lock, Thread
 from time import monotonic
 
-from core.config import DEEPSEEK_API_KEY, DEEPSEEK_MODEL, env_float
+from core.config import (
+    DEEPSEEK_API_KEY,
+    DEEPSEEK_MODEL,
+    VISION_API_KEY,
+    VISION_BASE_URL,
+    env_float,
+)
 
 logger = logging.getLogger("core.llm")
 POLL_INTERVAL = 0.05
@@ -46,13 +52,15 @@ def _timeout(deadline=None, stop=None) -> float:
     return min(configured, remaining)
 
 
-def _client(*, deadline=None, stop=None):
+def _client(*, deadline=None, stop=None, base_url: str | None = None,
+            api_key: str | None = None):
     timeout = _timeout(deadline, stop)
     from openai import OpenAI
 
-    if not DEEPSEEK_API_KEY:
+    key = api_key or DEEPSEEK_API_KEY
+    if not key:
         raise LLMError("model_unavailable", "未配置模型访问凭据", False)
-    return OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com",
+    return OpenAI(api_key=key, base_url=base_url or "https://api.deepseek.com",
                   timeout=timeout, max_retries=0)
 
 
@@ -87,7 +95,8 @@ def _capture(sink: dict | None, raw) -> None:
 
 
 def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=None,
-                model=None, usage: dict | None = None):
+                model=None, usage: dict | None = None,
+                base_url: str | None = None, api_key: str | None = None):
     """单工作线程投递结果，等待方不会被同步 create / next 的阻塞拖过总期限。"""
     _check(deadline, stop)
     if deadline is None:
@@ -122,7 +131,7 @@ def _completion(messages, *, tools=None, streaming=False, deadline=None, stop=No
                 continue
 
     try:
-        client = _client(deadline=deadline, stop=stop)
+        client = _client(deadline=deadline, stop=stop, base_url=base_url, api_key=api_key)
         track(client)
         _check(deadline, stop)
 
@@ -242,11 +251,14 @@ def chat_vision(messages: list[dict], *, model: str, deadline=None, stop=None,
     """多模态一次性调用（图片只在调用方拼好的 user 消息里，结果不回流成消息历史）。
 
     型号由 `.env` 的 `DEEPSEEK_VISION_MODEL` 经上层传入；留空表示本环境不启用图片问答。
+    可选 `VISION_BASE_URL` / `VISION_API_KEY` 路由到独立多模态端点，留空回退 DeepSeek。
     """
     if not model.strip():
         raise LLMError("vision_unavailable", "当前环境未启用图片识别", False)
     with_stream = _completion(messages, deadline=deadline, stop=stop,
-                              model=model.strip(), usage=usage)
+                              model=model.strip(), usage=usage,
+                              base_url=VISION_BASE_URL.strip() or None,
+                              api_key=VISION_API_KEY.strip() or None)
     try:
         completion = next(with_stream)
         text = completion.choices[0].message.content or ""

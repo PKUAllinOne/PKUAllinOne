@@ -117,7 +117,24 @@ class MemoryStore:
             if idx is None:
                 return []
             items = items[:idx]
-        return items[-limit:]
+        items = items[-limit:]
+        attached = {
+            t["uid"]: t.get("attachment_ids", [])
+            for t in self.turns.values()
+            if t["prepared"].session_id == session_id and t.get("attachment_ids")
+        }
+        if not attached:
+            return items
+        from server.api import attachments_routes
+
+        resolved = {
+            mid: [attachments_routes.attachment_to_dict(row)
+                  for aid in ids
+                  if (row := attachments_routes.get_attachment(aid)) is not None]
+            for mid, ids in attached.items()
+        }
+        return [replace(m, attachments=resolved[m.id]) if m.id in resolved else m
+                for m in items]
 
     def load_history_for_agent(self, user_id: str, session_id: str) -> list[dict[str, str]] | None:
         rows = self.list_messages(user_id, session_id, limit=20)
@@ -167,7 +184,8 @@ class MemoryStore:
                                  error={"code": "stale_turn", "message": "旧执行租约已过期",
                                         "retryable": False}, execution_stopped=False)
 
-    def prepare_turn(self, user_id, session_id, message, client_request_id, *, title, lease_seconds):
+    def prepare_turn(self, user_id, session_id, message, client_request_id, *, title,
+                     lease_seconds, attachment_ids=None):
         with self.lock:
             if user_id not in self.users_by_id:
                 raise ApiHTTPError(401, "unauthorized", "未登录或登录态无效")
@@ -195,7 +213,8 @@ class MemoryStore:
             self.turns[prepared.id] = {"prepared": prepared, "user_id": user_id,
                                        "key": client_request_id, "fingerprint": fp,
                                        "uid": u.id, "active": True,
-                                       "expires": time.monotonic() + lease_seconds}
+                                       "expires": time.monotonic() + lease_seconds,
+                                       "attachment_ids": list(dict.fromkeys(attachment_ids or []))}
             self.touch_session(sid, title=title)
             return prepared
 

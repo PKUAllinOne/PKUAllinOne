@@ -20,7 +20,8 @@ _MAGIC: tuple[tuple[bytes, str], ...] = (
 )
 
 
-def _sniff(data: bytes) -> str | None:
+def sniff_image_mime(data: bytes) -> str | None:
+    """按文件内容判断图片类型；不认识的返回 None，不看文件名与声明 MIME。"""
     for magic, mime in _MAGIC:
         if data.startswith(magic):
             return mime
@@ -48,7 +49,7 @@ def normalize(payloads: list | None) -> list[ImageAttachment]:
         data = raw.get("data")
         if not isinstance(data, (bytes, bytearray)) or not data:
             raise AgentError("unsupported_media_type", "图片附件内容为空", False)
-        mime = _sniff(bytes(data))
+        mime = sniff_image_mime(bytes(data))
         if mime is None:
             raise AgentError("unsupported_media_type",
                              "图片附件只支持 JPEG / PNG / GIF / WebP", False)

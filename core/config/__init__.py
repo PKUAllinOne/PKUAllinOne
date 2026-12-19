@@ -18,6 +18,9 @@ DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 # 留空表示本环境不启用图片问答；型号由部署方在 .env 里选（不写死在代码里）
 DEEPSEEK_VISION_MODEL = os.getenv("DEEPSEEK_VISION_MODEL", "")
+# 可选：独立视觉端点（兼容 OpenAI 协议）；留空时回退 DeepSeek
+VISION_BASE_URL = os.getenv("VISION_BASE_URL", "")
+VISION_API_KEY = os.getenv("VISION_API_KEY", "")
 SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "")
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://pku:pku@localhost:5432/pku_demo")
 

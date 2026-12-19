@@ -134,6 +134,30 @@ DDL_STATEMENTS = [
     """,
     "CREATE UNIQUE INDEX IF NOT EXISTS idx_chat_turn_running ON chat_turns(session_id) WHERE status = 'running'",
     "CREATE INDEX IF NOT EXISTS idx_chat_turn_active ON chat_turns(session_id) WHERE execution_active",
+    # 图片附件元数据（契约④第四阶段；文件本体存仓库外 ATTACHMENT_STORAGE_DIR）
+    """
+    CREATE TABLE IF NOT EXISTS attachments (
+        id         TEXT PRIMARY KEY,
+        user_id    TEXT NOT NULL REFERENCES users(id),
+        filename   TEXT NOT NULL DEFAULT '',
+        mime       TEXT NOT NULL,
+        size       INT NOT NULL CHECK (size > 0),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        expires_at TIMESTAMPTZ NOT NULL,
+        deleted_at TIMESTAMPTZ
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS idx_attachments_user ON attachments(user_id)",
+    "CREATE INDEX IF NOT EXISTS idx_attachments_expires ON attachments(expires_at)",
+    # 消息与图片附件关联（加法迁移；附件过期/清理后仍保留关联以便回填 expired=true）
+    """
+    CREATE TABLE IF NOT EXISTS message_attachments (
+        message_id    TEXT NOT NULL REFERENCES messages(id),
+        attachment_id TEXT NOT NULL REFERENCES attachments(id),
+        position      INT NOT NULL,
+        PRIMARY KEY (message_id, attachment_id)
+    )
+    """,
 ]
 
 

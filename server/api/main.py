@@ -23,6 +23,8 @@ from core.config import app_env, assert_runtime_config, is_shared_env
 from core.db import connect as db_connect
 from core.db import init_schema, psycopg
 from server.api import sessions_repo
+from server.api.attachments_routes import load_attachments_for_chat
+from server.api.attachments_routes import router as attachments_router
 from server.api.auth_passwords import PASSWORD_MESSAGE
 from server.api.auth_routes import router as auth_router
 from server.api.chat import prepare_chat, replay_turn, request_timeout, sse_chat_stream
@@ -62,6 +64,7 @@ def _init_schema_or_degrade() -> None:
 app = FastAPI(title="PKUAllinOne Demo", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(sessions_router)
+app.include_router(attachments_router)
 
 # 前端构建产物（web/ 下 npm run build 产出）。开发期用 `npm run dev`（vite 代理 /api）。
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
@@ -70,6 +73,7 @@ WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=20000)
     session_id: str | None = Field(default=None, max_length=64)
+    attachments: list[str] = Field(default_factory=list, max_length=8)
     client_request_id: str | None = Field(default=None, max_length=128)
 
     @field_validator("message")
@@ -108,6 +112,8 @@ def _validation_message(exc: RequestValidationError) -> str:
             return PASSWORD_MESSAGE
         if loc and loc[-1] == "account":
             return "账号须为 1 至 64 字符"
+        if loc and loc[-1] == "attachments":
+            return "图片附件数量或格式无效"
     return "请求参数无效"
 
 
@@ -198,15 +204,17 @@ async def chat(req: ChatRequest, request: Request, user: RequireUser):
             abandonment_handled.set()
 
     def prepare():
-        turn = prepare_chat(user.id, req.session_id, req.message, req.client_request_id)
+        attachment_payloads = load_attachments_for_chat(user.id, req.attachments)
+        turn = prepare_chat(user.id, req.session_id, req.message, req.client_request_id,
+                            attachment_ids=[a["id"] for a in attachment_payloads])
         if abandoned.is_set() and turn.status == "running":
             cancel_prepared(turn)
-        return turn
+        return turn, attachment_payloads
 
     preparation = asyncio.create_task(asyncio.to_thread(prepare))
     try:
-        turn = await asyncio.wait_for(asyncio.shield(preparation),
-                                     timeout=max(0.001, deadline - time.monotonic()))
+        turn, attachment_payloads = await asyncio.wait_for(
+            asyncio.shield(preparation), timeout=max(0.001, deadline - time.monotonic()))
     except (asyncio.CancelledError, TimeoutError) as exc:
         abandoned.set()
 
@@ -214,7 +222,7 @@ async def chat(req: ChatRequest, request: Request, user: RequireUser):
             # 处理 worker 刚返回、取消标志尚未被它观察到的边界。
             if task.cancelled() or task.exception() is not None:
                 return
-            prepared = task.result()
+            prepared, _ = task.result()
             if prepared.status == "running" and not abandonment_handled.is_set():
                 asyncio.create_task(asyncio.to_thread(cancel_prepared, prepared))
         preparation.add_done_callback(abandon_done)
@@ -227,7 +235,8 @@ async def chat(req: ChatRequest, request: Request, user: RequireUser):
         raise
 
     stream = (replay_turn(turn, request_id) if turn.status != "running" else
-              sse_chat_stream(req.message, turn.session_id, request_id, request, turn.history,
+              sse_chat_stream(req.message, turn.session_id, request_id, request,
+                              turn.history, attachments=attachment_payloads or None,
                               turn_id=turn.id, message_id=turn.assistant_message_id,
                               deadline=deadline))
     return StreamingResponse(stream, media_type="text/event-stream")
