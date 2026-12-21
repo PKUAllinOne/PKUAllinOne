@@ -125,6 +125,11 @@ def validate_annotation(row):
         raise ValueError(f"{qid}: expect_empty 必须是布尔值")
 
 
+def report_path(path: Path) -> str:
+    """仓库内文件统一记录相对路径，避免报告带上本机用户目录。"""
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
+
+
 def load_targets(path: Path | None, questions: list[dict], *, strict=True,
                  ignored: list | None = None) -> dict:
     """默认函数接口保持严格；CLI 可显式记录并忽略完整题集的额外 qid。"""
@@ -139,7 +144,7 @@ def load_targets(path: Path | None, questions: list[dict], *, strict=True,
             if strict:
                 raise ValueError(f"标注包含未知 qid：{qid}")
             if ignored is not None:
-                ignored.append({"file": str(path), "qid": qid, "reason": "unknown_qid"})
+                ignored.append({"file": report_path(path), "qid": qid, "reason": "unknown_qid"})
             continue
         targets[qid] = row
     return targets
@@ -542,7 +547,7 @@ def database_snapshot():
     """显式选择时，只读取知识表计数和行哈希，不读取账号/凭据表。"""
     from core.db import connect
 
-    tables = ("documents", "chunks", "courses", "materials", "course_offerings")
+    tables = ("documents", "chunks", "course_catalog", "material_catalog", "course_offerings")
     counts = {}
     with connect() as conn, conn.cursor() as cur:
         cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
@@ -620,7 +625,7 @@ def main(argv=None) -> int:
     report = {"format_version": 2, "created_at": now.isoformat(), "git_revision": git["revision"],
               "git": git, "python_version": sys.version.split()[0], "package_versions": package_versions(),
               "questions_sha256": fingerprint(args.questions),
-              "targets_sha256": {str(p): fingerprint(p) for p in target_paths},
+              "targets_sha256": {report_path(p): fingerprint(p) for p in target_paths},
               "ignored_targets": ignored,
               "annotation_coverage": {"questions": len(selected),
                                       "annotated": sum(q["qid"] in targets for q in selected),
@@ -630,12 +635,12 @@ def main(argv=None) -> int:
               "config": {**config, "mode": args.mode, "top_k": args.top_k, "domain": args.domain,
                          "generation_model_requested": args.mode == "agent",
                          "embedding_model_requested": os.getenv("EMBEDDING_API_MODEL", "BAAI/bge-m3")},
-              "clean_data_sha256": {str(p.relative_to(ROOT)): fingerprint(p)
+              "clean_data_sha256": {report_path(p): fingerprint(p)
                                     for p in sorted((ROOT / "data/clean").rglob("*.jsonl"))},
               "database_snapshot": snapshot,
               "fingerprint_scope": "dataset_and_clean_files_are_not_database_snapshot",
               "retrieval_code_sha256": {
-                  str(p.relative_to(ROOT)): fingerprint(p)
+                  report_path(p): fingerprint(p)
                   for folder in ("server/retrieval", "server/agent", "core/config", "core/embeddings", "core/llm", "core/db", "eval")
                   for p in sorted((ROOT / folder).glob("*.py"))},
               "summary": summarize(rows),
