@@ -13,6 +13,7 @@ from server.retrieval.rerank import rerank
 from server.retrieval.settings import RetrievalSettings
 from server.retrieval.types import RetrievalError, SearchHit
 from server.retrieval.validation import validate_search
+from server.retrieval.visibility import DOCUMENT_VISIBILITY_SQL
 
 logger = logging.getLogger(__name__)
 _CONTROLS = ContextVar("retrieval_controls", default=None)
@@ -125,14 +126,7 @@ def _search_keywords(query: str, top_k: int, filters: dict) -> list[SearchHit]:
 
 def _query_rows(query: str, top_k: int, filters: dict, *, keyword: bool) -> list[SearchHit]:
     # 所有动态列名来自 validate_search 的白名单；值始终使用 SQL 参数。
-    conditions = [
-        "COALESCE(d.extra->>'deleted', 'false') = 'false'",
-        "COALESCE(d.extra->>'restricted', 'false') = 'false'",
-        ("COALESCE(d.extra->>'knowledge_access', CASE WHEN "
-         "COALESCE(d.extra->>'access_required', CASE WHEN d.source_type = 'community' "
-         "THEN 'true' ELSE 'false' END) = 'false' THEN 'public' ELSE 'restricted' END) = 'public'"),
-        "COALESCE(d.extra->>'index_status', 'observed') NOT IN ('deleted', 'restricted', 'missing')",
-    ]
+    conditions = [DOCUMENT_VISIBILITY_SQL]
     if not keyword:
         conditions.append("c.embedding IS NOT NULL")
     for name in filters:

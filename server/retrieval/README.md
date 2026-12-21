@@ -165,3 +165,9 @@ API 故障或本地模型不可用仍抛 RetrievalError，不静默降级成无�
 下线在单独的事务中完成，保留文档及来源，记录 `extra.retired_at`，删除对应切片。
 返回的 `IngestReport.retired_doc_ids` 列出本次处理的 ID，已下线且无切片的文档不重复计数。
 数据库操作失败时整批回滚并抛出 `RetrievalError`。下线事务不包含此前的 `ingest` 操作。
+
+## 分类浏览与检索的可见性
+
+列表、详情和 facets 可从 `server.retrieval.visibility` 导入 `DOCUMENT_VISIBILITY_SQL`。
+查询中使用 `FROM documents AS d`，把该常量放入 WHERE，在分页或聚合前过滤。
+常量只依赖文档列。来源范围（检索默认 official）、域及其他业务条件仍由调用方参数化传入。

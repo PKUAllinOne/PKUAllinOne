@@ -102,6 +102,8 @@ def test_full_default_coverage_with_contract_mocks(monkeypatch, tmp_path):
     assert "eval/run.py" in report["retrieval_code_sha256"]
     assert "openai" in report["package_versions"]
     assert report["ignored_targets"][0]["qid"] == "jww-0011"
+    assert report["ignored_targets"][0]["file"] == "eval/targets.jiaowu.jsonl"
+    assert "eval/targets.course.jsonl" in report["targets_sha256"]
     rows = {r["qid"]: r for r in report["questions"]}
     assert rows["crs-0001"]["table_hits"][0]["semester"] is None
     assert rows["crs-0008"]["table_observation"]["fields"][0]["values"]["extra.description"] == {
@@ -403,7 +405,8 @@ def test_snapshot_reads_only_knowledge_counts_hashes_in_readonly_transaction(mon
     snapshot = run.database_snapshot()
     assert statements[0][0] == "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
     assert snapshot["tables"]["documents"] == {"count": 3, "rows_md5": "abc"}
-    assert snapshot["tables"]["materials"]["status"] == "absent"
+    assert snapshot["tables"]["material_catalog"]["status"] == "absent"
+    assert snapshot["tables"]["course_catalog"]["status"] == "absent"
     assert len(snapshot["sha256"]) == 64
     assert not any("users" in sql or "sessions" in sql or "messages" in sql for sql, _ in statements)
     assert all(sql.startswith(("SET TRANSACTION", "SELECT")) for sql, _ in statements)

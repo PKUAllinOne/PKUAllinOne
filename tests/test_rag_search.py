@@ -9,6 +9,7 @@ import pytest
 from core.db import psycopg
 from core.embeddings import EmbeddingError
 from server.retrieval.types import RetrievalError, SearchHit
+from server.retrieval.visibility import DOCUMENT_VISIBILITY_SQL
 
 retrieval = importlib.import_module("server.retrieval.search")
 
@@ -124,3 +125,13 @@ def test_embedding_error_is_preserved(monkeypatch):
     with pytest.raises(RetrievalError) as caught:
         retrieval.search("q")
     assert caught.value.code == "unavailable" and caught.value.retryable
+
+
+@pytest.mark.parametrize("keyword", [False, True])
+def test_search_uses_catalog_visibility_before_limit(monkeypatch, keyword):
+    cur = _stub_db(monkeypatch, [])
+    retrieval._query_rows("选课通知", 3, {"domain": "jiaowu-web"}, keyword=keyword)
+    sql, params = cur.execute.call_args.args
+    assert DOCUMENT_VISIBILITY_SQL in sql.split("WHERE", 1)[1].split("ORDER BY", 1)[0]
+    assert "c." not in DOCUMENT_VISIBILITY_SQL and "%" not in DOCUMENT_VISIBILITY_SQL
+    assert params["domain"] == "jiaowu-web"
