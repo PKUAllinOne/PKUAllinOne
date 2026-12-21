@@ -154,3 +154,14 @@ API 故障或本地模型不可用仍抛 RetrievalError，不静默降级成无�
   chunk 归属冲突拒绝、发布时间/来源/权限过滤在 top_k 前生效。
 - 没有配置硅基流动真实 key，因此远程成功、乱序响应、部分失败及整批回退使用 mock 验证；
   本地回退和数据库均已真实验证。没有调用 DeepSeek，也不把 fixtures 当作检索分数。
+
+## 按域下线文档
+
+从 `server.retrieval.ingest` 导入 `retire_documents`，在该域全量数据校验、入库均成功后，
+调用 `retire_documents(domain="jiaowu-web", keep_doc_ids=all_live_ids)`。
+必须传入整个域要保留的 ID 集合。**空集合会下线整个域**，增量、局部快照或抓取失败时禁止调用。
+共享环境人工操作须明确确认后传入 `force=True`。
+
+下线在单独的事务中完成，保留文档及来源，记录 `extra.retired_at`，删除对应切片。
+返回的 `IngestReport.retired_doc_ids` 列出本次处理的 ID，已下线且无切片的文档不重复计数。
+数据库操作失败时整批回滚并抛出 `RetrievalError`。下线事务不包含此前的 `ingest` 操作。

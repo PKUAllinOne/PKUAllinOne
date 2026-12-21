@@ -198,3 +198,61 @@ def test_dev_env_ingest_needs_no_force(monkeypatch):
         document_count=0, input_chunk_count=0))
     monkeypatch.setattr("sys.argv", ["ingest"])
     ingestion.main()  # 不抛即通过
+
+
+def test_retire_scopes_update_and_only_removes_returned_chunks(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "ci")
+    conn = connection(monkeypatch)
+    cur = conn.cursor.return_value.__enter__.return_value
+    cur.fetchall.side_effect = [[("old-b",), ("old-a",)], []]
+    report = ingestion.retire_documents("jiaowu-web", {"keep"})
+    assert report.to_dict()["retired_doc_ids"] == ["old-a", "old-b"]
+    assert report.document_count == report.succeeded == 2
+    update, delete = cur.execute.call_args_list
+    sql, (patch, domain, keep) = update.args
+    assert "WHERE d.domain = %s AND NOT (d.doc_id = ANY(%s::text[]))" in sql
+    assert (domain, keep) == ("jiaowu-web", ["keep"])
+    assert "COALESCE(d.extra, '{}'::jsonb) ||" in sql
+    assert patch.obj == {"deleted": True, "index_status": "deleted", "retired_at": report.ingested_at}
+    assert "RETURNING d.doc_id" in sql
+    assert delete.args == ("DELETE FROM chunks WHERE doc_id = ANY(%s)", (["old-a", "old-b"],))
+    assert conn.__exit__.call_args.args[0] is None
+
+    # 已下线且没有残留切片的文档不再更新或计数。
+    assert """NOT COALESCE(d.extra @> '{"deleted":true,"index_status":"deleted"}'""" in sql
+    again = ingestion.retire_documents("jiaowu-web", {"keep"})
+    assert again.retired_doc_ids == [] and again.succeeded == 0
+    assert cur.execute.call_count == 3
+
+
+def test_retire_chunk_failure_aborts_entire_batch(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "dev")
+    conn = connection(monkeypatch)
+    cur = conn.cursor.return_value.__enter__.return_value
+    cur.fetchall.return_value = [("a",), ("b",)]
+    cur.execute.side_effect = [None, psycopg.OperationalError("delete failed")]
+    with pytest.raises(RetrievalError) as caught:
+        ingestion.retire_documents("jiaowu-web", set())
+    assert caught.value.code == "unavailable"
+    assert conn.__exit__.call_args.args[0] is psycopg.OperationalError
+    assert cur.execute.call_args_list[0].args[1][1:] == ("jiaowu-web", [])
+
+
+@pytest.mark.parametrize("domain, keep", [(" ", set()), ("x", None), ("x", ["a"]),
+                                          ("x", {""}), ("x", {" a"}), ("x", {1})])
+def test_retire_rejects_invalid_snapshot_before_connect(monkeypatch, domain, keep):
+    monkeypatch.setattr(ingestion, "connect", lambda: pytest.fail("database called"))
+    with pytest.raises(RetrievalError) as caught:
+        ingestion.retire_documents(domain, keep)
+    assert caught.value.code == "invalid_input"
+
+
+def test_retire_requires_shared_confirmation(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "staging")
+    conn = connection(monkeypatch)
+    with pytest.raises(RetrievalError) as caught:
+        ingestion.retire_documents("jiaowu-web", {"keep"})
+    assert caught.value.code == "confirm_required"
+    conn.__enter__.assert_not_called()
+    ingestion.retire_documents("jiaowu-web", {"keep"}, force=True)
+    conn.__enter__.assert_called_once()

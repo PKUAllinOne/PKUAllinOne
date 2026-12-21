@@ -123,6 +123,48 @@ def ingest(documents: list[dict], chunks: list[dict] | None = None) -> IngestRep
     return report
 
 
+def retire_documents(domain: str, keep_doc_ids: set[str], *, force: bool = False) -> IngestReport:
+    """仅传入该域完整快照。空集合会下线整个域，共享环境需显式确认。"""
+    if not isinstance(domain, str) or not domain.strip() or domain != domain.strip():
+        raise RetrievalError("invalid_input", "domain 必须为非空域名且首尾无空白")
+    if not isinstance(keep_doc_ids, set) or any(
+        not isinstance(key, str) or not key.strip() or key != key.strip() for key in keep_doc_ids
+    ):
+        raise RetrievalError("invalid_input", "keep_doc_ids 必须为非空白文档 ID 的集合")
+    if is_shared_env() and force is not True:
+        raise RetrievalError("confirm_required", "共享环境下线文档须显式确认 force=True")
+
+    now = datetime.now(UTC).isoformat()
+    report = IngestReport(document_count=0, input_chunk_count=0, ingested_at=now,
+                          chunking={"mode": "retire"}, embedding_model="")
+    # UPDATE 获得行锁，直到删除切片后一起提交，避免与同一文档的 upsert 交错。
+    try:
+        with connect() as conn, conn.cursor() as cur:
+            cur.execute(
+                """UPDATE documents AS d
+                   SET extra = COALESCE(d.extra, '{}'::jsonb) || %s
+                   WHERE d.domain = %s AND NOT (d.doc_id = ANY(%s::text[]))
+                     AND (NOT COALESCE(d.extra @> '{"deleted":true,"index_status":"deleted"}', false)
+                          OR EXISTS (SELECT 1 FROM chunks c WHERE c.doc_id = d.doc_id))
+                   RETURNING d.doc_id""",
+                (psycopg.types.json.Jsonb({"deleted": True, "index_status": "deleted",
+                                           "retired_at": now}), domain, sorted(keep_doc_ids)),
+            )
+            retired = sorted(row[0] for row in cur.fetchall())
+            if retired:
+                cur.execute("DELETE FROM chunks WHERE doc_id = ANY(%s)", (retired,))
+    except (TimeoutError, psycopg.errors.ConnectionTimeout, psycopg.errors.QueryCanceled) as exc:
+        raise RetrievalError("timeout", "文档下线超时", True) from exc
+    except psycopg.Error as exc:
+        raise RetrievalError("unavailable", "文档下线失败", True) from exc
+    except ValueError as exc:
+        raise RetrievalError("invalid_config", "数据库连接配置无效") from exc
+
+    report.retired_doc_ids = retired
+    report.document_count = report.succeeded = len(retired)
+    return report
+
+
 def _read_jsonl(path: Path) -> list[dict]:
     try:
         return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
