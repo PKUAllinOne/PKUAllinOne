@@ -7,6 +7,12 @@ import { IconImage, IconPaperclip, IconSend, IconShield, IconStop, IconX } from 
 const ACCEPTED_IMAGES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp'])
 const MAX_ATTACHMENTS = 8
 
+function uploadFailureLabel(code?: string): string {
+  if (code === 'attachment_too_large') return '图片过大'
+  if (code === 'unsupported_media_type') return '格式不支持'
+  return '上传失败'
+}
+
 interface Props {
   token: string
   busy: boolean
@@ -72,7 +78,12 @@ export default function Composer({ token, busy, disabled = false, onSend, onStop
       } catch (error) {
         const message = error instanceof ApiError ? error.message : '图片上传失败，请重试'
         setAttachments((current) => current.map((attachment) => attachment.id === local.id
-          ? { ...attachment, uploading: false, localError: message }
+          ? {
+              ...attachment,
+              uploading: false,
+              localError: message,
+              localErrorCode: error instanceof ApiError ? error.code : 'upload_failed',
+            }
           : attachment))
         setAttachmentError(message)
       }
@@ -117,7 +128,11 @@ export default function Composer({ token, busy, disabled = false, onSend, onStop
                   </div>
                 )}
                 {attachment.uploading && <div className="absolute inset-0 flex items-center justify-center bg-black/42"><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" /></div>}
-                {attachment.localError && <div className="absolute inset-0 flex items-center justify-center bg-[#8c2c25]/80 px-1 text-center text-[8px] text-white">上传失败</div>}
+                {attachment.localError && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#8c2c25]/80 px-1 text-center text-[8px] text-white">
+                    {uploadFailureLabel(attachment.localErrorCode)}
+                  </div>
+                )}
                 <button
                   onClick={() => removeAttachment(attachment)}
                   title="移除图片"

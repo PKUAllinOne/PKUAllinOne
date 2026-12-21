@@ -175,6 +175,12 @@ function MessageRow({ m, onRetry }: { m: Message; onRetry?: () => void }) {
           )}
           {m.error ? (
             <div className="rounded-xl border border-[#edd2ce] bg-[#fdf4f2] px-4 py-3.5">
+              {m.errorCode === 'quota_exceeded' && (
+                <div className="mb-1 text-[10px] font-bold text-[#a14b31]">额度已用尽</div>
+              )}
+              {m.errorCode === 'rate_limited' && (
+                <div className="mb-1 text-[10px] font-bold text-[#9a6a20]">请求过于频繁</div>
+              )}
               <div className="text-[13.5px] leading-6 text-[#9b3730]">{m.text || '回答生成失败，请重试'}</div>
               {onRetry && (
                 <button

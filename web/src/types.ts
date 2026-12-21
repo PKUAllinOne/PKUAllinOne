@@ -70,6 +70,7 @@ export interface Attachment {
   previewUrl?: string
   uploading?: boolean
   localError?: string
+  localErrorCode?: string
 }
 
 export interface TokenUsage {
@@ -111,6 +112,7 @@ export interface Message {
   activities: AgentActivity[]
   done: boolean
   error: boolean
+  errorCode?: string
   stopped?: boolean
 }
 
@@ -175,5 +177,5 @@ export interface StreamHandlers {
   onSources: (items: Source[]) => void
   onUsage: (usage: TokenUsage) => void
   onDone: (event: DoneEvent) => void
-  onError: (message: string) => void
+  onError: (message: string, code?: string) => void
 }
