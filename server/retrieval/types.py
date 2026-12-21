@@ -42,6 +42,7 @@ class IngestReport:
     chunking: dict = field(default_factory=dict)
     embedding_model: str = "BAAI/bge-m3"
     ingested_at: str = ""
+    retired_doc_ids: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
