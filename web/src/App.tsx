@@ -12,7 +12,7 @@ import { ApiError } from './api/http'
 import { createSession, listMessages, listSessions, MESSAGE_PAGE_SIZE } from './api/sessions'
 import { streamChat } from './api/chat'
 import { getQuotaUsage } from './api/usage'
-import { isCurrentGeneration, isCurrentLoad, messageFromServer, prependOlderMessages, retryQuestion, type LoadGeneration } from './lib/requestState'
+import { isCurrentGeneration, isCurrentLoad, matchingLocalMessage, messageFromServer, prependOlderMessages, retryQuestion, type LoadGeneration } from './lib/requestState'
 import type {
   AgentActivity,
   AgentStatusEvent,
@@ -225,9 +225,9 @@ export default function App() {
       if (!active()) return
       setConversations((prev) => !active() ? prev : prev.map((conversation) => {
         if (conversation.id !== sessionId) return conversation
-        const page = messages.map((server) => messageFromServer(server,
-          conversation.messages.find((local) => local.id === server.id || local.serverId === server.id),
-        ))
+        const page = messages.map((server) =>
+          messageFromServer(server, matchingLocalMessage(server, conversation.messages)),
+        )
         return {
           ...conversation,
           messages: options.before ? prependOlderMessages(page, conversation.messages) : page,
@@ -488,14 +488,16 @@ export default function App() {
               activities: finishRunning(message.activities),
               done: true,
             })),
-          onError: (message) => {
+          onError: (message, code) => {
             streamFailed = true
+            if (code === 'quota_exceeded' || code === 'rate_limited') setNotice(message)
             mutateMessage(convId!, botMsg.id, (currentMessage) => ({
               ...currentMessage,
               activities: currentMessage.activities.map((item) =>
                 item.state === 'running' ? { ...item, state: 'error' } : item,
               ),
               error: true,
+              errorCode: code,
               text: message,
               done: true,
             }))
@@ -519,8 +521,13 @@ export default function App() {
       } else if (isUnauthorized(error)) {
         signOut('登录状态已失效，请重新登录')
       } else {
+        const errorCode = error instanceof ApiError ? error.code : undefined
+        if (errorCode === 'quota_exceeded' || errorCode === 'rate_limited') {
+          setNotice(error instanceof ApiError ? error.message : '请求暂不可用')
+        }
         patchMessage(convId!, botMsg.id, {
           error: true,
+          errorCode,
           text:
             error instanceof ApiError
               ? error.message

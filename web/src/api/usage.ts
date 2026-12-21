@@ -22,3 +22,8 @@ export function percentageUsed(window: QuotaWindowUsage | null): number | null {
   if (!window || window.limit_tokens <= 0) return null
   return Math.max(0, Math.min(100, Math.round((window.used_tokens / window.limit_tokens) * 100)))
 }
+
+export function percentageRemaining(window: QuotaWindowUsage | null): number | null {
+  const used = percentageUsed(window)
+  return used === null ? null : 100 - used
+}

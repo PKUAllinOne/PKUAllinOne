@@ -20,11 +20,12 @@ async function loadModule(path) {
 
 const { sourceTypeOf, SourceType } = await loadModule('../src/types.ts')
 const { streamChat } = await loadModule('../src/api/chat.ts')
-const { isCurrentGeneration, isCurrentLoad, messageFromServer, retryQuestion, prependOlderMessages } = await loadModule('../src/lib/requestState.ts')
+const { isCurrentGeneration, isCurrentLoad, matchingLocalMessage, messageFromServer, retryQuestion, prependOlderMessages } = await loadModule('../src/lib/requestState.ts')
 const { listMessages, listSessions, createSession } = await loadModule('../src/api/sessions.ts')
 const { getMe, login, register } = await loadModule('../src/api/auth.ts')
 const { listDocuments, getDocumentFacets, getDocument } = await loadModule('../src/api/documents.ts')
-const { percentageUsed, quotaWindows } = await loadModule('../src/api/usage.ts')
+const { uploadAttachment } = await loadModule('../src/api/attachments.ts')
+const { percentageRemaining, percentageUsed, quotaWindows } = await loadModule('../src/api/usage.ts')
 const { SUGGESTIONS } = await loadModule('../src/suggestions.ts')
 const encoder = new TextEncoder()
 
@@ -185,6 +186,16 @@ test('SSE 过程事件完整转发，sources 保留 community 与访问权限', 
   assert.deepEqual(events[5][1], { messageId: '', sessionId: 's', requestId: 'r' })
 })
 
+test('SSE error 把后端错误码传给调用方', async (t) => {
+  mockStream(t, [sse('error', { code: 'quota_exceeded', message: '额度已用尽', retryable: false })])
+  let received
+  const { callbacks } = handlers({
+    onError: (message, code) => { received = { message, code } },
+  })
+  await streamChat('测试', 's', 'offline-token', callbacks)
+  assert.deepEqual(received, { message: '额度已用尽', code: 'quota_exceeded' })
+})
+
 test('SSE usage 事件与 done 中的 usage 都能传递计费 token', async (t) => {
   const usage = { prompt_tokens: 12, completion_tokens: 8, total_tokens: 20, estimated: false }
   mockStream(t, [
@@ -258,6 +269,19 @@ test('聊天请求把附件 ID 作为 attachments 数组发送', async (t) => {
   await streamChat('分析图片', 's', 'offline-token', handlers().callbacks, undefined, 'request-with-image', ['a-1'])
   assert.deepEqual(body.attachments, ['a-1'])
 })
+
+for (const [status, code, message] of [
+  [413, 'attachment_too_large', '图片附件超过大小上限'],
+  [415, 'unsupported_media_type', '图片附件只支持 JPEG / PNG / GIF / WebP'],
+]) {
+  test(`附件上传 HTTP ${status} 保留 ${code} 错误码与文案`, async (t) => {
+    t.mock.method(globalThis, 'fetch', async () => Response.json({ code, message, retryable: false }, { status }))
+    await assert.rejects(
+      uploadAttachment('offline-token', new File(['x'], 'bad.bin', { type: 'application/octet-stream' })),
+      { status, code, message },
+    )
+  })
+}
 
 for (const code of ['turn_running', 'request_conflict']) {
   test(`SSE HTTP 409 ${code} 原样上抛，不自动重试或伪造 done`, async (t) => {
@@ -336,13 +360,28 @@ test('服务端 running 历史不伪装完成，failed/cancelled 保留真实终
 
 test('同步服务器历史保持服务器内容/状态为准，保留已匹配消息的执行轨迹', () => {
   const activities = [{ id: 't', kind: 'tool', state: 'done', title: '搜索' }]
+  const usage = { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15, estimated: false }
   const local = message('local', 'bot', { text: '本地临时内容', error: true, activities })
-  const synced = messageFromServer({ id: 'server', role: 'assistant', content: '服务器答案', status: 'completed', sources: [] }, local)
+  const synced = messageFromServer({ id: 'server', role: 'assistant', content: '服务器答案', status: 'completed', sources: [], usage }, local)
   assert.equal(synced.id, 'server')
   assert.equal(synced.text, '服务器答案')
   assert.equal(synced.error, false)
+  assert.deepEqual(synced.usage, usage)
   assert.deepEqual(synced.activities, activities)
   assert.equal(local.error, true)
+})
+
+test('用户消息同步按附件 ID 匹配，保留本会话图片预览', () => {
+  const local = message('local-user', 'user', {
+    attachments: [{ id: 'att-1', mime: 'image/png', size: 10, created_at: 'x', expires_at: 'y', expired: false, previewUrl: 'blob:preview' }],
+  })
+  const server = {
+    id: 'server-user', role: 'user', content: '看图', sources: [], status: 'completed', created_at: 'x',
+    attachments: [{ id: 'att-1', mime: 'image/png', size: 10, created_at: 'x', expires_at: 'y', expired: false }],
+  }
+  assert.equal(matchingLocalMessage(server, [local])?.id, 'local-user')
+  const synced = messageFromServer(server, local)
+  assert.equal(synced.attachments[0].previewUrl, 'blob:preview')
 })
 
 test('只允许末轮已结束失败或停止后重新提问；不修改、删除旧轮', () => {
@@ -355,6 +394,7 @@ test('只允许末轮已结束失败或停止后重新提问；不修改、删�
   assert.equal(retryQuestion([message('u', 'user'), message('b', 'bot', { error: true, done: false })], 'b'), null)
   assert.equal(retryQuestion([message('u', 'user'), message('b', 'bot', { stopped: true })], 'b'), 'u')
   assert.equal(retryQuestion([message('b', 'bot', { error: true })], 'b'), null)
+  assert.equal(retryQuestion([message('u', 'user'), message('b', 'bot', { error: true, errorCode: 'quota_exceeded' })], 'b'), null)
 })
 
 test('历史向前分页按 ID 去重前置，不破坏末轮及原数组', () => {
@@ -375,6 +415,9 @@ test('双额度窗口：优先五小时与周窗口，百分比取整并限制�
   assert.equal(percentageUsed({ ...five, used_tokens: 2000 }), 100)
   assert.equal(percentageUsed({ ...five, used_tokens: -1 }), 0)
   assert.equal(percentageUsed(null), null)
+  assert.equal(percentageRemaining(five), 68)
+  assert.equal(percentageRemaining(week), 22)
+  assert.equal(percentageRemaining(null), null)
 })
 
 test('旧单日额度不会被伪装成五小时或周额度', () => {

@@ -1,4 +1,4 @@
-import { percentageUsed, quotaWindows } from '../api/usage'
+import { percentageRemaining, percentageUsed, quotaWindows } from '../api/usage'
 import type { QuotaUsage, QuotaWindowUsage } from '../types'
 import { IconCalendar, IconClock } from './icons'
 
@@ -9,9 +9,9 @@ function resetLabel(value?: string): string {
   return `${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')} 重置`
 }
 
-function toneFor(percent: number): string {
-  if (percent >= 90) return 'bg-[#b54338]'
-  if (percent >= 70) return 'bg-[#b47d26]'
+function toneForRemaining(percent: number): string {
+  if (percent <= 10) return 'bg-[#b54338]'
+  if (percent <= 30) return 'bg-[#b47d26]'
   return 'bg-[#2f7d61]'
 }
 
@@ -24,26 +24,27 @@ function QuotaRow({
   window: QuotaWindowUsage | null
   icon: React.ReactNode
 }) {
-  const percent = percentageUsed(window)
+  const remaining = percentageRemaining(window)
+  const used = percentageUsed(window)
   return (
     <div>
       <div className="flex items-center gap-2">
         <span className="text-ink-3">{icon}</span>
         <span className="text-[10.5px] font-medium text-ink-2">{label}</span>
         <span className="ml-auto text-[11px] font-bold text-ink">
-          {percent === null ? '--%' : `${percent}%`}
+          {remaining === null ? '--%' : `剩余 ${remaining}%`}
         </span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#e6e0dc]">
         <div
-          className={`h-full rounded-full transition-[width] duration-500 ${percent === null ? 'bg-[#cfc7c3]' : toneFor(percent)}`}
-          style={{ width: `${percent ?? 0}%` }}
+          className={`h-full rounded-full transition-[width] duration-500 ${remaining === null ? 'bg-[#cfc7c3]' : toneForRemaining(remaining)}`}
+          style={{ width: `${remaining ?? 0}%` }}
         />
       </div>
       <div className="mt-1 flex items-center justify-between text-[8.5px] text-ink-3">
         <span>
           {window
-            ? `${window.used_tokens.toLocaleString()} / ${window.limit_tokens.toLocaleString()} tokens`
+            ? `已用 ${window.used_tokens.toLocaleString()} / ${window.limit_tokens.toLocaleString()} tokens（${used}%）`
             : '等待额度数据'}
         </span>
         <span>{resetLabel(window?.resets_at)}</span>

@@ -90,7 +90,10 @@ export async function streamChat(
       handlers.onDone(usage ? { ...done, usage } : done)
     } else if (name === 'error') {
       terminated = true
-      handlers.onError(String(payload.message ?? '回答生成失败，请重新提问'))
+      handlers.onError(
+        String(payload.message ?? '回答生成失败，请重新提问'),
+        typeof payload.code === 'string' ? payload.code : undefined,
+      )
     }
   }
 

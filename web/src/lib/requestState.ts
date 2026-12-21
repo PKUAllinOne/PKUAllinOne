@@ -38,8 +38,20 @@ export function retryQuestion(messages: Message[], messageId: string): string | 
   const last = messages.at(-1)
   const user = messages.at(-2)
   return last?.id === messageId && last.role === 'bot' && last.done
+    && last.errorCode !== 'quota_exceeded'
     && (last.error || last.stopped) && user?.role === 'user'
     ? user.text : null
+}
+
+export function matchingLocalMessage(server: ServerMessage, messages: Message[]): Message | undefined {
+  return messages.find((local) => {
+    if (local.id === server.id || local.serverId === server.id) return true
+    if (server.role !== 'user' || local.role !== 'user') return false
+    const serverIds = server.attachments?.map((attachment) => attachment.id) ?? []
+    return serverIds.length > 0 && serverIds.every((id) =>
+      local.attachments?.some((attachment) => attachment.id === id),
+    )
+  })
 }
 
 export function prependOlderMessages(older: Message[], current: Message[]): Message[] {
